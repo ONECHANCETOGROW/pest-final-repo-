@@ -1,0 +1,1327 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ─── RESET ─────────────────────────────── */
+.ss-page *, .ss-page *::before, .ss-page *::after { box-sizing: border-box; }
+.ss-page {
+  font-family: 'Poppins', sans-serif;
+  color: #0c1a0c; line-height: 1.6; width: 100%; display: block;
+}
+.ss-page a   { text-decoration: none; }
+.ss-page img { display: block; max-width: 100%; }
+.ss-page h1, .ss-page h2, .ss-page h3, .ss-page h4 { margin: 0; padding: 0; }
+.ss-page ul  { list-style: none; margin: 0; padding: 0; }
+.ss-page p   { margin: 0 0 16px 0; padding: 0; }
+.ss-page p:last-child { margin-bottom: 0; }
+
+/* ─── SHARED ─────────────────────────────── */
+.ss-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 2.5px;
+  text-transform: uppercase; color: #2a7a2a !important;
+  margin-bottom: 14px; display: block;
+}
+.ss-h2 {
+  font-size: 42px; font-weight: 700; color: #0c1a0c !important;
+  line-height: 1.15; margin-bottom: 16px; display: block;
+}
+.ss-h2 em { font-style: normal; color: #2a7a2a; }
+.ss-sub {
+  font-size: 16px; font-weight: 300; color: #4a5e4a !important;
+  line-height: 1.75; display: block;
+}
+.ss-btn-green {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: #2a7a2a; color: #ffffff !important;
+  padding: 14px 30px; border-radius: 10px;
+  font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 600;
+  text-decoration: none; box-shadow: 0 6px 24px rgba(42,122,42,.32);
+  transition: background .25s, transform .25s, box-shadow .25s;
+}
+.ss-btn-green:hover { background: #3da83d; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(42,122,42,.45); }
+.ss-btn-outline-dark {
+  display: inline-flex; align-items: center; gap: 10px;
+  border: 1.5px solid rgba(255,255,255,.32); color: #ffffff !important;
+  padding: 14px 26px; border-radius: 10px;
+  font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 500;
+  text-decoration: none; transition: border-color .25s, background .25s;
+}
+.ss-btn-outline-dark:hover { border-color: rgba(255,255,255,.65); background: rgba(255,255,255,.07); }
+
+/* ══════════════════════════════════════════
+   ① HERO
+══════════════════════════════════════════ */
+.ss-hero {
+  width: 100%; padding: 130px 6% 110px;
+  background-color: #0c1a0c;
+  background-image:
+    linear-gradient(135deg, rgba(12,26,12,.96) 0%, rgba(26,46,26,.88) 50%, rgba(42,122,42,.22) 100%),
+    url('https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=1800&auto=format&fit=crop&q=80');
+  background-size: cover; background-position: center;
+  display: grid; grid-template-columns: 1fr 420px; gap: 64px; align-items: center;
+}
+.ss-hero__eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(232,200,58,.12); border: 1px solid rgba(232,200,58,.3);
+  border-radius: 40px; padding: 6px 18px;
+  font-size: 11px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: #e8c83a !important; margin-bottom: 26px;
+}
+.ss-hero__dot { width: 7px; height: 7px; border-radius: 50%; background: #e8c83a; animation: ss-pulse 2s infinite; }
+@keyframes ss-pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.5)} }
+.ss-hero h1 {
+  font-size: 54px; font-weight: 700; line-height: 1.1;
+  color: #ffffff !important; margin-bottom: 22px; display: block;
+}
+.ss-hero h1 em { font-style: normal; color: #3da83d; }
+.ss-hero__sub {
+  font-size: 17px; font-weight: 300; color: rgba(255,255,255,.65) !important;
+  max-width: 520px; margin-bottom: 36px; line-height: 1.75; display: block;
+}
+.ss-hero__ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 44px; }
+.ss-hero__trust { display: flex; gap: 10px; flex-wrap: wrap; }
+.ss-trust-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+  border-radius: 40px; padding: 7px 14px;
+  font-size: 12px; font-weight: 400; color: rgba(255,255,255,.76) !important;
+}
+.ss-hero__card {
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14);
+  border-radius: 20px; padding: 36px 32px;
+}
+.ss-hero__card-title {
+  font-size: 11px; font-weight: 600; letter-spacing: 2.5px;
+  text-transform: uppercase; color: #e8c83a !important;
+  margin-bottom: 22px; display: flex; align-items: center; gap: 8px;
+}
+.ss-season-pill-row {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 13px 16px; background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.08); border-radius: 10px;
+  margin-bottom: 10px; transition: border-color .2s;
+}
+.ss-season-pill-row:hover { border-color: rgba(42,122,42,.45); }
+.ss-season-pill-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+.ss-season-pill-name { font-size: 14px; font-weight: 600; color: rgba(255,255,255,.88) !important; display: block; margin-bottom: 2px; }
+.ss-season-pill-desc { font-size: 11px; font-weight: 300; color: rgba(255,255,255,.42) !important; display: block; }
+.ss-season-pill-row:last-of-type { margin-bottom: 22px; }
+.ss-hero__card-cta {
+  display: block; text-align: center; background: #2a7a2a;
+  color: #ffffff !important; padding: 16px; border-radius: 10px;
+  font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 700;
+  text-decoration: none; box-shadow: 0 4px 20px rgba(42,122,42,.4);
+  margin-bottom: 12px; transition: background .2s, transform .2s;
+}
+.ss-hero__card-cta:hover { background: #3da83d; transform: translateY(-2px); }
+.ss-hero__card-note { text-align: center; font-size: 11px; color: rgba(255,255,255,.35) !important; display: block; }
+
+/* ══════════════════════════════════════════
+   ② STATS
+══════════════════════════════════════════ */
+.ss-stats {
+  width: 100%; background: #2a7a2a; padding: 32px 6%;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+}
+.ss-stat { text-align: center; padding: 10px 16px; border-right: 1px solid rgba(255,255,255,.2); }
+.ss-stat:last-child { border-right: none; }
+.ss-stat__num   { font-size: 36px; font-weight: 700; color: #ffffff !important; line-height: 1; margin-bottom: 5px; display: block; }
+.ss-stat__label { font-size: 10px; font-weight: 400; color: rgba(255,255,255,.75) !important; text-transform: uppercase; letter-spacing: 1.5px; display: block; }
+
+/* ══════════════════════════════════════════
+   ③ WHY YEAR-ROUND — NorCal NEVER FULLY DORMANT
+══════════════════════════════════════════ */
+.ss-why-yr {
+  width: 100%; background: #ffffff; padding: 100px 6%; display: block;
+}
+.ss-why-yr-head { margin-bottom: 60px; }
+.ss-why-yr-wrap {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center;
+}
+.ss-why-yr-img {
+  width: 100%; height: 480px; object-fit: cover; object-position: center;
+  border-radius: 20px; box-shadow: 0 20px 60px rgba(12,26,12,.14); display: block;
+}
+.ss-why-yr-points { display: flex; flex-direction: column; gap: 16px; margin-top: 28px; margin-bottom: 32px; }
+.ss-why-yr-point {
+  display: flex; align-items: flex-start; gap: 16px;
+  background: #f5f8f5; border: 1.5px solid #e8ede8;
+  border-radius: 14px; padding: 22px 22px;
+  transition: border-color .25s, transform .2s;
+}
+.ss-why-yr-point:hover { border-color: rgba(42,122,42,.3); transform: translateX(4px); }
+.ss-why-yr-icon {
+  width: 44px; height: 44px; border-radius: 12px; background: #edf5ed;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; flex-shrink: 0; transition: background .25s;
+}
+.ss-why-yr-point:hover .ss-why-yr-icon { background: #2a7a2a; }
+.ss-why-yr-point h3 { font-size: 15px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 5px; display: block; }
+.ss-why-yr-point p  { font-size: 13px; font-weight: 300; color: #4a5e4a !important; line-height: 1.65; margin-bottom: 0; }
+
+/* ══════════════════════════════════════════
+   ④ THE FOUR SEASONS — WHAT'S ACTIVE WHEN
+══════════════════════════════════════════ */
+.ss-seasons {
+  width: 100%; background: #f5f8f5; padding: 100px 6%; display: block;
+}
+.ss-seasons-head { margin-bottom: 60px; }
+.ss-seasons-blocks { display: flex; flex-direction: column; gap: 56px; }
+.ss-season-block {
+  display: grid; grid-template-columns: 300px 1fr; gap: 48px; align-items: flex-start;
+}
+.ss-season-block--flip { direction: rtl; }
+.ss-season-block--flip > * { direction: ltr; }
+.ss-season-sidebar {
+  background: #0c1a0c; border-radius: 20px; padding: 36px 30px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.ss-season-emoji { font-size: 3rem; display: block; }
+.ss-season-name-big { font-size: 28px; font-weight: 800; color: #ffffff !important; display: block; }
+.ss-season-months-big { font-size: 12px; font-weight: 300; color: rgba(255,255,255,.42) !important; display: block; letter-spacing: 1px; }
+.ss-season-intensity {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(42,122,42,.2); border: 1px solid rgba(42,122,42,.4);
+  border-radius: 30px; padding: 5px 14px;
+  font-size: 11px; font-weight: 600; color: #3da83d !important; letter-spacing: 1px;
+}
+.ss-season-intensity--peak {
+  background: rgba(192,57,43,.18); border-color: rgba(192,57,43,.4); color: #e57e70 !important;
+}
+.ss-season-body {}
+.ss-season-pests { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
+.ss-season-pest-card {
+  background: #ffffff; border: 1.5px solid #e8ede8;
+  border-radius: 14px; padding: 20px 18px;
+  transition: border-color .25s, transform .2s;
+}
+.ss-season-pest-card:hover { border-color: rgba(42,122,42,.25); transform: translateY(-3px); }
+.ss-season-pest-icon { font-size: 1.5rem; margin-bottom: 10px; display: block; }
+.ss-season-pest-name { font-size: 13px; font-weight: 700; color: #0c1a0c !important; display: block; margin-bottom: 4px; }
+.ss-season-pest-note { font-size: 11px; font-weight: 300; color: #4a5e4a !important; line-height: 1.4; display: block; margin-bottom: 0; }
+.ss-season-advice {
+  background: #edf5ed; border: 1.5px solid rgba(42,122,42,.15);
+  border-radius: 14px; padding: 20px 22px;
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.ss-season-advice-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+.ss-season-advice-title { font-size: 12px; font-weight: 600; color: #2a7a2a !important; letter-spacing: 1px; text-transform: uppercase; display: block; margin-bottom: 4px; }
+.ss-season-advice-text  { font-size: 13px; font-weight: 300; color: #4a5e4a !important; line-height: 1.6; display: block; margin-bottom: 0; }
+
+/* ══════════════════════════════════════════
+   ⑤ WHAT'S INCLUDED — PLAN COVERAGE
+══════════════════════════════════════════ */
+.ss-coverage {
+  width: 100%; background: #0c1a0c; padding: 100px 6%; display: block;
+}
+.ss-coverage .ss-label { color: #e8c83a !important; }
+.ss-coverage .ss-h2   { color: #ffffff !important; }
+.ss-coverage .ss-sub  { color: rgba(255,255,255,.52) !important; max-width: 560px; margin-bottom: 56px; }
+.ss-coverage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 52px; }
+.ss-cov-card {
+  background: #132613; border: 1px solid #1e4a1e;
+  border-radius: 18px; padding: 34px 28px;
+  transition: border-color .25s, transform .25s;
+}
+.ss-cov-card:hover { border-color: #2a7a2a; transform: translateY(-4px); }
+.ss-cov-icon { font-size: 2rem; margin-bottom: 16px; display: block; }
+.ss-cov-card h3 { font-size: 16px; font-weight: 700; color: #ffffff !important; margin-bottom: 10px; display: block; }
+.ss-cov-card p  { font-size: 13px; font-weight: 300; color: rgba(255,255,255,.58) !important; line-height: 1.7; margin-bottom: 0; }
+.ss-coverage-cta { text-align: center; }
+
+/* ══════════════════════════════════════════
+   ⑥ HOW THE PLAN WORKS
+══════════════════════════════════════════ */
+.ss-plan {
+  width: 100%; background: #ffffff; padding: 100px 6%; display: block;
+}
+.ss-plan-head { margin-bottom: 60px; }
+.ss-plan-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 52px; }
+.ss-plan-step {
+  background: #f5f8f5; border: 1.5px solid #e8ede8;
+  border-radius: 18px; padding: 32px 24px;
+  display: flex; flex-direction: column;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.ss-plan-step:hover { transform: translateY(-4px); box-shadow: 0 10px 36px rgba(12,26,12,.1); border-color: rgba(42,122,42,.2); }
+.ss-plan-num {
+  width: 46px; height: 46px; border-radius: 12px; background: #2a7a2a;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 800; color: #ffffff !important;
+  flex-shrink: 0; margin-bottom: 18px; box-shadow: 0 4px 14px rgba(42,122,42,.3);
+}
+.ss-plan-step h3 { font-size: 15px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 10px; display: block; }
+.ss-plan-step p  { font-size: 13px; font-weight: 300; color: #4a5e4a !important; line-height: 1.65; margin-bottom: 0; }
+.ss-plan-cta { text-align: center; }
+
+/* ══════════════════════════════════════════
+   ⑦ PLAN vs ONE-TIME COMPARISON
+══════════════════════════════════════════ */
+.ss-compare {
+  width: 100%; background: #f5f8f5; padding: 100px 6%; display: block;
+}
+.ss-compare-head { margin-bottom: 60px; }
+.ss-compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.ss-compare-card {
+  border-radius: 20px; padding: 44px 38px;
+}
+.ss-compare-card--plan {
+  background: #0c1a0c; border: 1px solid #1e4a1e;
+}
+.ss-compare-card--onetime {
+  background: #ffffff; border: 1.5px solid #e8ede8;
+}
+.ss-compare-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  border-radius: 30px; padding: 5px 14px;
+  font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; margin-bottom: 20px;
+}
+.ss-compare-badge--plan { background: rgba(42,122,42,.2); border: 1px solid rgba(42,122,42,.4); color: #3da83d !important; }
+.ss-compare-badge--onetime { background: #f0f4f0; border: 1px solid #dde8dd; color: #4a5e4a !important; }
+.ss-compare-card h3 { font-size: 22px; font-weight: 700; margin-bottom: 14px; display: block; }
+.ss-compare-card--plan h3    { color: #ffffff !important; }
+.ss-compare-card--onetime h3 { color: #0c1a0c !important; }
+.ss-compare-card p { font-size: 14px; font-weight: 300; line-height: 1.75; margin-bottom: 24px; }
+.ss-compare-card--plan p    { color: rgba(255,255,255,.62) !important; }
+.ss-compare-card--onetime p { color: #4a5e4a !important; }
+.ss-compare-points { display: flex; flex-direction: column; gap: 10px; }
+.ss-compare-point {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 13px; line-height: 1.5;
+}
+.ss-compare-card--plan .ss-compare-point    { color: rgba(255,255,255,.72) !important; font-weight: 400; }
+.ss-compare-card--onetime .ss-compare-point { color: #4a5e4a !important; font-weight: 400; }
+.ss-compare-point-icon { font-size: 1rem; flex-shrink: 0; }
+
+/* ══════════════════════════════════════════
+   ⑧ ECO STRIP
+══════════════════════════════════════════ */
+.ss-eco {
+  width: 100%; background: #edf5ed;
+  border-top: 3px solid rgba(42,122,42,.15);
+  border-bottom: 3px solid rgba(42,122,42,.15);
+  padding: 52px 6%; display: flex; align-items: center; gap: 40px; flex-wrap: wrap;
+}
+.ss-eco-icon { font-size: 3.5rem; flex-shrink: 0; }
+.ss-eco-body { flex: 1; min-width: 260px; }
+.ss-eco-body h3 { font-size: 20px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 10px; display: block; }
+.ss-eco-body p  { font-size: 15px; font-weight: 300; color: #4a5e4a !important; line-height: 1.7; margin-bottom: 0; }
+.ss-eco-body a  { color: #2a7a2a !important; font-weight: 500; }
+.ss-eco-pills   { display: flex; gap: 10px; flex-wrap: wrap; flex-shrink: 0; }
+.ss-eco-pill {
+  background: rgba(42,122,42,.1); border: 1px solid rgba(42,122,42,.22);
+  border-radius: 40px; padding: 8px 18px;
+  font-size: 13px; font-weight: 500; color: #2a7a2a !important;
+}
+
+/* ══════════════════════════════════════════
+   ⑨ WHY PARKER
+══════════════════════════════════════════ */
+.ss-why {
+  width: 100%; background: #ffffff; padding: 100px 6%; display: block;
+}
+.ss-why-head { margin-bottom: 60px; }
+.ss-why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 52px; }
+.ss-why-card {
+  background: #f5f8f5; border: 1.5px solid #e8ede8;
+  border-radius: 20px; padding: 40px 34px;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.ss-why-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(12,26,12,.09); border-color: rgba(42,122,42,.2); }
+.ss-why-icon {
+  width: 54px; height: 54px; border-radius: 14px; background: #edf5ed;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; margin-bottom: 20px; transition: background .25s;
+}
+.ss-why-card:hover .ss-why-icon { background: #2a7a2a; }
+.ss-why-card h3 { font-size: 17px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 12px; display: block; }
+.ss-why-card p  { font-size: 14px; font-weight: 300; color: #4a5e4a !important; line-height: 1.72; margin-bottom: 0; }
+.ss-testimonials {
+  background: #0c1a0c; border-radius: 20px; padding: 44px 48px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
+}
+.ss-test { display: flex; flex-direction: column; gap: 14px; }
+.ss-test-stars { font-size: 16px; letter-spacing: 2px; display: block; }
+.ss-test-text  { font-size: 14px; font-weight: 300; color: rgba(255,255,255,.7) !important; line-height: 1.72; font-style: italic; display: block; }
+.ss-test-name  { font-size: 13px; font-weight: 600; color: #ffffff !important; display: block; }
+.ss-test-city  { font-size: 11px; font-weight: 300; color: rgba(255,255,255,.38) !important; display: block; }
+
+/* ══════════════════════════════════════════
+   ⑩ SERVICE AREAS
+══════════════════════════════════════════ */
+.ss-areas {
+  width: 100%; background: #f5f8f5; padding: 100px 6%; display: block;
+}
+.ss-areas-head { margin-bottom: 60px; }
+.ss-areas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 52px; }
+.ss-area-county {
+  background: #ffffff; border: 1.5px solid #e8ede8;
+  border-radius: 16px; padding: 32px 28px;
+}
+.ss-area-name {
+  font-size: 13px; font-weight: 700; color: #2a7a2a !important;
+  letter-spacing: 1.5px; text-transform: uppercase; display: block;
+  margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid #e8ede8;
+}
+.ss-area-cities { display: flex; flex-direction: column; gap: 6px; }
+.ss-area-city {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14px; font-weight: 400; color: #0c1a0c !important;
+  text-decoration: none; padding: 5px 0;
+  transition: color .2s, padding-left .2s;
+}
+.ss-area-city::before { content: '→'; color: #2a7a2a; font-weight: 700; font-size: 12px; flex-shrink: 0; transition: transform .2s; }
+.ss-area-city:hover { color: #2a7a2a !important; padding-left: 4px; }
+.ss-area-city:hover::before { transform: translateX(3px); }
+.ss-areas-cta { text-align: center; }
+
+/* ══════════════════════════════════════════
+   ⑪ FAQ
+══════════════════════════════════════════ */
+.ss-faq {
+  width: 100%; background: #ffffff; padding: 100px 6%; display: block;
+}
+.ss-faq-head { margin-bottom: 56px; }
+.ss-faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.ss-faq-card {
+  background: #f5f8f5; border: 1.5px solid #e8ede8;
+  border-radius: 16px; padding: 34px 30px;
+  transition: border-color .25s, transform .25s;
+}
+.ss-faq-card:hover { border-color: rgba(42,122,42,.25); transform: translateY(-3px); }
+.ss-faq-q { font-size: 15px; font-weight: 700; color: #0c1a0c !important; display: block; margin-bottom: 12px; }
+.ss-faq-a { font-size: 14px; font-weight: 300; color: #4a5e4a !important; line-height: 1.72; display: block; margin-bottom: 0; }
+.ss-faq-a a { color: #2a7a2a !important; font-weight: 500; }
+
+/* ══════════════════════════════════════════
+   ⑫ CTA + FORM
+══════════════════════════════════════════ */
+.ss-cta {
+  width: 100%; background: #f5f8f5; padding: 100px 6%; display: block;
+}
+.ss-cta-inner {
+  display: grid; grid-template-columns: 1fr 1.05fr; gap: 72px; align-items: flex-start;
+}
+.ss-cta-left .ss-h2  { margin-bottom: 20px; }
+.ss-cta-left .ss-sub { margin-bottom: 36px; }
+.ss-cta-phones { display: flex; flex-direction: column; gap: 12px; margin-bottom: 36px; }
+.ss-cta-phone {
+  display: flex; align-items: center; gap: 16px;
+  background: #ffffff; border: 1.5px solid #e8ede8;
+  border-radius: 14px; padding: 18px 22px; transition: border-color .25s, transform .2s;
+}
+.ss-cta-phone:hover { border-color: #2a7a2a; transform: translateX(4px); }
+.ss-cta-phone-icon { font-size: 1.4rem; flex-shrink: 0; }
+.ss-cta-phone-city { font-size: 10px; font-weight: 600; color: #8fa88f !important; letter-spacing: 1.5px; text-transform: uppercase; display: block; margin-bottom: 3px; }
+.ss-cta-phone-num  { font-size: 18px; font-weight: 700; color: #2a7a2a !important; text-decoration: none; display: block; transition: color .2s; }
+.ss-cta-phone-num:hover { color: #0c1a0c !important; }
+.ss-cta-note {
+  background: #0c1a0c; border-radius: 14px; padding: 24px 28px;
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.ss-cta-note-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+.ss-cta-note-text { font-size: 14px; font-weight: 300; color: rgba(255,255,255,.65) !important; line-height: 1.7; margin-bottom: 0; }
+.ss-cta-note-text strong { color: #e8c83a !important; font-weight: 600; }
+.ss-form-card {
+  background: #ffffff; border: 1.5px solid #e8ede8;
+  border-radius: 22px; padding: 44px 40px;
+  box-shadow: 0 8px 48px rgba(12,26,12,.07); position: sticky; top: 24px;
+}
+.ss-form-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 32px; padding-bottom: 22px; border-bottom: 1px solid #e8ede8;
+}
+.ss-form-title  { font-size: 18px; font-weight: 700; color: #0c1a0c !important; display: block; }
+.ss-form-sub    { font-size: 12px; font-weight: 300; color: #8fa88f !important; display: block; margin-top: 3px; }
+.ss-form-badge  {
+  background: #edf5ed; border: 1px solid rgba(42,122,42,.2);
+  border-radius: 30px; padding: 6px 14px;
+  font-size: 11px; font-weight: 600; color: #2a7a2a !important; white-space: nowrap;
+}
+.ss-field-row   { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ss-field-group { display: flex; flex-direction: column; gap: 7px; margin-bottom: 18px; }
+.ss-field-label { font-size: 12px; font-weight: 600; color: #0c1a0c !important; letter-spacing: .3px; display: block; }
+.ss-field-opt   { font-size: 11px; font-weight: 300; color: #8fa88f !important; }
+.ss-field-input {
+  font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 400;
+  color: #0c1a0c; background: #f8fbf8; border: 1.5px solid #dde8dd;
+  border-radius: 10px; padding: 14px 16px; width: 100%; outline: none;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+  -webkit-appearance: none; appearance: none; box-sizing: border-box;
+}
+.ss-field-input:focus { border-color: #2a7a2a; background: #fff; box-shadow: 0 0 0 3px rgba(42,122,42,.1); }
+.ss-field-input::placeholder { color: #b8cbb8; font-weight: 300; }
+.ss-field-select {
+  cursor: pointer; background-color: #f8fbf8;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath fill='none' stroke='%232a7a2a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center; padding-right: 42px;
+}
+.ss-field-textarea { min-height: 110px; resize: vertical; line-height: 1.65; }
+.ss-form-submit {
+  width: 100%; padding: 18px 24px; background: #2a7a2a; color: #ffffff;
+  border: none; border-radius: 12px; font-family: 'Poppins', sans-serif;
+  font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 8px;
+  box-shadow: 0 6px 24px rgba(42,122,42,.35);
+  transition: background .25s, transform .25s, box-shadow .25s;
+}
+.ss-form-submit:hover { background: #3da83d; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(42,122,42,.45); }
+.ss-form-privacy { font-size: 12px; font-weight: 300; color: #8fa88f !important; text-align: center; margin-top: 14px; margin-bottom: 0; display: block; }
+.ss-thankyou { text-align: center; padding: 20px 0; }
+.ss-thankyou__icon  { font-size: 3.5rem; display: block; margin-bottom: 20px; }
+.ss-thankyou__title { font-size: 26px; font-weight: 700; color: #0c1a0c !important; display: block; margin-bottom: 12px; }
+.ss-thankyou__msg   { font-size: 15px; font-weight: 300; color: #4a5e4a !important; line-height: 1.75; max-width: 360px; margin: 0 auto 28px; }
+.ss-thankyou__msg strong { color: #2a7a2a; font-weight: 600; }
+.ss-thankyou__phones { background: #edf5ed; border-radius: 14px; padding: 22px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ss-thankyou__phones a { font-size: 13px; font-weight: 600; color: #2a7a2a !important; text-decoration: none; display: block; }
+.ss-thankyou__phones span { font-size: 10px; font-weight: 400; color: #8fa88f !important; display: block; margin-bottom: 2px; letter-spacing: 1px; text-transform: uppercase; }
+
+/* ─── RESPONSIVE ────────────────────────── */
+@media (max-width: 1100px) {
+  .ss-season-pests   { grid-template-columns: repeat(2, 1fr); }
+  .ss-plan-grid      { grid-template-columns: repeat(2, 1fr); }
+  .ss-coverage-grid  { grid-template-columns: 1fr 1fr; }
+  .ss-why-grid       { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 960px) {
+  .ss-hero           { grid-template-columns: 1fr; gap: 44px; padding: 90px 6% 80px; }
+  .ss-hero__card     { display: none; }
+  .ss-why-yr-wrap    { grid-template-columns: 1fr; gap: 44px; }
+  .ss-why-yr-img     { height: 320px; }
+  .ss-season-block   { grid-template-columns: 1fr; gap: 28px; }
+  .ss-season-block--flip { direction: ltr; }
+  .ss-compare-grid   { grid-template-columns: 1fr; }
+  .ss-cta-inner      { grid-template-columns: 1fr; gap: 52px; }
+  .ss-form-card      { position: static; }
+  .ss-testimonials   { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 768px) {
+  .ss-hero h1        { font-size: 36px; }
+  .ss-stats          { grid-template-columns: repeat(3, 1fr); }
+  .ss-season-pests   { grid-template-columns: 1fr 1fr; }
+  .ss-coverage-grid  { grid-template-columns: 1fr; }
+  .ss-plan-grid      { grid-template-columns: 1fr 1fr; }
+  .ss-why-grid       { grid-template-columns: 1fr; }
+  .ss-areas-grid     { grid-template-columns: 1fr; }
+  .ss-faq-grid       { grid-template-columns: 1fr; }
+  .ss-field-row      { grid-template-columns: 1fr; }
+  .ss-h2             { font-size: 32px; }
+}
+@media (max-width: 480px) {
+  .ss-hero h1        { font-size: 28px; }
+  .ss-stats          { grid-template-columns: repeat(2, 1fr); }
+  .ss-stat:nth-child(5) { grid-column: 1/-1; border-right: none; }
+  .ss-season-pests   { grid-template-columns: 1fr; }
+  .ss-plan-grid      { grid-template-columns: 1fr; }
+  .ss-eco            { flex-direction: column; text-align: center; }
+  .ss-eco-pills      { justify-content: center; }
+  .ss-form-card      { padding: 32px 24px; }
+  .ss-thankyou__phones { grid-template-columns: 1fr; }
+  .ss-h2             { font-size: 26px; }
+}
+
+/* ─── HOSTINGER BTN HELPERS ─────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: 'Poppins', sans-serif;
+  text-decoration: none;
+  transition: background .25s, transform .25s, box-shadow .25s, border-color .25s;
+}
+.btn-ghost {
+  border-radius: 10px;
+}
+
+</style>
+
+<div class="ss-page">
+
+  <!-- ① HERO -->
+  <section class="ss-hero">
+    <div>
+      <div class="ss-hero__eyebrow">
+        <span class="ss-hero__dot"></span>
+        Lakeport · Windsor · Ukiah · Fort Bragg
+      </div>
+      <h1>All-Seasons Pest Control<br>Timed to Northern<br>California's <em>Pest Cycles.</em></h1>
+      <p class="ss-hero__sub">Pest pressure in Lake, Mendocino, and Sonoma Counties never fully stops — it shifts species and intensity with the seasons. Our quarterly management plan keeps your home protected year-round with treatments timed to what's actually active, when it's active. One call. Continuous protection. Guaranteed.</p>
+      <div class="ss-hero__ctas">
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost ss-btn-green">Start Your Protection Plan →</a>
+        <a href="parker-pest-pro-services.html" target="_blank" rel="noopener" class="btn btn-ghost ss-btn-outline-dark">All Services</a>
+      </div>
+      <div class="ss-hero__trust">
+        <span class="ss-trust-pill">📅 Quarterly Scheduled Visits</span>
+        <span class="ss-trust-pill">🌿 Eco-Friendly IPM</span>
+        <span class="ss-trust-pill">🔁 Between-Visit Guarantee</span>
+        <span class="ss-trust-pill">✅ All Pests Covered</span>
+      </div>
+    </div>
+
+    <div class="ss-hero__card">
+      <div class="ss-hero__card-title">📅 What Each Season Covers</div>
+      <div class="ss-season-pill-row">
+        <span class="ss-season-pill-icon">🌸</span>
+        <div><span class="ss-season-pill-name">Spring Treatment</span><span class="ss-season-pill-desc">Ants, spiders, wasps — barriers before peak season</span></div>
+      </div>
+      <div class="ss-season-pill-row">
+        <span class="ss-season-pill-icon">☀️</span>
+        <div><span class="ss-season-pill-name">Summer Treatment</span><span class="ss-season-pill-desc">Cockroaches, fleas, mosquitoes, earwigs, stinging insects</span></div>
+      </div>
+      <div class="ss-season-pill-row">
+        <span class="ss-season-pill-icon">🍂</span>
+        <div><span class="ss-season-pill-name">Fall Treatment</span><span class="ss-season-pill-desc">Rodents, spiders moving indoors, crickets, boxelder bugs</span></div>
+      </div>
+      <div class="ss-season-pill-row">
+        <span class="ss-season-pill-icon">❄️</span>
+        <div><span class="ss-season-pill-name">Winter Treatment</span><span class="ss-season-pill-desc">Exclusion, rodent monitoring, indoor pests, prevention</span></div>
+      </div>
+      <a href="contact.php" class="ss-hero__card-cta" target="_blank" rel="noopener">Start Your Plan Today</a>
+      <span class="ss-hero__card-note">Between-visit callbacks included · 1-hour response</span>
+    </div>
+  </section>
+
+  <!-- ② STATS -->
+  <div class="ss-stats">
+    <div class="ss-stat"><span class="ss-stat__num">23+</span><span class="ss-stat__label">Years Experience</span></div>
+    <div class="ss-stat"><span class="ss-stat__num">4×</span><span class="ss-stat__label">Per Year — Seasonal Visits</span></div>
+    <div class="ss-stat"><span class="ss-stat__num">4</span><span class="ss-stat__label">Local Offices</span></div>
+    <div class="ss-stat"><span class="ss-stat__num">4.9 ★</span><span class="ss-stat__label">Google Rating</span></div>
+    <div class="ss-stat"><span class="ss-stat__num">100%</span><span class="ss-stat__label">Between-Visit Guarantee</span></div>
+  </div>
+
+  <!-- ③ WHY YEAR-ROUND -->
+  <section class="ss-why-yr">
+    <div class="ss-why-yr-head">
+      <span class="ss-label">Why Year-Round Matters Here</span>
+      <h2 class="ss-h2">Northern California pests don't<br>take winter off. <em>Neither do we.</em></h2>
+      <p class="ss-sub" style="max-width:600px;">Unlike colder climates where a single annual treatment is often sufficient, Northern California's mild winters mean pest activity continues year-round — just with different species active in different seasons. A one-time treatment addresses today's problem. A seasonal plan prevents the next four.</p>
+    </div>
+    <div class="ss-why-yr-wrap">
+      <img
+        src="https://images.unsplash.com/photo-1605647540924-852290f6b0d5?w=800&auto=format&fit=crop&q=80"
+        alt="Parker Pest Pro seasonal pest control treatment across Northern California"
+        class="ss-why-yr-img" loading="lazy"
+        style="object-fit: cover;"
+      >
+      <div>
+        <p class="ss-sub" style="margin-bottom:28px;">The most common pest control mistake in Northern California is treating reactively — calling when there's an infestation visible, eliminating it, and then waiting until the next one appears. By the time you see a problem, it's been established for weeks. Proactive seasonal treatment interrupts pest cycles before infestations develop.</p>
+        <div class="ss-why-yr-points">
+          <div class="ss-why-yr-point">
+            <div class="ss-why-yr-icon">🌡️</div>
+            <div>
+              <h3>Mild Winters Keep Pests Active</h3>
+              <p>Northern California rarely gets cold enough to kill off pest populations outdoors. Argentine ants are active year-round. Cockroaches never slow down in heated structures. Black widows remain active in garages and crawl spaces through winter. A seasonal plan maintains protection through the full year — not just the warm months.</p>
+            </div>
+          </div>
+          <div class="ss-why-yr-point">
+            <div class="ss-why-yr-icon">🔄</div>
+            <div>
+              <h3>Barriers Must Be Refreshed</h3>
+              <p>Exterior barrier treatments last 60–90 days — not the full year. A single annual treatment leaves your home unprotected for 9 months. Quarterly visits time each treatment to seasonal pest transitions, ensuring the barrier is refreshed before each new wave of pest activity begins.</p>
+            </div>
+          </div>
+          <div class="ss-why-yr-point">
+            <div class="ss-why-yr-icon">💰</div>
+            <div>
+              <h3>Prevention Costs Less Than Reaction</h3>
+              <p>A quarterly management plan costs significantly less per visit than individual one-time services. More importantly, preventing an Argentine ant supercolony from establishing, or stopping rodents before they enter your crawl space in fall, costs far less than the remediation required after an established infestation causes structural damage or health issues.</p>
+            </div>
+          </div>
+        </div>
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost ss-btn-green">Start Your Plan →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ FOUR SEASONS -->
+  <section class="ss-seasons">
+    <div class="ss-seasons-head">
+      <span class="ss-label">Your Year-Round Protection Calendar</span>
+      <h2 class="ss-h2">What we treat. When we treat it.<br><em>Why the timing matters.</em></h2>
+      <p class="ss-sub" style="max-width:600px;">Each quarterly visit is timed to Northern California's specific pest activity cycles — targeting species at the moment they are most vulnerable to treatment and most likely to invade your home if a barrier is not in place.</p>
+    </div>
+
+    <div class="ss-seasons-blocks">
+
+      <!-- SPRING -->
+      <div class="ss-season-block">
+        <div class="ss-season-sidebar">
+          <span class="ss-season-emoji">🌸</span>
+          <span class="ss-season-name-big">Spring</span>
+          <span class="ss-season-months-big">March · April · May</span>
+          <span class="ss-season-intensity">Active Season</span>
+          <p style="font-size:13px;font-weight:300;color:rgba(255,255,255,.6);margin-bottom:0;line-height:1.6;">The most important visit of the year — barrier placement before peak activity begins is far more effective than treating after populations have peaked.</p>
+        </div>
+        <div class="ss-season-body">
+          <div class="ss-season-pests">
+            <div class="ss-season-pest-card">
+              <span class="ss-season-pest-icon">🐜</span>
+              <span class="ss-season-pest-name">Argentine Ants</span>
+              <p class="ss-season-pest-note">Colonies expand from winter — spring is peak invasion season for kitchens and bathrooms</p>
+            </div>
+            <div class="ss-season-pest-card">
+              <span class="ss-season-pest-icon">🕷️</span>
+              <span class="ss-season-pest-name">Spiders</span>
+              <p class="ss-season-pest-note">Black widow egg sacs hatch — new generation establishes in garages and sheds</p>
+            </div>
+            <div class="ss-season-pest-card">
+              <span class="ss-season-pest-icon">🐝</span>
+              <span class="ss-season-pest-name">Wasps &amp; Bees</span>
+              <p class="ss-season-pest-note">Queen wasps begin new nests — treat when small for easiest, safest removal</p>
+            </div>
+            <div class="ss-season-pest-card">
+              <span class="ss-season-pest-icon">🪲</span>
+              <span class="ss-season-pest-name">Earwigs</span>
+              <p class="ss-season-pest-note">Emerge from soil as temperatures rise — begin entering homes from garden borders</p>
+            </div>
+            <div class="ss-season-pest-card">
+              <span class="ss-season-pest-icon">🦟</span>
+              <span class="ss-season-pest-name">Mosquitoes</span>
+              <p class="ss-season-pest-note">Season begins — larvicide treatment of standing water before first generation</p>
+            </div>
+            <div class="ss-season-pest-card">
+              <span class="ss-season-pest-icon">🐛</span>
+              <span class="ss-season-pest-name">Silverfish</span>
+              <p class="ss-season-pest-note">Active in attics and wall voids — spring inspection of upper structure areas</p>
+            </div>
+          </div>
+          <div class="ss-season-advice">
+            <span class="ss-season-advice-icon">💡</span>
+            <div>
+              <span class="ss-season-advice-title">Spring Priority</span>
+              <p class="ss-season-advice-text">Exterior barrier application before ants and spiders reach peak activity is the highest-value pest control investment of the year. Treating a colony of 10,000 ants in March prevents treating a supercolony of 10 million in August. We apply fresh barrier treatment to the full perimeter, spot-treat any winter nesting activity, and advise on spring habitat modifications.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUMMER -->
+      <div class="ss-season-block ss-season-block--flip">
+        <div class="ss-season-sidebar">
+          <span class="ss-season-emoji">☀️</span>
+          <span class="ss-season-name-big">Summer</span>
+          <span class="ss-season-months-big">June · July · August</span>
+          <span class="ss-season-intensity ss-season-intensity--peak">Peak Season</span>
+          <p style="font-size:13px;font-weight:300;color:rgba(255,255,255,.6);margin-bottom:0;line-height:1.6;">Maximum pest pressure across all species — the quarterly visit refreshes the spring barrier and adds targeted treatment for summer-specific pests.</p>
+        </div>
+        <div class="ss-season-body">
+          <div class="ss-season-pests">
+            <div class="ss-season-pest-card">
+              <span class="ss-season-pest-icon">🪳</span>
+              <span class="ss-season-pest-name">Cockroaches</span>
+              <p class="ss-season-pest-note">Breeding accelerates in heat — German cockroach populations peak in summer</p>
+            </div>
+            <div class="ss-season-pest-card">
+              <span class="ss-season-pest-icon">🦟</span>
+              <span class="ss-season-pest-name">Mosquitoes</span>
+              <p class="ss-season-pest-note">Peak season near Clear Lake, Russian River — barrier spray and larvicide refresh</p>
+            </div>
+            <div class="ss-season-pest-card">
+              <span class="ss-season-pest-icon">🐜</span>
+              <span class="ss-season-pest-name">Ants</span>
+              <p class="ss-season-pest-note">Seek moisture indoors during dry heat — kitchen and bathroom invasions peak</p>
+            </div>
+            <div class="ss-season-pest-card">
+              <span class="ss-season-pest-icon">🐝</span>
+              <span class="ss-season-pest-name">Wasps</span>
+              <p class="ss-season-pest-note">Colonies reach significant size — aggressive defence, outdoor dining disruption</p>
+            </div>
+            <div class="ss-season-pest-card">
+              <span class="ss-season-pest-icon">🦟</span>
+              <span class="ss-season-pest-name">Gnats &amp; Flies</span>
+              <p class="ss-season-pest-note">Fruit flies and fungus gnats peak in summer kitchens and overripe produce</p>
+            </div>
+            <div class="ss-season-pest-card">
+              <span class="ss-season-pest-icon">🦟</span>
+              <span class="ss-season-pest-name">Fleas</span>
+              <p class="ss-season-pest-note">Peak flea pressure — outdoor pets continuously re-exposed, yards treated</p>
+            </div>
+          </div>
+          <div class="ss-season-advice">
+            <span class="ss-season-advice-icon">💡</span>
+            <div>
+              <span class="ss-season-advice-title">Summer Priority</span>
+              <p class="ss-season-advice-text">The summer visit refreshes the exterior barrier — critical because summer heat and UV exposure accelerates breakdown of residual treatments. We add targeted interior gel bait for cockroach management, treat any identified ant harborage, inspect for wasp nest development, and treat outdoor flea and mosquito pressure around pets and outdoor living areas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FALL -->
+      <div class="ss-season-block">
+        <div class="ss-season-sidebar">
+          <span class="ss-season-emoji">🍂</span>
+          <span class="ss-season-name-big">Fall</span>
+          <span class="ss-season-months-big">Sept · Oct · November</span>
+          <span class="ss-season-intensity ss-season-intensity--peak">Critical Season</span>
+          <p style="font-size:13px;font-weight:300;color:rgba(255,255,255,.6);margin-bottom:0;line-height:1.6;">The most important visit for rodent prevention — fall is when rats, mice, and spiders move indoors en masse. Act before they establish.</p>
+        </div>
+        <div class="ss-season-body">
+          <div class="ss-season-pests">
+            <div class="ss-season-pest-card">
+              <span class="ss-season-pest-icon">🐀</span>
+              <span class="ss-season-pest-name">Rodents</span>
+              <p class="ss-season-pest-note">PEAK entry season — temperature drop triggers mass movement indoors via crawl spaces and gaps</p>
+            </div>
+            <div class="ss-season-pest-card">
+              <span class="ss-season-pest-icon">🕷️</span>
+              <span class="ss-season-pest-name">Spiders</span>
+              <p class="ss-season-pest-note">Wolf spiders and black widows move indoors — most indoor spider complaints occur now</p>
+            </div>
+            <div class="ss-season-pest-card">
+              <span class="ss-season-pest-icon">🦗</span>
+              <span class="ss-season-pest-name">Crickets</span>
+              <p class="ss-season-pest-note">Field crickets seek warmth — large numbers enter through gaps as outdoor populations die</p>
+            </div>
+            <div class="ss-season-pest-card">
+              <span class="ss-season-pest-icon">🪲</span>
+              <span class="ss-season-pest-name">Earwigs</span>
+              <p class="ss-season-pest-note">Move indoors in large numbers before cool weather — coastal Mendocino properties high risk</p>
+            </div>
+            <div class="ss-season-pest-card">
+              <span class="ss-season-pest-icon">🐜</span>
+              <span class="ss-season-pest-name">Ants</span>
+              <p class="ss-season-pest-note">Seek indoor warmth ahead of cool nights — kitchen invasions spike in October</p>
+            </div>
+            <div class="ss-season-pest-card">
+              <span class="ss-season-pest-icon">🐝</span>
+              <span class="ss-season-pest-name">Wasps</span>
+              <p class="ss-season-pest-note">PEAK aggression — food scarcity makes yellowjackets extremely defensive outdoors</p>
+            </div>
+          </div>
+          <div class="ss-season-advice">
+            <span class="ss-season-advice-icon">💡</span>
+            <div>
+              <span class="ss-season-advice-title">Fall Priority</span>
+              <p class="ss-season-advice-text">The fall visit is our most comprehensive of the year. We inspect and treat crawl space and garage perimeters for rodent entry points, set monitoring stations, treat for spiders with full web removal, refresh the exterior barrier before winter, and perform a full inspection of all exclusion points identified in previous visits. This is the visit that prevents the most expensive pest problems — crawl space rodent damage and structural spider infestations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WINTER -->
+      <div class="ss-season-block ss-season-block--flip">
+        <div class="ss-season-sidebar">
+          <span class="ss-season-emoji">❄️</span>
+          <span class="ss-season-name-big">Winter</span>
+          <span class="ss-season-months-big">Dec · Jan · February</span>
+          <span class="ss-season-intensity">Prevention Focus</span>
+          <p style="font-size:13px;font-weight:300;color:rgba(255,255,255,.6);margin-bottom:0;line-height:1.6;">Northern California winters keep pests active indoors — rodents breed in crawl spaces, cockroaches continue indoors. Winter is for monitoring and prevention.</p>
+        </div>
+        <div class="ss-season-body">
+          <div class="ss-season-pests">
+            <div class="ss-season-pest-card">
+              <span class="ss-season-pest-icon">🐀</span>
+              <span class="ss-season-pest-name">Rodents</span>
+              <p class="ss-season-pest-note">Established indoors — monitoring stations checked, active exclusion reinforced</p>
+            </div>
+            <div class="ss-season-pest-card">
+              <span class="ss-season-pest-icon">🪳</span>
+              <span class="ss-season-pest-name">Cockroaches</span>
+              <p class="ss-season-pest-note">Never slow down in heated structures — bait refresh and harborage inspection</p>
+            </div>
+            <div class="ss-season-pest-card">
+              <span class="ss-season-pest-icon">🐛</span>
+              <span class="ss-season-pest-name">Silverfish</span>
+              <p class="ss-season-pest-note">Active year-round in wall voids and attics — inspection and void treatment</p>
+            </div>
+            <div class="ss-season-pest-card">
+              <span class="ss-season-pest-icon">🕷️</span>
+              <span class="ss-season-pest-name">Spiders</span>
+              <p class="ss-season-pest-note">Crawl space egg sacs developing — winter is ideal time for crawl space treatment</p>
+            </div>
+            <div class="ss-season-pest-card">
+              <span class="ss-season-pest-icon">🐜</span>
+              <span class="ss-season-pest-name">Ants</span>
+              <p class="ss-season-pest-note">Argentine ants active year-round in NorCal — never fully dormant, continue bait management</p>
+            </div>
+            <div class="ss-season-pest-card">
+              <span class="ss-season-pest-icon">🔒</span>
+              <span class="ss-season-pest-name">Exclusion Work</span>
+              <p class="ss-season-pest-note">Ideal season for sealing — gaps, vents, and entry points before spring emergence</p>
+            </div>
+          </div>
+          <div class="ss-season-advice">
+            <span class="ss-season-advice-icon">💡</span>
+            <div>
+              <span class="ss-season-advice-title">Winter Priority</span>
+              <p class="ss-season-advice-text">The winter visit focuses on monitoring what's established indoors, exclusion work to seal entry points identified in fall, and planning for spring. We check rodent monitoring stations, refresh cockroach and silverfish treatments, inspect crawl spaces for evidence of overwintering pests, and perform exclusion sealing work that is most effectively done in winter before spring emergence creates pressure from outside.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑤ WHAT'S COVERED -->
+  <section class="ss-coverage">
+    <span class="ss-label">Plan Coverage</span>
+    <h2 class="ss-h2">Every pest that's active<br>in Northern California.<br>All year. All included.</h2>
+    <p class="ss-sub">Our seasonal management plan covers the full spectrum of pests active across Lake, Mendocino, and Sonoma Counties — with species-specific treatments applied at the moment of maximum effectiveness in each pest's cycle.</p>
+
+    <div class="ss-coverage-grid">
+      <div class="ss-cov-card">
+        <span class="ss-cov-icon">🐜</span>
+        <h3>Ants — All Species</h3>
+        <p>Argentine ant supercolonies, carpenter ants, odorous house ants, and all local species. Exterior barrier + gel bait targeting colony sources, refreshed before peak season and after summer heat breakdown.</p>
+      </div>
+      <div class="ss-cov-card">
+        <span class="ss-cov-icon">🕷️</span>
+        <h3>Spiders — incl. Black Widows</h3>
+        <p>Full web and egg sac removal, harborage zone treatment, and perimeter barrier. Black widow treatment in garages, sheds, and crawl spaces — the highest-priority spider service in Lake County.</p>
+      </div>
+      <div class="ss-cov-card">
+        <span class="ss-cov-icon">🐀</span>
+        <h3>Rodents — Rats &amp; Mice</h3>
+        <p>Fall exclusion inspection and entry point sealing, monitoring station placement and quarterly checks, removal of any activity found between visits.</p>
+      </div>
+      <div class="ss-cov-card">
+        <span class="ss-cov-icon">🪳</span>
+        <h3>Cockroaches</h3>
+        <p>Targeted gel bait in harborage zones and void treatment as needed. German cockroach management with IGR product integration to break breeding cycles indoors year-round.</p>
+      </div>
+      <div class="ss-cov-card">
+        <span class="ss-cov-icon">🪲</span>
+        <h3>Earwigs, Silverfish &amp; Crickets</h3>
+        <p>Exterior moisture zone treatment in spring, perimeter granular application in fall, void treatment for silverfish and overwintering populations in attics and wall spaces.</p>
+      </div>
+      <div class="ss-cov-card">
+        <span class="ss-cov-icon">🐛</span>
+        <h3>General Pest Control</h3>
+        <p>Beetles, centipedes, millipedes, gnats, stored product pests, and all other common household insects covered under the seasonal plan — no species excluded, no separate service call required.</p>
+      </div>
+    </div>
+
+    <div class="ss-coverage-cta">
+      <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost ss-btn-green">See What Your Plan Covers →</a>
+    </div>
+  </section>
+
+  <!-- ⑥ HOW THE PLAN WORKS -->
+  <section class="ss-plan">
+    <div class="ss-plan-head">
+      <span class="ss-label">How It Works</span>
+      <h2 class="ss-h2">One phone call. Four visits<br>a year. <em>Continuous protection.</em></h2>
+      <p class="ss-sub" style="max-width:560px;">Our seasonal management plan is designed to be effortless for you. We schedule, we remind, we show up — and if anything appears between visits, we return at no additional charge.</p>
+    </div>
+    <div class="ss-plan-grid">
+      <div class="ss-plan-step">
+        <div class="ss-plan-num">1</div>
+        <h3>Initial Assessment Visit</h3>
+        <p>A licensed technician conducts a full property assessment — identifying existing pest activity, entry points, harborage zones, and seasonal risk factors specific to your property. This becomes the baseline for your seasonal plan.</p>
+      </div>
+      <div class="ss-plan-step">
+        <div class="ss-plan-num">2</div>
+        <h3>Quarterly Scheduled Visits</h3>
+        <p>Four visits per year timed to seasonal pest transitions — spring, summer, fall, and winter. Each visit targets what's active in that season with the appropriate treatment approach and product selection for that pest cycle.</p>
+      </div>
+      <div class="ss-plan-step">
+        <div class="ss-plan-num">3</div>
+        <h3>Between-Visit Guarantee</h3>
+        <p>If pest activity appears between your scheduled visits, call us. We return within 48 hours and treat the issue at no additional charge. Your plan includes unlimited between-visit callbacks for covered pests throughout the year.</p>
+      </div>
+      <div class="ss-plan-step">
+        <div class="ss-plan-num">4</div>
+        <h3>Annual Property Review</h3>
+        <p>Each year's winter visit includes an annual property review — assessing what worked, what changed, and adjusting your plan for the coming year. Your protection evolves with your property as conditions and pest pressures shift.</p>
+      </div>
+    </div>
+    <div class="ss-plan-cta">
+      <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost ss-btn-green">Enrol in the Seasonal Plan →</a>
+    </div>
+  </section>
+
+  <!-- ⑦ PLAN vs ONE-TIME -->
+  <section class="ss-compare">
+    <div class="ss-compare-head">
+      <span class="ss-label">Choose Your Approach</span>
+      <h2 class="ss-h2">Seasonal plan vs one-time treatment.<br>Which is right for you?</h2>
+      <p class="ss-sub" style="max-width:560px;">Both options are available — the right choice depends on your situation. Here's an honest comparison to help you decide.</p>
+    </div>
+    <div class="ss-compare-grid">
+
+      <div class="ss-compare-card ss-compare-card--plan">
+        <span class="ss-compare-badge ss-compare-badge--plan">⭐ Recommended for Most Homes</span>
+        <h3>All-Seasons Management Plan</h3>
+        <p>Four scheduled quarterly visits per year, each timed to peak pest activity cycles for Northern California. Unlimited between-visit callbacks for covered pests included. Annual review and plan adjustment.</p>
+        <div class="ss-compare-points">
+          <div class="ss-compare-point"><span class="ss-compare-point-icon">✅</span> Proactive — prevents infestations before they establish</div>
+          <div class="ss-compare-point"><span class="ss-compare-point-icon">✅</span> 4 visits per year covering all seasons and species</div>
+          <div class="ss-compare-point"><span class="ss-compare-point-icon">✅</span> Between-visit callbacks included — unlimited</div>
+          <div class="ss-compare-point"><span class="ss-compare-point-icon">✅</span> Lower cost per visit than one-time services</div>
+          <div class="ss-compare-point"><span class="ss-compare-point-icon">✅</span> Catches changing pest pressure before it becomes a problem</div>
+          <div class="ss-compare-point"><span class="ss-compare-point-icon">✅</span> Includes exclusion monitoring and prevention work</div>
+          <div class="ss-compare-point"><span class="ss-compare-point-icon">✅</span> Best for: homeowners who want peace of mind year-round</div>
+        </div>
+      </div>
+
+      <div class="ss-compare-card ss-compare-card--onetime">
+        <span class="ss-compare-badge ss-compare-badge--onetime">One-Time Service</span>
+        <h3>Single Treatment Visit</h3>
+        <p>A single comprehensive treatment visit targeting a specific active pest problem. Includes inspection, treatment, and follow-up guarantee for 30 days on the treated pest type.</p>
+        <div class="ss-compare-points">
+          <div class="ss-compare-point"><span class="ss-compare-point-icon">✓</span> Reactive — addresses current active infestation</div>
+          <div class="ss-compare-point"><span class="ss-compare-point-icon">✓</span> Single visit for one specific pest type</div>
+          <div class="ss-compare-point"><span class="ss-compare-point-icon">✓</span> 30-day follow-up guarantee on treated pest</div>
+          <div class="ss-compare-point"><span class="ss-compare-point-icon">✓</span> Higher per-visit cost than plan</div>
+          <div class="ss-compare-point"><span class="ss-compare-point-icon">✓</span> No coverage between visits or for other pests</div>
+          <div class="ss-compare-point"><span class="ss-compare-point-icon">✓</span> No seasonal prevention or exclusion monitoring</div>
+          <div class="ss-compare-point"><span class="ss-compare-point-icon">✓</span> Best for: renters, one-off issues, testing our service</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑧ ECO STRIP -->
+  <div class="ss-eco">
+    <span class="ss-eco-icon">🌿</span>
+    <div class="ss-eco-body">
+      <h3>IPM-Based Seasonal Treatment — Safe for Your Family and Northern California</h3>
+      <p>Our seasonal management plan uses <a href="eco-friendly-pest-control.php" target="_blank" rel="noopener">Integrated Pest Management</a> across every visit — low-toxicity, targeted products applied precisely where pests live, not broadcast-sprayed on every surface. Safe for children, pets, and the ecosystems of Lake, Mendocino, and Sonoma Counties year-round.</p>
+    </div>
+    <div class="ss-eco-pills">
+      <span class="ss-eco-pill">🐾 Pet Safe</span>
+      <span class="ss-eco-pill">👶 Family Safe</span>
+      <span class="ss-eco-pill">💧 Watershed Safe</span>
+      <span class="ss-eco-pill">🎯 Targeted IPM</span>
+    </div>
+  </div>
+
+  <!-- ⑨ WHY PARKER -->
+  <section class="ss-why">
+    <div class="ss-why-head">
+      <span class="ss-label">Why Parker Pest Pro</span>
+      <h2 class="ss-h2">23 years protecting Northern<br>California homes year-round.</h2>
+    </div>
+
+    <div class="ss-why-grid">
+      <div class="ss-why-card">
+        <div class="ss-why-icon">🗓️</div>
+        <h3>Timed to Local Pest Cycles</h3>
+        <p>Our seasonal visit schedule is built around Northern California's specific pest activity patterns — not a national template. We know when Argentine ants peak in Sonoma County, when black widow egg sacs hatch in Lake County, and when rodents start entering crawl spaces in Mendocino County. Timing beats volume every time.</p>
+      </div>
+      <div class="ss-why-card">
+        <div class="ss-why-icon">🏠</div>
+        <h3>4 Local Offices — Locally Based</h3>
+        <p>With offices in Lakeport, Windsor, Ukiah, and Fort Bragg, your quarterly technician is based in your community. They know your property from previous visits, know the seasonal pest patterns specific to your neighbourhood, and arrive with the right products already loaded for what's active in your area this season.</p>
+      </div>
+      <div class="ss-why-card">
+        <div class="ss-why-icon">📞</div>
+        <h3>Between-Visit Callbacks — Unlimited</h3>
+        <p>If anything appears between your scheduled visits, call us. We return within 48 hours and treat it at no additional charge. There is no limit on between-visit calls for covered pests. This is the guarantee that turns a maintenance plan into genuine peace of mind — knowing any problem is handled before it escalates.</p>
+      </div>
+      <div class="ss-why-card">
+        <div class="ss-why-icon">📋</div>
+        <h3>Full Service Records</h3>
+        <p>Every visit is documented — what was treated, where, what products were used, and what was found. You receive a visit report after every service. These records are valuable for property sales, insurance purposes, and for tracking patterns in pest activity across seasons on your specific property.</p>
+      </div>
+      <div class="ss-why-card">
+        <div class="ss-why-icon">🌿</div>
+        <h3>Eco-Friendly by Default</h3>
+        <p>IPM principles govern every seasonal visit — minimum effective product quantity, targeted application to harborage zones and entry points, and habitat modification advice that reduces pest pressure without chemical dependence. Safe for children, pets, and Northern California's watershed-sensitive environments year-round.</p>
+      </div>
+      <div class="ss-why-card">
+        <div class="ss-why-icon">💰</div>
+        <h3>Best Value in Pest Control</h3>
+        <p>Plan members pay significantly less per visit than one-time service customers — and receive far more comprehensive coverage. When you factor in unlimited between-visit callbacks, the cost advantage compounds further. The plan prevents the expensive emergency calls, structural damage, and remediation costs that reactive pest control consistently produces.</p>
+      </div>
+    </div>
+
+    <div class="ss-testimonials">
+      <div class="ss-test">
+        <span class="ss-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="ss-test-text">"We signed up for the seasonal plan after our third consecutive summer ant infestation. Parker treated in spring before they appeared, again in summer, and we had zero ant issues all season. That's never happened in 8 years of living here. The proactive approach is completely different from calling after the problem starts."</span>
+        <span class="ss-test-name">Michelle T.</span>
+        <span class="ss-test-city">Windsor, CA · Google Review</span>
+      </div>
+      <div class="ss-test">
+        <span class="ss-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="ss-test-text">"The fall visit saved us from a serious rodent problem. The technician found two entry points under the garage sill plate that we never would have noticed, sealed them, and set monitoring stations. No rodents that winter for the first time in three years. The fall visit alone is worth the whole plan."</span>
+        <span class="ss-test-name">Jim &amp; Carol B.</span>
+        <span class="ss-test-city">Lakeport, CA · Google Review</span>
+      </div>
+      <div class="ss-test">
+        <span class="ss-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="ss-test-text">"Between-visit service is real and they actually use it. We had earwigs appearing in October between our fall and winter visits. Called Parker and a technician was there within 24 hours, treated the exterior, found a gap under a door we hadn't noticed. No earwigs since. That callback made the plan worth every penny."</span>
+        <span class="ss-test-name">Patricia N.</span>
+        <span class="ss-test-city">Fort Bragg, CA · Google Review</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑩ SERVICE AREAS -->
+  <section class="ss-areas">
+    <div class="ss-areas-head">
+      <span class="ss-label">Where We Serve</span>
+      <h2 class="ss-h2">Year-round pest protection across<br>18 Northern California communities.</h2>
+      <p class="ss-sub" style="max-width:580px;">4 offices. 3 counties. Every community below has a locally-based Parker Pest Pro technician who knows your specific seasonal pest pressures — and can be at your door when they matter most.</p>
+    </div>
+
+    <div class="ss-areas-grid">
+      <div class="ss-area-county">
+        <span class="ss-area-name">📍 Lake County</span>
+        <div class="ss-area-cities">
+          <a href="lakeport-ca.php" class="ss-area-city" target="_blank" rel="noopener">Lakeport, CA</a>
+          <a href="clearlake-ca.php" class="ss-area-city" target="_blank" rel="noopener">Clearlake, CA</a>
+          <a href="nice-ca.php" class="ss-area-city" target="_blank" rel="noopener">Nice, CA</a>
+          <a href="lucerne-ca.php" class="ss-area-city" target="_blank" rel="noopener">Lucerne, CA</a>
+          <a href="kelseyville-ca.php" class="ss-area-city" target="_blank" rel="noopener">Kelseyville, CA</a>
+        </div>
+      </div>
+      <div class="ss-area-county">
+        <span class="ss-area-name">📍 Mendocino County</span>
+        <div class="ss-area-cities">
+          <a href="ukiah-ca.php" class="ss-area-city" target="_blank" rel="noopener">Ukiah, CA</a>
+          <a href="fort-bragg-ca.php" class="ss-area-city" target="_blank" rel="noopener">Fort Bragg, CA</a>
+          <a href="willits-ca.php" class="ss-area-city" target="_blank" rel="noopener">Willits, CA</a>
+          <a href="redwood-valley-ca.php" class="ss-area-city" target="_blank" rel="noopener">Redwood Valley, CA</a>
+          <a href="mendocino-ca.php" class="ss-area-city" target="_blank" rel="noopener">Mendocino, CA</a>
+          <a href="boonville-ca.php" class="ss-area-city" target="_blank" rel="noopener">Boonville, CA</a>
+          <a href="gualala-ca.php" class="ss-area-city" target="_blank" rel="noopener">Gualala, CA</a>
+        </div>
+      </div>
+      <div class="ss-area-county">
+        <span class="ss-area-name">📍 Sonoma County</span>
+        <div class="ss-area-cities">
+          <a href="windsor-ca.php" class="ss-area-city" target="_blank" rel="noopener">Windsor, CA</a>
+          <a href="healdsburg-ca.php" class="ss-area-city" target="_blank" rel="noopener">Healdsburg, CA</a>
+          <a href="cloverdale-ca.php" class="ss-area-city" target="_blank" rel="noopener">Cloverdale, CA</a>
+          <a href="santa-rosa-ca.php" class="ss-area-city" target="_blank" rel="noopener">Santa Rosa, CA</a>
+          <a href="hillsborough-ca.php" class="ss-area-city" target="_blank" rel="noopener">Hillsborough, CA</a>
+          <a href="calistoga-ca.php" class="ss-area-city" target="_blank" rel="noopener">Calistoga, CA</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ss-areas-cta">
+      <a href="/service-areas" target="_blank" rel="noopener" class="btn btn-ghost ss-btn-green">View All Service Areas →</a>
+    </div>
+  </section>
+
+  <!-- ⑪ FAQ -->
+  <section class="ss-faq">
+    <div class="ss-faq-head">
+      <span class="ss-label">Questions &amp; Answers</span>
+      <h2 class="ss-h2">Everything you want to know<br>about our seasonal protection plan.</h2>
+    </div>
+    <div class="ss-faq-grid">
+
+      <div class="ss-faq-card">
+        <span class="ss-faq-q">What pests are covered by the seasonal plan?</span>
+        <p class="ss-faq-a">The plan covers all common household pests in Northern California — ants (all species), spiders (including black widows), cockroaches, earwigs, silverfish, crickets, beetles, centipedes, millipedes, gnats, and stored product pests. Rodent monitoring and exclusion are included in fall and winter visits. Fleas, mosquitoes, and wasps are addressed seasonally. Bed bugs and termites require separate specialist services.</p>
+      </div>
+
+      <div class="ss-faq-card">
+        <span class="ss-faq-q">How does the between-visit guarantee work?</span>
+        <p class="ss-faq-a">If any covered pest appears between your scheduled quarterly visits, call us. We schedule a return visit within 48 hours and treat the issue at no additional charge. There is no limit on between-visit callbacks during your plan year. This applies to all covered pest types — not just the species treated at your last scheduled visit.</p>
+      </div>
+
+      <div class="ss-faq-card">
+        <span class="ss-faq-q">Can I start the plan at any time of year?</span>
+        <p class="ss-faq-a">Yes — we accept plan enrolments year-round. Your first visit is a comprehensive initial assessment that establishes a baseline and addresses any existing pest activity. Visits are then scheduled quarterly from your enrolment date, adjusted to align with the natural seasonal transitions. If you enrol in summer, your visits will be scheduled for summer, fall, winter, and spring — in that order.</p>
+      </div>
+
+      <div class="ss-faq-card">
+        <span class="ss-faq-q">Do I need to be home for every quarterly visit?</span>
+        <p class="ss-faq-a">For exterior-only treatment visits — perimeter barrier, eave treatment, and garden area treatment — you do not need to be home. We can access exterior areas and leave a service report. For visits that include interior inspection or treatment (particularly fall and winter visits that include crawl space and interior assessment), we prefer someone to be available. We work around your schedule and give advance notice for all quarterly visits.</p>
+      </div>
+
+      <div class="ss-faq-card">
+        <span class="ss-faq-q">Is the seasonal plan better value than individual service calls?</span>
+        <p class="ss-faq-a">Yes — significantly. Plan members pay less per visit than one-time customers, and between-visit callbacks are included at no additional cost. When you factor in the value of those callbacks, the plan typically pays for itself the first time you call between visits. More importantly, the proactive approach prevents the high-cost emergency services and remediation costs that reactive pest control produces over time.</p>
+      </div>
+
+      <div class="ss-faq-card">
+        <span class="ss-faq-q">What's the most important visit of the year?</span>
+        <p class="ss-faq-a">The spring and fall visits are typically the highest-value. The spring visit places the exterior barrier before Argentine ants and spiders peak — preventing infestations that are far more expensive to treat at their height. The fall visit addresses rodent exclusion before the mass indoor migration begins — the single most impactful step for preventing crawl space rodent damage, which is Northern California's most costly residential pest problem.</p>
+      </div>
+
+      <div class="ss-faq-card">
+        <span class="ss-faq-q">Does the plan cover bed bugs or termites?</span>
+        <p class="ss-faq-a">Bed bugs and termites are specialist services requiring dedicated treatment protocols and are not included in the general seasonal management plan. If bed bugs or termites are identified during a seasonal visit, we advise immediately and schedule a separate specialist service. Both are available as standalone services — see our <a href="bed-bug-removal.php" target="_blank" rel="noopener">bed bug removal</a> page for details.</p>
+      </div>
+
+      <div class="ss-faq-card">
+        <span class="ss-faq-q">How are the seasonal plan products different from what I can buy at a hardware store?</span>
+        <p class="ss-faq-a">Professional-grade products used in our plan have significantly higher active ingredient concentrations, longer residual effectiveness (60–90 days versus 7–14 days for consumer products), and formulations designed for specific harborage application rather than surface spraying. We also rotate chemical classes across visits to prevent resistance development — a critical factor for cockroaches and ants in particular that consumer product users cannot replicate with retail products.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑫ CTA + FORM -->
+  <section class="ss-cta">
+    <div class="ss-cta-inner">
+      <div class="ss-cta-left">
+        <span class="ss-label">Start Your Protection Today</span>
+        <h2 class="ss-h2">Enrol in your all-seasons<br><em>protection plan</em> today.</h2>
+        <p class="ss-sub" style="margin-bottom:36px;">We'll begin with a comprehensive initial assessment, schedule your four quarterly visits, and include unlimited between-visit callbacks for all covered pests. One call. Year-round protection. Guaranteed.</p>
+
+        <div class="ss-cta-phones">
+          <div class="ss-cta-phone">
+            <span class="ss-cta-phone-icon">📞</span>
+            <div><span class="ss-cta-phone-city">Lakeport — Lake County</span><a href="tel:7072649372" class="ss-cta-phone-num">(707) 264-9372</a></div>
+          </div>
+          <div class="ss-cta-phone">
+            <span class="ss-cta-phone-icon">📞</span>
+            <div><span class="ss-cta-phone-city">Windsor — Sonoma County</span><a href="tel:7078376317" class="ss-cta-phone-num">(707) 837-6317</a></div>
+          </div>
+          <div class="ss-cta-phone">
+            <span class="ss-cta-phone-icon">📞</span>
+            <div><span class="ss-cta-phone-city">Ukiah — Mendocino County</span><a href="tel:7075136283" class="ss-cta-phone-num">(707) 513-6283</a></div>
+          </div>
+          <div class="ss-cta-phone">
+            <span class="ss-cta-phone-icon">📞</span>
+            <div><span class="ss-cta-phone-city">Fort Bragg — Mendocino Coast</span><a href="tel:7079627015" class="ss-cta-phone-num">(707) 962-7015</a></div>
+          </div>
+        </div>
+
+        <div class="ss-cta-note">
+          <span class="ss-cta-note-icon">🔁</span>
+          <p class="ss-cta-note-text">Every plan includes our <strong>between-visit guarantee</strong> — if any covered pest appears between your quarterly visits, we return and treat it at no additional charge. Unlimited callbacks. No fine print.</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="ss-form-card" id="ssFormCard">
+          <div class="ss-form-head">
+            <div>
+              <span class="ss-form-title">Enrol in the Seasonal Plan</span>
+              <span class="ss-form-sub">4 visits per year · Between-visit guarantee · 1-hour response</span>
+            </div>
+            <span class="ss-form-badge">📅 Year-Round</span>
+          </div>
+
+          <form id="ssContactForm" action="https://formspree.io/f/xgorbaba" method="POST">
+
+            <div class="ss-field-row">
+              <div class="ss-field-group">
+                <label class="ss-field-label" for="ss_fname">First Name</label>
+                <input class="ss-field-input" type="text" id="ss_fname" name="first_name" placeholder="John" required>
+              </div>
+              <div class="ss-field-group">
+                <label class="ss-field-label" for="ss_lname">Last Name</label>
+                <input class="ss-field-input" type="text" id="ss_lname" name="last_name" placeholder="Smith" required>
+              </div>
+            </div>
+
+            <div class="ss-field-row">
+              <div class="ss-field-group">
+                <label class="ss-field-label" for="ss_email">Email</label>
+                <input class="ss-field-input" type="email" id="ss_email" name="email" placeholder="john@email.com" required>
+              </div>
+              <div class="ss-field-group">
+                <label class="ss-field-label" for="ss_phone">Phone</label>
+                <input class="ss-field-input" type="tel" id="ss_phone" name="phone" placeholder="(707) 000-0000" required>
+              </div>
+            </div>
+
+            <div class="ss-field-row">
+              <div class="ss-field-group">
+                <label class="ss-field-label" for="ss_city">Your City</label>
+                <select class="ss-field-input ss-field-select" id="ss_city" name="city" required>
+                  <option value="" disabled selected>Select your city</option>
+                  <optgroup label="Lake County">
+                    <option>Lakeport, CA</option><option>Clearlake, CA</option>
+                    <option>Nice, CA</option><option>Lucerne, CA</option><option>Kelseyville, CA</option>
+                  </optgroup>
+                  <optgroup label="Mendocino County">
+                    <option>Ukiah, CA</option><option>Fort Bragg, CA</option>
+                    <option>Willits, CA</option><option>Redwood Valley, CA</option>
+                    <option>Mendocino, CA</option><option>Boonville, CA</option><option>Gualala, CA</option>
+                  </optgroup>
+                  <optgroup label="Sonoma County">
+                    <option>Windsor, CA</option><option>Healdsburg, CA</option>
+                    <option>Cloverdale, CA</option><option>Santa Rosa, CA</option>
+                    <option>Hillsborough, CA</option><option>Calistoga, CA</option>
+                  </optgroup>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="ss-field-group">
+                <label class="ss-field-label" for="ss_interest">What Are You Interested In?</label>
+                <select class="ss-field-input ss-field-select" id="ss_interest" name="service_interest" required>
+                  <option value="" disabled selected>Select one</option>
+                  <option>All-Seasons Management Plan</option>
+                  <option>One-time treatment + then enrol</option>
+                  <option>Initial assessment first</option>
+                  <option>Commercial seasonal program</option>
+                  <option>Not sure — need advice</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="ss-field-group">
+              <label class="ss-field-label" for="ss_msg">Current Pest Concerns <span class="ss-field-opt">(optional)</span></label>
+              <textarea class="ss-field-input ss-field-textarea" id="ss_msg" name="message" placeholder="What pests have you had issues with — ants, rodents, spiders, cockroaches? How many treatments have you had in the past? Any current active problems we should know about before the initial assessment? The more detail, the better we can prepare..."></textarea>
+            </div>
+
+            <button type="submit" class="ss-form-submit" id="ssSubmitBtn">
+              <span id="ssBtnText">Enrol in Year-Round Protection →</span>
+              <span id="ssBtnLoad" style="display:none;">Sending your request...</span>
+            </button>
+            <p class="ss-form-privacy">🔒 Private &amp; never shared · No spam · No obligation</p>
+          </form>
+
+          <div class="ss-thankyou" id="ssThankYou" style="display:none;">
+            <span class="ss-thankyou__icon">✅</span>
+            <span class="ss-thankyou__title">Welcome to Year-Round Protection!</span>
+            <p class="ss-thankyou__msg">A local specialist will be in touch within <strong>1 hour</strong> during business hours to schedule your initial assessment and discuss your plan details.</p>
+            <div class="ss-thankyou__phones">
+              <a href="tel:7072649372"><span>Lakeport</span>(707) 264-9372</a>
+              <a href="tel:7078376317"><span>Windsor</span>(707) 837-6317</a>
+              <a href="tel:7075136283"><span>Ukiah</span>(707) 513-6283</a>
+              <a href="tel:7079627015"><span>Fort Bragg</span>(707) 962-7015</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function() {
+  var form    = document.getElementById('ssContactForm');
+  var thanks  = document.getElementById('ssThankYou');
+  var btnText = document.getElementById('ssBtnText');
+  var btnLoad = document.getElementById('ssBtnLoad');
+  var btn     = document.getElementById('ssSubmitBtn');
+  if (!form) return;
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    btnText.style.display = 'none'; btnLoad.style.display = 'inline';
+    btn.disabled = true; btn.style.opacity = '.72';
+    fetch('https://formspree.io/f/xgorbaba', {
+      method:'POST', body: new FormData(form), headers:{'Accept':'application/json'}
+    })
+    .then(function(r) {
+      if (r.ok) {
+        form.style.transition = 'opacity .3s ease'; form.style.opacity = '0';
+        setTimeout(function() {
+          form.style.display = 'none';
+          thanks.style.display = 'block'; thanks.style.opacity = '0';
+          thanks.style.transition = 'opacity .35s ease';
+          setTimeout(function() { thanks.style.opacity = '1'; }, 20);
+          thanks.scrollIntoView({ behavior:'smooth', block:'center' });
+        }, 300);
+      } else {
+        btnText.textContent = 'Something went wrong — please try again';
+        btnText.style.display = 'inline'; btnLoad.style.display = 'none';
+        btn.disabled = false; btn.style.opacity = '1'; btn.style.background = '#c0392b';
+      }
+    })
+    .catch(function() {
+      btnText.textContent = 'Connection error — please try again';
+      btnText.style.display = 'inline'; btnLoad.style.display = 'none';
+      btn.disabled = false; btn.style.opacity = '1'; btn.style.background = '#c0392b';
+    });
+  });
+})();
+</script>

@@ -1,0 +1,1010 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ─── RESET ─────────────────────────────── */
+.lk-page *, .lk-page *::before, .lk-page *::after { box-sizing: border-box; }
+.lk-page {
+  font-family: 'Poppins', sans-serif;
+  color: #0c1a0c; line-height: 1.6; width: 100%; display: block;
+}
+.lk-page a   { text-decoration: none; }
+.lk-page img { display: block; max-width: 100%; }
+.lk-page h1, .lk-page h2, .lk-page h3, .lk-page h4 { margin: 0; padding: 0; }
+.lk-page ul  { list-style: none; margin: 0; padding: 0; }
+.lk-page p   { margin: 0 0 16px 0; padding: 0; }
+.lk-page p:last-child { margin-bottom: 0; }
+
+/* ─── SHARED ─────────────────────────────── */
+.lk-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 2.5px;
+  text-transform: uppercase; color: #2a7a2a !important;
+  margin-bottom: 14px; display: block;
+}
+.lk-h2 {
+  font-size: 42px; font-weight: 700; color: #0c1a0c !important;
+  line-height: 1.15; margin-bottom: 16px; display: block;
+}
+.lk-h2 em { font-style: normal; color: #2a7a2a; }
+.lk-sub {
+  font-size: 16px; font-weight: 300; color: #4a5e4a !important;
+  line-height: 1.75; display: block;
+}
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-family: 'Poppins', sans-serif; text-decoration: none; transition: background .25s, transform .25s, box-shadow .25s, border-color .25s; }
+.btn-ghost { border-radius: 10px; }
+.lk-btn-green {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: #2a7a2a; color: #ffffff !important;
+  padding: 14px 30px; border-radius: 10px;
+  font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 600;
+  text-decoration: none; box-shadow: 0 6px 24px rgba(42,122,42,.32);
+  transition: background .25s, transform .25s, box-shadow .25s;
+}
+.lk-btn-green:hover { background: #3da83d; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(42,122,42,.45); }
+.lk-btn-outline-dark {
+  display: inline-flex; align-items: center; gap: 10px;
+  border: 1.5px solid rgba(255,255,255,.32); color: #ffffff !important;
+  padding: 14px 26px; border-radius: 10px;
+  font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 500;
+  text-decoration: none; transition: border-color .25s, background .25s;
+}
+.lk-btn-outline-dark:hover { border-color: rgba(255,255,255,.65); background: rgba(255,255,255,.07); }
+
+/* ══════════════════════════════════════════
+   ① HERO
+══════════════════════════════════════════ */
+.lk-hero {
+  width: 100%; padding: 130px 6% 110px;
+  background-color: #051a14;
+  background-image:
+    linear-gradient(135deg, rgba(5,26,20,.97) 0%, rgba(12,40,28,.90) 55%, rgba(42,122,42,.22) 100%),
+    url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1800&auto=format&fit=crop&q=80');
+  background-size: cover; background-position: center;
+  display: grid; grid-template-columns: 1fr 420px; gap: 64px; align-items: center;
+}
+.lk-hero__eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(232,200,58,.12); border: 1px solid rgba(232,200,58,.3);
+  border-radius: 40px; padding: 6px 18px;
+  font-size: 11px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: #e8c83a !important; margin-bottom: 26px;
+}
+.lk-hero__dot { width: 7px; height: 7px; border-radius: 50%; background: #e8c83a; animation: lk-pulse 2s infinite; }
+@keyframes lk-pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.5)} }
+.lk-hero h1 {
+  font-size: 54px; font-weight: 700; line-height: 1.1;
+  color: #ffffff !important; margin-bottom: 22px; display: block;
+}
+.lk-hero h1 em { font-style: normal; color: #3da83d; }
+.lk-hero__sub {
+  font-size: 17px; font-weight: 300; color: rgba(255,255,255,.65) !important;
+  max-width: 520px; margin-bottom: 36px; line-height: 1.75; display: block;
+}
+.lk-hero__ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 44px; }
+.lk-hero__trust { display: flex; gap: 10px; flex-wrap: wrap; }
+.lk-trust-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+  border-radius: 40px; padding: 7px 14px;
+  font-size: 12px; font-weight: 400; color: rgba(255,255,255,.76) !important;
+}
+.lk-hero__card {
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14);
+  border-radius: 20px; padding: 36px 32px;
+}
+.lk-hero__card-title {
+  font-size: 11px; font-weight: 600; letter-spacing: 2.5px;
+  text-transform: uppercase; color: #e8c83a !important;
+  margin-bottom: 22px; display: flex; align-items: center; gap: 8px;
+}
+.lk-office-detail {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 13px 16px; background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.08); border-radius: 10px;
+  margin-bottom: 10px;
+}
+.lk-office-detail-icon  { font-size: 1.1rem; flex-shrink: 0; margin-top: 3px; }
+.lk-office-detail-label { font-size: 10px; font-weight: 600; color: rgba(255,255,255,.38) !important; letter-spacing: 1.5px; text-transform: uppercase; display: block; margin-bottom: 3px; }
+.lk-office-detail-val   { font-size: 14px; font-weight: 500; color: rgba(255,255,255,.88) !important; display: block; }
+.lk-office-detail:last-of-type { margin-bottom: 22px; }
+.lk-hero__card-cta {
+  display: block; text-align: center; background: #2a7a2a;
+  color: #ffffff !important; padding: 16px; border-radius: 10px;
+  font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 700;
+  text-decoration: none; box-shadow: 0 4px 20px rgba(42,122,42,.4);
+  margin-bottom: 12px; transition: background .2s, transform .2s;
+}
+.lk-hero__card-cta:hover { background: #3da83d; transform: translateY(-2px); }
+.lk-hero__card-note { text-align: center; font-size: 11px; color: rgba(255,255,255,.35) !important; display: block; }
+
+/* ══════════════════════════════════════════
+   ② STATS
+══════════════════════════════════════════ */
+.lk-stats {
+  width: 100%; background: #2a7a2a; padding: 32px 6%;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+}
+.lk-stat { text-align: center; padding: 10px 16px; border-right: 1px solid rgba(255,255,255,.2); }
+.lk-stat:last-child { border-right: none; }
+.lk-stat__num   { font-size: 36px; font-weight: 700; color: #ffffff !important; line-height: 1; margin-bottom: 5px; display: block; }
+.lk-stat__label { font-size: 10px; font-weight: 400; color: rgba(255,255,255,.75) !important; text-transform: uppercase; letter-spacing: 1.5px; display: block; }
+
+/* ══════════════════════════════════════════
+   ③ CLEAR LAKE CONTEXT
+══════════════════════════════════════════ */
+.lk-local {
+  width: 100%; background: #ffffff; padding: 100px 6%; display: block;
+}
+.lk-local-head { margin-bottom: 60px; }
+.lk-local-wrap {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center;
+}
+.lk-local-img {
+  width: 100%; height: 480px; object-fit: cover; object-position: center;
+  border-radius: 20px; box-shadow: 0 20px 60px rgba(12,26,12,.14); display: block;
+}
+.lk-local-points { display: flex; flex-direction: column; gap: 18px; margin-top: 28px; margin-bottom: 32px; }
+.lk-local-point {
+  display: flex; align-items: flex-start; gap: 16px;
+  background: #f5f8f5; border: 1.5px solid #e8ede8;
+  border-radius: 14px; padding: 22px 22px;
+  transition: border-color .25s, transform .2s;
+}
+.lk-local-point:hover { border-color: rgba(42,122,42,.3); transform: translateX(4px); }
+.lk-local-point-icon {
+  width: 46px; height: 46px; border-radius: 12px; background: #edf5ed;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; flex-shrink: 0; transition: background .25s;
+}
+.lk-local-point:hover .lk-local-point-icon { background: #2a7a2a; }
+.lk-local-point h3 { font-size: 15px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 5px; display: block; }
+.lk-local-point p  { font-size: 13px; font-weight: 300; color: #4a5e4a !important; line-height: 1.65; margin-bottom: 0; }
+
+/* ══════════════════════════════════════════
+   ④ PEST PRESSURE — LAKEPORT SPECIFIC
+══════════════════════════════════════════ */
+.lk-pests {
+  width: 100%; background: #0c1a0c; padding: 100px 6%; display: block;
+}
+.lk-pests .lk-label { color: #e8c83a !important; }
+.lk-pests .lk-h2   { color: #ffffff !important; }
+.lk-pests .lk-sub  { color: rgba(255,255,255,.52) !important; max-width: 560px; margin-bottom: 56px; }
+.lk-pest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.lk-pest-card {
+  background: #132613; border: 1px solid #1e4a1e;
+  border-radius: 18px; padding: 34px 28px;
+  transition: border-color .25s, transform .25s;
+}
+.lk-pest-card:hover { border-color: #2a7a2a; transform: translateY(-4px); }
+.lk-pest-icon { font-size: 2rem; margin-bottom: 16px; display: block; }
+.lk-pest-card h3 { font-size: 16px; font-weight: 700; color: #ffffff !important; margin-bottom: 10px; display: block; }
+.lk-pest-card p  { font-size: 13px; font-weight: 300; color: rgba(255,255,255,.58) !important; line-height: 1.7; margin-bottom: 0; }
+.lk-pests-cta { margin-top: 52px; text-align: center; }
+
+/* ══════════════════════════════════════════
+   ⑤ SERVICES GRID
+══════════════════════════════════════════ */
+.lk-services {
+  width: 100%; background: #f5f8f5; padding: 100px 6%; display: block;
+}
+.lk-services-head { margin-bottom: 60px; }
+.lk-svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.lk-svc-card {
+  background: #ffffff; border: 1.5px solid #e8ede8;
+  border-radius: 20px; padding: 36px 30px;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+  position: relative; overflow: hidden;
+}
+.lk-svc-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, #2a7a2a, #3da83d);
+  transform: scaleX(0); transform-origin: left; transition: transform .3s;
+}
+.lk-svc-card:hover { transform: translateY(-5px); box-shadow: 0 14px 48px rgba(12,26,12,.11); border-color: rgba(42,122,42,.2); }
+.lk-svc-card:hover::after { transform: scaleX(1); }
+.lk-svc-icon { font-size: 2.4rem; margin-bottom: 16px; display: block; }
+.lk-svc-card h3 { font-size: 18px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 10px; display: block; }
+.lk-svc-card p  { font-size: 14px; font-weight: 300; color: #4a5e4a !important; line-height: 1.7; margin-bottom: 18px; }
+.lk-svc-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 600; color: #2a7a2a !important;
+  transition: gap .2s;
+}
+.lk-svc-card:hover .lk-svc-link { gap: 10px; }
+
+/* ══════════════════════════════════════════
+   ⑥ PHOTO STRIP
+══════════════════════════════════════════ */
+.lk-photos {
+  width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+}
+.lk-photo { width: 100%; height: 320px; object-fit: cover; object-position: center; display: block; }
+
+/* ══════════════════════════════════════════
+   ⑦ WHY PARKER LAKEPORT
+══════════════════════════════════════════ */
+.lk-why {
+  width: 100%; background: #ffffff; padding: 100px 6%; display: block;
+}
+.lk-why-head { margin-bottom: 60px; }
+.lk-why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 52px; }
+.lk-why-card {
+  background: #f5f8f5; border: 1.5px solid #e8ede8;
+  border-radius: 20px; padding: 40px 34px;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.lk-why-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(12,26,12,.09); border-color: rgba(42,122,42,.2); }
+.lk-why-icon {
+  width: 54px; height: 54px; border-radius: 14px; background: #edf5ed;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; margin-bottom: 20px; transition: background .25s;
+}
+.lk-why-card:hover .lk-why-icon { background: #2a7a2a; }
+.lk-why-card h3 { font-size: 17px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 12px; display: block; }
+.lk-why-card p  { font-size: 14px; font-weight: 300; color: #4a5e4a !important; line-height: 1.72; margin-bottom: 0; }
+.lk-testimonials {
+  background: #0c1a0c; border-radius: 20px; padding: 44px 48px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
+}
+.lk-test { display: flex; flex-direction: column; gap: 14px; }
+.lk-test-stars { font-size: 16px; letter-spacing: 2px; display: block; }
+.lk-test-text  { font-size: 14px; font-weight: 300; color: rgba(255,255,255,.7) !important; line-height: 1.72; font-style: italic; display: block; }
+.lk-test-name  { font-size: 13px; font-weight: 600; color: #ffffff !important; display: block; }
+.lk-test-city  { font-size: 11px; font-weight: 300; color: rgba(255,255,255,.38) !important; display: block; }
+
+/* ══════════════════════════════════════════
+   ⑧ NEARBY CITIES
+══════════════════════════════════════════ */
+.lk-nearby {
+  width: 100%; background: #f5f8f5; padding: 100px 6%; display: block;
+}
+.lk-nearby-head { margin-bottom: 56px; }
+.lk-nearby-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 44px; }
+.lk-nearby-card {
+  background: #ffffff; border: 1.5px solid #e8ede8;
+  border-radius: 14px; padding: 24px 22px;
+  display: flex; align-items: center; gap: 14px;
+  text-decoration: none; transition: border-color .25s, transform .2s;
+}
+.lk-nearby-card:hover { border-color: #2a7a2a; transform: translateY(-3px); }
+.lk-nearby-icon { font-size: 1.5rem; flex-shrink: 0; }
+.lk-nearby-name   { font-size: 14px; font-weight: 600; color: #0c1a0c !important; display: block; margin-bottom: 2px; }
+.lk-nearby-county { font-size: 11px; font-weight: 300; color: #8fa88f !important; display: block; }
+
+/* ══════════════════════════════════════════
+   ⑨ ECO STRIP
+══════════════════════════════════════════ */
+.lk-eco {
+  width: 100%; background: #edf5ed;
+  border-top: 3px solid rgba(42,122,42,.15);
+  border-bottom: 3px solid rgba(42,122,42,.15);
+  padding: 52px 6%; display: flex; align-items: center; gap: 40px; flex-wrap: wrap;
+}
+.lk-eco-icon { font-size: 3.5rem; flex-shrink: 0; }
+.lk-eco-body { flex: 1; min-width: 260px; }
+.lk-eco-body h3 { font-size: 20px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 10px; display: block; }
+.lk-eco-body p  { font-size: 15px; font-weight: 300; color: #4a5e4a !important; line-height: 1.7; margin-bottom: 0; }
+.lk-eco-body a  { color: #2a7a2a !important; font-weight: 500; }
+.lk-eco-pills   { display: flex; gap: 10px; flex-wrap: wrap; flex-shrink: 0; }
+.lk-eco-pill {
+  background: rgba(42,122,42,.1); border: 1px solid rgba(42,122,42,.22);
+  border-radius: 40px; padding: 8px 18px;
+  font-size: 13px; font-weight: 500; color: #2a7a2a !important;
+}
+
+/* ══════════════════════════════════════════
+   ⑩ FAQ
+══════════════════════════════════════════ */
+.lk-faq {
+  width: 100%; background: #ffffff; padding: 100px 6%; display: block;
+}
+.lk-faq-head { margin-bottom: 56px; }
+.lk-faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.lk-faq-card {
+  background: #f5f8f5; border: 1.5px solid #e8ede8;
+  border-radius: 16px; padding: 34px 30px;
+  transition: border-color .25s, transform .25s;
+}
+.lk-faq-card:hover { border-color: rgba(42,122,42,.25); transform: translateY(-3px); }
+.lk-faq-q { font-size: 15px; font-weight: 700; color: #0c1a0c !important; display: block; margin-bottom: 12px; }
+.lk-faq-a { font-size: 14px; font-weight: 300; color: #4a5e4a !important; line-height: 1.72; display: block; margin-bottom: 0; }
+.lk-faq-a a { color: #2a7a2a !important; font-weight: 500; }
+
+/* ══════════════════════════════════════════
+   ⑪ CTA + FORM
+══════════════════════════════════════════ */
+.lk-cta {
+  width: 100%; background: #f5f8f5; padding: 100px 6%; display: block;
+}
+.lk-cta-inner {
+  display: grid; grid-template-columns: 1fr 1.05fr; gap: 72px; align-items: flex-start;
+}
+.lk-cta-left .lk-h2  { margin-bottom: 20px; }
+.lk-cta-left .lk-sub { margin-bottom: 36px; }
+.lk-cta-info { display: flex; flex-direction: column; gap: 16px; margin-bottom: 36px; }
+.lk-cta-detail {
+  display: flex; align-items: center; gap: 16px;
+  background: #ffffff; border: 1.5px solid #e8ede8;
+  border-radius: 14px; padding: 18px 22px;
+  transition: border-color .25s, transform .2s;
+}
+.lk-cta-detail:hover { border-color: #2a7a2a; transform: translateX(4px); }
+.lk-cta-detail-icon  { font-size: 1.4rem; flex-shrink: 0; }
+.lk-cta-detail-label { font-size: 10px; font-weight: 600; color: #8fa88f !important; letter-spacing: 1.5px; text-transform: uppercase; display: block; margin-bottom: 3px; }
+.lk-cta-detail-val   { font-size: 16px; font-weight: 700; color: #2a7a2a !important; text-decoration: none; display: block; }
+.lk-cta-detail-val:hover { color: #0c1a0c !important; }
+.lk-review-link {
+  display: flex; align-items: center; gap: 14px;
+  background: #0c1a0c; border-radius: 14px; padding: 20px 24px;
+  text-decoration: none; transition: background .2s;
+}
+.lk-review-link:hover { background: #132613; }
+.lk-review-stars { font-size: 20px; letter-spacing: 2px; flex-shrink: 0; }
+.lk-review-text  { font-size: 14px; font-weight: 400; color: rgba(255,255,255,.75) !important; line-height: 1.4; }
+.lk-review-text strong { color: #e8c83a !important; font-weight: 700; display: block; font-size: 16px; margin-bottom: 2px; }
+.lk-form-card {
+  background: #ffffff; border: 1.5px solid #e8ede8;
+  border-radius: 22px; padding: 44px 40px;
+  box-shadow: 0 8px 48px rgba(12,26,12,.07); position: sticky; top: 24px;
+}
+.lk-form-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 32px; padding-bottom: 22px; border-bottom: 1px solid #e8ede8;
+}
+.lk-form-title  { font-size: 18px; font-weight: 700; color: #0c1a0c !important; display: block; }
+.lk-form-sub    { font-size: 12px; font-weight: 300; color: #8fa88f !important; display: block; margin-top: 3px; }
+.lk-form-badge  {
+  background: #edf5ed; border: 1px solid rgba(42,122,42,.2);
+  border-radius: 30px; padding: 6px 14px;
+  font-size: 11px; font-weight: 600; color: #2a7a2a !important; white-space: nowrap;
+}
+.lk-field-row   { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.lk-field-group { display: flex; flex-direction: column; gap: 7px; margin-bottom: 18px; }
+.lk-field-label { font-size: 12px; font-weight: 600; color: #0c1a0c !important; letter-spacing: .3px; display: block; }
+.lk-field-opt   { font-size: 11px; font-weight: 300; color: #8fa88f !important; }
+.lk-field-input {
+  font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 400;
+  color: #0c1a0c; background: #f8fbf8; border: 1.5px solid #dde8dd;
+  border-radius: 10px; padding: 14px 16px; width: 100%; outline: none;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+  -webkit-appearance: none; appearance: none; box-sizing: border-box;
+}
+.lk-field-input:focus { border-color: #2a7a2a; background: #fff; box-shadow: 0 0 0 3px rgba(42,122,42,.1); }
+.lk-field-input::placeholder { color: #b8cbb8; font-weight: 300; }
+.lk-field-select {
+  cursor: pointer; background-color: #f8fbf8;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath fill='none' stroke='%232a7a2a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center; padding-right: 42px;
+}
+.lk-field-textarea { min-height: 110px; resize: vertical; line-height: 1.65; }
+.lk-form-submit {
+  width: 100%; padding: 18px 24px; background: #2a7a2a; color: #ffffff;
+  border: none; border-radius: 12px; font-family: 'Poppins', sans-serif;
+  font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 8px;
+  box-shadow: 0 6px 24px rgba(42,122,42,.35);
+  transition: background .25s, transform .25s, box-shadow .25s;
+}
+.lk-form-submit:hover { background: #3da83d; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(42,122,42,.45); }
+.lk-form-privacy { font-size: 12px; font-weight: 300; color: #8fa88f !important; text-align: center; margin-top: 14px; margin-bottom: 0; display: block; }
+.lk-thankyou { text-align: center; padding: 20px 0; }
+.lk-thankyou__icon  { font-size: 3.5rem; display: block; margin-bottom: 20px; }
+.lk-thankyou__title { font-size: 26px; font-weight: 700; color: #0c1a0c !important; display: block; margin-bottom: 12px; }
+.lk-thankyou__msg   { font-size: 15px; font-weight: 300; color: #4a5e4a !important; line-height: 1.75; max-width: 360px; margin: 0 auto 28px; }
+.lk-thankyou__msg strong { color: #2a7a2a; font-weight: 600; }
+
+/* ─── RESPONSIVE ─────────────────────────── */
+@media (max-width: 1100px) {
+  .lk-svc-grid    { grid-template-columns: 1fr 1fr; }
+  .lk-why-grid    { grid-template-columns: 1fr 1fr; }
+  .lk-nearby-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 960px) {
+  .lk-hero        { grid-template-columns: 1fr; gap: 44px; padding: 90px 6% 80px; }
+  .lk-hero__card  { display: none; }
+  .lk-local-wrap  { grid-template-columns: 1fr; gap: 44px; }
+  .lk-local-img   { height: 320px; }
+  .lk-cta-inner   { grid-template-columns: 1fr; gap: 52px; }
+  .lk-form-card   { position: static; }
+  .lk-testimonials{ grid-template-columns: 1fr; gap: 28px; }
+  .lk-photos      { grid-template-columns: 1fr; }
+  .lk-photo       { height: 260px; }
+}
+@media (max-width: 768px) {
+  .lk-hero h1     { font-size: 36px; }
+  .lk-stats       { grid-template-columns: repeat(3, 1fr); }
+  .lk-svc-grid    { grid-template-columns: 1fr; }
+  .lk-pest-grid   { grid-template-columns: 1fr; }
+  .lk-why-grid    { grid-template-columns: 1fr; }
+  .lk-nearby-grid { grid-template-columns: 1fr 1fr; }
+  .lk-faq-grid    { grid-template-columns: 1fr; }
+  .lk-field-row   { grid-template-columns: 1fr; }
+  .lk-h2          { font-size: 32px; }
+}
+@media (max-width: 480px) {
+  .lk-hero h1     { font-size: 28px; }
+  .lk-stats       { grid-template-columns: repeat(2, 1fr); }
+  .lk-stat:nth-child(5) { grid-column: 1/-1; border-right: none; }
+  .lk-nearby-grid { grid-template-columns: 1fr; }
+  .lk-eco         { flex-direction: column; text-align: center; }
+  .lk-eco-pills   { justify-content: center; }
+  .lk-form-card   { padding: 32px 24px; }
+  .lk-h2          { font-size: 26px; }
+}
+</style>
+
+<div class="lk-page">
+
+  <!-- ① HERO -->
+  <section class="lk-hero">
+    <div>
+      <div class="lk-hero__eyebrow">
+        <span class="lk-hero__dot"></span>
+        Lakeport, CA · Lake County · On Clear Lake
+      </div>
+      <h1>Lakeport's Pest Control<br>Experts — <em>On Clear Lake,</em><br>For Over 23 Years.</h1>
+      <p class="lk-hero__sub">Living on California's largest natural lake means some of the highest mosquito, black widow, and rodent pressure in the state. Parker Pest Pro's Lakeport office on Parallel Drive has protected lakeside homes and businesses across Lake County for over two decades. Local expertise. Same-day response. Guaranteed results.</p>
+      <div class="lk-hero__ctas">
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost lk-btn-green">Get a Free Lakeport Inspection →</a>
+        <a href="parker-pest-pro-services.html" target="_blank" rel="noopener" class="lk-btn-outline-dark">All Services</a>
+      </div>
+      <div class="lk-hero__trust">
+        <span class="lk-trust-pill">📍 Lakeport Office — Parallel Drive</span>
+        <span class="lk-trust-pill">🦟 Clear Lake Mosquito Specialists</span>
+        <span class="lk-trust-pill">🕷️ Black Widow Experts</span>
+        <span class="lk-trust-pill">🔁 Satisfaction Guaranteed</span>
+      </div>
+    </div>
+
+    <div class="lk-hero__card">
+      <div class="lk-hero__card-title">📍 Our Lakeport Office</div>
+      <div class="lk-office-detail">
+        <span class="lk-office-detail-icon">🏢</span>
+        <div>
+          <span class="lk-office-detail-label">Address</span>
+          <span class="lk-office-detail-val">923 Parallel Dr, Suite 4<br>Lakeport, CA 95453</span>
+        </div>
+      </div>
+      <div class="lk-office-detail">
+        <span class="lk-office-detail-icon">📞</span>
+        <div>
+          <span class="lk-office-detail-label">Phone</span>
+          <span class="lk-office-detail-val">(707) 264-9372</span>
+        </div>
+      </div>
+      <div class="lk-office-detail">
+        <span class="lk-office-detail-icon">🕐</span>
+        <div>
+          <span class="lk-office-detail-label">Response Time</span>
+          <span class="lk-office-detail-val">Same-day in most areas</span>
+        </div>
+      </div>
+      <div class="lk-office-detail">
+        <span class="lk-office-detail-icon">⭐</span>
+        <div>
+          <span class="lk-office-detail-label">Google Rating</span>
+          <span class="lk-office-detail-val">4.9★ — Lakeport Reviews</span>
+        </div>
+      </div>
+      <a href="tel:7072649372" class="lk-hero__card-cta">Call Lakeport: (707) 264-9372</a>
+      <span class="lk-hero__card-note">Lake County's most trusted pest control</span>
+    </div>
+  </section>
+
+  <!-- ② STATS -->
+  <div class="lk-stats">
+    <div class="lk-stat"><span class="lk-stat__num">23+</span><span class="lk-stat__label">Years in Lake County</span></div>
+    <div class="lk-stat"><span class="lk-stat__num">4.9 ★</span><span class="lk-stat__label">Google Rating</span></div>
+    <div class="lk-stat"><span class="lk-stat__num">5,000+</span><span class="lk-stat__label">Homes Protected</span></div>
+    <div class="lk-stat"><span class="lk-stat__num">Same-Day</span><span class="lk-stat__label">Response Available</span></div>
+    <div class="lk-stat"><span class="lk-stat__num">100%</span><span class="lk-stat__label">Satisfaction Guaranteed</span></div>
+  </div>
+
+  <!-- ③ CLEAR LAKE CONTEXT -->
+  <section class="lk-local">
+    <div class="lk-local-head">
+      <span class="lk-label">The Lakeport Pest Environment</span>
+      <h2 class="lk-h2">Living on Clear Lake means living<br>with <em>serious pest pressure.</em></h2>
+      <p class="lk-sub" style="max-width:620px;">Lakeport sits directly on the shores of Clear Lake — California's largest natural lake and one of the oldest lakes in North America. That proximity creates pest pressures that no other community in Northern California faces at the same scale. Understanding what drives pest activity here is the first step to controlling it.</p>
+    </div>
+    <div class="lk-local-wrap">
+      <img
+        src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&auto=format&fit=crop&q=80"
+        alt="Clear Lake Lakeport CA — high mosquito and pest pressure area served by Parker Pest Pro"
+        class="lk-local-img" loading="lazy"
+      >
+      <div>
+        <p class="lk-sub" style="margin-bottom:28px;">Clear Lake's shallow, warm shoreline margins create some of the most productive mosquito breeding habitat in California. Lake County consistently reports some of the state's highest mosquito density numbers — and Lakeport, sitting directly on the western shore, is at the centre of that pressure. But mosquitoes are only part of the story. Black widows thrive in Lake County's warm, rocky terrain. Rodents press into lakeside properties from surrounding oak woodland. The combination makes professional pest management here more important than almost anywhere in the state.</p>
+        <div class="lk-local-points">
+          <div class="lk-local-point">
+            <div class="lk-local-point-icon">🦟</div>
+            <div>
+              <h3>Clear Lake Mosquito Pressure — Among California's Highest</h3>
+              <p>Clear Lake's extensive shallow shoreline and warm summer temperatures create ideal conditions for multiple mosquito species. The Lake County Mosquito Abatement District treats the lake itself — but property-level sources on residential lots (containers, gutters, ornamental ponds) continuously produce mosquitoes that the Abatement District does not address. Professional property-level treatment is what protects your outdoor living space.</p>
+            </div>
+          </div>
+          <div class="lk-local-point">
+            <div class="lk-local-point-icon">⚫</div>
+            <div>
+              <h3>Black Widow Capital — Lake County Is High-Risk</h3>
+              <p>Lake County has among the highest black widow densities in California — a fact well documented by residents and pest professionals working in the region. The combination of warm summers, abundant prey insects drawn to the lake, rocky terrain, and the prevalence of garages, wood piles, and outbuildings creates perfect black widow habitat throughout Lakeport and surrounding communities.</p>
+            </div>
+          </div>
+          <div class="lk-local-point">
+            <div class="lk-local-point-icon">🌡️</div>
+            <div>
+              <h3>Hot Summers, Mild Winters — Year-Round Activity</h3>
+              <p>Lakeport's inland lake position creates hot, dry summers that drive ants and rodents indoors, and winters mild enough that pest populations never fully collapse. Argentine ants remain active throughout Lakeport year-round. Black widows overwinter in garages. A year-round protection programme is what effective pest control looks like in Lake County — not a single annual treatment.</p>
+            </div>
+          </div>
+        </div>
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost lk-btn-green">Get a Free Lakeport Assessment →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ PEST PRESSURE CARDS -->
+  <section class="lk-pests">
+    <span class="lk-label">Lakeport's Most Common Pests</span>
+    <h2 class="lk-h2">What Lake County homeowners<br>deal with — and when.</h2>
+    <p class="lk-sub">Clear Lake shapes Lakeport's pest calendar in ways that differ from every other community in our service area. These are the six pests that generate the most service calls from Lakeport and surrounding Lake County communities.</p>
+
+    <div class="lk-pest-grid">
+      <div class="lk-pest-card">
+        <span class="lk-pest-icon">🦟</span>
+        <h3>Mosquitoes — April to October</h3>
+        <p>Lakeport has one of the longest and most intense mosquito seasons in California due to Clear Lake's shoreline habitat. Multiple species breed from April through October. West Nile virus is confirmed annually in Lake County mosquito populations by the California Department of Public Health. Property-level larvicide and barrier spray treatment fills the gap left by the Abatement District's lake-level work.</p>
+      </div>
+      <div class="lk-pest-card">
+        <span class="lk-pest-icon">⚫</span>
+        <h3>Black Widow Spiders — Year-Round</h3>
+        <p>Lake County's black widow density is genuinely high — not anecdotal. Lakeport garages, sheds, wood piles, rock borders, and crawl spaces host black widow populations throughout the year. Every Lakeport home with an outbuilding or wood storage should have annual professional black widow inspection and treatment. A single egg sac contains 200–300 eggs — the generation you don't see is the one that bites.</p>
+      </div>
+      <div class="lk-pest-card">
+        <span class="lk-pest-icon">🐜</span>
+        <h3>Argentine Ants — Spring &amp; Summer</h3>
+        <p>Argentine ant supercolonies are Lakeport's most frequent indoor pest complaint — flooding kitchens and bathrooms from March through October. Lakeport's warm summers and proximity to lake moisture create ideal foraging conditions. Colony-targeting bait — not repellent spray — is the only approach that actually eliminates Argentine ant pressure rather than temporarily displacing workers.</p>
+      </div>
+      <div class="lk-pest-card">
+        <span class="lk-pest-icon">🐀</span>
+        <h3>Norway Rats &amp; Mice — Fall Peak</h3>
+        <p>Lakeport's lakeside location and surrounding oak woodland drives significant fall rodent pressure as temperatures drop and outdoor food sources diminish. Lakeside properties face additional pressure from the lake-margin debris and vegetation that provides cover and travel routes. Crawl space entry through foundation gaps is the most common rodent access route in Lakeport's older housing stock.</p>
+      </div>
+      <div class="lk-pest-card">
+        <span class="lk-pest-icon">🐝</span>
+        <h3>Yellowjackets &amp; Paper Wasps — Summer</h3>
+        <p>Lakeport's outdoor lifestyle — decks, docks, and lakeside entertaining — puts residents in constant proximity to wasp nest activity during summer. Yellowjacket colonies reach peak size and aggression in August and September. Underground nests in lakeside lawn areas are particularly hazardous. We provide same-day wasp removal for Lakeport properties when nest location creates immediate safety risk.</p>
+      </div>
+      <div class="lk-pest-card">
+        <span class="lk-pest-icon">🪲</span>
+        <h3>Earwigs &amp; Crawling Insects — Lakeshore Properties</h3>
+        <p>Properties along the Clear Lake shoreline and in moisture-rich areas of Lakeport face elevated earwig and general crawling insect pressure from the lake-adjacent vegetation and soil conditions. Earwigs enter homes in large numbers in fall, particularly through ground-level gaps and under door sweeps. Exterior perimeter treatment combined with habitat modification effectively controls lakeshore crawling insect pressure.</p>
+      </div>
+    </div>
+
+    <div class="lk-pests-cta">
+      <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost lk-btn-green">Get a Free Lakeport Pest Assessment →</a>
+    </div>
+  </section>
+
+  <!-- ⑤ SERVICES GRID -->
+  <section class="lk-services">
+    <div class="lk-services-head">
+      <span class="lk-label">Our Lakeport Services</span>
+      <h2 class="lk-h2">Every pest problem in Lakeport.<br><em>Solved by your local team.</em></h2>
+      <p class="lk-sub" style="max-width:580px;">From our Parallel Drive office we serve all of Lakeport and the greater Clear Lake basin — from Kelseyville in the south to Nice and Lucerne on the north shore — with same-day response and Lake County-specific expertise.</p>
+    </div>
+    <div class="lk-svc-grid">
+
+      <div class="lk-svc-card">
+        <span class="lk-svc-icon">🦟</span>
+        <h3>Mosquito Control</h3>
+        <p>Clear Lake-specific mosquito management — Bti biological larvicide for property-level standing water, pollinator-safe barrier spray for outdoor living areas, and breeding source identification and elimination. Fills the gap between Abatement District lake treatment and your property boundary.</p>
+        <a href="/mosquito-control" target="_blank" rel="noopener" class="lk-svc-link">Mosquito Control →</a>
+      </div>
+
+      <div class="lk-svc-card">
+        <span class="lk-svc-icon">🕷️</span>
+        <h3>Spider &amp; Black Widow Control</h3>
+        <p>Lake County black widow specialists. Full web and egg sac removal — the step most companies skip — plus targeted harborage treatment in garages, sheds, crawl spaces, and wood storage areas. Exterior perimeter barrier included.</p>
+        <a href="/spider-control" target="_blank" rel="noopener" class="lk-svc-link">Spider Control →</a>
+      </div>
+
+      <div class="lk-svc-card">
+        <span class="lk-svc-icon">🐜</span>
+        <h3>Ant Control</h3>
+        <p>Colony-targeting gel bait for Argentine ant supercolonies — the dominant ant species in Lakeport. Non-repellent exterior barrier stops foraging workers at the perimeter. Renewed before each peak season as part of the quarterly protection plan.</p>
+        <a href="ant-control.php" target="_blank" rel="noopener" class="lk-svc-link">Ant Control →</a>
+      </div>
+
+      <div class="lk-svc-card">
+        <span class="lk-svc-icon">🐀</span>
+        <h3>Rodent Control</h3>
+        <p>Exclusion-first rodent control for Lakeport's older housing stock and lakeside properties. We seal every entry point, set tamper-resistant monitoring stations, and advise on fall pre-entry prevention before the annual migration from surrounding woodland begins.</p>
+        <a href="general-pest-control.php" target="_blank" rel="noopener" class="lk-svc-link">Rodent Control →</a>
+      </div>
+
+      <div class="lk-svc-card">
+        <span class="lk-svc-icon">🐝</span>
+        <h3>Wasp &amp; Bee Removal</h3>
+        <p>Same-day response for wasp nests threatening Lakeport outdoor living areas and lakeside decks. Complete nest removal — not just spraying. Honey bees relocated to Lake County beekeepers wherever possible. Underground yellowjacket nests treated with full protective equipment.</p>
+        <a href="/wasp-and-bee-removal" target="_blank" rel="noopener" class="lk-svc-link">Wasp &amp; Bee Removal →</a>
+      </div>
+
+      <div class="lk-svc-card">
+        <span class="lk-svc-icon">🪳</span>
+        <h3>Cockroach Control</h3>
+        <p>Targeted gel bait and IGR treatment for German cockroach infestations in Lakeport homes, restaurants, and multi-unit properties. No broadcast spraying — products placed precisely in harborage zones for complete colony elimination.</p>
+        <a href="cockroach-control.php" target="_blank" rel="noopener" class="lk-svc-link">Cockroach Control →</a>
+      </div>
+
+      <div class="lk-svc-card">
+        <span class="lk-svc-icon">🐾</span>
+        <h3>Crawl Space Treatment</h3>
+        <p>Lakeport crawl spaces face rodent entry from surrounding woodland, black widow establishment, and moisture-related pest activity from lake-adjacent soil. Full access inspection, treatment, exclusion, and written report — in one visit.</p>
+        <a href="/crawl-space-treatment" target="_blank" rel="noopener" class="lk-svc-link">Crawl Space →</a>
+      </div>
+
+      <div class="lk-svc-card">
+        <span class="lk-svc-icon">🦟</span>
+        <h3>Flea &amp; Tick Control</h3>
+        <p>Lake County's wildlife — deer, raccoons, and foxes moving through lakeside properties — creates flea and tick exposure for pets and families. IGR-based treatment breaks the breeding cycle, protecting pets that roam near the lake margin and surrounding vegetation.</p>
+        <a href="flea-tick-control.php" target="_blank" rel="noopener" class="lk-svc-link">Flea &amp; Tick Control →</a>
+      </div>
+
+      <div class="lk-svc-card">
+        <span class="lk-svc-icon">📅</span>
+        <h3>Year-Round Protection Plan</h3>
+        <p>Lakeport's year-round pest activity — mosquitoes from April to October, black widows all year, rodents peaking in fall — means quarterly management outperforms reactive single treatments every time. Unlimited between-visit callbacks included.</p>
+        <a href="all-seasons-pest-control.php" target="_blank" rel="noopener" class="lk-svc-link">Seasonal Plan →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑥ PHOTO STRIP -->
+  <div class="lk-photos">
+    <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=800&auto=format&fit=crop&q=80"
+         alt="Parker Pest Pro technician inspecting Lakeport CA home for pests"
+         class="lk-photo" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1416169607655-0c2b3ce2e1cc?w=800&auto=format&fit=crop&q=80"
+         alt="Clear Lake California — mosquito and pest control service area"
+         class="lk-photo" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&auto=format&fit=crop&q=80"
+         alt="Professional pest control treatment Lakeport Lake County California"
+         class="lk-photo" loading="lazy">
+  </div>
+
+  <!-- ⑦ WHY PARKER LAKEPORT -->
+  <section class="lk-why">
+    <div class="lk-why-head">
+      <span class="lk-label">Why Lakeport Chooses Parker Pest Pro</span>
+      <h2 class="lk-h2">Lake County's most trusted pest control —<br><em>based right here in Lakeport.</em></h2>
+    </div>
+
+    <div class="lk-why-grid">
+      <div class="lk-why-card">
+        <div class="lk-why-icon">📍</div>
+        <h3>Local Lakeport Office</h3>
+        <p>Our office at 923 Parallel Drive Suite 4 means your technician lives and works in Lake County. They know which lakeshore neighbourhoods face the worst summer mosquito pressure, where black widow density is highest in Lakeport's older housing stock, and when fall rodent migration from surrounding woodland typically peaks. Local knowledge that a regional dispatcher simply can't replicate.</p>
+      </div>
+      <div class="lk-why-card">
+        <div class="lk-why-icon">🦟</div>
+        <h3>Clear Lake Mosquito Expertise</h3>
+        <p>We have worked alongside the Lake County Mosquito Abatement District for over two decades — understanding exactly what their lake-level treatment covers and what it doesn't. Our property-level mosquito management fills the gap between Abatement District lake treatment and your outdoor living space, using the same Bti biological larvicide the Abatement District uses — applied at the property level.</p>
+      </div>
+      <div class="lk-why-card">
+        <div class="lk-why-icon">🕷️</div>
+        <h3>Black Widow Specialists</h3>
+        <p>We have performed more black widow removal services in Lake County than any other pest control company in the region. Our technicians know exactly where black widows establish in Lakeport properties, how to access every harborage area safely, and why egg sac removal — not just killing visible adults — is the only treatment that prevents the next generation. Ask any long-term Lakeport resident who they call.</p>
+      </div>
+      <div class="lk-why-card">
+        <div class="lk-why-icon">💧</div>
+        <h3>Clear Lake Ecosystem Commitment</h3>
+        <p>Clear Lake is home to the Clear Lake hitch — a native fish found nowhere else on earth. We take that responsibility seriously. Every product we use in Lakeport is reviewed for Clear Lake ecological compatibility. We never use products with high aquatic toxicity near lakeside properties, follow strict buffer zones around shoreline areas, and coordinate with the Abatement District on treatment timing.</p>
+      </div>
+      <div class="lk-why-card">
+        <div class="lk-why-icon">⚡</div>
+        <h3>Same-Day Response</h3>
+        <p>With our team already in the field across Lake County every day, same-day response is available to most Lakeport addresses when you call before noon. A wasp nest discovered before a lakeside gathering, a black widow found in the garage with children present, or a rodent heard in the crawl space overnight — these are not problems that should wait days for a response.</p>
+      </div>
+      <div class="lk-why-card">
+        <div class="lk-why-icon">🔁</div>
+        <h3>23 Years of Proven Results</h3>
+        <p>We have been protecting Lakeport homes and businesses since the beginning of our company — building relationships across Lake County that have lasted over two decades. The families who called us when their children were young are now calling us for their grown children's homes in Lakeport. Results, consistency, and local commitment over 23 years.</p>
+      </div>
+    </div>
+
+    <div class="lk-testimonials">
+      <div class="lk-test">
+        <span class="lk-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="lk-test-text">"We have a property right on Clear Lake and every summer was completely unbearable — we couldn't use the deck at all after 5pm. Parker treated the property, identified several breeding sources I'd completely missed on our own lot, and the difference was immediate. We've had our deck back for two full summers now. Absolutely worth it."</span>
+        <span class="lk-test-name">Brian L.</span>
+        <span class="lk-test-city">Lakeport, CA · Google Review</span>
+      </div>
+      <div class="lk-test">
+        <span class="lk-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="lk-test-text">"Found black widows in our garage every year for as long as we've owned this house. Parker removed webs I'd never noticed, found egg sacs behind shelving, and treated every corner I wouldn't have known to check. It's been clean for 18 months. With young kids that peace of mind is everything. They know Lake County black widows better than anyone."</span>
+        <span class="lk-test-name">Jessica M.</span>
+        <span class="lk-test-city">Lakeport, CA · Google Review</span>
+      </div>
+      <div class="lk-test">
+        <span class="lk-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="lk-test-text">"The fall visit from Parker's seasonal plan saved us from a serious rat problem. The technician found two entry points under the garage sill plate near the lake-facing side of the house that we never would have spotted, sealed them both, and set monitoring stations. No rodents that winter for the first time in three years. The fall visit alone is worth the whole plan."</span>
+        <span class="lk-test-name">Jim &amp; Carol B.</span>
+        <span class="lk-test-city">Lakeport, CA · Google Review</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑧ NEARBY CITIES -->
+  <section class="lk-nearby">
+    <div class="lk-nearby-head">
+      <span class="lk-label">Also Serving Lake County &amp; Beyond</span>
+      <h2 class="lk-h2">We serve all of Clear Lake basin<br>and surrounding counties.</h2>
+      <p class="lk-sub" style="max-width:560px;">Our Lakeport team covers the entire Clear Lake basin — from Kelseyville in the south to Nice and Lucerne on the north shore — plus connections to our Ukiah, Windsor, and Fort Bragg offices for broader Mendocino and Sonoma County coverage.</p>
+    </div>
+    <div class="lk-nearby-grid">
+      <a href="clearlake-ca.php" target="_blank" rel="noopener" class="lk-nearby-card">
+        <span class="lk-nearby-icon">📍</span>
+        <div><span class="lk-nearby-name">Clearlake</span><span class="lk-nearby-county">Lake County</span></div>
+      </a>
+      <a href="kelseyville-ca.php" target="_blank" rel="noopener" class="lk-nearby-card">
+        <span class="lk-nearby-icon">📍</span>
+        <div><span class="lk-nearby-name">Kelseyville</span><span class="lk-nearby-county">Lake County</span></div>
+      </a>
+      <a href="nice-ca.php" target="_blank" rel="noopener" class="lk-nearby-card">
+        <span class="lk-nearby-icon">📍</span>
+        <div><span class="lk-nearby-name">Nice</span><span class="lk-nearby-county">Lake County</span></div>
+      </a>
+      <a href="lucerne-ca.php" target="_blank" rel="noopener" class="lk-nearby-card">
+        <span class="lk-nearby-icon">📍</span>
+        <div><span class="lk-nearby-name">Lucerne</span><span class="lk-nearby-county">Lake County</span></div>
+      </a>
+      <a href="ukiah-ca.php" target="_blank" rel="noopener" class="lk-nearby-card">
+        <span class="lk-nearby-icon">📍</span>
+        <div><span class="lk-nearby-name">Ukiah</span><span class="lk-nearby-county">Mendocino County</span></div>
+      </a>
+      <a href="willits-ca.php" target="_blank" rel="noopener" class="lk-nearby-card">
+        <span class="lk-nearby-icon">📍</span>
+        <div><span class="lk-nearby-name">Willits</span><span class="lk-nearby-county">Mendocino County</span></div>
+      </a>
+      <a href="cloverdale-ca.php" target="_blank" rel="noopener" class="lk-nearby-card">
+        <span class="lk-nearby-icon">📍</span>
+        <div><span class="lk-nearby-name">Cloverdale</span><span class="lk-nearby-county">Sonoma County</span></div>
+      </a>
+      <a href="windsor-ca.php" target="_blank" rel="noopener" class="lk-nearby-card">
+        <span class="lk-nearby-icon">📍</span>
+        <div><span class="lk-nearby-name">Windsor</span><span class="lk-nearby-county">Sonoma County</span></div>
+      </a>
+    </div>
+    <div style="text-align:center;">
+      <a href="/service-areas" target="_blank" rel="noopener" class="btn btn-ghost lk-btn-green">View All 18 Service Areas →</a>
+    </div>
+  </section>
+
+  <!-- ⑨ ECO STRIP -->
+  <div class="lk-eco">
+    <span class="lk-eco-icon">🏔️</span>
+    <div class="lk-eco-body">
+      <h3>Clear Lake Compatible — Every Product We Use in Lakeport</h3>
+      <p>Clear Lake is California's largest natural lake and one of its most ecologically sensitive. We review every product for Clear Lake compatibility before using it on any Lakeport property — following buffer zones around shoreline areas and selecting formulations with low aquatic toxicity. The Clear Lake hitch and the lake's broader ecosystem matter to us too. Learn more about our <a href="eco-friendly-pest-control.php" target="_blank" rel="noopener">full eco-friendly approach</a>.</p>
+    </div>
+    <div class="lk-eco-pills">
+      <span class="lk-eco-pill">🐟 Clear Lake Safe</span>
+      <span class="lk-eco-pill">🐾 Pet &amp; Child Safe</span>
+      <span class="lk-eco-pill">🌸 Pollinator Aware</span>
+      <span class="lk-eco-pill">🎯 Targeted IPM</span>
+    </div>
+  </div>
+
+  <!-- ⑩ FAQ -->
+  <section class="lk-faq">
+    <div class="lk-faq-head">
+      <span class="lk-label">Lakeport Pest Control FAQ</span>
+      <h2 class="lk-h2">Questions from Lakeport<br>homeowners and businesses.</h2>
+    </div>
+    <div class="lk-faq-grid">
+
+      <div class="lk-faq-card">
+        <span class="lk-faq-q">If the Lake County Mosquito Abatement District treats Clear Lake, why do I still have mosquitoes?</span>
+        <p class="lk-faq-a">The Lake County Mosquito Abatement District treats the lake itself and public water bodies — not your private property. Breeding sources on your lot — containers holding water, clogged gutters, ornamental ponds, birdbaths, and low-lying areas — are not covered by the Abatement District and continuously produce mosquitoes regardless of lake treatment. Our property-level mosquito service specifically addresses these sources and applies a barrier spray to your outdoor living areas that the Abatement District's programme does not provide.</p>
+      </div>
+
+      <div class="lk-faq-card">
+        <span class="lk-faq-q">How serious is the black widow risk in Lakeport?</span>
+        <p class="lk-faq-a">Genuinely serious — not exaggerated. Lake County has some of California's highest black widow density due to the combination of warm summers, abundant insect prey, rocky terrain, and the prevalence of garages, sheds, and wood storage structures throughout the area. Most Lakeport homeowners who live here long-term encounter black widows regularly in garages and outbuildings. Households with children or pets should have professional black widow inspection and treatment annually as a baseline safety measure.</p>
+      </div>
+
+      <div class="lk-faq-card">
+        <span class="lk-faq-q">Are your products safe for Clear Lake and lakeside properties?</span>
+        <p class="lk-faq-a">Yes — Clear Lake compatibility is a mandatory requirement in our product selection for every Lakeport service. We avoid products with high aquatic toxicity near lakeside properties, follow strict buffer zones around shoreline areas and drainage channels, and select low-leaching formulations. Our mosquito larvicide is Bti — the same product used by the Abatement District itself — which is completely safe for fish, frogs, and all aquatic organisms.</p>
+      </div>
+
+      <div class="lk-faq-card">
+        <span class="lk-faq-q">How quickly can you respond to a pest emergency in Lakeport?</span>
+        <p class="lk-faq-a">Our Lakeport office at 923 Parallel Drive means our technicians are already based in your community. Same-day response is available across central Lakeport and most of Lake County when you call before noon. For commercial clients and plan members, we offer 4-hour emergency response during business hours. Call (707) 264-9372 directly for the fastest response — our Lakeport team answers.</p>
+      </div>
+
+      <div class="lk-faq-card">
+        <span class="lk-faq-q">Do you cover lakeshore properties with dock or boat storage areas?</span>
+        <p class="lk-faq-a">Yes — lakefront and lakeshore properties are part of our standard Lakeport service area. Dock structures, boat storage areas, and shoreline vegetation zones are often the highest-pressure mosquito and wasp zones on a lakeside property, and we treat these as part of a comprehensive property assessment. We apply buffer zones as required near the water's edge using products appropriate for shoreline proximity.</p>
+      </div>
+
+      <div class="lk-faq-card">
+        <span class="lk-faq-q">Do you serve the rest of Lake County, not just Lakeport?</span>
+        <p class="lk-faq-a">Yes — our Lakeport office serves the entire Clear Lake basin and greater Lake County, including Clearlake, Kelseyville, Nice, Lucerne, and all surrounding communities. We also connect with our Ukiah office for properties in the Lake-Mendocino County border area, and with Fort Bragg for Mendocino coast communities. Call our Lakeport office at (707) 264-9372 to confirm same-day availability for your specific address.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑪ CTA + FORM -->
+  <section class="lk-cta">
+    <div class="lk-cta-inner">
+      <div class="lk-cta-left">
+        <span class="lk-label">Your Local Lakeport Pest Control Team</span>
+        <h2 class="lk-h2">Get a free inspection from<br>our <em>Lakeport office</em> today.</h2>
+        <p class="lk-sub" style="margin-bottom:36px;">Same-day response available across Lakeport and all of Lake County. Call our Parallel Drive office direct, or complete the form and our Lakeport team will be in touch within 1 hour during business hours.</p>
+
+        <div class="lk-cta-info">
+          <div class="lk-cta-detail">
+            <span class="lk-cta-detail-icon">📞</span>
+            <div>
+              <span class="lk-cta-detail-label">Lakeport Office</span>
+              <a href="tel:7072649372" class="lk-cta-detail-val">(707) 264-9372</a>
+            </div>
+          </div>
+          <div class="lk-cta-detail">
+            <span class="lk-cta-detail-icon">🏢</span>
+            <div>
+              <span class="lk-cta-detail-label">Address</span>
+              <span class="lk-cta-detail-val" style="font-size:14px;color:#0c1a0c !important;font-weight:500;">923 Parallel Dr, Suite 4, Lakeport CA 95453</span>
+            </div>
+          </div>
+          <div class="lk-cta-detail">
+            <span class="lk-cta-detail-icon">🕐</span>
+            <div>
+              <span class="lk-cta-detail-label">Response Time</span>
+              <span class="lk-cta-detail-val" style="font-size:14px;color:#0c1a0c !important;font-weight:500;">Same-day available across Lake County</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://g.page/r/CZKt4xKKv3ceEBM/review" target="_blank" rel="noopener" class="lk-review-link">
+          <span class="lk-review-stars">⭐⭐⭐⭐⭐</span>
+          <span class="lk-review-text">
+            <strong>4.9★ on Google</strong>
+            Leave us a review — Lakeport Office
+          </span>
+        </a>
+      </div>
+
+      <div>
+        <div class="lk-form-card" id="lkFormCard">
+          <div class="lk-form-head">
+            <div>
+              <span class="lk-form-title">Free Lakeport Inspection</span>
+              <span class="lk-form-sub">Lake County · Same-day available · 1-hour response</span>
+            </div>
+            <span class="lk-form-badge">📍 Lakeport</span>
+          </div>
+
+          <form id="lkContactForm" action="https://formspree.io/f/xgorbaba" method="POST">
+
+            <div class="lk-field-row">
+              <div class="lk-field-group">
+                <label class="lk-field-label" for="lk_fname">First Name</label>
+                <input class="lk-field-input" type="text" id="lk_fname" name="first_name" placeholder="John" required>
+              </div>
+              <div class="lk-field-group">
+                <label class="lk-field-label" for="lk_lname">Last Name</label>
+                <input class="lk-field-input" type="text" id="lk_lname" name="last_name" placeholder="Smith" required>
+              </div>
+            </div>
+
+            <div class="lk-field-row">
+              <div class="lk-field-group">
+                <label class="lk-field-label" for="lk_email">Email</label>
+                <input class="lk-field-input" type="email" id="lk_email" name="email" placeholder="john@email.com" required>
+              </div>
+              <div class="lk-field-group">
+                <label class="lk-field-label" for="lk_phone">Phone</label>
+                <input class="lk-field-input" type="tel" id="lk_phone" name="phone" placeholder="(707) 000-0000" required>
+              </div>
+            </div>
+
+            <div class="lk-field-group">
+              <label class="lk-field-label" for="lk_address">Property Address <span class="lk-field-opt">(optional)</span></label>
+              <input class="lk-field-input" type="text" id="lk_address" name="address" placeholder="123 Main St, Lakeport, CA">
+            </div>
+
+            <div class="lk-field-group">
+              <label class="lk-field-label" for="lk_service">Service Needed</label>
+              <select class="lk-field-input lk-field-select" id="lk_service" name="service" required>
+                <option value="" disabled selected>What can we help with?</option>
+                <option>Mosquitoes — lakeside / yard</option>
+                <option>Black Widows / Spiders</option>
+                <option>Ants — seasonal or ongoing</option>
+                <option>Rodents — rats or mice</option>
+                <option>Wasps or Bees</option>
+                <option>Cockroaches</option>
+                <option>Fleas or Ticks</option>
+                <option>Crawl Space Inspection</option>
+                <option>Seasonal Protection Plan</option>
+                <option>Commercial Pest Control</option>
+                <option>General inspection — not sure</option>
+              </select>
+            </div>
+
+            <div class="lk-field-group">
+              <label class="lk-field-label" for="lk_msg">Tell Us More <span class="lk-field-opt">(optional)</span></label>
+              <textarea class="lk-field-input lk-field-textarea" id="lk_msg" name="message" placeholder="Lakefront property? How close to the shore? What pests are you dealing with, where in the property, and how long has it been a problem? Any previous treatments? The more you tell us, the better prepared we'll be..."></textarea>
+            </div>
+
+            <input type="hidden" name="location" value="Lakeport, CA">
+            <input type="hidden" name="office" value="Lakeport — (707) 264-9372">
+
+            <button type="submit" class="lk-form-submit" id="lkSubmitBtn">
+              <span id="lkBtnText">Request Free Lakeport Inspection →</span>
+              <span id="lkBtnLoad" style="display:none;">Sending your request...</span>
+            </button>
+            <p class="lk-form-privacy">🔒 Private &amp; never shared · No spam · No obligation</p>
+          </form>
+
+          <div class="lk-thankyou" id="lkThankYou" style="display:none;">
+            <span class="lk-thankyou__icon">✅</span>
+            <span class="lk-thankyou__title">Request Received!</span>
+            <p class="lk-thankyou__msg">Our Lakeport team will be in touch within <strong>1 hour</strong> during business hours. Same-day inspection available across Lake County.</p>
+            <div style="background:#edf5ed;border-radius:14px;padding:22px 24px;text-align:center;">
+              <p style="font-size:11px;font-weight:600;color:#8fa88f;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;">Or call us direct</p>
+              <a href="tel:7072649372" style="font-size:22px;font-weight:800;color:#2a7a2a;display:block;">(707) 264-9372</a>
+              <p style="font-size:12px;color:#4a5e4a;margin-top:4px;margin-bottom:0;">Lakeport · 923 Parallel Dr Suite 4</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function() {
+  var form    = document.getElementById('lkContactForm');
+  var thanks  = document.getElementById('lkThankYou');
+  var btnText = document.getElementById('lkBtnText');
+  var btnLoad = document.getElementById('lkBtnLoad');
+  var btn     = document.getElementById('lkSubmitBtn');
+  if (!form) return;
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    btnText.style.display = 'none'; btnLoad.style.display = 'inline';
+    btn.disabled = true; btn.style.opacity = '.72';
+    fetch('https://formspree.io/f/xgorbaba', {
+      method:'POST', body: new FormData(form), headers:{'Accept':'application/json'}
+    })
+    .then(function(r) {
+      if (r.ok) {
+        form.style.transition = 'opacity .3s ease'; form.style.opacity = '0';
+        setTimeout(function() {
+          form.style.display = 'none';
+          thanks.style.display = 'block'; thanks.style.opacity = '0';
+          thanks.style.transition = 'opacity .35s ease';
+          setTimeout(function() { thanks.style.opacity = '1'; }, 20);
+          thanks.scrollIntoView({ behavior:'smooth', block:'center' });
+        }, 300);
+      } else {
+        btnText.textContent = 'Something went wrong — please try again';
+        btnText.style.display = 'inline'; btnLoad.style.display = 'none';
+        btn.disabled = false; btn.style.opacity = '1'; btn.style.background = '#c0392b';
+      }
+    })
+    .catch(function() {
+      btnText.textContent = 'Connection error — please try again';
+      btnText.style.display = 'inline'; btnLoad.style.display = 'none';
+      btn.disabled = false; btn.style.opacity = '1'; btn.style.background = '#c0392b';
+    });
+  });
+})();
+</script>

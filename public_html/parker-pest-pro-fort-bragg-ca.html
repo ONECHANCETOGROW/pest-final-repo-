@@ -1,0 +1,777 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ─── RESET ─────────────────────────────── */
+.fb-page *, .fb-page *::before, .fb-page *::after { box-sizing: border-box; }
+.fb-page { font-family: 'Poppins', sans-serif; color: #0c1a0c; line-height: 1.6; width: 100%; display: block; }
+.fb-page a   { text-decoration: none; }
+.fb-page img { display: block; max-width: 100%; }
+.fb-page h1, .fb-page h2, .fb-page h3, .fb-page h4 { margin: 0; padding: 0; }
+.fb-page ul  { list-style: none; margin: 0; padding: 0; }
+.fb-page p   { margin: 0 0 16px 0; padding: 0; }
+.fb-page p:last-child { margin-bottom: 0; }
+
+/* ─── SHARED ─────────────────────────────── */
+.fb-label { font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: #2a7a2a !important; margin-bottom: 14px; display: block; }
+.fb-h2 { font-size: 42px; font-weight: 700; color: #0c1a0c !important; line-height: 1.15; margin-bottom: 16px; display: block; }
+.fb-h2 em { font-style: normal; color: #2a7a2a; }
+.fb-sub { font-size: 16px; font-weight: 300; color: #4a5e4a !important; line-height: 1.75; display: block; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-family: 'Poppins', sans-serif; text-decoration: none; transition: background .25s, transform .25s, box-shadow .25s, border-color .25s; }
+.btn-ghost { border-radius: 10px; }
+.fb-btn-green { display: inline-flex; align-items: center; gap: 10px; background: #2a7a2a; color: #ffffff !important; padding: 14px 30px; border-radius: 10px; font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: 0 6px 24px rgba(42,122,42,.32); transition: background .25s, transform .25s, box-shadow .25s; }
+.fb-btn-green:hover { background: #3da83d; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(42,122,42,.45); }
+.fb-btn-outline-dark { display: inline-flex; align-items: center; gap: 10px; border: 1.5px solid rgba(255,255,255,.32); color: #ffffff !important; padding: 14px 26px; border-radius: 10px; font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 500; text-decoration: none; transition: border-color .25s, background .25s; }
+.fb-btn-outline-dark:hover { border-color: rgba(255,255,255,.65); background: rgba(255,255,255,.07); }
+
+/* ══════════════════════════════════════════ ① HERO ══════════════════════════════════════════ */
+.fb-hero {
+  width: 100%; padding: 130px 6% 110px; background-color: #08181a;
+  background-image:
+    linear-gradient(135deg, rgba(8,24,26,.97) 0%, rgba(12,36,38,.90) 55%, rgba(42,122,42,.18) 100%),
+    url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1800&auto=format&fit=crop&q=80');
+  background-size: cover; background-position: center 60%;
+  display: grid; grid-template-columns: 1fr 420px; gap: 64px; align-items: center;
+}
+.fb-hero__eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(232,200,58,.12); border: 1px solid rgba(232,200,58,.3); border-radius: 40px; padding: 6px 18px; font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #e8c83a !important; margin-bottom: 26px; }
+.fb-hero__dot { width: 7px; height: 7px; border-radius: 50%; background: #e8c83a; animation: fb-pulse 2s infinite; }
+@keyframes fb-pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.5)} }
+.fb-hero h1 { font-size: 54px; font-weight: 700; line-height: 1.1; color: #ffffff !important; margin-bottom: 22px; display: block; }
+.fb-hero h1 em { font-style: normal; color: #3da83d; }
+.fb-hero__sub { font-size: 17px; font-weight: 300; color: rgba(255,255,255,.65) !important; max-width: 520px; margin-bottom: 36px; line-height: 1.75; display: block; }
+.fb-hero__ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 44px; }
+.fb-hero__trust { display: flex; gap: 10px; flex-wrap: wrap; }
+.fb-trust-pill { display: inline-flex; align-items: center; gap: 7px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 40px; padding: 7px 14px; font-size: 12px; font-weight: 400; color: rgba(255,255,255,.76) !important; }
+.fb-hero__card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 20px; padding: 36px 32px; }
+.fb-hero__card-title { font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: #e8c83a !important; margin-bottom: 22px; display: flex; align-items: center; gap: 8px; }
+.fb-office-detail { display: flex; align-items: flex-start; gap: 12px; padding: 13px 16px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: 10px; margin-bottom: 10px; }
+.fb-office-detail-icon  { font-size: 1.1rem; flex-shrink: 0; margin-top: 3px; }
+.fb-office-detail-label { font-size: 10px; font-weight: 600; color: rgba(255,255,255,.38) !important; letter-spacing: 1.5px; text-transform: uppercase; display: block; margin-bottom: 3px; }
+.fb-office-detail-val   { font-size: 14px; font-weight: 500; color: rgba(255,255,255,.88) !important; display: block; }
+.fb-office-detail:last-of-type { margin-bottom: 22px; }
+.fb-hero__card-cta { display: block; text-align: center; background: #2a7a2a; color: #ffffff !important; padding: 16px; border-radius: 10px; font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 700; text-decoration: none; box-shadow: 0 4px 20px rgba(42,122,42,.4); margin-bottom: 12px; transition: background .2s, transform .2s; }
+.fb-hero__card-cta:hover { background: #3da83d; transform: translateY(-2px); }
+.fb-hero__card-note { text-align: center; font-size: 11px; color: rgba(255,255,255,.35) !important; display: block; }
+
+/* ══════════════════════════════════════════ ② STATS ══════════════════════════════════════════ */
+.fb-stats { width: 100%; background: #2a7a2a; padding: 32px 6%; display: grid; grid-template-columns: repeat(5, 1fr); }
+.fb-stat { text-align: center; padding: 10px 16px; border-right: 1px solid rgba(255,255,255,.2); }
+.fb-stat:last-child { border-right: none; }
+.fb-stat__num   { font-size: 36px; font-weight: 700; color: #ffffff !important; line-height: 1; margin-bottom: 5px; display: block; }
+.fb-stat__label { font-size: 10px; font-weight: 400; color: rgba(255,255,255,.75) !important; text-transform: uppercase; letter-spacing: 1.5px; display: block; }
+
+/* ══════════════════════════════════════════ ③ LOCAL CONTEXT ══════════════════════════════════════════ */
+.fb-local { width: 100%; background: #ffffff; padding: 100px 6%; display: block; }
+.fb-local-head { margin-bottom: 60px; }
+.fb-local-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.fb-local-img { width: 100%; height: 480px; object-fit: cover; object-position: center; border-radius: 20px; box-shadow: 0 20px 60px rgba(12,26,12,.14); display: block; }
+.fb-local-points { display: flex; flex-direction: column; gap: 18px; margin-top: 28px; margin-bottom: 32px; }
+.fb-local-point { display: flex; align-items: flex-start; gap: 16px; background: #f5f8f5; border: 1.5px solid #e8ede8; border-radius: 14px; padding: 22px 22px; transition: border-color .25s, transform .2s; }
+.fb-local-point:hover { border-color: rgba(42,122,42,.3); transform: translateX(4px); }
+.fb-local-point-icon { width: 46px; height: 46px; border-radius: 12px; background: #edf5ed; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; transition: background .25s; }
+.fb-local-point:hover .fb-local-point-icon { background: #2a7a2a; }
+.fb-local-point h3 { font-size: 15px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 5px; display: block; }
+.fb-local-point p  { font-size: 13px; font-weight: 300; color: #4a5e4a !important; line-height: 1.65; margin-bottom: 0; }
+
+/* ══════════════════════════════════════════ ④ PEST PRESSURE ══════════════════════════════════════════ */
+.fb-pests { width: 100%; background: #0c1a0c; padding: 100px 6%; display: block; }
+.fb-pests .fb-label { color: #e8c83a !important; }
+.fb-pests .fb-h2   { color: #ffffff !important; }
+.fb-pests .fb-sub  { color: rgba(255,255,255,.52) !important; max-width: 560px; margin-bottom: 56px; }
+.fb-pest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.fb-pest-card { background: #132613; border: 1px solid #1e4a1e; border-radius: 18px; padding: 34px 28px; transition: border-color .25s, transform .25s; }
+.fb-pest-card:hover { border-color: #2a7a2a; transform: translateY(-4px); }
+.fb-pest-icon { font-size: 2rem; margin-bottom: 16px; display: block; }
+.fb-pest-card h3 { font-size: 16px; font-weight: 700; color: #ffffff !important; margin-bottom: 10px; display: block; }
+.fb-pest-card p  { font-size: 13px; font-weight: 300; color: rgba(255,255,255,.58) !important; line-height: 1.7; margin-bottom: 0; }
+.fb-pests-cta { margin-top: 52px; text-align: center; }
+
+/* ══════════════════════════════════════════ ⑤ SERVICES ══════════════════════════════════════════ */
+.fb-services { width: 100%; background: #f5f8f5; padding: 100px 6%; display: block; }
+.fb-services-head { margin-bottom: 60px; }
+.fb-svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.fb-svc-card { background: #ffffff; border: 1.5px solid #e8ede8; border-radius: 20px; padding: 36px 30px; transition: transform .25s, box-shadow .25s, border-color .25s; position: relative; overflow: hidden; }
+.fb-svc-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #2a7a2a, #3da83d); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+.fb-svc-card:hover { transform: translateY(-5px); box-shadow: 0 14px 48px rgba(12,26,12,.11); border-color: rgba(42,122,42,.2); }
+.fb-svc-card:hover::after { transform: scaleX(1); }
+.fb-svc-icon { font-size: 2.4rem; margin-bottom: 16px; display: block; }
+.fb-svc-card h3 { font-size: 18px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 10px; display: block; }
+.fb-svc-card p  { font-size: 14px; font-weight: 300; color: #4a5e4a !important; line-height: 1.7; margin-bottom: 18px; }
+.fb-svc-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #2a7a2a !important; transition: gap .2s; }
+.fb-svc-card:hover .fb-svc-link { gap: 10px; }
+
+/* ══════════════════════════════════════════ ⑥ PHOTO STRIP ══════════════════════════════════════════ */
+.fb-photos { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
+.fb-photo { width: 100%; height: 320px; object-fit: cover; object-position: center; display: block; }
+
+/* ══════════════════════════════════════════ ⑦ WHY PARKER ══════════════════════════════════════════ */
+.fb-why { width: 100%; background: #ffffff; padding: 100px 6%; display: block; }
+.fb-why-head { margin-bottom: 60px; }
+.fb-why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 52px; }
+.fb-why-card { background: #f5f8f5; border: 1.5px solid #e8ede8; border-radius: 20px; padding: 40px 34px; transition: transform .25s, box-shadow .25s, border-color .25s; }
+.fb-why-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(12,26,12,.09); border-color: rgba(42,122,42,.2); }
+.fb-why-icon { width: 54px; height: 54px; border-radius: 14px; background: #edf5ed; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 20px; transition: background .25s; }
+.fb-why-card:hover .fb-why-icon { background: #2a7a2a; }
+.fb-why-card h3 { font-size: 17px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 12px; display: block; }
+.fb-why-card p  { font-size: 14px; font-weight: 300; color: #4a5e4a !important; line-height: 1.72; margin-bottom: 0; }
+.fb-testimonials { background: #0c1a0c; border-radius: 20px; padding: 44px 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.fb-test { display: flex; flex-direction: column; gap: 14px; }
+.fb-test-stars { font-size: 16px; letter-spacing: 2px; display: block; }
+.fb-test-text  { font-size: 14px; font-weight: 300; color: rgba(255,255,255,.7) !important; line-height: 1.72; font-style: italic; display: block; }
+.fb-test-name  { font-size: 13px; font-weight: 600; color: #ffffff !important; display: block; }
+.fb-test-city  { font-size: 11px; font-weight: 300; color: rgba(255,255,255,.38) !important; display: block; }
+
+/* ══════════════════════════════════════════ ⑧ NEARBY ══════════════════════════════════════════ */
+.fb-nearby { width: 100%; background: #f5f8f5; padding: 100px 6%; display: block; }
+.fb-nearby-head { margin-bottom: 56px; }
+.fb-nearby-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 44px; }
+.fb-nearby-card { background: #ffffff; border: 1.5px solid #e8ede8; border-radius: 14px; padding: 24px 22px; display: flex; align-items: center; gap: 14px; text-decoration: none; transition: border-color .25s, transform .2s; }
+.fb-nearby-card:hover { border-color: #2a7a2a; transform: translateY(-3px); }
+.fb-nearby-icon   { font-size: 1.5rem; flex-shrink: 0; }
+.fb-nearby-name   { font-size: 14px; font-weight: 600; color: #0c1a0c !important; display: block; margin-bottom: 2px; }
+.fb-nearby-county { font-size: 11px; font-weight: 300; color: #8fa88f !important; display: block; }
+
+/* ══════════════════════════════════════════ ⑨ ECO ══════════════════════════════════════════ */
+.fb-eco { width: 100%; background: #edf5ed; border-top: 3px solid rgba(42,122,42,.15); border-bottom: 3px solid rgba(42,122,42,.15); padding: 52px 6%; display: flex; align-items: center; gap: 40px; flex-wrap: wrap; }
+.fb-eco-icon { font-size: 3.5rem; flex-shrink: 0; }
+.fb-eco-body { flex: 1; min-width: 260px; }
+.fb-eco-body h3 { font-size: 20px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 10px; display: block; }
+.fb-eco-body p  { font-size: 15px; font-weight: 300; color: #4a5e4a !important; line-height: 1.7; margin-bottom: 0; }
+.fb-eco-body a  { color: #2a7a2a !important; font-weight: 500; }
+.fb-eco-pills   { display: flex; gap: 10px; flex-wrap: wrap; flex-shrink: 0; }
+.fb-eco-pill    { background: rgba(42,122,42,.1); border: 1px solid rgba(42,122,42,.22); border-radius: 40px; padding: 8px 18px; font-size: 13px; font-weight: 500; color: #2a7a2a !important; }
+
+/* ══════════════════════════════════════════ ⑩ FAQ ══════════════════════════════════════════ */
+.fb-faq { width: 100%; background: #ffffff; padding: 100px 6%; display: block; }
+.fb-faq-head { margin-bottom: 56px; }
+.fb-faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.fb-faq-card { background: #f5f8f5; border: 1.5px solid #e8ede8; border-radius: 16px; padding: 34px 30px; transition: border-color .25s, transform .25s; }
+.fb-faq-card:hover { border-color: rgba(42,122,42,.25); transform: translateY(-3px); }
+.fb-faq-q { font-size: 15px; font-weight: 700; color: #0c1a0c !important; display: block; margin-bottom: 12px; }
+.fb-faq-a { font-size: 14px; font-weight: 300; color: #4a5e4a !important; line-height: 1.72; display: block; margin-bottom: 0; }
+.fb-faq-a a { color: #2a7a2a !important; font-weight: 500; }
+
+/* ══════════════════════════════════════════ ⑪ CTA + FORM ══════════════════════════════════════════ */
+.fb-cta { width: 100%; background: #f5f8f5; padding: 100px 6%; display: block; }
+.fb-cta-inner { display: grid; grid-template-columns: 1fr 1.05fr; gap: 72px; align-items: flex-start; }
+.fb-cta-left .fb-h2  { margin-bottom: 20px; }
+.fb-cta-left .fb-sub { margin-bottom: 36px; }
+.fb-cta-info { display: flex; flex-direction: column; gap: 16px; margin-bottom: 36px; }
+.fb-cta-detail { display: flex; align-items: center; gap: 16px; background: #ffffff; border: 1.5px solid #e8ede8; border-radius: 14px; padding: 18px 22px; transition: border-color .25s, transform .2s; }
+.fb-cta-detail:hover { border-color: #2a7a2a; transform: translateX(4px); }
+.fb-cta-detail-icon  { font-size: 1.4rem; flex-shrink: 0; }
+.fb-cta-detail-label { font-size: 10px; font-weight: 600; color: #8fa88f !important; letter-spacing: 1.5px; text-transform: uppercase; display: block; margin-bottom: 3px; }
+.fb-cta-detail-val   { font-size: 16px; font-weight: 700; color: #2a7a2a !important; text-decoration: none; display: block; }
+.fb-cta-detail-val:hover { color: #0c1a0c !important; }
+.fb-review-link { display: flex; align-items: center; gap: 14px; background: #0c1a0c; border-radius: 14px; padding: 20px 24px; text-decoration: none; transition: background .2s; }
+.fb-review-link:hover { background: #132613; }
+.fb-review-stars { font-size: 20px; letter-spacing: 2px; flex-shrink: 0; }
+.fb-review-text  { font-size: 14px; font-weight: 400; color: rgba(255,255,255,.75) !important; line-height: 1.4; }
+.fb-review-text strong { color: #e8c83a !important; font-weight: 700; display: block; font-size: 16px; margin-bottom: 2px; }
+.fb-form-card { background: #ffffff; border: 1.5px solid #e8ede8; border-radius: 22px; padding: 44px 40px; box-shadow: 0 8px 48px rgba(12,26,12,.07); position: sticky; top: 24px; }
+.fb-form-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; padding-bottom: 22px; border-bottom: 1px solid #e8ede8; }
+.fb-form-title  { font-size: 18px; font-weight: 700; color: #0c1a0c !important; display: block; }
+.fb-form-sub    { font-size: 12px; font-weight: 300; color: #8fa88f !important; display: block; margin-top: 3px; }
+.fb-form-badge  { background: #edf5ed; border: 1px solid rgba(42,122,42,.2); border-radius: 30px; padding: 6px 14px; font-size: 11px; font-weight: 600; color: #2a7a2a !important; white-space: nowrap; }
+.fb-field-row   { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.fb-field-group { display: flex; flex-direction: column; gap: 7px; margin-bottom: 18px; }
+.fb-field-label { font-size: 12px; font-weight: 600; color: #0c1a0c !important; letter-spacing: .3px; display: block; }
+.fb-field-opt   { font-size: 11px; font-weight: 300; color: #8fa88f !important; }
+.fb-field-input { font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 400; color: #0c1a0c; background: #f8fbf8; border: 1.5px solid #dde8dd; border-radius: 10px; padding: 14px 16px; width: 100%; outline: none; transition: border-color .2s, box-shadow .2s, background .2s; -webkit-appearance: none; appearance: none; box-sizing: border-box; }
+.fb-field-input:focus { border-color: #2a7a2a; background: #fff; box-shadow: 0 0 0 3px rgba(42,122,42,.1); }
+.fb-field-input::placeholder { color: #b8cbb8; font-weight: 300; }
+.fb-field-select { cursor: pointer; background-color: #f8fbf8; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath fill='none' stroke='%232a7a2a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 42px; }
+.fb-field-textarea { min-height: 110px; resize: vertical; line-height: 1.65; }
+.fb-form-submit { width: 100%; padding: 18px 24px; background: #2a7a2a; color: #ffffff; border: none; border-radius: 12px; font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 8px; box-shadow: 0 6px 24px rgba(42,122,42,.35); transition: background .25s, transform .25s, box-shadow .25s; }
+.fb-form-submit:hover { background: #3da83d; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(42,122,42,.45); }
+.fb-form-privacy { font-size: 12px; font-weight: 300; color: #8fa88f !important; text-align: center; margin-top: 14px; margin-bottom: 0; display: block; }
+.fb-thankyou { text-align: center; padding: 20px 0; }
+.fb-thankyou__icon  { font-size: 3.5rem; display: block; margin-bottom: 20px; }
+.fb-thankyou__title { font-size: 26px; font-weight: 700; color: #0c1a0c !important; display: block; margin-bottom: 12px; }
+.fb-thankyou__msg   { font-size: 15px; font-weight: 300; color: #4a5e4a !important; line-height: 1.75; max-width: 360px; margin: 0 auto 28px; }
+.fb-thankyou__msg strong { color: #2a7a2a; font-weight: 600; }
+
+/* ─── RESPONSIVE ─────────────────────────── */
+@media (max-width: 1100px) { .fb-svc-grid { grid-template-columns: 1fr 1fr; } .fb-why-grid { grid-template-columns: 1fr 1fr; } .fb-nearby-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 960px)  { .fb-hero { grid-template-columns: 1fr; gap: 44px; padding: 90px 6% 80px; } .fb-hero__card { display: none; } .fb-local-wrap { grid-template-columns: 1fr; gap: 44px; } .fb-local-img { height: 320px; } .fb-cta-inner { grid-template-columns: 1fr; gap: 52px; } .fb-form-card { position: static; } .fb-testimonials { grid-template-columns: 1fr; gap: 28px; } .fb-photos { grid-template-columns: 1fr; } .fb-photo { height: 260px; } }
+@media (max-width: 768px)  { .fb-hero h1 { font-size: 36px; } .fb-stats { grid-template-columns: repeat(3, 1fr); } .fb-svc-grid { grid-template-columns: 1fr; } .fb-pest-grid { grid-template-columns: 1fr; } .fb-why-grid { grid-template-columns: 1fr; } .fb-nearby-grid { grid-template-columns: 1fr 1fr; } .fb-faq-grid { grid-template-columns: 1fr; } .fb-field-row { grid-template-columns: 1fr; } .fb-h2 { font-size: 32px; } }
+@media (max-width: 480px)  { .fb-hero h1 { font-size: 28px; } .fb-stats { grid-template-columns: repeat(2, 1fr); } .fb-stat:nth-child(5) { grid-column: 1/-1; border-right: none; } .fb-nearby-grid { grid-template-columns: 1fr; } .fb-eco { flex-direction: column; text-align: center; } .fb-eco-pills { justify-content: center; } .fb-form-card { padding: 32px 24px; } .fb-h2 { font-size: 26px; } }
+</style>
+
+<div class="fb-page">
+
+  <!-- ① HERO -->
+  <section class="fb-hero">
+    <div>
+      <div class="fb-hero__eyebrow">
+        <span class="fb-hero__dot"></span>
+        Fort Bragg, CA · Mendocino Coast · Noyo River
+      </div>
+      <h1>Pest Control for<br>Fort Bragg's <em>Coastal</em><br>Environment.</h1>
+      <p class="fb-hero__sub">Fort Bragg's marine fog, Noyo River watershed, and older coastal housing stock create a unique pest environment found nowhere else in our service area. Carpenter ants in damp wood, earwigs invading from coastal gardens, and rodents in historic downtown buildings — Parker Pest Pro's Fort Bragg office on S. Main Street knows exactly what the coast brings. Local. Effective. Guaranteed.</p>
+      <div class="fb-hero__ctas">
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost fb-btn-green">Get a Free Fort Bragg Inspection →</a>
+        <a href="parker-pest-pro-services.html" target="_blank" rel="noopener" class="fb-btn-outline-dark">All Services</a>
+      </div>
+      <div class="fb-hero__trust">
+        <span class="fb-trust-pill">📍 Fort Bragg Office — S. Main Street</span>
+        <span class="fb-trust-pill">🌊 Coastal Pest Specialists</span>
+        <span class="fb-trust-pill">🌿 Noyo Watershed Safe</span>
+        <span class="fb-trust-pill">🔁 Satisfaction Guaranteed</span>
+      </div>
+    </div>
+
+    <div class="fb-hero__card">
+      <div class="fb-hero__card-title">📍 Our Fort Bragg Office</div>
+      <div class="fb-office-detail">
+        <span class="fb-office-detail-icon">🏢</span>
+        <div>
+          <span class="fb-office-detail-label">Address</span>
+          <span class="fb-office-detail-val">684 S Main St<br>Fort Bragg, CA 95437</span>
+        </div>
+      </div>
+      <div class="fb-office-detail">
+        <span class="fb-office-detail-icon">📞</span>
+        <div>
+          <span class="fb-office-detail-label">Phone</span>
+          <span class="fb-office-detail-val">(707) 962-7015</span>
+        </div>
+      </div>
+      <div class="fb-office-detail">
+        <span class="fb-office-detail-icon">🕐</span>
+        <div>
+          <span class="fb-office-detail-label">Response Time</span>
+          <span class="fb-office-detail-val">Same-day in most areas</span>
+        </div>
+      </div>
+      <div class="fb-office-detail">
+        <span class="fb-office-detail-icon">⭐</span>
+        <div>
+          <span class="fb-office-detail-label">Google Rating</span>
+          <span class="fb-office-detail-val">4.9★ — Fort Bragg Reviews</span>
+        </div>
+      </div>
+      <a href="tel:7079627015" class="fb-hero__card-cta">Call Fort Bragg: (707) 962-7015</a>
+      <span class="fb-hero__card-note">Mendocino Coast's trusted pest control</span>
+    </div>
+  </section>
+
+  <!-- ② STATS -->
+  <div class="fb-stats">
+    <div class="fb-stat"><span class="fb-stat__num">23+</span><span class="fb-stat__label">Years on the Mendocino Coast</span></div>
+    <div class="fb-stat"><span class="fb-stat__num">4.9 ★</span><span class="fb-stat__label">Google Rating</span></div>
+    <div class="fb-stat"><span class="fb-stat__num">5,000+</span><span class="fb-stat__label">Homes Protected</span></div>
+    <div class="fb-stat"><span class="fb-stat__num">Same-Day</span><span class="fb-stat__label">Response Available</span></div>
+    <div class="fb-stat"><span class="fb-stat__num">100%</span><span class="fb-stat__label">Satisfaction Guaranteed</span></div>
+  </div>
+
+  <!-- ③ LOCAL CONTEXT -->
+  <section class="fb-local">
+    <div class="fb-local-head">
+      <span class="fb-label">The Fort Bragg Pest Environment</span>
+      <h2 class="fb-h2">Coastal fog, old wood, and the Noyo<br>River — a <em>unique pest picture.</em></h2>
+      <p class="fb-sub" style="max-width:620px;">Fort Bragg's pest profile is unlike any other community in our service area. Where inland cities face summer heat driving ants indoors, Fort Bragg faces year-round marine moisture driving carpenter ants into damp wood and earwigs into every garden bed. The Mendocino Coast has its own pest season — and it runs twelve months.</p>
+    </div>
+    <div class="fb-local-wrap">
+      <img
+        src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&auto=format&fit=crop&q=80"
+        alt="Fort Bragg Mendocino Coast — coastal pest control service by Parker Pest Pro"
+        class="fb-local-img" loading="lazy"
+      >
+      <div>
+        <p class="fb-sub" style="margin-bottom:28px;">Fort Bragg sits on a foggy headland above the Pacific, fed year-round by marine moisture that keeps wood damp, soil saturated, and crawl spaces humid. That persistent moisture is the root cause of Fort Bragg's most prevalent pest problems — and it never goes away. Understanding the coastal moisture cycle is what separates effective pest control on the Mendocino Coast from inland approaches that simply don't work here.</p>
+        <div class="fb-local-points">
+          <div class="fb-local-point">
+            <div class="fb-local-point-icon">🌫️</div>
+            <div>
+              <h3>Year-Round Marine Fog Drives Moisture Pests</h3>
+              <p>Fort Bragg's marine layer keeps humidity high even in summer — the season when most California cities dry out. That persistent moisture creates ideal conditions for carpenter ants (which target damp wood), earwigs (which thrive in moist soil and ground cover), silverfish (which establish in damp wall voids), and cellar spiders (which proliferate in humid crawl spaces). The fog doesn't stop — so neither does the pressure.</p>
+            </div>
+          </div>
+          <div class="fb-local-point">
+            <div class="fb-local-point-icon">🏚️</div>
+            <div>
+              <h3>Older Housing Stock Means More Entry Points</h3>
+              <p>Fort Bragg's historic mill and fishing heritage left a housing stock that is significantly older than inland Mendocino County communities. Older homes have more foundation gaps, more deteriorated sill plates, more compromised crawl space barriers, and more failing weatherstripping — all of which create pest entry opportunities that newer construction eliminates. Exclusion work is particularly high-value in Fort Bragg's historic residential neighbourhoods.</p>
+            </div>
+          </div>
+          <div class="fb-local-point">
+            <div class="fb-local-point-icon">🐟</div>
+            <div>
+              <h3>Noyo River Watershed Shapes Our Product Choices</h3>
+              <p>The Noyo River flows through Fort Bragg and supports salmon and steelhead runs that are actively monitored by California Fish &amp; Wildlife. Pest control in Fort Bragg must account for the Noyo River watershed — both in product selection and application proximity to drainage channels and coastal bluff vegetation. Every treatment we perform in Fort Bragg is reviewed for Noyo River compatibility.</p>
+            </div>
+          </div>
+        </div>
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost fb-btn-green">Get a Free Fort Bragg Assessment →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ PEST PRESSURE CARDS -->
+  <section class="fb-pests">
+    <span class="fb-label">Fort Bragg's Most Common Pests</span>
+    <h2 class="fb-h2">Coastal pests are different.<br>Our Fort Bragg approach<br>is built around that.</h2>
+    <p class="fb-sub">Fort Bragg's pest profile is dominated by moisture-driven species that don't rank as highly in inland communities. If you're used to inland pest control thinking, you may be surprised by what drives the most call volume on the Mendocino Coast.</p>
+
+    <div class="fb-pest-grid">
+      <div class="fb-pest-card">
+        <span class="fb-pest-icon">🐜</span>
+        <h3>Carpenter Ants — Year-Round Threat</h3>
+        <p>Carpenter ants are Fort Bragg's most destructive pest — and the marine fog is the reason. Unlike Argentine ants that invade for food, carpenter ants excavate galleries inside damp wood — sill plates, deck joists, window frames, and wall voids moistened by the coastal climate. A carpenter ant infestation in Fort Bragg causes structural damage over time. Professional treatment targets the satellite colonies inside the wood, not just foraging workers on surfaces.</p>
+      </div>
+      <div class="fb-pest-card">
+        <span class="fb-pest-icon">🪲</span>
+        <h3>Earwigs — Coastal Garden Constant</h3>
+        <p>Earwigs thrive in the moist soil and dense groundcover that defines Fort Bragg's coastal gardens. They enter homes in large numbers through ground-level gaps — under doors, through foundation cracks, and around pipe penetrations — particularly in spring and fall. Fort Bragg's perennially damp conditions mean earwig populations never fully collapse between seasons. They are a year-round management challenge rather than a seasonal problem.</p>
+      </div>
+      <div class="fb-pest-card">
+        <span class="fb-pest-icon">🐀</span>
+        <h3>Rodents — Old Buildings &amp; Harbour Area</h3>
+        <p>Fort Bragg's historic downtown, fishing harbour area, and older residential neighbourhoods provide exceptional rodent habitat — older foundations with multiple gaps, established travel routes, and food resources from the fishing and restaurant industries along N. Main Street. Norway rats are particularly prevalent in the Noyo Harbour commercial district and in older Fort Bragg homes near the harbour and downtown corridor.</p>
+      </div>
+      <div class="fb-pest-card">
+        <span class="fb-pest-icon">🕷️</span>
+        <h3>Cellar Spiders &amp; Crawl Space Pests</h3>
+        <p>Fort Bragg's humid crawl spaces are prime habitat for cellar spiders, silverfish, and general moisture-loving insects. The persistent coastal humidity prevents the seasonal drying that reduces crawl space pest populations in inland areas — meaning Fort Bragg crawl spaces maintain active pest populations year-round. Annual crawl space inspection and treatment is particularly valuable on the Mendocino Coast.</p>
+      </div>
+      <div class="fb-pest-card">
+        <span class="fb-pest-icon">🐛</span>
+        <h3>Silverfish — Damp Walls &amp; Attics</h3>
+        <p>Silverfish are an underappreciated pest in Fort Bragg — thriving in the wall voids and attic spaces that the marine climate keeps persistently damp. They feed on paper, book bindings, wallpaper paste, and natural fabric fibres. Fort Bragg's older homes with original plaster walls and paper-based insulation provide ideal silverfish habitat. A year-round presence rather than seasonal activity is typical in coastal Mendocino County.</p>
+      </div>
+      <div class="fb-pest-card">
+        <span class="fb-pest-icon">🐝</span>
+        <h3>Wasps &amp; Yellow Jackets — Summer to Fall</h3>
+        <p>Fort Bragg's coastal position moderates temperatures compared to inland Mendocino County — but wasp activity still peaks in August and September. Paper wasp nests under Fort Bragg eaves and yellowjacket ground nests in coastal gardens are common summer service calls. The foggy coastal environment means nests are often established in less visible locations — inside wall voids, under decking, and beneath coastal vegetation — before they're discovered.</p>
+      </div>
+    </div>
+
+    <div class="fb-pests-cta">
+      <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost fb-btn-green">Get a Free Coastal Pest Assessment →</a>
+    </div>
+  </section>
+
+  <!-- ⑤ SERVICES -->
+  <section class="fb-services">
+    <div class="fb-services-head">
+      <span class="fb-label">Our Fort Bragg Services</span>
+      <h2 class="fb-h2">Every coastal pest problem.<br><em>One local Mendocino team.</em></h2>
+      <p class="fb-sub" style="max-width:580px;">From our S. Main Street office we serve all of Fort Bragg and the Mendocino Coast — from Westport in the north to Mendocino and Elk in the south — with same-day response and coastal-specific pest expertise.</p>
+    </div>
+    <div class="fb-svc-grid">
+
+      <div class="fb-svc-card">
+        <span class="fb-svc-icon">🐜</span>
+        <h3>Carpenter Ant Control</h3>
+        <p>Fort Bragg's most structurally damaging pest. We locate satellite colonies inside damp wood using non-repellent professional products that workers carry back to the main colony — eliminating the source, not just surface foragers. Moisture assessment included with every treatment.</p>
+        <a href="ant-control.php" target="_blank" rel="noopener" class="fb-svc-link">Ant Control →</a>
+      </div>
+
+      <div class="fb-svc-card">
+        <span class="fb-svc-icon">🐀</span>
+        <h3>Rodent Control</h3>
+        <p>Exclusion-first rodent control for Fort Bragg's older housing stock — finding and sealing the foundation gaps and sill plate damage that the coastal climate accelerates. Tamper-resistant monitoring stations. Harbour area and downtown commercial rodent management available.</p>
+        <a href="general-pest-control.php" target="_blank" rel="noopener" class="fb-svc-link">Rodent Control →</a>
+      </div>
+
+      <div class="fb-svc-card">
+        <span class="fb-svc-icon">🪲</span>
+        <h3>Earwig &amp; General Pest Control</h3>
+        <p>Perimeter moisture zone treatment, ground-level gap sealing, and exterior granular application targets Fort Bragg's coastal earwig and crawling insect pressure. Year-round management recommended — the coastal damp never creates a true dormant season for these species.</p>
+        <a href="general-pest-control.php" target="_blank" rel="noopener" class="fb-svc-link">General Pest Control →</a>
+      </div>
+
+      <div class="fb-svc-card">
+        <span class="fb-svc-icon">🕷️</span>
+        <h3>Spider &amp; Crawl Space Control</h3>
+        <p>Full black widow inspection, cellar spider web removal, and residual treatment in Fort Bragg's characteristically humid crawl spaces. Moisture assessment as part of every crawl space visit — addressing the root cause of coastal crawl space pest pressure.</p>
+        <a href="/spider-control" target="_blank" rel="noopener" class="fb-svc-link">Spider Control →</a>
+      </div>
+
+      <div class="fb-svc-card">
+        <span class="fb-svc-icon">🐝</span>
+        <h3>Wasp &amp; Bee Removal</h3>
+        <p>Complete nest removal for paper wasps, yellowjackets, and hornets across Fort Bragg residential and commercial properties. Honey bees relocated to local Mendocino County beekeepers wherever possible. Same-day response for nests in high-traffic outdoor areas.</p>
+        <a href="/wasp-and-bee-removal" target="_blank" rel="noopener" class="fb-svc-link">Wasp &amp; Bee Removal →</a>
+      </div>
+
+      <div class="fb-svc-card">
+        <span class="fb-svc-icon">🪳</span>
+        <h3>Cockroach Control</h3>
+        <p>Targeted gel bait for German cockroach elimination in Fort Bragg's restaurants, holiday rentals, and homes along the N. Main Street corridor. Health department documentation provided for commercial clients — formatted for Mendocino County Environmental Health.</p>
+        <a href="cockroach-control.php" target="_blank" rel="noopener" class="fb-svc-link">Cockroach Control →</a>
+      </div>
+
+      <div class="fb-svc-card">
+        <span class="fb-svc-icon">🐾</span>
+        <h3>Crawl Space Treatment</h3>
+        <p>Fort Bragg crawl spaces face the most challenging conditions in our service area — persistent coastal humidity, older vapour barriers, and year-round pest activity. Full access inspection, pest treatment, moisture assessment, and written report in one visit.</p>
+        <a href="/crawl-space-treatment" target="_blank" rel="noopener" class="fb-svc-link">Crawl Space →</a>
+      </div>
+
+      <div class="fb-svc-card">
+        <span class="fb-svc-icon">🦟</span>
+        <h3>Flea &amp; Tick Control</h3>
+        <p>Coastal Fort Bragg's wildlife — deer, raccoons, and foxes moving through coastal vegetation and bluff edges — creates flea and tick exposure for pets. Treatment targets the outdoor zones where wildlife introduces fleas, breaking the cycle before indoor establishment.</p>
+        <a href="flea-tick-control.php" target="_blank" rel="noopener" class="fb-svc-link">Flea &amp; Tick Control →</a>
+      </div>
+
+      <div class="fb-svc-card">
+        <span class="fb-svc-icon">📅</span>
+        <h3>Year-Round Protection Plan</h3>
+        <p>Fort Bragg's coastal pest pressure has no true off-season. Carpenter ants, earwigs, silverfish, and rodents are active twelve months of the year. Quarterly management with unlimited between-visit callbacks is the right structure for the Mendocino Coast.</p>
+        <a href="all-seasons-pest-control.php" target="_blank" rel="noopener" class="fb-svc-link">Seasonal Plan →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑥ PHOTO STRIP -->
+  <div class="fb-photos">
+    <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=800&auto=format&fit=crop&q=80"
+         alt="Parker Pest Pro technician performing pest inspection Fort Bragg CA"
+         class="fb-photo" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800&auto=format&fit=crop&q=80"
+         alt="Coastal Mendocino County wildlife and humane pest removal Fort Bragg"
+         class="fb-photo" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&auto=format&fit=crop&q=80"
+         alt="Professional pest control treatment Fort Bragg Mendocino Coast California"
+         class="fb-photo" loading="lazy">
+  </div>
+
+  <!-- ⑦ WHY PARKER FORT BRAGG -->
+  <section class="fb-why">
+    <div class="fb-why-head">
+      <span class="fb-label">Why Fort Bragg Chooses Parker Pest Pro</span>
+      <h2 class="fb-h2">The Mendocino Coast's pest control<br>specialists — <em>on S. Main Street.</em></h2>
+    </div>
+
+    <div class="fb-why-grid">
+      <div class="fb-why-card">
+        <div class="fb-why-icon">📍</div>
+        <h3>Local Fort Bragg Office</h3>
+        <p>Our office at 684 S. Main Street means your technician lives and works on the Mendocino Coast. They know which Fort Bragg neighbourhoods have the oldest housing stock with the worst foundation gaps, where carpenter ant pressure is highest near the coastal bluff moisture zones, and how the seasonal fog pattern affects pest activity timing. Inland pest control training doesn't prepare technicians for the coast — 23 years on the Mendocino Coast does.</p>
+      </div>
+      <div class="fb-why-card">
+        <div class="fb-why-icon">🌊</div>
+        <h3>Coastal Pest Expertise — Not Inland Knowledge Applied Here</h3>
+        <p>The pest profile of Fort Bragg is genuinely different from Ukiah or Windsor. Carpenter ants, earwigs, and silverfish dominate where Argentine ants dominate inland. Moisture management advice is as important as chemical treatment. Crawl space conditions are more severe. We bring coastal-specific experience to every Fort Bragg service call — not an inland approach adapted to the coast.</p>
+      </div>
+      <div class="fb-why-card">
+        <div class="fb-why-icon">🐟</div>
+        <h3>Noyo River Watershed Commitment</h3>
+        <p>The Noyo River watershed supports active salmon and steelhead runs that are important to Fort Bragg's fishing heritage and ecological health. Every product we select for Fort Bragg properties is reviewed for Noyo River compatibility. We follow strict buffer zones around drainage channels and coastal vegetation, and use Noyo-safe formulations throughout the Fort Bragg service area.</p>
+      </div>
+      <div class="fb-why-card">
+        <div class="fb-why-icon">🏚️</div>
+        <h3>Old Building Expertise</h3>
+        <p>Fort Bragg's historic housing stock requires pest control knowledge that goes beyond modern construction — understanding how older foundations settle and crack, how plaster wall construction differs from modern stud framing for pest harborage, and where the structural weaknesses in older coastal homes create pest entry pathways. We've been working in Fort Bragg's older neighbourhoods for over two decades.</p>
+      </div>
+      <div class="fb-why-card">
+        <div class="fb-why-icon">⚡</div>
+        <h3>Same-Day Response</h3>
+        <p>Our S. Main Street location means our technicians are already in Fort Bragg every day. Same-day response is available across central Fort Bragg and most of the surrounding Mendocino Coast when you call before noon. For commercial clients — particularly Fort Bragg's tourism and hospitality businesses — 4-hour emergency response is available during business hours.</p>
+      </div>
+      <div class="fb-why-card">
+        <div class="fb-why-icon">🔁</div>
+        <h3>Guaranteed Results</h3>
+        <p>If pests return between scheduled visits, we return and treat at no additional charge. Our guarantee applies to every service — one-time treatments with 30-day callback protection, and seasonal plan clients with unlimited between-visit response. The Mendocino Coast deserves pest control that stands behind its work — and that is exactly what we provide.</p>
+      </div>
+    </div>
+
+    <div class="fb-testimonials">
+      <div class="fb-test">
+        <span class="fb-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="fb-test-text">"We had a severe carpenter ant problem in our older Fort Bragg home — damp wood from years of coastal fog, and they'd gotten into the sill plates and window framing. Parker found the satellite colonies inside the wood, treated properly, and advised on the moisture issues driving the problem. Two years without carpenter ants. They understand coastal wood pest problems in a way no other company we tried did."</span>
+        <span class="fb-test-name">Patricia N.</span>
+        <span class="fb-test-city">Fort Bragg, CA · Google Review</span>
+      </div>
+      <div class="fb-test">
+        <span class="fb-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="fb-test-text">"The earwig problem in our coastal garden was completely out of control every spring — getting into the house through every gap at ground level. Parker treated the exterior perimeter, identified and sealed the main entry points, and the indoor earwig problem essentially disappeared. They know coastal pest pressure in a way inland companies simply don't."</span>
+        <span class="fb-test-name">David &amp; Karen L.</span>
+        <span class="fb-test-city">Fort Bragg, CA · Google Review</span>
+      </div>
+      <div class="fb-test">
+        <span class="fb-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="fb-test-text">"We operate a vacation rental near Glass Beach and pest control is critical for guest reviews. Parker handles our property on an ongoing programme — discreet, professional, and their documentation is excellent for our records. The one time we needed an emergency response before a booking, they were there within 90 minutes. That kind of reliability on the Mendocino Coast is genuinely rare."</span>
+        <span class="fb-test-name">Susan M.</span>
+        <span class="fb-test-city">Fort Bragg, CA · Google Review</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑧ NEARBY CITIES -->
+  <section class="fb-nearby">
+    <div class="fb-nearby-head">
+      <span class="fb-label">Also Serving Nearby Communities</span>
+      <h2 class="fb-h2">We serve the Mendocino Coast<br>and all of Mendocino County.</h2>
+      <p class="fb-sub" style="max-width:560px;">Our Fort Bragg team covers the full Mendocino Coast from Westport to Elk — plus inland Mendocino County communities through our Ukiah office connection.</p>
+    </div>
+    <div class="fb-nearby-grid">
+      <a href="mendocino-ca.php" target="_blank" rel="noopener" class="fb-nearby-card">
+        <span class="fb-nearby-icon">📍</span>
+        <div><span class="fb-nearby-name">Mendocino</span><span class="fb-nearby-county">Mendocino Coast</span></div>
+      </a>
+      <a href="willits-ca.php" target="_blank" rel="noopener" class="fb-nearby-card">
+        <span class="fb-nearby-icon">📍</span>
+        <div><span class="fb-nearby-name">Willits</span><span class="fb-nearby-county">Mendocino County</span></div>
+      </a>
+      <a href="ukiah-ca.php" target="_blank" rel="noopener" class="fb-nearby-card">
+        <span class="fb-nearby-icon">📍</span>
+        <div><span class="fb-nearby-name">Ukiah</span><span class="fb-nearby-county">Mendocino County</span></div>
+      </a>
+      <a href="redwood-valley-ca.php" target="_blank" rel="noopener" class="fb-nearby-card">
+        <span class="fb-nearby-icon">📍</span>
+        <div><span class="fb-nearby-name">Redwood Valley</span><span class="fb-nearby-county">Mendocino County</span></div>
+      </a>
+      <a href="boonville-ca.php" target="_blank" rel="noopener" class="fb-nearby-card">
+        <span class="fb-nearby-icon">📍</span>
+        <div><span class="fb-nearby-name">Boonville</span><span class="fb-nearby-county">Anderson Valley</span></div>
+      </a>
+      <a href="gualala-ca.php" target="_blank" rel="noopener" class="fb-nearby-card">
+        <span class="fb-nearby-icon">📍</span>
+        <div><span class="fb-nearby-name">Gualala</span><span class="fb-nearby-county">Mendocino County</span></div>
+      </a>
+      <a href="lakeport-ca.php" target="_blank" rel="noopener" class="fb-nearby-card">
+        <span class="fb-nearby-icon">📍</span>
+        <div><span class="fb-nearby-name">Lakeport</span><span class="fb-nearby-county">Lake County</span></div>
+      </a>
+      <a href="windsor-ca.php" target="_blank" rel="noopener" class="fb-nearby-card">
+        <span class="fb-nearby-icon">📍</span>
+        <div><span class="fb-nearby-name">Windsor</span><span class="fb-nearby-county">Sonoma County</span></div>
+      </a>
+    </div>
+    <div style="text-align:center;">
+      <a href="/service-areas" target="_blank" rel="noopener" class="btn btn-ghost fb-btn-green">View All 18 Service Areas →</a>
+    </div>
+  </section>
+
+  <!-- ⑨ ECO STRIP -->
+  <div class="fb-eco">
+    <span class="fb-eco-icon">🌊</span>
+    <div class="fb-eco-body">
+      <h3>Noyo River Compatible — Every Product We Use in Fort Bragg</h3>
+      <p>The Noyo River and Mendocino Coast marine environment require pest control products selected for watershed and coastal ecosystem compatibility. We review every formulation we use in Fort Bragg for Noyo River compatibility — avoiding aquatically toxic compounds near drainage channels and applying strict buffer zones around coastal vegetation. Fort Bragg's ecology matters to us as much as it matters to you. Learn more about our <a href="eco-friendly-pest-control.php" target="_blank" rel="noopener">full eco-friendly approach</a>.</p>
+    </div>
+    <div class="fb-eco-pills">
+      <span class="fb-eco-pill">🐟 Noyo River Safe</span>
+      <span class="fb-eco-pill">🌿 Coastal Ecosystem Aware</span>
+      <span class="fb-eco-pill">🐾 Pet &amp; Child Safe</span>
+      <span class="fb-eco-pill">🎯 Targeted IPM</span>
+    </div>
+  </div>
+
+  <!-- ⑩ FAQ -->
+  <section class="fb-faq">
+    <div class="fb-faq-head">
+      <span class="fb-label">Fort Bragg Pest Control FAQ</span>
+      <h2 class="fb-h2">Questions from Fort Bragg<br>homeowners and businesses.</h2>
+    </div>
+    <div class="fb-faq-grid">
+
+      <div class="fb-faq-card">
+        <span class="fb-faq-q">Why do carpenter ants seem so much worse in Fort Bragg than inland?</span>
+        <p class="fb-faq-a">Because the marine fog keeps Fort Bragg's wood perpetually damp — and carpenter ants specifically target moist, softened wood for their galleries. Unlike Argentine ants that forage for food, carpenter ants are excavating nesting galleries in your sill plates, window frames, and deck joists. The coastal moisture accelerates the wood softening that makes this possible, and it never stops. Effective carpenter ant treatment in Fort Bragg requires locating the satellite colonies inside the wood structure — not just treating surface foragers — and addressing the moisture sources driving the infestation.</p>
+      </div>
+
+      <div class="fb-faq-card">
+        <span class="fb-faq-q">How do you handle pest control near the Noyo River and coast?</span>
+        <p class="fb-faq-a">Noyo River watershed compatibility is a mandatory requirement in our product selection for every Fort Bragg service. We avoid products with high aquatic toxicity, follow strict buffer zones around Noyo River drainage channels and coastal bluff vegetation, and select low-leaching formulations. All our technicians working in Fort Bragg understand the Noyo River's salmon and steelhead importance and apply that understanding to every application decision on coastal properties.</p>
+      </div>
+
+      <div class="fb-faq-card">
+        <span class="fb-faq-q">Why does my older Fort Bragg home have more pest problems?</span>
+        <p class="fb-faq-a">Older homes in Fort Bragg — built during the lumber mill era — have foundation and sill plate characteristics that create significantly more pest entry opportunities than modern construction. Original concrete foundations crack and settle over decades. Older sill plates in contact with coastal-damp soil deteriorate faster. Original weatherstripping fails. Plaster wall construction creates different void spaces than modern stud framing. We focus heavily on exclusion work in Fort Bragg's older neighbourhoods — sealing the entry points the coastal climate has opened up over time.</p>
+      </div>
+
+      <div class="fb-faq-card">
+        <span class="fb-faq-q">How quickly can you respond to a Fort Bragg pest emergency?</span>
+        <p class="fb-faq-a">Our S. Main Street office means our technicians are already based in Fort Bragg. Same-day response is available across central Fort Bragg and most of the Mendocino Coast corridor when you call before noon. Call (707) 962-7015 directly — our Fort Bragg team answers. For commercial clients, particularly holiday rentals and hospitality businesses, 4-hour emergency response is available during business hours.</p>
+      </div>
+
+      <div class="fb-faq-card">
+        <span class="fb-faq-q">Do you serve vacation rentals and holiday let properties in Fort Bragg?</span>
+        <p class="fb-faq-a">Yes — Fort Bragg's Mendocino Coast tourism industry means many properties operate as vacation rentals, and pest control is critical for guest review ratings. We offer scheduled maintenance programmes with discreet between-booking service, documentation suitable for property management records, and emergency response when a pest issue is reported before or between bookings. Several of Fort Bragg's most reviewed coastal rental properties have been on our ongoing programme for years.</p>
+      </div>
+
+      <div class="fb-faq-card">
+        <span class="fb-faq-q">Do you serve Mendocino, Albion, Elk, and other coastal communities south of Fort Bragg?</span>
+        <p class="fb-faq-a">Yes — our Fort Bragg office serves the entire Mendocino Coast corridor from Westport in the north through Fort Bragg, Caspar, Mendocino, Little River, Albion, Elk, and the surrounding coastal communities. Call our Fort Bragg office at (707) 962-7015 to confirm same-day availability for your specific coastal address — some more remote coastal properties may require advance scheduling.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑪ CTA + FORM -->
+  <section class="fb-cta">
+    <div class="fb-cta-inner">
+      <div class="fb-cta-left">
+        <span class="fb-label">Your Local Fort Bragg Pest Control Team</span>
+        <h2 class="fb-h2">Get a free coastal inspection<br>from our <em>Fort Bragg office.</em></h2>
+        <p class="fb-sub" style="margin-bottom:36px;">Same-day response available across Fort Bragg and the Mendocino Coast. Call our S. Main Street office direct, or complete the form and our Fort Bragg team will be in touch within 1 hour during business hours.</p>
+
+        <div class="fb-cta-info">
+          <div class="fb-cta-detail">
+            <span class="fb-cta-detail-icon">📞</span>
+            <div>
+              <span class="fb-cta-detail-label">Fort Bragg Office</span>
+              <a href="tel:7079627015" class="fb-cta-detail-val">(707) 962-7015</a>
+            </div>
+          </div>
+          <div class="fb-cta-detail">
+            <span class="fb-cta-detail-icon">🏢</span>
+            <div>
+              <span class="fb-cta-detail-label">Address</span>
+              <span class="fb-cta-detail-val" style="font-size:14px;color:#0c1a0c !important;font-weight:500;">684 S Main St, Fort Bragg CA 95437</span>
+            </div>
+          </div>
+          <div class="fb-cta-detail">
+            <span class="fb-cta-detail-icon">🕐</span>
+            <div>
+              <span class="fb-cta-detail-label">Response Time</span>
+              <span class="fb-cta-detail-val" style="font-size:14px;color:#0c1a0c !important;font-weight:500;">Same-day available across the Mendocino Coast</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://maps.app.goo.gl/QkH29EH1HegFXGNM8" target="_blank" rel="noopener" class="fb-review-link">
+          <span class="fb-review-stars">⭐⭐⭐⭐⭐</span>
+          <span class="fb-review-text">
+            <strong>4.9★ on Google</strong>
+            Leave us a review — Fort Bragg Office
+          </span>
+        </a>
+      </div>
+
+      <div>
+        <div class="fb-form-card" id="fbFormCard">
+          <div class="fb-form-head">
+            <div>
+              <span class="fb-form-title">Free Fort Bragg Inspection</span>
+              <span class="fb-form-sub">Mendocino Coast · Same-day available · 1-hour response</span>
+            </div>
+            <span class="fb-form-badge">📍 Fort Bragg</span>
+          </div>
+
+          <form id="fbContactForm" action="https://formspree.io/f/xgorbaba" method="POST">
+
+            <div class="fb-field-row">
+              <div class="fb-field-group">
+                <label class="fb-field-label" for="fb_fname">First Name</label>
+                <input class="fb-field-input" type="text" id="fb_fname" name="first_name" placeholder="John" required>
+              </div>
+              <div class="fb-field-group">
+                <label class="fb-field-label" for="fb_lname">Last Name</label>
+                <input class="fb-field-input" type="text" id="fb_lname" name="last_name" placeholder="Smith" required>
+              </div>
+            </div>
+
+            <div class="fb-field-row">
+              <div class="fb-field-group">
+                <label class="fb-field-label" for="fb_email">Email</label>
+                <input class="fb-field-input" type="email" id="fb_email" name="email" placeholder="john@email.com" required>
+              </div>
+              <div class="fb-field-group">
+                <label class="fb-field-label" for="fb_phone">Phone</label>
+                <input class="fb-field-input" type="tel" id="fb_phone" name="phone" placeholder="(707) 000-0000" required>
+              </div>
+            </div>
+
+            <div class="fb-field-group">
+              <label class="fb-field-label" for="fb_address">Property Address <span class="fb-field-opt">(optional)</span></label>
+              <input class="fb-field-input" type="text" id="fb_address" name="address" placeholder="684 S Main St, Fort Bragg, CA">
+            </div>
+
+            <div class="fb-field-group">
+              <label class="fb-field-label" for="fb_service">Service Needed</label>
+              <select class="fb-field-input fb-field-select" id="fb_service" name="service" required>
+                <option value="" disabled selected>What can we help with?</option>
+                <option>Carpenter Ants — damp wood damage</option>
+                <option>Earwigs — garden / indoor</option>
+                <option>Rodents — rats or mice</option>
+                <option>Spiders / Crawl Space</option>
+                <option>Silverfish</option>
+                <option>Wasps or Bees</option>
+                <option>Cockroaches</option>
+                <option>Fleas or Ticks</option>
+                <option>Crawl Space Full Inspection</option>
+                <option>Seasonal Protection Plan</option>
+                <option>Vacation Rental / Commercial</option>
+                <option>General inspection — not sure</option>
+              </select>
+            </div>
+
+            <div class="fb-field-group">
+              <label class="fb-field-label" for="fb_msg">Tell Us More <span class="fb-field-opt">(optional)</span></label>
+              <textarea class="fb-field-input fb-field-textarea" id="fb_msg" name="message" placeholder="Older home or newer construction? How close to the coast or Noyo River? Vacation rental or primary residence? What pests are you dealing with and where in the property? The more detail, the better prepared we'll be for your coastal inspection..."></textarea>
+            </div>
+
+            <input type="hidden" name="location" value="Fort Bragg, CA">
+            <input type="hidden" name="office" value="Fort Bragg — (707) 962-7015">
+
+            <button type="submit" class="fb-form-submit" id="fbSubmitBtn">
+              <span id="fbBtnText">Request Free Fort Bragg Inspection →</span>
+              <span id="fbBtnLoad" style="display:none;">Sending your request...</span>
+            </button>
+            <p class="fb-form-privacy">🔒 Private &amp; never shared · No spam · No obligation</p>
+          </form>
+
+          <div class="fb-thankyou" id="fbThankYou" style="display:none;">
+            <span class="fb-thankyou__icon">✅</span>
+            <span class="fb-thankyou__title">Request Received!</span>
+            <p class="fb-thankyou__msg">Our Fort Bragg team will be in touch within <strong>1 hour</strong> during business hours. Same-day inspection available across the Mendocino Coast.</p>
+            <div style="background:#edf5ed;border-radius:14px;padding:22px 24px;text-align:center;">
+              <p style="font-size:11px;font-weight:600;color:#8fa88f;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;">Or call us direct</p>
+              <a href="tel:7079627015" style="font-size:22px;font-weight:800;color:#2a7a2a;display:block;">(707) 962-7015</a>
+              <p style="font-size:12px;color:#4a5e4a;margin-top:4px;margin-bottom:0;">Fort Bragg · 684 S Main St</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function() {
+  var form    = document.getElementById('fbContactForm');
+  var thanks  = document.getElementById('fbThankYou');
+  var btnText = document.getElementById('fbBtnText');
+  var btnLoad = document.getElementById('fbBtnLoad');
+  var btn     = document.getElementById('fbSubmitBtn');
+  if (!form) return;
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    btnText.style.display = 'none'; btnLoad.style.display = 'inline';
+    btn.disabled = true; btn.style.opacity = '.72';
+    fetch('https://formspree.io/f/xgorbaba', {
+      method:'POST', body: new FormData(form), headers:{'Accept':'application/json'}
+    })
+    .then(function(r) {
+      if (r.ok) {
+        form.style.transition = 'opacity .3s ease'; form.style.opacity = '0';
+        setTimeout(function() {
+          form.style.display = 'none';
+          thanks.style.display = 'block'; thanks.style.opacity = '0';
+          thanks.style.transition = 'opacity .35s ease';
+          setTimeout(function() { thanks.style.opacity = '1'; }, 20);
+          thanks.scrollIntoView({ behavior:'smooth', block:'center' });
+        }, 300);
+      } else {
+        btnText.textContent = 'Something went wrong — please try again';
+        btnText.style.display = 'inline'; btnLoad.style.display = 'none';
+        btn.disabled = false; btn.style.opacity = '1'; btn.style.background = '#c0392b';
+      }
+    })
+    .catch(function() {
+      btnText.textContent = 'Connection error — please try again';
+      btnText.style.display = 'inline'; btnLoad.style.display = 'none';
+      btn.disabled = false; btn.style.opacity = '1'; btn.style.background = '#c0392b';
+    });
+  });
+})();
+</script>

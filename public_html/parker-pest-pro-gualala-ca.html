@@ -1,0 +1,725 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+.gu-page*,.gu-page *::before,.gu-page *::after{box-sizing:border-box}
+.gu-page{font-family:'Poppins',sans-serif;color:#0c1a0c;line-height:1.6;width:100%;display:block}
+.gu-page a{text-decoration:none}.gu-page img{display:block;max-width:100%}
+.gu-page h1,.gu-page h2,.gu-page h3,.gu-page h4{margin:0;padding:0}
+.gu-page ul{list-style:none;margin:0;padding:0}
+.gu-page p{margin:0 0 16px 0;padding:0}.gu-page p:last-child{margin-bottom:0}
+.gu-label{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#2a7a2a !important;margin-bottom:14px;display:block}
+.gu-h2{font-size:42px;font-weight:700;color:#0c1a0c !important;line-height:1.15;margin-bottom:16px;display:block}
+.gu-h2 em{font-style:normal;color:#2a7a2a}
+.gu-sub{font-size:16px;font-weight:300;color:#4a5e4a !important;line-height:1.75;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:'Poppins',sans-serif;text-decoration:none;transition:background .25s,transform .25s,box-shadow .25s,border-color .25s}
+.btn-ghost{border-radius:10px}
+.gu-btn-green{display:inline-flex;align-items:center;gap:10px;background:#2a7a2a;color:#ffffff !important;padding:14px 30px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 6px 24px rgba(42,122,42,.32);transition:background .25s,transform .25s,box-shadow .25s}
+.gu-btn-green:hover{background:#3da83d;transform:translateY(-2px);box-shadow:0 10px 32px rgba(42,122,42,.45)}
+.gu-btn-outline-dark{display:inline-flex;align-items:center;gap:10px;border:1.5px solid rgba(255,255,255,.32);color:#ffffff !important;padding:14px 26px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:500;text-decoration:none;transition:border-color .25s,background .25s}
+.gu-btn-outline-dark:hover{border-color:rgba(255,255,255,.65);background:rgba(255,255,255,.07)}
+
+/* HERO */
+.gu-hero{width:100%;padding:130px 6% 110px;background-color:#081820;background-image:linear-gradient(135deg,rgba(8,24,32,.97) 0%,rgba(10,36,44,.90) 55%,rgba(42,122,42,.18) 100%),url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1800&auto=format&fit=crop&q=80');background-size:cover;background-position:center 50%;display:grid;grid-template-columns:1fr 420px;gap:64px;align-items:center}
+.gu-hero__eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(232,200,58,.12);border:1px solid rgba(232,200,58,.3);border-radius:40px;padding:6px 18px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#e8c83a !important;margin-bottom:26px}
+.gu-hero__dot{width:7px;height:7px;border-radius:50%;background:#e8c83a;animation:gu-pulse 2s infinite}
+@keyframes gu-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.5)}}
+.gu-hero h1{font-size:54px;font-weight:700;line-height:1.1;color:#ffffff !important;margin-bottom:22px;display:block}
+.gu-hero h1 em{font-style:normal;color:#3da83d}
+.gu-hero__sub{font-size:17px;font-weight:300;color:rgba(255,255,255,.65) !important;max-width:520px;margin-bottom:36px;line-height:1.75;display:block}
+.gu-hero__ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+.gu-hero__trust{display:flex;gap:10px;flex-wrap:wrap}
+.gu-trust-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:40px;padding:7px 14px;font-size:12px;font-weight:400;color:rgba(255,255,255,.76) !important}
+.gu-hero__card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:36px 32px}
+.gu-hero__card-title{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#e8c83a !important;margin-bottom:22px;display:flex;align-items:center;gap:8px}
+.gu-info-row{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;margin-bottom:10px;transition:border-color .2s}
+.gu-info-row:hover{border-color:rgba(42,122,42,.45)}
+.gu-info-icon{font-size:1.1rem;flex-shrink:0;margin-top:2px}
+.gu-info-name{font-size:14px;font-weight:600;color:rgba(255,255,255,.88) !important;display:block;margin-bottom:2px}
+.gu-info-desc{font-size:11px;font-weight:300;color:rgba(255,255,255,.42) !important;display:block}
+.gu-info-row:last-of-type{margin-bottom:22px}
+.gu-hero__card-cta{display:block;text-align:center;background:#2a7a2a;color:#ffffff !important;padding:16px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 4px 20px rgba(42,122,42,.4);margin-bottom:12px;transition:background .2s,transform .2s}
+.gu-hero__card-cta:hover{background:#3da83d;transform:translateY(-2px)}
+.gu-hero__card-note{text-align:center;font-size:11px;color:rgba(255,255,255,.35) !important;display:block}
+
+/* STATS */
+.gu-stats{width:100%;background:#2a7a2a;padding:32px 6%;display:grid;grid-template-columns:repeat(5,1fr)}
+.gu-stat{text-align:center;padding:10px 16px;border-right:1px solid rgba(255,255,255,.2)}
+.gu-stat:last-child{border-right:none}
+.gu-stat__num{font-size:36px;font-weight:700;color:#ffffff !important;line-height:1;margin-bottom:5px;display:block}
+.gu-stat__label{font-size:10px;font-weight:400;color:rgba(255,255,255,.75) !important;text-transform:uppercase;letter-spacing:1.5px;display:block}
+
+/* LOCAL */
+.gu-local{width:100%;background:#ffffff;padding:100px 6%;display:block}
+.gu-local-head{margin-bottom:60px}
+.gu-local-wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.gu-local-img{width:100%;height:480px;object-fit:cover;object-position:center;border-radius:20px;box-shadow:0 20px 60px rgba(12,26,12,.14);display:block}
+.gu-local-points{display:flex;flex-direction:column;gap:18px;margin-top:28px;margin-bottom:32px}
+.gu-local-point{display:flex;align-items:flex-start;gap:16px;background:#f5f8f5;border:1.5px solid #e8ede8;border-radius:14px;padding:22px;transition:border-color .25s,transform .2s}
+.gu-local-point:hover{border-color:rgba(42,122,42,.3);transform:translateX(4px)}
+.gu-local-point-icon{width:46px;height:46px;border-radius:12px;background:#edf5ed;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;transition:background .25s}
+.gu-local-point:hover .gu-local-point-icon{background:#2a7a2a}
+.gu-local-point h3{font-size:15px;font-weight:700;color:#0c1a0c !important;margin-bottom:5px;display:block}
+.gu-local-point p{font-size:13px;font-weight:300;color:#4a5e4a !important;line-height:1.65;margin-bottom:0}
+
+/* PESTS */
+.gu-pests{width:100%;background:#0c1a0c;padding:100px 6%;display:block}
+.gu-pests .gu-label{color:#e8c83a !important}
+.gu-pests .gu-h2{color:#ffffff !important}
+.gu-pests .gu-sub{color:rgba(255,255,255,.52) !important;max-width:560px;margin-bottom:56px}
+.gu-pest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.gu-pest-card{background:#132613;border:1px solid #1e4a1e;border-radius:18px;padding:34px 28px;transition:border-color .25s,transform .25s}
+.gu-pest-card:hover{border-color:#2a7a2a;transform:translateY(-4px)}
+.gu-pest-icon{font-size:2rem;margin-bottom:16px;display:block}
+.gu-pest-card h3{font-size:16px;font-weight:700;color:#ffffff !important;margin-bottom:10px;display:block}
+.gu-pest-card p{font-size:13px;font-weight:300;color:rgba(255,255,255,.58) !important;line-height:1.7;margin-bottom:0}
+.gu-pests-cta{margin-top:52px;text-align:center}
+
+/* SERVICES */
+.gu-services{width:100%;background:#f5f8f5;padding:100px 6%;display:block}
+.gu-services-head{margin-bottom:60px}
+.gu-svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.gu-svc-card{background:#ffffff;border:1.5px solid #e8ede8;border-radius:20px;padding:36px 30px;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
+.gu-svc-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#2a7a2a,#3da83d);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.gu-svc-card:hover{transform:translateY(-5px);box-shadow:0 14px 48px rgba(12,26,12,.11);border-color:rgba(42,122,42,.2)}
+.gu-svc-card:hover::after{transform:scaleX(1)}
+.gu-svc-icon{font-size:2.4rem;margin-bottom:16px;display:block}
+.gu-svc-card h3{font-size:18px;font-weight:700;color:#0c1a0c !important;margin-bottom:10px;display:block}
+.gu-svc-card p{font-size:14px;font-weight:300;color:#4a5e4a !important;line-height:1.7;margin-bottom:18px}
+.gu-svc-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#2a7a2a !important;transition:gap .2s}
+.gu-svc-card:hover .gu-svc-link{gap:10px}
+
+/* PHOTOS */
+.gu-photos{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+.gu-photo{width:100%;height:320px;object-fit:cover;object-position:center;display:block}
+
+/* WHY */
+.gu-why{width:100%;background:#ffffff;padding:100px 6%;display:block}
+.gu-why-head{margin-bottom:60px}
+.gu-why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:52px}
+.gu-why-card{background:#f5f8f5;border:1.5px solid #e8ede8;border-radius:20px;padding:40px 34px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.gu-why-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(12,26,12,.09);border-color:rgba(42,122,42,.2)}
+.gu-why-icon{width:54px;height:54px;border-radius:14px;background:#edf5ed;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:20px;transition:background .25s}
+.gu-why-card:hover .gu-why-icon{background:#2a7a2a}
+.gu-why-card h3{font-size:17px;font-weight:700;color:#0c1a0c !important;margin-bottom:12px;display:block}
+.gu-why-card p{font-size:14px;font-weight:300;color:#4a5e4a !important;line-height:1.72;margin-bottom:0}
+.gu-testimonials{background:#0c1a0c;border-radius:20px;padding:44px 48px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.gu-test{display:flex;flex-direction:column;gap:14px}
+.gu-test-stars{font-size:16px;letter-spacing:2px;display:block}
+.gu-test-text{font-size:14px;font-weight:300;color:rgba(255,255,255,.7) !important;line-height:1.72;font-style:italic;display:block}
+.gu-test-name{font-size:13px;font-weight:600;color:#ffffff !important;display:block}
+.gu-test-city{font-size:11px;font-weight:300;color:rgba(255,255,255,.38) !important;display:block}
+
+/* NEARBY */
+.gu-nearby{width:100%;background:#f5f8f5;padding:100px 6%;display:block}
+.gu-nearby-head{margin-bottom:56px}
+.gu-nearby-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:44px}
+.gu-nearby-card{background:#ffffff;border:1.5px solid #e8ede8;border-radius:14px;padding:24px 22px;display:flex;align-items:center;gap:14px;text-decoration:none;transition:border-color .25s,transform .2s}
+.gu-nearby-card:hover{border-color:#2a7a2a;transform:translateY(-3px)}
+.gu-nearby-icon{font-size:1.5rem;flex-shrink:0}
+.gu-nearby-name{font-size:14px;font-weight:600;color:#0c1a0c !important;display:block;margin-bottom:2px}
+.gu-nearby-county{font-size:11px;font-weight:300;color:#8fa88f !important;display:block}
+
+/* ECO */
+.gu-eco{width:100%;background:#edf5ed;border-top:3px solid rgba(42,122,42,.15);border-bottom:3px solid rgba(42,122,42,.15);padding:52px 6%;display:flex;align-items:center;gap:40px;flex-wrap:wrap}
+.gu-eco-icon{font-size:3.5rem;flex-shrink:0}
+.gu-eco-body{flex:1;min-width:260px}
+.gu-eco-body h3{font-size:20px;font-weight:700;color:#0c1a0c !important;margin-bottom:10px;display:block}
+.gu-eco-body p{font-size:15px;font-weight:300;color:#4a5e4a !important;line-height:1.7;margin-bottom:0}
+.gu-eco-body a{color:#2a7a2a !important;font-weight:500}
+.gu-eco-pills{display:flex;gap:10px;flex-wrap:wrap;flex-shrink:0}
+.gu-eco-pill{background:rgba(42,122,42,.1);border:1px solid rgba(42,122,42,.22);border-radius:40px;padding:8px 18px;font-size:13px;font-weight:500;color:#2a7a2a !important}
+
+/* FAQ */
+.gu-faq{width:100%;background:#ffffff;padding:100px 6%;display:block}
+.gu-faq-head{margin-bottom:56px}
+.gu-faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.gu-faq-card{background:#f5f8f5;border:1.5px solid #e8ede8;border-radius:16px;padding:34px 30px;transition:border-color .25s,transform .25s}
+.gu-faq-card:hover{border-color:rgba(42,122,42,.25);transform:translateY(-3px)}
+.gu-faq-q{font-size:15px;font-weight:700;color:#0c1a0c !important;display:block;margin-bottom:12px}
+.gu-faq-a{font-size:14px;font-weight:300;color:#4a5e4a !important;line-height:1.72;display:block;margin-bottom:0}
+.gu-faq-a a{color:#2a7a2a !important;font-weight:500}
+
+/* CTA */
+.gu-cta{width:100%;background:#f5f8f5;padding:100px 6%;display:block}
+.gu-cta-inner{display:grid;grid-template-columns:1fr 1.05fr;gap:72px;align-items:flex-start}
+.gu-cta-left .gu-h2{margin-bottom:20px}
+.gu-cta-left .gu-sub{margin-bottom:36px}
+.gu-cta-info{display:flex;flex-direction:column;gap:16px;margin-bottom:36px}
+.gu-cta-detail{display:flex;align-items:center;gap:16px;background:#ffffff;border:1.5px solid #e8ede8;border-radius:14px;padding:18px 22px;transition:border-color .25s,transform .2s}
+.gu-cta-detail:hover{border-color:#2a7a2a;transform:translateX(4px)}
+.gu-cta-detail-icon{font-size:1.4rem;flex-shrink:0}
+.gu-cta-detail-label{font-size:10px;font-weight:600;color:#8fa88f !important;letter-spacing:1.5px;text-transform:uppercase;display:block;margin-bottom:3px}
+.gu-cta-detail-val{font-size:16px;font-weight:700;color:#2a7a2a !important;text-decoration:none;display:block}
+.gu-cta-detail-val:hover{color:#0c1a0c !important}
+.gu-review-link{display:flex;align-items:center;gap:14px;background:#0c1a0c;border-radius:14px;padding:20px 24px;text-decoration:none;transition:background .2s}
+.gu-review-link:hover{background:#132613}
+.gu-review-stars{font-size:20px;letter-spacing:2px;flex-shrink:0}
+.gu-review-text{font-size:14px;font-weight:400;color:rgba(255,255,255,.75) !important;line-height:1.4}
+.gu-review-text strong{color:#e8c83a !important;font-weight:700;display:block;font-size:16px;margin-bottom:2px}
+.gu-form-card{background:#ffffff;border:1.5px solid #e8ede8;border-radius:22px;padding:44px 40px;box-shadow:0 8px 48px rgba(12,26,12,.07);position:sticky;top:24px}
+.gu-form-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;padding-bottom:22px;border-bottom:1px solid #e8ede8}
+.gu-form-title{font-size:18px;font-weight:700;color:#0c1a0c !important;display:block}
+.gu-form-sub{font-size:12px;font-weight:300;color:#8fa88f !important;display:block;margin-top:3px}
+.gu-form-badge{background:#edf5ed;border:1px solid rgba(42,122,42,.2);border-radius:30px;padding:6px 14px;font-size:11px;font-weight:600;color:#2a7a2a !important;white-space:nowrap}
+.gu-field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gu-field-group{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+.gu-field-label{font-size:12px;font-weight:600;color:#0c1a0c !important;letter-spacing:.3px;display:block}
+.gu-field-opt{font-size:11px;font-weight:300;color:#8fa88f !important}
+.gu-field-input{font-family:'Poppins',sans-serif;font-size:14px;font-weight:400;color:#0c1a0c;background:#f8fbf8;border:1.5px solid #dde8dd;border-radius:10px;padding:14px 16px;width:100%;outline:none;transition:border-color .2s,box-shadow .2s,background .2s;-webkit-appearance:none;appearance:none;box-sizing:border-box}
+.gu-field-input:focus{border-color:#2a7a2a;background:#fff;box-shadow:0 0 0 3px rgba(42,122,42,.1)}
+.gu-field-input::placeholder{color:#b8cbb8;font-weight:300}
+.gu-field-select{cursor:pointer;background-color:#f8fbf8;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath fill='none' stroke='%232a7a2a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
+.gu-field-textarea{min-height:110px;resize:vertical;line-height:1.65}
+.gu-form-submit{width:100%;padding:18px 24px;background:#2a7a2a;color:#ffffff;border:none;border-radius:12px;font-family:'Poppins',sans-serif;font-size:16px;font-weight:700;cursor:pointer;margin-top:8px;box-shadow:0 6px 24px rgba(42,122,42,.35);transition:background .25s,transform .25s,box-shadow .25s}
+.gu-form-submit:hover{background:#3da83d;transform:translateY(-2px);box-shadow:0 10px 32px rgba(42,122,42,.45)}
+.gu-form-privacy{font-size:12px;font-weight:300;color:#8fa88f !important;text-align:center;margin-top:14px;margin-bottom:0;display:block}
+.gu-thankyou{text-align:center;padding:20px 0}
+.gu-thankyou__icon{font-size:3.5rem;display:block;margin-bottom:20px}
+.gu-thankyou__title{font-size:26px;font-weight:700;color:#0c1a0c !important;display:block;margin-bottom:12px}
+.gu-thankyou__msg{font-size:15px;font-weight:300;color:#4a5e4a !important;line-height:1.75;max-width:360px;margin:0 auto 28px}
+.gu-thankyou__msg strong{color:#2a7a2a;font-weight:600}
+
+@media(max-width:1100px){.gu-svc-grid{grid-template-columns:1fr 1fr}.gu-why-grid{grid-template-columns:1fr 1fr}.gu-nearby-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:960px){.gu-hero{grid-template-columns:1fr;gap:44px;padding:90px 6% 80px}.gu-hero__card{display:none}.gu-local-wrap{grid-template-columns:1fr;gap:44px}.gu-local-img{height:320px}.gu-cta-inner{grid-template-columns:1fr;gap:52px}.gu-form-card{position:static}.gu-testimonials{grid-template-columns:1fr;gap:28px}.gu-photos{grid-template-columns:1fr}.gu-photo{height:260px}}
+@media(max-width:768px){.gu-hero h1{font-size:36px}.gu-stats{grid-template-columns:repeat(3,1fr)}.gu-svc-grid,.gu-pest-grid,.gu-why-grid{grid-template-columns:1fr}.gu-nearby-grid{grid-template-columns:1fr 1fr}.gu-faq-grid{grid-template-columns:1fr}.gu-field-row{grid-template-columns:1fr}.gu-h2{font-size:32px}}
+@media(max-width:480px){.gu-hero h1{font-size:28px}.gu-stats{grid-template-columns:repeat(2,1fr)}.gu-stat:nth-child(5){grid-column:1/-1;border-right:none}.gu-nearby-grid{grid-template-columns:1fr}.gu-eco{flex-direction:column;text-align:center}.gu-eco-pills{justify-content:center}.gu-form-card{padding:32px 24px}.gu-h2{font-size:26px}}
+</style>
+
+<div class="gu-page">
+
+  <!-- ① HERO -->
+  <section class="gu-hero">
+    <div>
+      <div class="gu-hero__eyebrow">
+        <span class="gu-hero__dot"></span>
+        Gualala, CA · Mendocino-Sonoma Coast · Gualala River
+      </div>
+      <h1>Pest Control in Gualala —<br>California's Most <em>Remote</em><br>Coastal Community.</h1>
+      <p class="gu-hero__sub">Gualala sits at the Mendocino-Sonoma county line where the Gualala River meets the Pacific — a rugged, forested coastal community of redwood bluffs, coastal scrub, and one of California's most dramatic oceanfront settings. The remoteness that makes Gualala exceptional also means coastal fog moisture pests, forested-ridge wildlife, and vacation properties that can go months between visits. Parker Pest Pro's Fort Bragg team is the only professional pest control serving Gualala with coastal expertise and reliable response.</p>
+      <div class="gu-hero__ctas">
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost gu-btn-green">Get a Free Gualala Inspection →</a>
+        <a href="parker-pest-pro-services.html" target="_blank" rel="noopener" class="gu-btn-outline-dark">All Services</a>
+      </div>
+      <div class="gu-hero__trust">
+        <span class="gu-trust-pill">🌲 Remote Coastal Specialists</span>
+        <span class="gu-trust-pill">🏡 Vacation Property Experts</span>
+        <span class="gu-trust-pill">🌊 Gualala River Safe</span>
+        <span class="gu-trust-pill">🔁 Satisfaction Guaranteed</span>
+      </div>
+    </div>
+
+    <div class="gu-hero__card">
+      <div class="gu-hero__card-title">📞 Reach Our Gualala Team</div>
+      <div class="gu-info-row">
+        <span class="gu-info-icon">📍</span>
+        <div><span class="gu-info-name">Serving All of Gualala &amp; The Sea Ranch</span><span class="gu-info-desc">Hwy 1 corridor · Anchor Bay · Point Arena · coastal communities</span></div>
+      </div>
+      <div class="gu-info-row">
+        <span class="gu-info-icon">📞</span>
+        <div><span class="gu-info-name">(707) 962-7015</span><span class="gu-info-desc">Fort Bragg office — Mendocino Coast pest control</span></div>
+      </div>
+      <div class="gu-info-row">
+        <span class="gu-info-icon">🏡</span>
+        <div><span class="gu-info-name">Vacation Property Specialists</span><span class="gu-info-desc">Pre-arrival inspection · post-absence assessment</span></div>
+      </div>
+      <div class="gu-info-row">
+        <span class="gu-info-icon">🐜</span>
+        <div><span class="gu-info-name">Coastal Moisture Pest Experts</span><span class="gu-info-desc">Carpenter ants · earwigs · fog-driven species</span></div>
+      </div>
+      <div class="gu-info-row">
+        <span class="gu-info-icon">⭐</span>
+        <div><span class="gu-info-name">4.9★ Google Rating</span><span class="gu-info-desc">Mendocino Coast's most trusted pest control</span></div>
+      </div>
+      <a href="tel:7079627015" class="gu-hero__card-cta">Call Now: (707) 962-7015</a>
+      <span class="gu-hero__card-note">Serving Gualala · The Sea Ranch · Point Arena</span>
+    </div>
+  </section>
+
+  <!-- ② STATS -->
+  <div class="gu-stats">
+    <div class="gu-stat"><span class="gu-stat__num">23+</span><span class="gu-stat__label">Years on the Mendocino Coast</span></div>
+    <div class="gu-stat"><span class="gu-stat__num">4.9 ★</span><span class="gu-stat__label">Google Rating</span></div>
+    <div class="gu-stat"><span class="gu-stat__num">5,000+</span><span class="gu-stat__label">Homes Protected</span></div>
+    <div class="gu-stat"><span class="gu-stat__num">Pre-Arrival</span><span class="gu-stat__label">Inspection Available</span></div>
+    <div class="gu-stat"><span class="gu-stat__num">100%</span><span class="gu-stat__label">Satisfaction Guaranteed</span></div>
+  </div>
+
+  <!-- ③ LOCAL CONTEXT -->
+  <section class="gu-local">
+    <div class="gu-local-head">
+      <span class="gu-label">The Gualala Pest Environment</span>
+      <h2 class="gu-h2">Remote, rugged, fog-wrapped —<br>and the pest pressures <em>that come with it.</em></h2>
+      <p class="gu-sub" style="max-width:620px;">Gualala's position at the mouth of the Gualala River, on the bluffs above the Pacific, surrounded by coastal redwood and Douglas fir forest, creates a pest environment that is simultaneously coastal and woodland — with the added complexity of a community dominated by vacation and second homes that sit unoccupied for extended periods.</p>
+    </div>
+    <div class="gu-local-wrap">
+      <img
+        src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&auto=format&fit=crop&q=80"
+        alt="Gualala coastal bluff Mendocino-Sonoma County — Parker Pest Pro coastal pest control"
+        class="gu-local-img" loading="lazy"
+      >
+      <div>
+        <p class="gu-sub" style="margin-bottom:28px;">Gualala and The Sea Ranch represent one of the most remote residential coastal communities on the California coast — Highway 1 communities where the Pacific fog rolls in daily, the coastal forest is dense on every inland side, and properties frequently sit empty between owner visits. That combination — coastal moisture pests, forested-edge wildlife, and long unoccupied periods — creates a pest management challenge that requires the kind of coastal expertise that is genuinely rare this far south on the Mendocino Coast.</p>
+        <div class="gu-local-points">
+          <div class="gu-local-point">
+            <div class="gu-local-point-icon">🌫️</div>
+            <div>
+              <h3>Pacific Fog Year-Round — Moisture Pests Never Stop</h3>
+              <p>Gualala's coastal position means Pacific fog is a daily presence — keeping every wood structure perpetually damp, every garden bed perpetually moist, and every crawl space perpetually humid. Carpenter ants, earwigs, silverfish, and cellar spiders have no true dormant season in Gualala's coastal fog environment. Properties that sit empty for months return to their owners with established pest populations that have grown undisturbed in the absence of regular human activity and heating.</p>
+            </div>
+          </div>
+          <div class="gu-local-point">
+            <div class="gu-local-point-icon">🌲</div>
+            <div>
+              <h3>Coastal Redwood Forest — Wildlife Corridors to Every Property</h3>
+              <p>Gualala's surrounding coastal redwood and Douglas fir forest sustains dense populations of deer, foxes, raccoons, wild turkeys, and rodents that move freely through residential properties along the bluffs and river corridor. For properties on Gualala's forested inland sides and The Sea Ranch's mixed redwood-grassland terrain, wildlife regularly crosses the property boundary — bringing ticks, fleas, and rodent pressure that the forest sustains year-round regardless of season.</p>
+            </div>
+          </div>
+          <div class="gu-local-point">
+            <div class="gu-local-point-icon">🏡</div>
+            <div>
+              <h3>Vacation &amp; Second Home Community — Long Unoccupied Periods</h3>
+              <p>A significant proportion of Gualala and Sea Ranch properties are vacation homes or second residences occupied for weeks or months per year rather than year-round. Extended unoccupied periods allow carpenter ant colonies to expand in damp wood, rodents to locate and exploit entry points without deterrence, and black widows to build generations of egg sacs in undisturbed garages and outbuildings. Pre-arrival inspection before each stay is the most effective management approach for Gualala's vacation property owners.</p>
+            </div>
+          </div>
+        </div>
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost gu-btn-green">Get a Free Gualala Assessment →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ PEST PRESSURE -->
+  <section class="gu-pests">
+    <span class="gu-label">Gualala's Most Common Pests</span>
+    <h2 class="gu-h2">Remote coastal forest — where fog,<br>wildlife, and vacant properties converge.</h2>
+    <p class="gu-sub">Gualala's combination of persistent coastal fog, dense surrounding forest, and a high proportion of vacation homes creates a pest environment that compounds over time when properties sit unoccupied. These are the six pests generating the most service calls from Gualala, The Sea Ranch, and the surrounding South Mendocino Coast.</p>
+
+    <div class="gu-pest-grid">
+      <div class="gu-pest-card">
+        <span class="gu-pest-icon">🐜</span>
+        <h3>Carpenter Ants — Fog-Driven Structural Damage</h3>
+        <p>Carpenter ants are Gualala's most damaging pest — and the relentless coastal fog is why. Every wood structure in Gualala stays damp: deck framing, sill plates, window surrounds, and the structural members of coastal homes exposed to daily marine layer. When a Gualala property sits unoccupied for months, carpenter ant colonies can expand significantly inside fog-softened framing without any human activity to interrupt them. Treatment must reach satellite colonies inside the wood — not just visible surface foragers.</p>
+      </div>
+      <div class="gu-pest-card">
+        <span class="gu-pest-icon">🐀</span>
+        <h3>Rodents — Forest Edge &amp; Unoccupied Properties</h3>
+        <p>Gualala's surrounding coastal forest sustains year-round rodent populations — Norway rats, deer mice, and wood rats — that continuously seek shelter in adjacent structures. For Gualala properties that sit empty for extended periods, rodents locate and exploit foundation entry points without the deterrence of regular human activity. A property that is clean when you leave in September may have established rodent activity in the crawl space by the time you return in February. Post-absence inspection is the essential first step.</p>
+      </div>
+      <div class="gu-pest-card">
+        <span class="gu-pest-icon">🪲</span>
+        <h3>Earwigs &amp; Moisture Insects — Year-Round</h3>
+        <p>Gualala's fog-sustained coastal gardens and moist redwood duff surrounding every property sustain earwig populations year-round without seasonal interruption. Earwigs enter Gualala homes through ground-level gaps in spring and fall — and because the coastal damp never fully dries the foundation perimeter soil, the conditions that drive earwig entry persist throughout the year rather than easing in summer as they would inland. Year-round perimeter management rather than seasonal treatment is what the Gualala environment requires.</p>
+      </div>
+      <div class="gu-pest-card">
+        <span class="gu-pest-icon">⚫</span>
+        <h3>Black Widows — Undisturbed Outbuildings</h3>
+        <p>Black widows establish readily in Gualala garages, storage sheds, and outbuildings — and the long unoccupied periods that characterise many Gualala vacation properties allow black widow populations to build undisturbed. A garage that is routinely accessed has limited black widow establishment because human activity disrupts harborage construction. A garage that sits sealed for eight months provides ideal, undisturbed conditions for multiple generations of black widows — particularly in the protected corners, under shelving, and behind stored items that fill a vacation property's storage spaces.</p>
+      </div>
+      <div class="gu-pest-card">
+        <span class="gu-pest-icon">🦟</span>
+        <h3>Ticks — Coastal Forest Wildlife Pressure</h3>
+        <p>Gualala's coastal redwood and mixed conifer forest sustains the deer, foxes, and wild turkeys that carry western black-legged ticks (deer ticks) carrying Lyme disease into residential areas. Properties with forested inland exposure — the majority of Gualala and Sea Ranch properties — face genuine residential tick pressure from wildlife corridors that connect forest habitat directly to residential yards and decking. Pets that access the property perimeter and returning visitors from forested areas face the most direct exposure.</p>
+      </div>
+      <div class="gu-pest-card">
+        <span class="gu-pest-icon">🐛</span>
+        <h3>Silverfish &amp; Crawl Space Pests</h3>
+        <p>Gualala's persistently damp crawl spaces and wall voids — saturated by coastal fog and the high soil moisture of the redwood belt — sustain silverfish and cellar spider populations year-round. For vacation properties, silverfish feed on stored paper, book collections, fabrics, and natural materials left in a closed, humid property between visits. Crawl space conditions in Gualala's coastal environment are among the most challenging we encounter — high moisture, persistent pest activity, and the accumulation of generations of undisturbed harborage.</p>
+      </div>
+    </div>
+
+    <div class="gu-pests-cta">
+      <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost gu-btn-green">Get a Free Gualala Assessment →</a>
+    </div>
+  </section>
+
+  <!-- ⑤ SERVICES -->
+  <section class="gu-services">
+    <div class="gu-services-head">
+      <span class="gu-label">Our Gualala Services</span>
+      <h2 class="gu-h2">Coastal pest control for<br><em>Gualala's remote community.</em></h2>
+      <p class="gu-sub" style="max-width:580px;">Our Fort Bragg team travels Highway 1 to Gualala and The Sea Ranch — providing pre-arrival inspections, post-absence assessments, and ongoing management for both year-round residents and Gualala's significant vacation property community.</p>
+    </div>
+    <div class="gu-svc-grid">
+
+      <div class="gu-svc-card">
+        <span class="gu-svc-icon">🐜</span>
+        <h3>Carpenter Ant Control</h3>
+        <p>The most critical service for Gualala's fog-damp coastal structures. Non-repellent professional treatment reaching satellite colonies inside wood — not just foragers on surfaces. Moisture source assessment included. For vacation properties returning after extended absence, carpenter ant assessment is the first service we recommend before any other treatment.</p>
+        <a href="ant-control.php" target="_blank" rel="noopener" class="gu-svc-link">Ant Control →</a>
+      </div>
+
+      <div class="gu-svc-card">
+        <span class="gu-svc-icon">🐀</span>
+        <h3>Rodent Control</h3>
+        <p>Exclusion-first rodent management for Gualala's forest-edge properties — sealing every foundation gap and crawl space vent that the coastal environment and forest wildlife pressure expose. Post-absence rodent assessment for vacation properties returning to use after extended closure. Full crawl space inspection with written report.</p>
+        <a href="general-pest-control.php" target="_blank" rel="noopener" class="gu-svc-link">Rodent Control →</a>
+      </div>
+
+      <div class="gu-svc-card">
+        <span class="gu-svc-icon">🔍</span>
+        <h3>Pre-Arrival Inspection</h3>
+        <p>Gualala's signature service for vacation property owners — a comprehensive inspection 1–2 weeks before your planned arrival. Carpenter ant assessment, black widow inspection and egg sac removal in all outbuildings, rodent evidence check in crawl space, and earwig entry point review. Written report provided. Arrive to a cleared, treated property rather than discovering problems on a Friday afternoon.</p>
+        <a href="contact.php" target="_blank" rel="noopener" class="gu-svc-link">Schedule Now →</a>
+      </div>
+
+      <div class="gu-svc-card">
+        <span class="gu-svc-icon">⚫</span>
+        <h3>Spider &amp; Black Widow Control</h3>
+        <p>Full web and egg sac removal from Gualala garages, storage sheds, and outbuildings — including the protected corners and stored items that accumulate black widow generations in an unoccupied property. Complete harborage area treatment. Particularly important for properties that have been closed for a season or more without professional inspection.</p>
+        <a href="/spider-control" target="_blank" rel="noopener" class="gu-svc-link">Spider Control →</a>
+      </div>
+
+      <div class="gu-svc-card">
+        <span class="gu-svc-icon">🦟</span>
+        <h3>Flea &amp; Tick Control</h3>
+        <p>Yard perimeter treatment targeting the forested wildlife corridors where deer, foxes, and wild turkeys introduce ticks. IGR-based products for flea cycle elimination. Essential for Gualala and Sea Ranch properties with forested inland exposure — and for visiting pets that access the property perimeter during coastal stays.</p>
+        <a href="flea-tick-control.php" target="_blank" rel="noopener" class="gu-svc-link">Flea &amp; Tick Control →</a>
+      </div>
+
+      <div class="gu-svc-card">
+        <span class="gu-svc-icon">🪲</span>
+        <h3>General Pest Control</h3>
+        <p>Year-round perimeter treatment for earwigs and moisture-loving crawling insects from Gualala's fog-sustained coastal gardens. Interior treatment for silverfish in damp wall voids and storage areas. Year-round management — not seasonal — because Gualala's coastal climate doesn't create a true pest dormant period.</p>
+        <a href="general-pest-control.php" target="_blank" rel="noopener" class="gu-svc-link">General Pest Control →</a>
+      </div>
+
+      <div class="gu-svc-card">
+        <span class="gu-svc-icon">🐾</span>
+        <h3>Crawl Space Treatment</h3>
+        <p>Gualala crawl spaces face some of the most challenging conditions on the entire California coast — persistent coastal damp, rodent entry from surrounding forest, black widow establishment, and the accumulation of pest activity during long unoccupied periods. Full access inspection, treatment, exclusion, moisture assessment, and written report. Post-absence crawl space assessment is strongly recommended for Gualala vacation properties.</p>
+        <a href="/crawl-space-treatment" target="_blank" rel="noopener" class="gu-svc-link">Crawl Space →</a>
+      </div>
+
+      <div class="gu-svc-card">
+        <span class="gu-svc-icon">🐝</span>
+        <h3>Wasp &amp; Bee Removal</h3>
+        <p>Complete nest removal for paper wasps and yellowjackets on Gualala residential structures — including the undisturbed eave and outbuilding locations where large nests build unnoticed during long unoccupied periods. Same-day response for nests discovered on arrival that create immediate safety concerns before the property can be safely used.</p>
+        <a href="/wasp-and-bee-removal" target="_blank" rel="noopener" class="gu-svc-link">Wasp &amp; Bee Removal →</a>
+      </div>
+
+      <div class="gu-svc-card">
+        <span class="gu-svc-icon">📅</span>
+        <h3>Year-Round Protection Plan</h3>
+        <p>For Gualala's year-round residents — quarterly management timed to the coastal pest calendar, unlimited between-visit callbacks. For vacation property owners — seasonal visit scheduling aligned with your Gualala occupancy calendar. We work around how you use your coastal property, not a standard template.</p>
+        <a href="all-seasons-pest-control.php" target="_blank" rel="noopener" class="gu-svc-link">Seasonal Plan →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑥ PHOTOS -->
+  <div class="gu-photos">
+    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&auto=format&fit=crop&q=80"
+         alt="Gualala coastal California Pacific bluff — Parker Pest Pro pest control service"
+         class="gu-photo" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=800&auto=format&fit=crop&q=80"
+         alt="Parker Pest Pro technician inspection coastal Gualala CA Mendocino Coast"
+         class="gu-photo" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800&auto=format&fit=crop&q=80"
+         alt="Coastal redwood forest pest control Gualala Sea Ranch California"
+         class="gu-photo" loading="lazy">
+  </div>
+
+  <!-- ⑦ WHY PARKER -->
+  <section class="gu-why">
+    <div class="gu-why-head">
+      <span class="gu-label">Why Gualala Chooses Parker Pest Pro</span>
+      <h2 class="gu-h2">The only professional pest control<br>that reliably serves <em>Gualala and The Sea Ranch.</em></h2>
+    </div>
+
+    <div class="gu-why-grid">
+      <div class="gu-why-card">
+        <div class="gu-why-icon">🏡</div>
+        <h3>Vacation Property Expertise</h3>
+        <p>Managing pest control for a property you visit rather than inhabit year-round requires a different approach — and Gualala's vacation and second-home community is where that expertise matters most. We offer pre-arrival inspections before each stay, post-absence assessments after extended closures, and service scheduling built around your Gualala occupancy calendar. We coordinate with property managers and caretakers when owners manage their properties remotely. The goal is for you to arrive to a property that is already cleared and treated — every time.</p>
+      </div>
+      <div class="gu-why-card">
+        <div class="gu-why-icon">🌲</div>
+        <h3>Coastal Forest Expertise</h3>
+        <p>Gualala's pest profile — dominated by fog-driven carpenter ants, forest-edge rodents and ticks, and moisture-loving insects — is genuinely different from urban or agricultural pest environments. Our Fort Bragg coastal team has worked in the coastal redwood and mixed forest environment of the Mendocino-Sonoma coast for over 23 years. The specific pest species, their seasonal dynamics in a coastal fog climate, and the treatment approaches appropriate for this remote coastal setting are things we understand from decades of service in this exact environment.</p>
+      </div>
+      <div class="gu-why-card">
+        <div class="gu-why-icon">🐟</div>
+        <h3>Gualala River Watershed Responsible</h3>
+        <p>The Gualala River is one of the North Coast's most ecologically significant coastal streams — supporting steelhead and salmon runs actively monitored by California Fish &amp; Wildlife. Every product we use in Gualala is reviewed for Gualala River watershed compatibility. Buffer zones near the river estuary, coastal bluff drainage, and creek channels. Low-aquatic-toxicity formulations throughout. The river and coastal ecosystem that makes Gualala extraordinary are protected in every service call we make here.</p>
+      </div>
+      <div class="gu-why-card">
+        <div class="gu-why-icon">📍</div>
+        <h3>We Actually Come to Gualala</h3>
+        <p>Gualala's remoteness — approximately one hour south of Fort Bragg along Highway 1 — means many pest control companies simply won't travel here reliably. We do. Our Fort Bragg team serves Gualala, The Sea Ranch, Anchor Bay, and Point Arena as regular stops on our coastal service route. For our remote coastal clients, reliability of service — the guarantee that someone will actually show up — matters as much as what they do when they arrive.</p>
+      </div>
+      <div class="gu-why-card">
+        <div class="gu-why-icon">🔍</div>
+        <h3>Property Caretaker Coordination</h3>
+        <p>Many Gualala vacation property owners work with caretakers or property managers who provide access and on-the-ground oversight between owner visits. We coordinate directly with your caretaker for access, scheduling, and reporting — so you receive our written inspection report and service summary regardless of whether you're at the property. Remote management of a Gualala coastal property is something we actively support, not something we work around.</p>
+      </div>
+      <div class="gu-why-card">
+        <div class="gu-why-icon">🔁</div>
+        <h3>Guaranteed Results</h3>
+        <p>If pests return between scheduled visits, we return and treat at no additional charge. For Gualala's year-round fog environment — where carpenter ants and moisture pests have no true off-season — our between-visit guarantee ensures any breakthrough is addressed promptly. For vacation property owners, any pest situation that develops between your planned visits is covered. Our guarantee is not conditional on how remote your Gualala property is.</p>
+      </div>
+    </div>
+
+    <div class="gu-testimonials">
+      <div class="gu-test">
+        <span class="gu-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="gu-test-text">"We use our Sea Ranch property from May to September and leave it closed from October through April. We started having Parker do a pre-arrival inspection every May — they found carpenter ant activity in the deck framing our second year, and black widow establishment in the garage that had gone undetected since we closed up. Two years of arriving to a treated, clean property since. Worth every penny of peace of mind."</span>
+        <span class="gu-test-name">Robert &amp; Anne K.</span>
+        <span class="gu-test-city">The Sea Ranch, CA · Google Review</span>
+      </div>
+      <div class="gu-test">
+        <span class="gu-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="gu-test-text">"We're year-round Gualala residents and the carpenter ant problem in our older coastal home was significant — the fog just keeps the wood damp all year. Parker correctly diagnosed it, found the satellite colonies in two separate wall areas we had no idea about, treated the wood framing properly, and did a moisture assessment. Eighteen months without a recurrence. The only pest control that actually understands the fog-driven ant problem here."</span>
+        <span class="gu-test-name">Linda &amp; Tom S.</span>
+        <span class="gu-test-city">Gualala, CA · Google Review</span>
+      </div>
+      <div class="gu-test">
+        <span class="gu-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="gu-test-text">"We manage several vacation rentals in the Gualala area and pest control has always been a challenge — most companies won't reliably come this far. Parker comes every time, coordinates with our caretaker, sends written reports, and responds to any guest complaint the same day. Three properties, no pest-related guest reviews in two years. That kind of reliability this far south on the Mendocino Coast is genuinely exceptional."</span>
+        <span class="gu-test-name">Sarah M.</span>
+        <span class="gu-test-city">Gualala, CA · Property Manager · Google Review</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑧ NEARBY -->
+  <section class="gu-nearby">
+    <div class="gu-nearby-head">
+      <span class="gu-label">Also Serving Nearby Communities</span>
+      <h2 class="gu-h2">We serve Gualala and the full<br>South Mendocino Coast corridor.</h2>
+      <p class="gu-sub" style="max-width:560px;">Our Fort Bragg team travels Highway 1 to serve the full South Mendocino Coast — from Gualala and The Sea Ranch through Anchor Bay and Point Arena north toward Fort Bragg and Mendocino.</p>
+    </div>
+    <div class="gu-nearby-grid">
+      <a href="mendocino-ca.php" target="_blank" rel="noopener" class="gu-nearby-card">
+        <span class="gu-nearby-icon">📍</span>
+        <div><span class="gu-nearby-name">Mendocino</span><span class="gu-nearby-county">Mendocino Coast</span></div>
+      </a>
+      <a href="fort-bragg-ca.php" target="_blank" rel="noopener" class="gu-nearby-card">
+        <span class="gu-nearby-icon">📍</span>
+        <div><span class="gu-nearby-name">Fort Bragg</span><span class="gu-nearby-county">Mendocino Coast</span></div>
+      </a>
+      <a href="ukiah-ca.php" target="_blank" rel="noopener" class="gu-nearby-card">
+        <span class="gu-nearby-icon">📍</span>
+        <div><span class="gu-nearby-name">Ukiah</span><span class="gu-nearby-county">Mendocino County</span></div>
+      </a>
+      <a href="boonville-ca.php" target="_blank" rel="noopener" class="gu-nearby-card">
+        <span class="gu-nearby-icon">📍</span>
+        <div><span class="gu-nearby-name">Boonville</span><span class="gu-nearby-county">Anderson Valley</span></div>
+      </a>
+      <a href="cloverdale-ca.php" target="_blank" rel="noopener" class="gu-nearby-card">
+        <span class="gu-nearby-icon">📍</span>
+        <div><span class="gu-nearby-name">Cloverdale</span><span class="gu-nearby-county">Sonoma County</span></div>
+      </a>
+      <a href="healdsburg-ca.php" target="_blank" rel="noopener" class="gu-nearby-card">
+        <span class="gu-nearby-icon">📍</span>
+        <div><span class="gu-nearby-name">Healdsburg</span><span class="gu-nearby-county">Sonoma County</span></div>
+      </a>
+      <a href="windsor-ca.php" target="_blank" rel="noopener" class="gu-nearby-card">
+        <span class="gu-nearby-icon">📍</span>
+        <div><span class="gu-nearby-name">Windsor</span><span class="gu-nearby-county">Sonoma County</span></div>
+      </a>
+      <a href="willits-ca.php" target="_blank" rel="noopener" class="gu-nearby-card">
+        <span class="gu-nearby-icon">📍</span>
+        <div><span class="gu-nearby-name">Willits</span><span class="gu-nearby-county">Mendocino County</span></div>
+      </a>
+    </div>
+    <div style="text-align:center;">
+      <a href="/service-areas" target="_blank" rel="noopener" class="btn btn-ghost gu-btn-green">View All 18 Service Areas →</a>
+    </div>
+  </section>
+
+  <!-- ⑨ ECO -->
+  <div class="gu-eco">
+    <span class="gu-eco-icon">🌊</span>
+    <div class="gu-eco-body">
+      <h3>Gualala River Compatible — Every Treatment on the South Mendocino Coast</h3>
+      <p>The Gualala River is one of California's most important North Coast salmon and steelhead streams — flowing through an undeveloped watershed to meet the Pacific at the Mendocino-Sonoma county line. Gualala River watershed compatibility is mandatory in every product we select for Gualala properties. Buffer zones near the river, estuary, and coastal drainages. Low-aquatic-toxicity formulations throughout. The wild coastal landscape that defines Gualala matters as much as the community within it. Learn more about our <a href="eco-friendly-pest-control.php" target="_blank" rel="noopener">full eco-friendly approach</a>.</p>
+    </div>
+    <div class="gu-eco-pills">
+      <span class="gu-eco-pill">🐟 Gualala River Safe</span>
+      <span class="gu-eco-pill">🌲 Coastal Ecosystem</span>
+      <span class="gu-eco-pill">🐾 Pet &amp; Child Safe</span>
+      <span class="gu-eco-pill">🎯 Targeted IPM</span>
+    </div>
+  </div>
+
+  <!-- ⑩ FAQ -->
+  <section class="gu-faq">
+    <div class="gu-faq-head">
+      <span class="gu-label">Gualala Pest Control FAQ</span>
+      <h2 class="gu-h2">Questions from Gualala homeowners,<br>Sea Ranch residents, and vacation property owners.</h2>
+    </div>
+    <div class="gu-faq-grid">
+
+      <div class="gu-faq-card">
+        <span class="gu-faq-q">Can you do a pre-arrival inspection for our Gualala vacation property?</span>
+        <p class="gu-faq-a">Yes — pre-arrival inspection is our most requested service for Gualala and Sea Ranch vacation property owners. We inspect for carpenter ant activity in structural wood, black widow establishment in garages and outbuildings (including full egg sac removal), rodent evidence in crawl spaces and entry points, and earwig entry gaps at the foundation perimeter. We treat any issues found and provide a written report — all before you arrive. Schedule 1–2 weeks before your planned visit. Call (707) 962-7015 or complete the form below.</p>
+      </div>
+
+      <div class="gu-faq-card">
+        <span class="gu-faq-q">Do you actually travel to Gualala regularly, or is it an occasional service?</span>
+        <p class="gu-faq-a">We travel Highway 1 to Gualala, The Sea Ranch, Anchor Bay, and Point Arena as a regular part of our coastal service route — not as an occasional exception. Our Fort Bragg team serves the South Mendocino Coast corridor routinely. Call (707) 962-7015 to discuss scheduling for your specific Gualala address — we can typically accommodate same-day response for Gualala properties when you call before noon, though advance scheduling for planned visits is recommended to ensure your preferred timing.</p>
+      </div>
+
+      <div class="gu-faq-card">
+        <span class="gu-faq-q">What should I be worried about when returning to my Gualala property after a long absence?</span>
+        <p class="gu-faq-a">The four main concerns for Gualala and Sea Ranch properties closed for months: carpenter ant expansion in fog-damp structural wood (colonies grow undisturbed in unheated structures); rodent entry through foundation gaps located during the absence; black widow egg sac accumulation in garages and storage spaces (generations can build in undisturbed corners over 6+ months); and wasp nests established in undisturbed eaves and outbuildings. A post-absence inspection covering all four of these is the right starting point before putting the property into use — our written report documents everything found so you know exactly what was there.</p>
+      </div>
+
+      <div class="gu-faq-card">
+        <span class="gu-faq-q">Are your products safe near the Gualala River and coastal estuary?</span>
+        <p class="gu-faq-a">Yes — Gualala River watershed compatibility is mandatory for every service we perform in Gualala. We avoid products with high aquatic toxicity near the river, its estuary, and all coastal drainages. Strict buffer zones near the river mouth and bluff drainage channels. Bti is our only mosquito larvicide near any water feature — completely safe for salmon, steelhead, and all aquatic organisms. The Gualala River's wild salmon and steelhead runs are actively monitored, and we take that responsibility seriously in every product choice we make in this coastal watershed.</p>
+      </div>
+
+      <div class="gu-faq-card">
+        <span class="gu-faq-q">Is Lyme disease from ticks a concern in Gualala?</span>
+        <p class="gu-faq-a">Yes — western black-legged ticks carrying Lyme disease are present in the coastal forest surrounding Gualala and The Sea Ranch. The dense deer population moving through Sea Ranch grasslands and Gualala's forested bluffs creates consistent residential tick exposure. Properties on the inland (forested) side of Gualala and Sea Ranch lots with forest-edge exposure face the highest residential risk. Our yard perimeter treatment targets the wildlife corridors where ticks enter the property — significantly reducing exposure for pets and people during coastal visits. See our <a href="flea-tick-control.php" target="_blank" rel="noopener">flea and tick control</a> page for full details.</p>
+      </div>
+
+      <div class="gu-faq-card">
+        <span class="gu-faq-q">Do you coordinate with property managers and caretakers in Gualala?</span>
+        <p class="gu-faq-a">Yes — we actively coordinate with property managers and caretakers for Gualala and Sea Ranch vacation properties. We can schedule access through your caretaker, communicate service findings directly to your property manager, and provide written reports that go to whichever contact manages the property on your behalf. For vacation property owners managing their Gualala property remotely, this coordination means you receive full service reporting regardless of whether you're physically at the property when we visit. Call (707) 962-7015 to set up the communication arrangement that works best for your property management structure.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑪ CTA + FORM -->
+  <section class="gu-cta">
+    <div class="gu-cta-inner">
+      <div class="gu-cta-left">
+        <span class="gu-label">Your Gualala &amp; Sea Ranch Pest Control Team</span>
+        <h2 class="gu-h2">Get a free inspection for<br>your <em>coastal property</em> today.</h2>
+        <p class="gu-sub" style="margin-bottom:36px;">Pre-arrival inspection, post-absence assessment, or ongoing seasonal management — we travel Highway 1 to Gualala regularly. Call our Fort Bragg office or complete the form and we'll be in touch within 1 hour during business hours.</p>
+
+        <div class="gu-cta-info">
+          <div class="gu-cta-detail">
+            <span class="gu-cta-detail-icon">📞</span>
+            <div>
+              <span class="gu-cta-detail-label">Fort Bragg Office — Serves Gualala</span>
+              <a href="tel:7079627015" class="gu-cta-detail-val">(707) 962-7015</a>
+            </div>
+          </div>
+          <div class="gu-cta-detail">
+            <span class="gu-cta-detail-icon">📍</span>
+            <div>
+              <span class="gu-cta-detail-label">Serving Gualala, Sea Ranch &amp; South Coast</span>
+              <span class="gu-cta-detail-val" style="font-size:14px;color:#0c1a0c !important;font-weight:500;">Gualala · The Sea Ranch · Anchor Bay · Point Arena</span>
+            </div>
+          </div>
+          <div class="gu-cta-detail">
+            <span class="gu-cta-detail-icon">🕐</span>
+            <div>
+              <span class="gu-cta-detail-label">Response Time</span>
+              <span class="gu-cta-detail-val" style="font-size:14px;color:#0c1a0c !important;font-weight:500;">Advance scheduling recommended for Gualala visits</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://maps.app.goo.gl/QkH29EH1HegFXGNM8" target="_blank" rel="noopener" class="gu-review-link">
+          <span class="gu-review-stars">⭐⭐⭐⭐⭐</span>
+          <span class="gu-review-text">
+            <strong>4.9★ on Google</strong>
+            Leave us a review — Fort Bragg / Mendocino Coast
+          </span>
+        </a>
+      </div>
+
+      <div>
+        <div class="gu-form-card" id="guFormCard">
+          <div class="gu-form-head">
+            <div>
+              <span class="gu-form-title">Free Gualala Inspection</span>
+              <span class="gu-form-sub">South Mendocino Coast · Pre-arrival available · 1-hour response</span>
+            </div>
+            <span class="gu-form-badge">📍 Gualala</span>
+          </div>
+
+          <form id="guContactForm" action="https://formspree.io/f/xgorbaba" method="POST">
+            <div class="gu-field-row">
+              <div class="gu-field-group">
+                <label class="gu-field-label" for="gu_fname">First Name</label>
+                <input class="gu-field-input" type="text" id="gu_fname" name="first_name" placeholder="John" required>
+              </div>
+              <div class="gu-field-group">
+                <label class="gu-field-label" for="gu_lname">Last Name</label>
+                <input class="gu-field-input" type="text" id="gu_lname" name="last_name" placeholder="Smith" required>
+              </div>
+            </div>
+            <div class="gu-field-row">
+              <div class="gu-field-group">
+                <label class="gu-field-label" for="gu_email">Email</label>
+                <input class="gu-field-input" type="email" id="gu_email" name="email" placeholder="john@email.com" required>
+              </div>
+              <div class="gu-field-group">
+                <label class="gu-field-label" for="gu_phone">Phone</label>
+                <input class="gu-field-input" type="tel" id="gu_phone" name="phone" placeholder="(707) 000-0000" required>
+              </div>
+            </div>
+            <div class="gu-field-group">
+              <label class="gu-field-label" for="gu_address">Property Address <span class="gu-field-opt">(optional)</span></label>
+              <input class="gu-field-input" type="text" id="gu_address" name="address" placeholder="123 Hwy 1, Gualala, CA or Sea Ranch address">
+            </div>
+            <div class="gu-field-group">
+              <label class="gu-field-label" for="gu_service">Service Needed</label>
+              <select class="gu-field-input gu-field-select" id="gu_service" name="service" required>
+                <option value="" disabled selected>What can we help with?</option>
+                <option>Pre-Arrival Inspection — vacation property</option>
+                <option>Post-Absence Assessment — returning for season</option>
+                <option>Carpenter Ants — coastal wood damage</option>
+                <option>Rodents — forest edge / crawl space</option>
+                <option>Black Widows — garage / outbuildings</option>
+                <option>Ticks — forested edge / wildlife</option>
+                <option>Earwigs / Moisture Insects</option>
+                <option>Wasps or Bees</option>
+                <option>Crawl Space Inspection</option>
+                <option>Seasonal Protection Plan</option>
+                <option>Property Manager / Caretaker Coordination</option>
+                <option>General inspection — not sure</option>
+              </select>
+            </div>
+            <div class="gu-field-group">
+              <label class="gu-field-label" for="gu_msg">Tell Us More <span class="gu-field-opt">(optional)</span></label>
+              <textarea class="gu-field-input gu-field-textarea" id="gu_msg" name="message" placeholder="Year-round resident or vacation property? Do you work with a property manager or caretaker? When is your next planned visit? Forested or open bluff side of property? How long since last professional pest inspection? The more context, the better prepared we'll be for your coastal property..."></textarea>
+            </div>
+            <input type="hidden" name="location" value="Gualala, CA">
+            <input type="hidden" name="office" value="Fort Bragg — (707) 962-7015">
+            <button type="submit" class="gu-form-submit" id="guSubmitBtn">
+              <span id="guBtnText">Request Free Gualala Inspection →</span>
+              <span id="guBtnLoad" style="display:none;">Sending your request...</span>
+            </button>
+            <p class="gu-form-privacy">🔒 Private &amp; never shared · No spam · No obligation</p>
+          </form>
+
+          <div class="gu-thankyou" id="guThankYou" style="display:none;">
+            <span class="gu-thankyou__icon">✅</span>
+            <span class="gu-thankyou__title">Request Received!</span>
+            <p class="gu-thankyou__msg">Our Fort Bragg coastal team will be in touch within <strong>1 hour</strong> during business hours. We travel Highway 1 to Gualala regularly — advance scheduling recommended.</p>
+            <div style="background:#edf5ed;border-radius:14px;padding:22px 24px;text-align:center;">
+              <p style="font-size:11px;font-weight:600;color:#8fa88f;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;">Or call us direct</p>
+              <a href="tel:7079627015" style="font-size:22px;font-weight:800;color:#2a7a2a;display:block;">(707) 962-7015</a>
+              <p style="font-size:12px;color:#4a5e4a;margin-top:4px;margin-bottom:0;">Fort Bragg office · Serving Gualala, Sea Ranch &amp; South Coast</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  var form=document.getElementById('guContactForm'),thanks=document.getElementById('guThankYou'),btnText=document.getElementById('guBtnText'),btnLoad=document.getElementById('guBtnLoad'),btn=document.getElementById('guSubmitBtn');
+  if(!form)return;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();btnText.style.display='none';btnLoad.style.display='inline';btn.disabled=true;btn.style.opacity='.72';
+    fetch('https://formspree.io/f/xgorbaba',{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
+    .then(function(r){
+      if(r.ok){form.style.transition='opacity .3s ease';form.style.opacity='0';setTimeout(function(){form.style.display='none';thanks.style.display='block';thanks.style.opacity='0';thanks.style.transition='opacity .35s ease';setTimeout(function(){thanks.style.opacity='1'},20);thanks.scrollIntoView({behavior:'smooth',block:'center'})},300)}
+      else{btnText.textContent='Something went wrong — please try again';btnText.style.display='inline';btnLoad.style.display='none';btn.disabled=false;btn.style.opacity='1';btn.style.background='#c0392b'}
+    }).catch(function(){btnText.textContent='Connection error — please try again';btnText.style.display='inline';btnLoad.style.display='none';btn.disabled=false;btn.style.opacity='1';btn.style.background='#c0392b'});
+  });
+})();
+</script>

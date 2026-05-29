@@ -1,0 +1,1286 @@
+<?php
+$page_title = "Parker Pest Pro - Services";
+include 'includes/header.php';
+?>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ─── RESET ─────────────────────────────── */
+.sv-page *, .sv-page *::before, .sv-page *::after { box-sizing: border-box; }
+.sv-page {
+  font-family: 'Poppins', sans-serif;
+  color: #0c1a0c;
+  line-height: 1.6;
+  width: 100%;
+  display: block;
+}
+.sv-page a   { text-decoration: none; }
+.sv-page img { display: block; max-width: 100%; }
+.sv-page h1, .sv-page h2, .sv-page h3, .sv-page h4 { margin: 0; padding: 0; }
+.sv-page ul  { list-style: none; margin: 0; padding: 0; }
+.sv-page p   { margin: 0 0 16px 0; padding: 0; }
+.sv-page p:last-child { margin-bottom: 0; }
+
+/* ─── TOKENS ─────────────────────────────── */
+/* green-brand:#2a7a2a  green-light:#3da83d  green-pale:#edf5ed
+   gold:#e8c83a  ink:#0c1a0c  ink-soft:#1a2e1a  grey:#4a5e4a  grey-mid:#8fa88f */
+
+/* ─── SHARED ─────────────────────────────── */
+.sv-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 2.5px;
+  text-transform: uppercase; color: #2a7a2a !important;
+  margin-bottom: 14px; display: block;
+}
+.sv-h2 {
+  font-size: 42px; font-weight: 700; color: #0c1a0c !important;
+  line-height: 1.15; margin-bottom: 16px; display: block;
+}
+.sv-h2 em { font-style: normal; color: #2a7a2a; }
+.sv-sub {
+  font-size: 16px; font-weight: 300; color: #4a5e4a !important;
+  line-height: 1.75; display: block;
+}
+.sv-btn-green {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: #2a7a2a; color: #ffffff !important;
+  padding: 14px 30px; border-radius: 10px;
+  font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 6px 24px rgba(42,122,42,.32);
+  transition: background .25s, transform .25s, box-shadow .25s;
+}
+.sv-btn-green:hover { background: #3da83d; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(42,122,42,.45); }
+.sv-btn-outline {
+  display: inline-flex; align-items: center; gap: 10px;
+  border: 1.5px solid rgba(255,255,255,.32); color: #ffffff !important;
+  padding: 14px 26px; border-radius: 10px;
+  font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 500;
+  text-decoration: none; transition: border-color .25s, background .25s;
+}
+.sv-btn-outline:hover { border-color: rgba(255,255,255,.65); background: rgba(255,255,255,.07); }
+
+/* ══════════════════════════════════════════
+   ① HERO
+══════════════════════════════════════════ */
+.sv-hero {
+  width: 100%;
+  padding: 130px 6% 110px;
+  background-color: #0c1a0c;
+  background-image:
+    linear-gradient(135deg, rgba(12,26,12,.96) 0%, rgba(26,46,26,.88) 50%, rgba(42,122,42,.22) 100%),
+    url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1800&auto=format&fit=crop&q=80');
+  background-size: cover;
+  background-position: center;
+  display: block;
+  text-align: center;
+}
+.sv-hero__eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(232,200,58,.12); border: 1px solid rgba(232,200,58,.3);
+  border-radius: 40px; padding: 6px 18px;
+  font-size: 11px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: #e8c83a !important; margin-bottom: 28px;
+}
+.sv-hero__dot {
+  width: 7px; height: 7px; border-radius: 50%; background: #e8c83a;
+  animation: sv-pulse 2s infinite;
+}
+@keyframes sv-pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.5)} }
+.sv-hero h1 {
+  font-size: 58px; font-weight: 700; line-height: 1.1;
+  color: #ffffff !important; margin-bottom: 22px; display: block;
+}
+.sv-hero h1 em { font-style: normal; color: #3da83d; }
+.sv-hero__sub {
+  font-size: 18px; font-weight: 300; color: rgba(255,255,255,.65) !important;
+  max-width: 640px; margin: 0 auto 44px; line-height: 1.75; display: block;
+}
+.sv-hero__ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 52px; }
+.sv-hero__trust {
+  display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+}
+.sv-trust-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+  border-radius: 40px; padding: 8px 16px;
+  font-size: 13px; font-weight: 400; color: rgba(255,255,255,.78) !important;
+}
+
+/* ══════════════════════════════════════════
+   ② STATS BAR
+══════════════════════════════════════════ */
+.sv-stats {
+  width: 100%; background: #2a7a2a; padding: 32px 6%;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+}
+.sv-stat {
+  text-align: center; padding: 10px 16px;
+  border-right: 1px solid rgba(255,255,255,.2);
+}
+.sv-stat:last-child { border-right: none; }
+.sv-stat__num { font-size: 36px; font-weight: 700; color: #ffffff !important; line-height: 1; margin-bottom: 5px; display: block; }
+.sv-stat__label { font-size: 10px; font-weight: 400; color: rgba(255,255,255,.75) !important; text-transform: uppercase; letter-spacing: 1.5px; display: block; }
+
+/* ══════════════════════════════════════════
+   ③ SERVICES — ALL 14
+══════════════════════════════════════════ */
+.sv-all {
+  width: 100%; background: #f5f8f5; padding: 100px 6%; display: block;
+}
+.sv-all-head { margin-bottom: 60px; }
+.sv-all-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+.sv-card {
+  background: #ffffff; border: 1.5px solid #e8ede8;
+  border-radius: 20px; padding: 40px 34px;
+  display: flex; flex-direction: column; gap: 0;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+  position: relative; overflow: hidden;
+}
+.sv-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, #2a7a2a, #3da83d);
+  transform: scaleX(0); transform-origin: left; transition: transform .3s;
+}
+.sv-card:hover { transform: translateY(-5px); box-shadow: 0 14px 48px rgba(12,26,12,.11); border-color: rgba(42,122,42,.2); }
+.sv-card:hover::after { transform: scaleX(1); }
+.sv-card__icon-wrap {
+  width: 60px; height: 60px; border-radius: 16px; background: #edf5ed;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; margin-bottom: 22px; flex-shrink: 0;
+  transition: background .25s;
+}
+.sv-card:hover .sv-card__icon-wrap { background: #2a7a2a; }
+.sv-card__tag {
+  display: inline-block; background: rgba(42,122,42,.08);
+  border: 1px solid rgba(42,122,42,.15); border-radius: 20px;
+  padding: 3px 12px; font-size: 10px; font-weight: 600;
+  color: #2a7a2a !important; letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.sv-card h3 {
+  font-size: 20px; font-weight: 700; color: #0c1a0c !important;
+  margin-bottom: 12px; display: block; line-height: 1.2;
+}
+.sv-card p {
+  font-size: 14px; font-weight: 300; color: #4a5e4a !important;
+  line-height: 1.72; margin-bottom: 20px;
+}
+.sv-card__features {
+  display: flex; flex-direction: column; gap: 8px; margin-bottom: 28px;
+}
+.sv-card__feat {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; font-weight: 400; color: #4a5e4a !important;
+}
+.sv-card__feat::before {
+  content: '✓'; color: #2a7a2a; font-weight: 700; font-size: 13px; flex-shrink: 0;
+}
+.sv-card__cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #2a7a2a; color: #ffffff !important;
+  padding: 12px 22px; border-radius: 10px;
+  font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 600;
+  text-decoration: none; margin-top: auto;
+  transition: background .2s, transform .2s;
+  align-self: flex-start;
+}
+.sv-card__cta:hover { background: #3da83d; transform: translateX(3px); }
+
+/* ══════════════════════════════════════════
+   ④ FEATURED — DEEP DIVE 3 TOP SERVICES
+══════════════════════════════════════════ */
+.sv-featured {
+  width: 100%; background: #ffffff; padding: 100px 6%; display: block;
+}
+.sv-featured-head { margin-bottom: 60px; }
+.sv-feature-block {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 72px; align-items: center; margin-bottom: 90px;
+}
+.sv-feature-block:last-child { margin-bottom: 0; }
+.sv-feature-block--flip { direction: rtl; }
+.sv-feature-block--flip > * { direction: ltr; }
+.sv-feature-img {
+  width: 100%; height: 420px; object-fit: cover;
+  border-radius: 20px; box-shadow: 0 20px 60px rgba(12,26,12,.14); display: block;
+}
+.sv-feature-body {}
+.sv-feature-label {
+  font-size: 10px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: #2a7a2a !important;
+  margin-bottom: 12px; display: block;
+}
+.sv-feature-h3 {
+  font-size: 32px; font-weight: 700; color: #0c1a0c !important;
+  line-height: 1.2; margin-bottom: 16px; display: block;
+}
+.sv-feature-desc {
+  font-size: 15px; font-weight: 300; color: #4a5e4a !important;
+  line-height: 1.75; margin-bottom: 24px; display: block;
+}
+.sv-feature-list {
+  display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px;
+}
+.sv-feature-item {
+  display: flex; align-items: flex-start; gap: 12px;
+}
+.sv-feature-item-icon {
+  width: 32px; height: 32px; border-radius: 8px; background: #edf5ed;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .9rem; flex-shrink: 0;
+}
+.sv-feature-item-text { font-size: 14px; font-weight: 400; color: #0c1a0c !important; display: block; margin-top: 5px; }
+
+/* ══════════════════════════════════════════
+   ⑤ SEASONAL PEST CALENDAR
+══════════════════════════════════════════ */
+.sv-seasonal {
+  width: 100%; background: #0c1a0c; padding: 100px 6%; display: block;
+}
+.sv-seasonal .sv-label { color: #e8c83a !important; }
+.sv-seasonal .sv-h2   { color: #ffffff !important; }
+.sv-seasonal .sv-sub  { color: rgba(255,255,255,.52) !important; max-width: 560px; margin-bottom: 56px; }
+.sv-seasons-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+}
+.sv-season-card {
+  background: #132613; border: 1px solid #1e4a1e;
+  border-radius: 18px; padding: 32px 26px;
+  transition: border-color .25s, transform .25s;
+}
+.sv-season-card:hover { border-color: #2a7a2a; transform: translateY(-4px); }
+.sv-season-name {
+  font-size: 14px; font-weight: 700; color: #e8c83a !important;
+  letter-spacing: 1px; text-transform: uppercase; display: block; margin-bottom: 6px;
+}
+.sv-season-months {
+  font-size: 12px; font-weight: 300; color: rgba(255,255,255,.4) !important;
+  display: block; margin-bottom: 20px;
+}
+.sv-season-pests {
+  display: flex; flex-direction: column; gap: 10px;
+}
+.sv-season-pest {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; font-weight: 400; color: rgba(255,255,255,.75) !important;
+}
+.sv-season-pest-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: #2a7a2a; flex-shrink: 0;
+}
+.sv-seasonal-cta {
+  margin-top: 52px; text-align: center;
+}
+
+/* ══════════════════════════════════════════
+   ⑥ WHY PARKER — LOCAL TRUST
+══════════════════════════════════════════ */
+.sv-why {
+  width: 100%; background: #f5f8f5; padding: 100px 6%; display: block;
+}
+.sv-why-head { margin-bottom: 60px; }
+.sv-why-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 56px;
+}
+.sv-why-card {
+  background: #ffffff; border: 1.5px solid #e8ede8;
+  border-radius: 20px; padding: 40px 34px;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.sv-why-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(12,26,12,.09); border-color: rgba(42,122,42,.2); }
+.sv-why-icon {
+  width: 56px; height: 56px; border-radius: 16px; background: #edf5ed;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem; margin-bottom: 22px; transition: background .25s;
+}
+.sv-why-card:hover .sv-why-icon { background: #2a7a2a; }
+.sv-why-card h3 { font-size: 18px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 12px; display: block; }
+.sv-why-card p  { font-size: 14px; font-weight: 300; color: #4a5e4a !important; line-height: 1.72; margin-bottom: 0; }
+
+/* Testimonial strip */
+.sv-testimonial-strip {
+  background: #0c1a0c; border-radius: 20px; padding: 44px 48px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
+}
+.sv-testimonial {
+  display: flex; flex-direction: column; gap: 14px;
+}
+.sv-testimonial__stars { font-size: 16px; letter-spacing: 2px; display: block; }
+.sv-testimonial__text {
+  font-size: 14px; font-weight: 300; color: rgba(255,255,255,.7) !important;
+  line-height: 1.72; font-style: italic; display: block;
+}
+.sv-testimonial__name { font-size: 13px; font-weight: 600; color: #ffffff !important; display: block; }
+.sv-testimonial__city { font-size: 11px; font-weight: 300; color: rgba(255,255,255,.38) !important; display: block; }
+
+/* ══════════════════════════════════════════
+   ⑦ LOCAL DOMINATOR — LOCATIONS
+══════════════════════════════════════════ */
+.sv-local {
+  width: 100%; background: #ffffff; padding: 100px 6%; display: block;
+}
+.sv-local-head { margin-bottom: 60px; }
+.sv-local-intro {
+  font-size: 16px; font-weight: 300; color: #4a5e4a !important;
+  line-height: 1.75; max-width: 720px; margin-bottom: 56px; display: block;
+}
+.sv-counties {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-bottom: 52px;
+}
+.sv-county-block {
+  background: #f5f8f5; border: 1.5px solid #e8ede8;
+  border-radius: 18px; padding: 34px 30px;
+}
+.sv-county-name {
+  font-size: 13px; font-weight: 700; color: #2a7a2a !important;
+  letter-spacing: 1.5px; text-transform: uppercase; display: block; margin-bottom: 18px;
+  padding-bottom: 14px; border-bottom: 1px solid #e8ede8;
+}
+.sv-county-cities {
+  display: flex; flex-direction: column; gap: 8px;
+}
+.sv-county-city {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none; font-size: 14px; font-weight: 400;
+  color: #0c1a0c !important; transition: color .2s, padding-left .2s;
+  padding: 4px 0;
+}
+.sv-county-city::before {
+  content: '→'; color: #2a7a2a; font-weight: 700; font-size: 12px;
+  flex-shrink: 0; transition: transform .2s;
+}
+.sv-county-city:hover { color: #2a7a2a !important; padding-left: 4px; }
+.sv-county-city:hover::before { transform: translateX(3px); }
+
+/* ══════════════════════════════════════════
+   ⑧ PROCESS
+══════════════════════════════════════════ */
+.sv-process {
+  width: 100%; background: #edf5ed;
+  border-top: 3px solid rgba(42,122,42,.15);
+  border-bottom: 3px solid rgba(42,122,42,.15);
+  padding: 100px 6%; display: block;
+}
+.sv-process-head { margin-bottom: 60px; }
+.sv-steps {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px;
+}
+.sv-step {
+  background: #ffffff; border: 1.5px solid #e8ede8;
+  border-radius: 18px; padding: 34px 28px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.sv-step:hover { transform: translateY(-4px); box-shadow: 0 10px 36px rgba(12,26,12,.1); border-color: rgba(42,122,42,.2); }
+.sv-step__num {
+  width: 48px; height: 48px; border-radius: 12px;
+  background: #2a7a2a; color: #ffffff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 800; flex-shrink: 0;
+  margin-bottom: 20px; box-shadow: 0 4px 16px rgba(42,122,42,.3);
+}
+.sv-step h3 { font-size: 16px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 10px; display: block; }
+.sv-step p  { font-size: 14px; font-weight: 300; color: #4a5e4a !important; line-height: 1.7; margin-bottom: 0; }
+
+/* ══════════════════════════════════════════
+   ⑨ FAQ
+══════════════════════════════════════════ */
+.sv-faq {
+  width: 100%; background: #0c1a0c; padding: 100px 6%; display: block;
+}
+.sv-faq .sv-label { color: #e8c83a !important; }
+.sv-faq .sv-h2   { color: #ffffff !important; }
+.sv-faq .sv-sub  { color: rgba(255,255,255,.5) !important; max-width: 560px; margin-bottom: 56px; }
+.sv-faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.sv-faq-card {
+  background: #132613; border: 1px solid #1e4a1e;
+  border-radius: 16px; padding: 32px 30px;
+  transition: border-color .25s, transform .25s;
+}
+.sv-faq-card:hover { border-color: #2a7a2a; transform: translateY(-3px); }
+.sv-faq-q { font-size: 15px; font-weight: 700; color: #ffffff !important; display: block; margin-bottom: 12px; }
+.sv-faq-a { font-size: 14px; font-weight: 300; color: rgba(255,255,255,.6) !important; line-height: 1.72; display: block; margin-bottom: 0; }
+.sv-faq-a a { color: #e8c83a !important; font-weight: 500; }
+
+/* ══════════════════════════════════════════
+   ⑩ FINAL CTA + FORM
+══════════════════════════════════════════ */
+.sv-cta-form {
+  width: 100%; background: #f5f8f5; padding: 100px 6%; display: block;
+}
+.sv-cta-form-inner {
+  display: grid; grid-template-columns: 1fr 1.05fr; gap: 72px; align-items: flex-start;
+}
+.sv-cta-left {}
+.sv-cta-left .sv-h2 { margin-bottom: 20px; }
+.sv-cta-left .sv-sub { margin-bottom: 36px; }
+.sv-cta-phones { display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px; }
+.sv-cta-phone {
+  display: flex; align-items: center; gap: 16px;
+  background: #ffffff; border: 1.5px solid #e8ede8;
+  border-radius: 14px; padding: 18px 22px;
+  transition: border-color .25s, transform .2s;
+}
+.sv-cta-phone:hover { border-color: #2a7a2a; transform: translateX(4px); }
+.sv-cta-phone-city { font-size: 11px; font-weight: 600; color: #8fa88f !important; letter-spacing: 1.5px; text-transform: uppercase; display: block; margin-bottom: 3px; }
+.sv-cta-phone-num  { font-size: 18px; font-weight: 700; color: #2a7a2a !important; text-decoration: none; display: block; transition: color .2s; }
+.sv-cta-phone-num:hover { color: #0c1a0c !important; }
+.sv-cta-phone-icon { font-size: 1.4rem; flex-shrink: 0; }
+.sv-cta-note {
+  background: #0c1a0c; border-radius: 14px; padding: 24px 28px;
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.sv-cta-note-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+.sv-cta-note-text { font-size: 14px; font-weight: 300; color: rgba(255,255,255,.65) !important; line-height: 1.7; margin-bottom: 0; }
+.sv-cta-note-text strong { color: #e8c83a !important; font-weight: 600; }
+
+/* Form card */
+.sv-form-card {
+  background: #ffffff; border: 1.5px solid #e8ede8;
+  border-radius: 22px; padding: 44px 40px;
+  box-shadow: 0 8px 48px rgba(12,26,12,.08); position: sticky; top: 24px;
+}
+.sv-form-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 32px; padding-bottom: 22px; border-bottom: 1px solid #f0f4f0;
+}
+.sv-form-title   { font-size: 18px; font-weight: 700; color: #0c1a0c !important; display: block; }
+.sv-form-sub     { font-size: 12px; font-weight: 300; color: #8fa88f !important; display: block; margin-top: 3px; }
+.sv-form-badge   {
+  background: #edf5ed; border: 1px solid rgba(42,122,42,.2);
+  border-radius: 30px; padding: 6px 14px;
+  font-size: 11px; font-weight: 600; color: #2a7a2a !important; white-space: nowrap;
+}
+.sv-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.sv-field-group { display: flex; flex-direction: column; gap: 7px; margin-bottom: 18px; }
+.sv-field-label { font-size: 12px; font-weight: 600; color: #0c1a0c !important; letter-spacing: .3px; display: block; }
+.sv-field-opt   { font-size: 11px; font-weight: 300; color: #8fa88f !important; }
+.sv-field-input {
+  font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 400;
+  color: #0c1a0c; background: #f8fbf8;
+  border: 1.5px solid #dde8dd; border-radius: 10px;
+  padding: 14px 16px; width: 100%; outline: none;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+  -webkit-appearance: none; appearance: none; box-sizing: border-box;
+}
+.sv-field-input:focus { border-color: #2a7a2a; background: #ffffff; box-shadow: 0 0 0 3px rgba(42,122,42,.1); }
+.sv-field-input::placeholder { color: #b8cbb8; font-weight: 300; }
+.sv-field-select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath fill='none' stroke='%232a7a2a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center; padding-right: 42px;
+}
+.sv-field-textarea { min-height: 110px; resize: vertical; line-height: 1.65; }
+.sv-form-submit {
+  width: 100%; padding: 18px 24px; background: #2a7a2a; color: #ffffff;
+  border: none; border-radius: 12px; font-family: 'Poppins', sans-serif;
+  font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 8px;
+  box-shadow: 0 6px 24px rgba(42,122,42,.35);
+  transition: background .25s, transform .25s, box-shadow .25s; letter-spacing: .2px;
+}
+.sv-form-submit:hover { background: #3da83d; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(42,122,42,.45); }
+.sv-form-privacy { font-size: 12px; font-weight: 300; color: #8fa88f !important; text-align: center; margin-top: 14px; margin-bottom: 0; display: block; }
+.sv-thankyou { text-align: center; padding: 20px 0; }
+.sv-thankyou__icon  { font-size: 3.5rem; display: block; margin-bottom: 20px; }
+.sv-thankyou__title { font-size: 26px; font-weight: 700; color: #0c1a0c !important; display: block; margin-bottom: 12px; }
+.sv-thankyou__msg   { font-size: 15px; font-weight: 300; color: #4a5e4a !important; line-height: 1.75; max-width: 360px; margin: 0 auto 28px; }
+.sv-thankyou__msg strong { color: #2a7a2a; font-weight: 600; }
+.sv-thankyou__phones { background: #f5f8f5; border-radius: 14px; padding: 22px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sv-thankyou__phones a { font-size: 13px; font-weight: 600; color: #2a7a2a !important; text-decoration: none; display: block; }
+.sv-thankyou__phones span { font-size: 10px; font-weight: 400; color: #8fa88f !important; display: block; margin-bottom: 2px; letter-spacing: 1px; text-transform: uppercase; }
+
+/* ─── RESPONSIVE ────────────────────────── */
+@media (max-width: 1100px) {
+  .sv-all-grid    { grid-template-columns: repeat(2, 1fr); }
+  .sv-why-grid    { grid-template-columns: repeat(2, 1fr); }
+  .sv-seasons-grid { grid-template-columns: repeat(2, 1fr); }
+  .sv-counties    { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 960px) {
+  .sv-feature-block { grid-template-columns: 1fr; gap: 40px; }
+  .sv-feature-block--flip { direction: ltr; }
+  .sv-feature-img { height: 320px; }
+  .sv-cta-form-inner { grid-template-columns: 1fr; gap: 52px; }
+  .sv-form-card { position: static; }
+  .sv-testimonial-strip { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 768px) {
+  .sv-hero { padding: 90px 6% 80px; }
+  .sv-hero h1 { font-size: 38px; }
+  .sv-stats { grid-template-columns: repeat(3, 1fr); }
+  .sv-stat:nth-child(4), .sv-stat:nth-child(5) { border-right: none; }
+  .sv-all-grid    { grid-template-columns: 1fr; }
+  .sv-steps       { grid-template-columns: repeat(2, 1fr); }
+  .sv-faq-grid    { grid-template-columns: 1fr; }
+  .sv-why-grid    { grid-template-columns: 1fr; }
+  .sv-sv-h2       { font-size: 32px; }
+  .sv-field-row   { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .sv-hero h1     { font-size: 30px; }
+  .sv-stats       { grid-template-columns: repeat(2, 1fr); }
+  .sv-stat:nth-child(5) { grid-column: 1 / -1; border-right: none; }
+  .sv-steps       { grid-template-columns: 1fr; }
+  .sv-seasons-grid { grid-template-columns: 1fr; }
+  .sv-counties    { grid-template-columns: 1fr; }
+  .sv-form-card   { padding: 32px 24px; }
+  .sv-thankyou__phones { grid-template-columns: 1fr; }
+  .sv-h2          { font-size: 28px; }
+}
+</style>
+
+<div class="sv-page">
+
+  <!-- ① HERO ──────────────────────────────── -->
+  <section class="sv-hero">
+    <div class="sv-hero__eyebrow">
+      <span class="sv-hero__dot"></span>
+      Lake · Mendocino · Sonoma Counties
+    </div>
+    <h1>Northern California's<br><em>Complete Pest Control</em><br>Solution</h1>
+    <p class="sv-hero__sub">14 specialist services. 4 local offices. 23+ years protecting homes and businesses across Lakeport, Windsor, Ukiah, Fort Bragg, and every community in between. Eco-friendly, licensed, and guaranteed.</p>
+    <div class="sv-hero__ctas">
+      <a href="contact.php" class="sv-btn-green" target="_blank" rel="noopener">Get an Inspection →</a>
+      <a href="#sv-all-services" class="sv-btn-outline">Browse All Services ↓</a>
+    </div>
+    <div class="sv-hero__trust">
+      <span class="sv-trust-pill">🌿 Eco-Friendly Treatments</span>
+      <span class="sv-trust-pill">✅ Licensed &amp; Insured</span>
+      <span class="sv-trust-pill">⚡ Same-Day Available</span>
+      <span class="sv-trust-pill">🔁 Satisfaction Guaranteed</span>
+      <span class="sv-trust-pill">🏠 Residential &amp; Commercial</span>
+    </div>
+  </section>
+
+  <!-- ② STATS ──────────────────────────────── -->
+  <div class="sv-stats">
+    <div class="sv-stat"><span class="sv-stat__num">23+</span><span class="sv-stat__label">Years Experience</span></div>
+    <div class="sv-stat"><span class="sv-stat__num">14</span><span class="sv-stat__label">Specialist Services</span></div>
+    <div class="sv-stat"><span class="sv-stat__num">4</span><span class="sv-stat__label">Local Offices</span></div>
+    <div class="sv-stat"><span class="sv-stat__num">5,000+</span><span class="sv-stat__label">Homes Protected</span></div>
+    <div class="sv-stat"><span class="sv-stat__num">4.9 ★</span><span class="sv-stat__label">Google Rating</span></div>
+  </div>
+
+  <!-- ③ ALL 14 SERVICES ────────────────────── -->
+  <section class="sv-all" id="sv-all-services">
+    <div class="sv-all-head">
+      <span class="sv-label">Every Service We Offer</span>
+      <h2 class="sv-h2">14 specialist services.<br>One trusted local team.</h2>
+      <p class="sv-sub" style="max-width:600px;">From the first sign of a problem to long-term prevention — we handle every pest that threatens Northern California homes and businesses, with eco-friendly treatments built for this environment.</p>
+    </div>
+
+    <div class="sv-all-grid">
+
+      <!-- 1 -->
+      <div class="sv-card">
+        <div class="sv-card__icon-wrap">🐜</div>
+        <span class="sv-card__tag">Most Popular</span>
+        <h3>General Pest Control</h3>
+        <p>Comprehensive treatment for ants, spiders, earwigs, silverfish, and other common household pests. We eliminate the infestation at its source and create a protective barrier around your home that keeps pests from returning season after season.</p>
+        <div class="sv-card__features">
+          <span class="sv-card__feat">Interior &amp; exterior treatment</span>
+          <span class="sv-card__feat">Eco-safe product selection</span>
+          <span class="sv-card__feat">Seasonal maintenance plans</span>
+          <span class="sv-card__feat">Serving all 18+ cities</span>
+        </div>
+        <a href="general-pest-control.php" class="sv-card__cta" target="_blank" rel="noopener">Learn More →</a>
+      </div>
+
+      <!-- 2 -->
+      <div class="sv-card">
+        <div class="sv-card__icon-wrap">🐭</div>
+        <span class="sv-card__tag">High Demand</span>
+        <h3>Rodent Control</h3>
+        <p>Rats and mice cause structural damage, contaminate food supplies, and spread disease. Our complete rodent program covers removal and prevention so they never come back. Critical for Lake County properties near the waterways.</p>
+        <div class="sv-card__features">
+          <span class="sv-card__feat">Full property inspection</span>
+          <span class="sv-card__feat">Humane removal &amp; trapping</span>
+          <span class="sv-card__feat">Entry-point sealing</span>
+          <span class="sv-card__feat">Follow-up prevention visits</span>
+        </div>
+        <a href="general-pest-control.php" class="sv-card__cta" target="_blank" rel="noopener">Learn More →</a>
+      </div>
+
+      <!-- 3 -->
+      <div class="sv-card">
+        <div class="sv-card__icon-wrap">🛏️</div>
+        <span class="sv-card__tag">Specialist Treatment</span>
+        <h3>Bed Bug Removal</h3>
+        <p>Bed bugs are notoriously hard to eliminate without professional treatment. We use a combination of heat and targeted chemical treatments that reach every life stage — eggs, nymphs, and adults — in a single comprehensive visit. Guaranteed clearance.</p>
+        <div class="sv-card__features">
+          <span class="sv-card__feat">Full-property inspection</span>
+          <span class="sv-card__feat">Heat &amp; chemical combination</span>
+          <span class="sv-card__feat">Every life stage eliminated</span>
+          <span class="sv-card__feat">Follow-up verification</span>
+        </div>
+        <a href="bed-bug-removal.php" class="sv-card__cta" target="_blank" rel="noopener">Learn More →</a>
+      </div>
+
+      <!-- 4 -->
+      <div class="sv-card">
+        <div class="sv-card__icon-wrap">📋</div>
+        <span class="sv-card__tag">Best Value</span>
+        <h3>Pest Control Management Plan</h3>
+        <p>Stay protected year-round with our customised treatment plans. Scheduled visits, proactive seasonal treatments, and priority response — all tailored to your property, your pest pressure, and the seasonal patterns specific to your area of Northern California.</p>
+        <div class="sv-card__features">
+          <span class="sv-card__feat">Scheduled quarterly visits</span>
+          <span class="sv-card__feat">Proactive seasonal treatments</span>
+          <span class="sv-card__feat">Priority same-day response</span>
+          <span class="sv-card__feat">Full satisfaction guarantee</span>
+        </div>
+        <a href="all-seasons-pest-control.php" class="sv-card__cta" target="_blank" rel="noopener">Learn More →</a>
+      </div>
+
+      <!-- 5 -->
+      <div class="sv-card">
+        <div class="sv-card__icon-wrap">🔬</div>
+        <span class="sv-card__tag">Colony Targeted</span>
+        <h3>Ant Control</h3>
+        <p>Spraying the trail doesn't solve the problem — we target the colony at its source. Our species-specific treatments work on Argentine, carpenter, odorous house, and fire ants common throughout Lake, Mendocino, and Sonoma Counties.</p>
+        <div class="sv-card__features">
+          <span class="sv-card__feat">Colony-source treatment</span>
+          <span class="sv-card__feat">Species-specific products</span>
+          <span class="sv-card__feat">Barrier prevention included</span>
+          <span class="sv-card__feat">Kid &amp; pet safe formulas</span>
+        </div>
+        <a href="ant-control.php" class="sv-card__cta" target="_blank" rel="noopener">Learn More →</a>
+      </div>
+
+      <!-- 6 -->
+      <div class="sv-card">
+        <div class="sv-card__icon-wrap">🪳</div>
+        <span class="sv-card__tag">Health Risk</span>
+        <h3>Cockroach Control</h3>
+        <p>Roaches are fast breeders and serious health hazards. We locate nests, eliminate populations fast, and prevent re-infestation — critical for restaurants, food businesses, and multi-unit properties across Ukiah, Windsor, and the greater service area.</p>
+        <div class="sv-card__features">
+          <span class="sv-card__feat">Nest location &amp; elimination</span>
+          <span class="sv-card__feat">Gel bait &amp; contact treatment</span>
+          <span class="sv-card__feat">Commercial compliance-ready</span>
+          <span class="sv-card__feat">Discreet scheduling</span>
+        </div>
+        <a href="cockroach-control.php" class="sv-card__cta" target="_blank" rel="noopener">Learn More →</a>
+      </div>
+
+      <!-- 7 -->
+      <div class="sv-card">
+        <div class="sv-card__icon-wrap">🕷️</div>
+        <span class="sv-card__tag">Safety Critical</span>
+        <h3>Spider Control</h3>
+        <p>Black widows are common throughout Northern California — particularly in Lakeport, Clearlake, and rural Mendocino County. We remove existing webs, treat harbourage areas, and create a barrier that prevents re-infestation around your home or business.</p>
+        <div class="sv-card__features">
+          <span class="sv-card__feat">Black widow specialist</span>
+          <span class="sv-card__feat">Web removal &amp; treatment</span>
+          <span class="sv-card__feat">Exterior barrier application</span>
+          <span class="sv-card__feat">Crawl space treatment available</span>
+        </div>
+        <a href="/spider-control" class="sv-card__cta" target="_blank" rel="noopener">Learn More →</a>
+      </div>
+
+      <!-- 8 -->
+      <div class="sv-card">
+        <div class="sv-card__icon-wrap">🐾</div>
+        <span class="sv-card__tag">Pet &amp; Family</span>
+        <h3>Flea &amp; Tick Control</h3>
+        <p>Fleas and ticks affect not just pets but the whole family. We treat indoors and outdoors — breaking the flea life cycle completely and creating a tick-free perimeter around your property that protects everyone, including your dogs and cats.</p>
+        <div class="sv-card__features">
+          <span class="sv-card__feat">Indoor &amp; outdoor treatment</span>
+          <span class="sv-card__feat">Full life-cycle elimination</span>
+          <span class="sv-card__feat">Pet-safe product selection</span>
+          <span class="sv-card__feat">Yard perimeter treatment</span>
+        </div>
+        <a href="flea-tick-control.php" class="sv-card__cta" target="_blank" rel="noopener">Learn More →</a>
+      </div>
+
+      <!-- 10 -->
+      <div class="sv-card">
+        <div class="sv-card__icon-wrap">🐝</div>
+        <span class="sv-card__tag">Safety Risk</span>
+        <h3>Wasp and Yellowjacket Removal</h3>
+        <p>Nest Removal and Prevention for Wasps and Yellowjackets</p>
+        <div class="sv-card__features">
+          <span class="sv-card__feat">Nest removal</span>
+          <span class="sv-card__feat">Ground &amp; aerial nests</span>
+          <span class="sv-card__feat">Structural nest treatment</span>
+          <span class="sv-card__feat">Prevention &amp; deterrence</span>
+        </div>
+        <a href="/wasp-and-bee-removal" class="sv-card__cta" target="_blank" rel="noopener">Learn More →</a>
+      </div>
+
+      <!-- 11 -->
+      <div class="sv-card">
+        <div class="sv-card__icon-wrap">🏢</div>
+        <span class="sv-card__tag">Business Ready</span>
+        <h3>Commercial Pest Control</h3>
+        <p>Restaurants, offices, warehouses, hotels, and multi-unit residential buildings across Ukiah, Windsor, and Fort Bragg trust us for discreet, compliance-ready pest control. We work around your schedule and provide documentation for health inspections.</p>
+        <div class="sv-card__features">
+          <span class="sv-card__feat">Health inspection documentation</span>
+          <span class="sv-card__feat">Discreet scheduling</span>
+          <span class="sv-card__feat">Multi-location programs</span>
+          <span class="sv-card__feat">Restaurant &amp; food-safe products</span>
+        </div>
+        <a href="commercial-pest-control.php" class="sv-card__cta" target="_blank" rel="noopener">Learn More →</a>
+      </div>
+
+      <!-- 12 -->
+      <div class="sv-card">
+        <div class="sv-card__icon-wrap">🗓️</div>
+        <span class="sv-card__tag">Year-Round</span>
+        <h3>Seasonal Pest Control</h3>
+        <p>Different pests dominate different seasons in Northern California. Our seasonal programs adapt to what's active — rodents moving indoors in fall, ants in spring, mosquitoes in summer — keeping your home protected 365 days a year without gaps.</p>
+        <div class="sv-card__features">
+          <span class="sv-card__feat">Adaptive seasonal treatments</span>
+          <span class="sv-card__feat">Quarterly scheduled visits</span>
+          <span class="sv-card__feat">Local pest pattern knowledge</span>
+          <span class="sv-card__feat">No-gaps annual coverage</span>
+        </div>
+        <a href="all-seasons-pest-control.php" class="sv-card__cta" target="_blank" rel="noopener">Learn More →</a>
+      </div>
+
+      <!-- 14 -->
+      <div class="sv-card">
+        <div class="sv-card__icon-wrap">🌿</div>
+        <span class="sv-card__tag">Eco Certified</span>
+        <h3>Eco-Friendly Pest Control</h3>
+        <p>Our default approach — not an upgrade. We use Integrated Pest Management (IPM) principles with low-toxicity, targeted products that eliminate pests without harming Clear Lake, the Mendocino coastline, the Russian River watershed, or your family.</p>
+        <div class="sv-card__features">
+          <span class="sv-card__feat">IPM-based methodology</span>
+          <span class="sv-card__feat">Low-toxicity formulations</span>
+          <span class="sv-card__feat">Watershed-safe products</span>
+          <span class="sv-card__feat">Pet &amp; child safe</span>
+        </div>
+        <a href="eco-friendly-pest-control.php" class="sv-card__cta" target="_blank" rel="noopener">Learn More →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ④ FEATURED DEEP-DIVES ─────────────────── -->
+  <section class="sv-featured">
+    <div class="sv-featured-head">
+      <span class="sv-label">Most Requested</span>
+      <h2 class="sv-h2">Our three most in-demand<br>services — in detail.</h2>
+    </div>
+
+    <!-- Rodent Control -->
+    <div class="sv-feature-block">
+      <img
+        src="https://images.unsplash.com/photo-1562564055-71e051d33c19?w=800&auto=format&fit=crop&q=80"
+        alt="Parker Pest Pro rodent control technician inspecting home in Northern California"
+        class="sv-feature-img" loading="lazy"
+      >
+      <div class="sv-feature-body">
+        <span class="sv-feature-label">🐭 Most Common Call</span>
+        <h3 class="sv-feature-h3">Rodent Control in Lakeport, Ukiah &amp; Surrounding Areas</h3>
+        <p class="sv-feature-desc">Rats and mice are the single most common pest problem we receive calls about across Lake and Mendocino Counties — especially in fall and winter as temperatures drop and rodents seek warmth indoors. A rodent problem compounds fast: they breed in 3 weeks and cause serious structural damage.</p>
+        <div class="sv-feature-list">
+          <div class="sv-feature-item"><div class="sv-feature-item-icon">🔍</div><span class="sv-feature-item-text">Complete property inspection — every possible entry point identified</span></div>
+          <div class="sv-feature-item"><div class="sv-feature-item-icon">🚫</div><span class="sv-feature-item-text">Exclusion work — we seal gaps, vents, and foundation cracks</span></div>
+          <div class="sv-feature-item"><div class="sv-feature-item-icon">✅</div><span class="sv-feature-item-text">Removal &amp; prevention — no return guaranteed</span></div>
+          <div class="sv-feature-item"><div class="sv-feature-item-icon">📋</div><span class="sv-feature-item-text">Follow-up verification visits included</span></div>
+        </div>
+        <a href="general-pest-control.php" class="sv-btn-green" target="_blank" rel="noopener">Get Rodent Control →</a>
+      </div>
+    </div>
+
+    <!-- Commercial Pest Control -->
+    <div class="sv-feature-block sv-feature-block--flip">
+      <img
+        src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800&auto=format&fit=crop&q=80"
+        alt="Parker Pest Pro commercial pest control for businesses in Northern California"
+        class="sv-feature-img" loading="lazy"
+      >
+      <div class="sv-feature-body">
+        <span class="sv-feature-label">🏢 Business Critical</span>
+        <h3 class="sv-feature-h3">Commercial Pest Control Built for Northern California Businesses</h3>
+        <p class="sv-feature-desc">A pest sighting in a restaurant, hotel, or office costs more than a service call — it costs customer trust. We work with businesses across Ukiah, Windsor, Healdsburg, and Fort Bragg to provide discreet, compliance-ready pest control that protects your reputation and passes every inspection.</p>
+        <div class="sv-feature-list">
+          <div class="sv-feature-item"><div class="sv-feature-item-icon">📄</div><span class="sv-feature-item-text">Health department documentation &amp; reporting</span></div>
+          <div class="sv-feature-item"><div class="sv-feature-item-icon">🕐</div><span class="sv-feature-item-text">Before-hours &amp; after-hours scheduling available</span></div>
+          <div class="sv-feature-item"><div class="sv-feature-item-icon">🏨</div><span class="sv-feature-item-text">Restaurants, hotels, offices, warehouses, multi-units</span></div>
+          <div class="sv-feature-item"><div class="sv-feature-item-icon">🔁</div><span class="sv-feature-item-text">Ongoing monthly &amp; quarterly programs</span></div>
+        </div>
+        <a href="commercial-pest-control.php" class="sv-btn-green" target="_blank" rel="noopener">Get Commercial Service →</a>
+      </div>
+    </div>
+
+    <!-- Eco-Friendly -->
+    <div class="sv-feature-block">
+      <img
+        src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800&auto=format&fit=crop&q=80"
+        alt="Eco-friendly pest control safe for Northern California environment"
+        class="sv-feature-img" loading="lazy"
+      >
+      <div class="sv-feature-body">
+        <span class="sv-feature-label">🌿 Our Default Approach</span>
+        <h3 class="sv-feature-h3">Eco-Friendly Pest Control That Protects What You Love</h3>
+        <p class="sv-feature-desc">Northern California is one of the most ecologically sensitive regions in the country — Clear Lake, the Mendocino coast, the Russian River, and the Sonoma wine country all require careful stewardship. Our IPM approach eliminates pests without harming the environment your family and community depends on.</p>
+        <div class="sv-feature-list">
+          <div class="sv-feature-item"><div class="sv-feature-item-icon">🐾</div><span class="sv-feature-item-text">Safe for dogs, cats, and all household pets</span></div>
+          <div class="sv-feature-item"><div class="sv-feature-item-icon">👶</div><span class="sv-feature-item-text">Safe for infants, toddlers, and children</span></div>
+          <div class="sv-feature-item"><div class="sv-feature-item-icon">💧</div><span class="sv-feature-item-text">Watershed-safe — Clear Lake and Russian River approved</span></div>
+          <div class="sv-feature-item"><div class="sv-feature-item-icon">🌸</div><span class="sv-feature-item-text">Pollinator-friendly — safe for bees and beneficial insects</span></div>
+        </div>
+        <a href="eco-friendly-pest-control.php" class="sv-btn-green" target="_blank" rel="noopener">Learn Our Eco Approach →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑤ SEASONAL PEST CALENDAR ─────────────── -->
+  <section class="sv-seasonal">
+    <span class="sv-label">Northern California Pest Patterns</span>
+    <h2 class="sv-h2">Know what's coming<br>before it arrives.</h2>
+    <p class="sv-sub">Every season brings different pest pressures across Lake, Mendocino, and Sonoma Counties. Our technicians know the local patterns — and your treatment plan reflects them.</p>
+
+    <div class="sv-seasons-grid">
+      <div class="sv-season-card">
+        <span class="sv-season-name">🌸 Spring</span>
+        <span class="sv-season-months">March · April · May</span>
+        <div class="sv-season-pests">
+          <div class="sv-season-pest"><span class="sv-season-pest-dot"></span>Ant invasions begin — colony expansion</div>
+          <div class="sv-season-pest"><span class="sv-season-pest-dot"></span>Spider populations increase outdoors</div>
+          <div class="sv-season-pest"><span class="sv-season-pest-dot"></span>Wasp queens start new nests</div>
+          <div class="sv-season-pest"><span class="sv-season-pest-dot"></span>Termite swarm season begins</div>
+          <div class="sv-season-pest"><span class="sv-season-pest-dot"></span>Tick activity peaks in vegetation</div>
+          <div class="sv-season-pest"><span class="sv-season-pest-dot"></span>Earwigs &amp; boxelder bugs enter homes</div>
+        </div>
+      </div>
+      <div class="sv-season-card">
+        <span class="sv-season-name">☀️ Summer</span>
+        <span class="sv-season-months">June · July · August</span>
+        <div class="sv-season-pests">
+          <div class="sv-season-pest"><span class="sv-season-pest-dot"></span>Yellow jacket &amp; wasp nests fully active</div>
+          <div class="sv-season-pest"><span class="sv-season-pest-dot"></span>Fleas peak — especially with outdoor pets</div>
+          <div class="sv-season-pest"><span class="sv-season-pest-dot"></span>Cockroach activity increases in heat (including Turkestan cockroaches)</div>
+        </div>
+      </div>
+      <div class="sv-season-card">
+        <span class="sv-season-name">🍂 Fall</span>
+        <span class="sv-season-months">September · October · November</span>
+        <div class="sv-season-pests">
+          <div class="sv-season-pest"><span class="sv-season-pest-dot"></span>Rodents move indoors — peak season</div>
+          <div class="sv-season-pest"><span class="sv-season-pest-dot"></span>Spiders move inside seeking warmth</div>
+          <div class="sv-season-pest"><span class="sv-season-pest-dot"></span>Yellow jackets become aggressive</div>
+          <div class="sv-season-pest"><span class="sv-season-pest-dot"></span>Bed bug reports rise — travel season</div>
+        </div>
+      </div>
+      <div class="sv-season-card">
+        <span class="sv-season-name">❄️ Winter</span>
+        <span class="sv-season-months">December · January · February</span>
+        <div class="sv-season-pests">
+          <div class="sv-season-pest"><span class="sv-season-pest-dot"></span>Rodents fully established indoors</div>
+          <div class="sv-season-pest"><span class="sv-season-pest-dot"></span>Cockroaches thrive in heated spaces</div>
+          <div class="sv-season-pest"><span class="sv-season-pest-dot"></span>Silverfish active in damp areas</div>
+          <div class="sv-season-pest"><span class="sv-season-pest-dot"></span>Pantry pests in stored food supplies</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sv-seasonal-cta">
+      <a href="all-seasons-pest-control.php" class="sv-btn-green" target="_blank" rel="noopener">View Seasonal Pest Control →</a>
+    </div>
+  </section>
+
+  <!-- ⑥ WHY PARKER ──────────────────────────── -->
+  <section class="sv-why">
+    <div class="sv-why-head">
+      <span class="sv-label">Why Parker Pest Pro</span>
+      <h2 class="sv-h2">23 years. 4 offices.<br>One standard — <em>excellence.</em></h2>
+    </div>
+
+    <div class="sv-why-grid">
+      <div class="sv-why-card">
+        <div class="sv-why-icon">🏠</div>
+        <h3>Truly Local — Not a Franchise</h3>
+        <p>We are not a national franchise dispatching from a call center. Every Parker Pest Pro technician lives and works in the community they serve. We know Lakeport's ant patterns, Ukiah's rodent routes, Windsor's seasonal pest cycles — because we live here too.</p>
+      </div>
+      <div class="sv-why-card">
+        <div class="sv-why-icon">⚡</div>
+        <h3>Same-Day &amp; Next-Day Service</h3>
+        <p>With four offices across the region, we can have a licensed technician at your property faster than any competitor. Call in the morning — in most cases you'll see us the same day. Pest problems don't wait, and neither do we.</p>
+      </div>
+      <div class="sv-why-card">
+        <div class="sv-why-icon">🌿</div>
+        <h3>Eco-Friendly as Standard</h3>
+        <p>We use low-toxicity, IPM-based treatments on every single service call — not just when you ask for it. Our approach protects Clear Lake, the Russian River, and the Mendocino coast while effectively eliminating the pests causing problems in your home.</p>
+      </div>
+      <div class="sv-why-card">
+        <div class="sv-why-icon">📋</div>
+        <h3>Transparent — Zero Surprises</h3>
+        <p>Before we treat anything, we inspect thoroughly, explain exactly what we found, and present your options with clear expectations. No hidden charges, no pressure, no upselling. You make an informed decision before we do anything on your property.</p>
+      </div>
+      <div class="sv-why-card">
+        <div class="sv-why-icon">🔁</div>
+        <h3>Satisfaction Guaranteed</h3>
+        <p>If the problem returns between scheduled visits, we come back at no additional cost. No exceptions, no fine print. This is how we have built relationships with thousands of Northern California families over 23+ years — and why most of our clients stay with us.</p>
+      </div>
+      <div class="sv-why-card">
+        <div class="sv-why-icon">🏆</div>
+        <h3>Licensed, Insured &amp; Certified</h3>
+        <p>Every Parker Pest Pro technician is fully licensed by the California Department of Pesticide Regulation, carries full insurance, and receives ongoing training. You get the expertise of a 23-year-old company with the responsiveness of a local neighbor.</p>
+      </div>
+    </div>
+
+    <!-- Testimonial strip -->
+    <div class="sv-testimonial-strip">
+      <div class="sv-testimonial">
+        <span class="sv-testimonial__stars">⭐⭐⭐⭐⭐</span>
+        <span class="sv-testimonial__text">"I called Parker after finding rats in my crawl space. They were out the next morning, sealed everything up, and I haven't had a problem since. Six months later — still clear. Absolutely the best pest control in Lake County."</span>
+        <span class="sv-testimonial__name">Linda M.</span>
+        <span class="sv-testimonial__city">Lakeport, CA · Google Review</span>
+      </div>
+      <div class="sv-testimonial">
+        <span class="sv-testimonial__stars">⭐⭐⭐⭐⭐</span>
+        <span class="sv-testimonial__text">"We've used Parker Pest Pro for our restaurant for 3 years. Their commercial program is thorough, discreet, and we have never once had a health inspection issue. They communicate what they're doing and they show up when they say they will."</span>
+        <span class="sv-testimonial__name">Robert K.</span>
+        <span class="sv-testimonial__city">Ukiah, CA · Google Review</span>
+      </div>
+      <div class="sv-testimonial">
+        <span class="sv-testimonial__stars">⭐⭐⭐⭐⭐</span>
+        <span class="sv-testimonial__text">"Eco-friendly treatments were a must for us — we have kids and a dog. The technician was knowledgeable, honest, and had no interest in upselling. The ant problem we'd dealt with for two summers was gone after one treatment. Remarkable."</span>
+        <span class="sv-testimonial__name">Sarah P.</span>
+        <span class="sv-testimonial__city">Windsor, CA · Google Review</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑦ LOCAL DOMINATOR ────────────────────── -->
+  <section class="sv-local">
+    <div class="sv-local-head">
+      <span class="sv-label">Local Service Coverage</span>
+      <h2 class="sv-h2">Pest control across<br>18 communities in<br>Northern California.</h2>
+    </div>
+    <p class="sv-local-intro">
+      Four offices. Three counties. One trusted company. Parker Pest Pro serves communities across Lake County, Mendocino County, and Sonoma County — with locally-based technicians who know your neighborhood's pest patterns, seasonal cycles, and specific environmental conditions. Whether you're on the shores of Clear Lake, the Mendocino coast, or the Sonoma wine country — we're close by and ready.
+    </p>
+
+    <div class="sv-counties">
+
+      <div class="sv-county-block">
+        <span class="sv-county-name">📍 Lake County</span>
+        <div class="sv-county-cities">
+          <a href="lakeport-ca.php" class="sv-county-city" target="_blank" rel="noopener">Lakeport, CA</a>
+          <a href="clearlake-ca.php" class="sv-county-city" target="_blank" rel="noopener">Clearlake, CA</a>
+          <a href="nice-ca.php" class="sv-county-city" target="_blank" rel="noopener">Nice, CA</a>
+          <a href="lucerne-ca.php" class="sv-county-city" target="_blank" rel="noopener">Lucerne, CA</a>
+          <a href="kelseyville-ca.php" class="sv-county-city" target="_blank" rel="noopener">Kelseyville, CA</a>
+        </div>
+      </div>
+
+      <div class="sv-county-block">
+        <span class="sv-county-name">📍 Mendocino County</span>
+        <div class="sv-county-cities">
+          <a href="ukiah-ca.php" class="sv-county-city" target="_blank" rel="noopener">Ukiah, CA</a>
+          <a href="fort-bragg-ca.php" class="sv-county-city" target="_blank" rel="noopener">Fort Bragg, CA</a>
+          <a href="willits-ca.php" class="sv-county-city" target="_blank" rel="noopener">Willits, CA</a>
+          <a href="redwood-valley-ca.php" class="sv-county-city" target="_blank" rel="noopener">Redwood Valley, CA</a>
+          <a href="mendocino-ca.php" class="sv-county-city" target="_blank" rel="noopener">Mendocino, CA</a>
+          <a href="boonville-ca.php" class="sv-county-city" target="_blank" rel="noopener">Boonville, CA</a>
+          <a href="gualala-ca.php" class="sv-county-city" target="_blank" rel="noopener">Gualala, CA</a>
+        </div>
+      </div>
+
+      <div class="sv-county-block">
+        <span class="sv-county-name">📍 Sonoma County</span>
+        <div class="sv-county-cities">
+          <a href="windsor-ca.php" class="sv-county-city" target="_blank" rel="noopener">Windsor, CA</a>
+          <a href="healdsburg-ca.php" class="sv-county-city" target="_blank" rel="noopener">Healdsburg, CA</a>
+          <a href="cloverdale-ca.php" class="sv-county-city" target="_blank" rel="noopener">Cloverdale, CA</a>
+          <a href="santa-rosa-ca.php" class="sv-county-city" target="_blank" rel="noopener">Santa Rosa, CA</a>
+          <a href="hillsborough-ca.php" class="sv-county-city" target="_blank" rel="noopener">Hillsborough, CA</a>
+          <a href="calistoga-ca.php" class="sv-county-city" target="_blank" rel="noopener">Calistoga, CA</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="text-align:center;">
+      <a href="/service-areas" class="sv-btn-green" target="_blank" rel="noopener">View Full Service Area Map →</a>
+    </div>
+  </section>
+
+  <!-- ⑧ PROCESS ────────────────────────────── -->
+  <section class="sv-process">
+    <div class="sv-process-head">
+      <span class="sv-label">How It Works</span>
+      <h2 class="sv-h2">Pest-free in 4 clear steps.</h2>
+      <p class="sv-sub" style="max-width:520px;">No guesswork. No surprises. Just a clear, professional process that gets results — every time.</p>
+    </div>
+    <div class="sv-steps">
+      <div class="sv-step">
+        <div class="sv-step__num">1</div>
+        <h3>Call or Request Online</h3>
+        <p>Reach us by phone or fill out our quick form. We respond within 1 hour during business hours — and same-day appointments are available across all 4 service offices.</p>
+      </div>
+      <div class="sv-step">
+        <div class="sv-step__num">2</div>
+        <h3>On-Site Inspection</h3>
+        <p>A licensed local technician visits your property, identifies the pest species and severity, locates entry points and harborage areas, and explains exactly what they found — in plain language.</p>
+      </div>
+      <div class="sv-step">
+        <div class="sv-step__num">3</div>
+        <h3>Targeted Treatment</h3>
+        <p>We apply the right product for your specific pest using eco-friendly IPM methods — precise, effective, and safe for your family. You know what we're doing before we start.</p>
+      </div>
+      <div class="sv-step">
+        <div class="sv-step__num">4</div>
+        <h3>Prevention &amp; Guarantee</h3>
+        <p>We seal entry points, advise on prevention, and set up an optional ongoing plan. If the problem returns between visits, we come back — at no charge. That's our guarantee.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑨ FAQ ────────────────────────────────── -->
+  <section class="sv-faq">
+    <span class="sv-label">Questions &amp; Answers</span>
+    <h2 class="sv-h2">Everything you want<br>to know before you call.</h2>
+    <p class="sv-sub">Straightforward answers to the questions we hear most from homeowners and businesses across Northern California.</p>
+
+    <div class="sv-faq-grid">
+
+      <div class="sv-faq-card">
+        <span class="sv-faq-q">How do I know which service I need?</span>
+        <p class="sv-faq-a">You don't have to figure it out. Call us and describe what you're seeing — our technicians will identify the pest during an inspection and recommend the right treatment. We serve customers across <a href="lakeport-ca.php" target="_blank" rel="noopener">Lakeport</a>, <a href="ukiah-ca.php" target="_blank" rel="noopener">Ukiah</a>, <a href="windsor-ca.php" target="_blank" rel="noopener">Windsor</a>, <a href="fort-bragg-ca.php" target="_blank" rel="noopener">Fort Bragg</a>, and 14+ surrounding communities.</p>
+      </div>
+
+      <div class="sv-faq-card">
+        <span class="sv-faq-q">Are your treatments safe for kids and pets?</span>
+        <p class="sv-faq-a">Yes — every time. We use eco-friendly, low-toxicity Integrated Pest Management (IPM) products on every service call. Our treatments are safe for children, dogs, cats, and sensitive environments including Clear Lake and the Russian River watershed.</p>
+      </div>
+
+      <div class="sv-faq-card">
+        <span class="sv-faq-q">How quickly can you respond in Lake County or Mendocino County?</span>
+        <p class="sv-faq-a">Very quickly. With offices in Lakeport, Ukiah, Fort Bragg, and Windsor, our technicians are already in your area. Same-day service is available in most cases — call us before noon and we can often have someone at your property the same afternoon.</p>
+      </div>
+
+      <div class="sv-faq-card">
+        <span class="sv-faq-q">What if the pest problem comes back after treatment?</span>
+        <p class="sv-faq-a">We come back — at no additional cost. Our satisfaction guarantee means that if the problem returns between scheduled visits, we return and retreat. No arguments, no fine print. This is how we have operated for 23+ years.</p>
+      </div>
+
+      <div class="sv-faq-card">
+        <span class="sv-faq-q">Do you offer ongoing monthly or quarterly pest control?</span>
+        <p class="sv-faq-a">Yes. Our <a href="all-seasons-pest-control.php" target="_blank" rel="noopener">Pest Control Management Plan</a> provides scheduled visits, proactive seasonal treatments, and priority response — all tailored to your property. Most of our long-term clients find this the best value for year-round protection.</p>
+      </div>
+
+      <div class="sv-faq-card">
+        <span class="sv-faq-q">Can you handle pest control for my business or restaurant?</span>
+        <p class="sv-faq-a">Absolutely. Our <a href="commercial-pest-control.php" target="_blank" rel="noopener">Commercial Pest Control</a> program serves restaurants, offices, warehouses, hotels, and multi-unit buildings throughout Northern California. We provide health department documentation, discreet scheduling, and ongoing compliance programs.</p>
+      </div>
+
+      <div class="sv-faq-card">
+        <span class="sv-faq-q">What pests are most common in Northern California?</span>
+        <p class="sv-faq-a">The most common calls we receive are for rodents (especially in fall/winter), ants (spring/summer), bed bugs, spiders (including black widows — common in Lake County), mosquitoes near Clear Lake and rivers, and yellow jackets. Our seasonal pest calendar shows what to expect each time of year.</p>
+      </div>
+
+      <div class="sv-faq-card">
+        <span class="sv-faq-q">Do I need to leave during treatment?</span>
+        <p class="sv-faq-a">For most interior treatments, we ask that you and your pets vacate the treated area for 1–2 hours while products dry. For exterior-only treatments, it is generally not required. Your technician will give you specific instructions before starting so you can plan accordingly.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑩ FINAL CTA + FORM ───────────────────── -->
+  <section class="sv-cta-form">
+    <div class="sv-cta-form-inner">
+
+      <!-- Left info -->
+      <div class="sv-cta-left">
+        <span class="sv-label">Ready to Get Started?</span>
+        <h2 class="sv-h2">Request your<br><em>inspection</em><br>today.</h2>
+        <p class="sv-sub" style="margin-bottom:36px;">Same-day and next-day appointments available across all four offices. Fill out the form, or call your nearest location directly.</p>
+
+        <div class="sv-cta-phones">
+          <div class="sv-cta-phone">
+            <span class="sv-cta-phone-icon">📞</span>
+            <div>
+              <span class="sv-cta-phone-city">Lakeport</span>
+              <a href="tel:7072649372" class="sv-cta-phone-num">(707) 264-9372</a>
+            </div>
+          </div>
+          <div class="sv-cta-phone">
+            <span class="sv-cta-phone-icon">📞</span>
+            <div>
+              <span class="sv-cta-phone-city">Windsor</span>
+              <a href="tel:7078376317" class="sv-cta-phone-num">(707) 837-6317</a>
+            </div>
+          </div>
+          <div class="sv-cta-phone">
+            <span class="sv-cta-phone-icon">📞</span>
+            <div>
+              <span class="sv-cta-phone-city">Ukiah</span>
+              <a href="tel:7075136283" class="sv-cta-phone-num">(707) 513-6283</a>
+            </div>
+          </div>
+          <div class="sv-cta-phone">
+            <span class="sv-cta-phone-icon">📞</span>
+            <div>
+              <span class="sv-cta-phone-city">Fort Bragg</span>
+              <a href="tel:7079627015" class="sv-cta-phone-num">(707) 962-7015</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="sv-cta-note">
+          <span class="sv-cta-note-icon">⚡</span>
+          <p class="sv-cta-note-text">We respond to all form submissions within <strong>1 hour</strong> during business hours. No obligation. No pressure. Just honest advice from a local pest control specialist who knows Northern California.</p>
+        </div>
+      </div>
+
+      <!-- Right: Form -->
+      <div>
+        <div class="sv-form-card" id="svFormCard">
+          <div class="sv-form-head">
+            <div>
+              <span class="sv-form-title">Request Inspection</span>
+              <span class="sv-form-sub">We respond within 1 hour</span>
+            </div>
+            <span class="sv-form-badge">🌿 Eco-Friendly</span>
+          </div>
+
+          <form id="svContactForm" action="https://formspree.io/f/xgorbaba" method="POST">
+
+            <div class="sv-field-row">
+              <div class="sv-field-group">
+                <label class="sv-field-label" for="sv_fname">First Name</label>
+                <input class="sv-field-input" type="text" id="sv_fname" name="first_name" placeholder="John" required>
+              </div>
+              <div class="sv-field-group">
+                <label class="sv-field-label" for="sv_lname">Last Name</label>
+                <input class="sv-field-input" type="text" id="sv_lname" name="last_name" placeholder="Smith" required>
+              </div>
+            </div>
+
+            <div class="sv-field-row">
+              <div class="sv-field-group">
+                <label class="sv-field-label" for="sv_email">Email</label>
+                <input class="sv-field-input" type="email" id="sv_email" name="email" placeholder="john@example.com" required>
+              </div>
+              <div class="sv-field-group">
+                <label class="sv-field-label" for="sv_phone">Phone</label>
+                <input class="sv-field-input" type="tel" id="sv_phone" name="phone" placeholder="(707) 000-0000" required>
+              </div>
+            </div>
+
+            <div class="sv-field-row">
+              <div class="sv-field-group">
+                <label class="sv-field-label" for="sv_city">Your City</label>
+                <select class="sv-field-input sv-field-select" id="sv_city" name="city" required>
+                  <option value="" disabled selected>Select city</option>
+                  <option>Lakeport, CA</option>
+                  <option>Windsor, CA</option>
+                  <option>Ukiah, CA</option>
+                  <option>Fort Bragg, CA</option>
+                  <option>Clearlake, CA</option>
+                  <option>Willits, CA</option>
+                  <option>Healdsburg, CA</option>
+                  <option>Cloverdale, CA</option>
+                  <option>Kelseyville, CA</option>
+                  <option>Redwood Valley, CA</option>
+                  <option>Mendocino, CA</option>
+                  <option>Santa Rosa, CA</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="sv-field-group">
+                <label class="sv-field-label" for="sv_service">Service Needed</label>
+                <select class="sv-field-input sv-field-select" id="sv_service" name="service" required>
+                  <option value="" disabled selected>Select service</option>
+                  <option>General Pest Control</option>
+                  <option>Rodent Control</option>
+                  <option>Bed Bug Removal</option>
+                  <option>Ant Control</option>
+                  <option>Cockroach Control</option>
+                  <option>Spider Control</option>
+                  <option>Wasp and Yellowjacket Removal</option>
+                  <option>Flea &amp; Tick Control</option>
+                  <option>Commercial Pest Control</option>
+                  <option>Eco-Friendly Treatment</option>
+                  <option>Pest Control Plan</option>
+                  <option>Not Sure — Need Inspection</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="sv-field-group">
+              <label class="sv-field-label" for="sv_msg">Message <span class="sv-field-opt">(optional)</span></label>
+              <textarea class="sv-field-input sv-field-textarea" id="sv_msg" name="message" placeholder="Describe what you're seeing — the more detail, the better prepared we'll be..."></textarea>
+            </div>
+
+            <button type="submit" class="sv-form-submit" id="svSubmitBtn">
+              <span id="svBtnText">Request Inspection →</span>
+              <span id="svBtnLoad" style="display:none;">Sending...</span>
+            </button>
+
+            <p class="sv-form-privacy">🔒 Private &amp; never shared · No spam · No obligation · Cancel anytime</p>
+
+          </form>
+
+          <!-- Thank you -->
+          <div class="sv-thankyou" id="svThankYou" style="display:none;">
+            <span class="sv-thankyou__icon">✅</span>
+            <span class="sv-thankyou__title">You're All Set!</span>
+            <p class="sv-thankyou__msg">Thanks for reaching out to Parker Pest Pro. A local technician will be in touch within <strong>1 hour</strong> during business hours.</p>
+            <div class="sv-thankyou__phones">
+              <a href="tel:7072649372"><span>Lakeport</span>(707) 264-9372</a>
+              <a href="tel:7078376317"><span>Windsor</span>(707) 837-6317</a>
+              <a href="tel:7075136283"><span>Ukiah</span>(707) 513-6283</a>
+              <a href="tel:7079627015"><span>Fort Bragg</span>(707) 962-7015</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function() {
+  var form    = document.getElementById('svContactForm');
+  var thanks  = document.getElementById('svThankYou');
+  var btnText = document.getElementById('svBtnText');
+  var btnLoad = document.getElementById('svBtnLoad');
+  var btn     = document.getElementById('svSubmitBtn');
+  if (!form) return;
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    btnText.style.display = 'none';
+    btnLoad.style.display = 'inline';
+    btn.disabled = true; btn.style.opacity = '.72';
+    fetch('https://formspree.io/f/xgorbaba', {
+      method: 'POST', body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    })
+    .then(function(r) {
+      if (r.ok) {
+        form.style.transition = 'opacity .3s ease'; form.style.opacity = '0';
+        setTimeout(function() {
+          form.style.display = 'none';
+          thanks.style.display = 'block'; thanks.style.opacity = '0';
+          thanks.style.transition = 'opacity .35s ease';
+          setTimeout(function() { thanks.style.opacity = '1'; }, 20);
+          thanks.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 300);
+      } else {
+        btnText.textContent = 'Something went wrong — please try again';
+        btnText.style.display = 'inline'; btnLoad.style.display = 'none';
+        btn.disabled = false; btn.style.opacity = '1'; btn.style.background = '#c0392b';
+      }
+    })
+    .catch(function() {
+      btnText.textContent = 'Connection error — please try again';
+      btnText.style.display = 'inline'; btnLoad.style.display = 'none';
+      btn.disabled = false; btn.style.opacity = '1'; btn.style.background = '#c0392b';
+    });
+  });
+})();
+</script>
+
+<?php include 'includes/footer.php'; ?>

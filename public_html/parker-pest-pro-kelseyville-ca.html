@@ -1,0 +1,724 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+.kv-page*,.kv-page *::before,.kv-page *::after{box-sizing:border-box}
+.kv-page{font-family:'Poppins',sans-serif;color:#0c1a0c;line-height:1.6;width:100%;display:block}
+.kv-page a{text-decoration:none}.kv-page img{display:block;max-width:100%}
+.kv-page h1,.kv-page h2,.kv-page h3,.kv-page h4{margin:0;padding:0}
+.kv-page ul{list-style:none;margin:0;padding:0}
+.kv-page p{margin:0 0 16px 0;padding:0}.kv-page p:last-child{margin-bottom:0}
+.kv-label{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#2a7a2a !important;margin-bottom:14px;display:block}
+.kv-h2{font-size:42px;font-weight:700;color:#0c1a0c !important;line-height:1.15;margin-bottom:16px;display:block}
+.kv-h2 em{font-style:normal;color:#2a7a2a}
+.kv-sub{font-size:16px;font-weight:300;color:#4a5e4a !important;line-height:1.75;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:'Poppins',sans-serif;text-decoration:none;transition:background .25s,transform .25s,box-shadow .25s,border-color .25s}
+.btn-ghost{border-radius:10px}
+.kv-btn-green{display:inline-flex;align-items:center;gap:10px;background:#2a7a2a;color:#ffffff !important;padding:14px 30px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 6px 24px rgba(42,122,42,.32);transition:background .25s,transform .25s,box-shadow .25s}
+.kv-btn-green:hover{background:#3da83d;transform:translateY(-2px);box-shadow:0 10px 32px rgba(42,122,42,.45)}
+.kv-btn-outline-dark{display:inline-flex;align-items:center;gap:10px;border:1.5px solid rgba(255,255,255,.32);color:#ffffff !important;padding:14px 26px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:500;text-decoration:none;transition:border-color .25s,background .25s}
+.kv-btn-outline-dark:hover{border-color:rgba(255,255,255,.65);background:rgba(255,255,255,.07)}
+
+/* HERO */
+.kv-hero{width:100%;padding:130px 6% 110px;background-color:#0c1a08;background-image:linear-gradient(135deg,rgba(12,26,8,.97) 0%,rgba(20,46,12,.90) 55%,rgba(42,122,42,.22) 100%),url('https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=1800&auto=format&fit=crop&q=80');background-size:cover;background-position:center;display:grid;grid-template-columns:1fr 420px;gap:64px;align-items:center}
+.kv-hero__eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(232,200,58,.12);border:1px solid rgba(232,200,58,.3);border-radius:40px;padding:6px 18px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#e8c83a !important;margin-bottom:26px}
+.kv-hero__dot{width:7px;height:7px;border-radius:50%;background:#e8c83a;animation:kv-pulse 2s infinite}
+@keyframes kv-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.5)}}
+.kv-hero h1{font-size:54px;font-weight:700;line-height:1.1;color:#ffffff !important;margin-bottom:22px;display:block}
+.kv-hero h1 em{font-style:normal;color:#3da83d}
+.kv-hero__sub{font-size:17px;font-weight:300;color:rgba(255,255,255,.65) !important;max-width:520px;margin-bottom:36px;line-height:1.75;display:block}
+.kv-hero__ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+.kv-hero__trust{display:flex;gap:10px;flex-wrap:wrap}
+.kv-trust-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:40px;padding:7px 14px;font-size:12px;font-weight:400;color:rgba(255,255,255,.76) !important}
+.kv-hero__card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:36px 32px}
+.kv-hero__card-title{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#e8c83a !important;margin-bottom:22px;display:flex;align-items:center;gap:8px}
+.kv-info-row{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;margin-bottom:10px;transition:border-color .2s}
+.kv-info-row:hover{border-color:rgba(42,122,42,.45)}
+.kv-info-icon{font-size:1.1rem;flex-shrink:0;margin-top:2px}
+.kv-info-name{font-size:14px;font-weight:600;color:rgba(255,255,255,.88) !important;display:block;margin-bottom:2px}
+.kv-info-desc{font-size:11px;font-weight:300;color:rgba(255,255,255,.42) !important;display:block}
+.kv-info-row:last-of-type{margin-bottom:22px}
+.kv-hero__card-cta{display:block;text-align:center;background:#2a7a2a;color:#ffffff !important;padding:16px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 4px 20px rgba(42,122,42,.4);margin-bottom:12px;transition:background .2s,transform .2s}
+.kv-hero__card-cta:hover{background:#3da83d;transform:translateY(-2px)}
+.kv-hero__card-note{text-align:center;font-size:11px;color:rgba(255,255,255,.35) !important;display:block}
+
+/* STATS */
+.kv-stats{width:100%;background:#2a7a2a;padding:32px 6%;display:grid;grid-template-columns:repeat(5,1fr)}
+.kv-stat{text-align:center;padding:10px 16px;border-right:1px solid rgba(255,255,255,.2)}
+.kv-stat:last-child{border-right:none}
+.kv-stat__num{font-size:36px;font-weight:700;color:#ffffff !important;line-height:1;margin-bottom:5px;display:block}
+.kv-stat__label{font-size:10px;font-weight:400;color:rgba(255,255,255,.75) !important;text-transform:uppercase;letter-spacing:1.5px;display:block}
+
+/* LOCAL */
+.kv-local{width:100%;background:#ffffff;padding:100px 6%;display:block}
+.kv-local-head{margin-bottom:60px}
+.kv-local-wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.kv-local-img{width:100%;height:480px;object-fit:cover;object-position:center;border-radius:20px;box-shadow:0 20px 60px rgba(12,26,12,.14);display:block}
+.kv-local-points{display:flex;flex-direction:column;gap:18px;margin-top:28px;margin-bottom:32px}
+.kv-local-point{display:flex;align-items:flex-start;gap:16px;background:#f5f8f5;border:1.5px solid #e8ede8;border-radius:14px;padding:22px;transition:border-color .25s,transform .2s}
+.kv-local-point:hover{border-color:rgba(42,122,42,.3);transform:translateX(4px)}
+.kv-local-point-icon{width:46px;height:46px;border-radius:12px;background:#edf5ed;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;transition:background .25s}
+.kv-local-point:hover .kv-local-point-icon{background:#2a7a2a}
+.kv-local-point h3{font-size:15px;font-weight:700;color:#0c1a0c !important;margin-bottom:5px;display:block}
+.kv-local-point p{font-size:13px;font-weight:300;color:#4a5e4a !important;line-height:1.65;margin-bottom:0}
+
+/* PESTS */
+.kv-pests{width:100%;background:#0c1a0c;padding:100px 6%;display:block}
+.kv-pests .kv-label{color:#e8c83a !important}
+.kv-pests .kv-h2{color:#ffffff !important}
+.kv-pests .kv-sub{color:rgba(255,255,255,.52) !important;max-width:560px;margin-bottom:56px}
+.kv-pest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.kv-pest-card{background:#132613;border:1px solid #1e4a1e;border-radius:18px;padding:34px 28px;transition:border-color .25s,transform .25s}
+.kv-pest-card:hover{border-color:#2a7a2a;transform:translateY(-4px)}
+.kv-pest-icon{font-size:2rem;margin-bottom:16px;display:block}
+.kv-pest-card h3{font-size:16px;font-weight:700;color:#ffffff !important;margin-bottom:10px;display:block}
+.kv-pest-card p{font-size:13px;font-weight:300;color:rgba(255,255,255,.58) !important;line-height:1.7;margin-bottom:0}
+.kv-pests-cta{margin-top:52px;text-align:center}
+
+/* SERVICES */
+.kv-services{width:100%;background:#f5f8f5;padding:100px 6%;display:block}
+.kv-services-head{margin-bottom:60px}
+.kv-svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.kv-svc-card{background:#ffffff;border:1.5px solid #e8ede8;border-radius:20px;padding:36px 30px;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
+.kv-svc-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#2a7a2a,#3da83d);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.kv-svc-card:hover{transform:translateY(-5px);box-shadow:0 14px 48px rgba(12,26,12,.11);border-color:rgba(42,122,42,.2)}
+.kv-svc-card:hover::after{transform:scaleX(1)}
+.kv-svc-icon{font-size:2.4rem;margin-bottom:16px;display:block}
+.kv-svc-card h3{font-size:18px;font-weight:700;color:#0c1a0c !important;margin-bottom:10px;display:block}
+.kv-svc-card p{font-size:14px;font-weight:300;color:#4a5e4a !important;line-height:1.7;margin-bottom:18px}
+.kv-svc-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#2a7a2a !important;transition:gap .2s}
+.kv-svc-card:hover .kv-svc-link{gap:10px}
+
+/* PHOTOS */
+.kv-photos{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+.kv-photo{width:100%;height:320px;object-fit:cover;object-position:center;display:block}
+
+/* WHY */
+.kv-why{width:100%;background:#ffffff;padding:100px 6%;display:block}
+.kv-why-head{margin-bottom:60px}
+.kv-why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:52px}
+.kv-why-card{background:#f5f8f5;border:1.5px solid #e8ede8;border-radius:20px;padding:40px 34px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.kv-why-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(12,26,12,.09);border-color:rgba(42,122,42,.2)}
+.kv-why-icon{width:54px;height:54px;border-radius:14px;background:#edf5ed;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:20px;transition:background .25s}
+.kv-why-card:hover .kv-why-icon{background:#2a7a2a}
+.kv-why-card h3{font-size:17px;font-weight:700;color:#0c1a0c !important;margin-bottom:12px;display:block}
+.kv-why-card p{font-size:14px;font-weight:300;color:#4a5e4a !important;line-height:1.72;margin-bottom:0}
+.kv-testimonials{background:#0c1a0c;border-radius:20px;padding:44px 48px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.kv-test{display:flex;flex-direction:column;gap:14px}
+.kv-test-stars{font-size:16px;letter-spacing:2px;display:block}
+.kv-test-text{font-size:14px;font-weight:300;color:rgba(255,255,255,.7) !important;line-height:1.72;font-style:italic;display:block}
+.kv-test-name{font-size:13px;font-weight:600;color:#ffffff !important;display:block}
+.kv-test-city{font-size:11px;font-weight:300;color:rgba(255,255,255,.38) !important;display:block}
+
+/* NEARBY */
+.kv-nearby{width:100%;background:#f5f8f5;padding:100px 6%;display:block}
+.kv-nearby-head{margin-bottom:56px}
+.kv-nearby-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:44px}
+.kv-nearby-card{background:#ffffff;border:1.5px solid #e8ede8;border-radius:14px;padding:24px 22px;display:flex;align-items:center;gap:14px;text-decoration:none;transition:border-color .25s,transform .2s}
+.kv-nearby-card:hover{border-color:#2a7a2a;transform:translateY(-3px)}
+.kv-nearby-icon{font-size:1.5rem;flex-shrink:0}
+.kv-nearby-name{font-size:14px;font-weight:600;color:#0c1a0c !important;display:block;margin-bottom:2px}
+.kv-nearby-county{font-size:11px;font-weight:300;color:#8fa88f !important;display:block}
+
+/* ECO */
+.kv-eco{width:100%;background:#edf5ed;border-top:3px solid rgba(42,122,42,.15);border-bottom:3px solid rgba(42,122,42,.15);padding:52px 6%;display:flex;align-items:center;gap:40px;flex-wrap:wrap}
+.kv-eco-icon{font-size:3.5rem;flex-shrink:0}
+.kv-eco-body{flex:1;min-width:260px}
+.kv-eco-body h3{font-size:20px;font-weight:700;color:#0c1a0c !important;margin-bottom:10px;display:block}
+.kv-eco-body p{font-size:15px;font-weight:300;color:#4a5e4a !important;line-height:1.7;margin-bottom:0}
+.kv-eco-body a{color:#2a7a2a !important;font-weight:500}
+.kv-eco-pills{display:flex;gap:10px;flex-wrap:wrap;flex-shrink:0}
+.kv-eco-pill{background:rgba(42,122,42,.1);border:1px solid rgba(42,122,42,.22);border-radius:40px;padding:8px 18px;font-size:13px;font-weight:500;color:#2a7a2a !important}
+
+/* FAQ */
+.kv-faq{width:100%;background:#ffffff;padding:100px 6%;display:block}
+.kv-faq-head{margin-bottom:56px}
+.kv-faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.kv-faq-card{background:#f5f8f5;border:1.5px solid #e8ede8;border-radius:16px;padding:34px 30px;transition:border-color .25s,transform .25s}
+.kv-faq-card:hover{border-color:rgba(42,122,42,.25);transform:translateY(-3px)}
+.kv-faq-q{font-size:15px;font-weight:700;color:#0c1a0c !important;display:block;margin-bottom:12px}
+.kv-faq-a{font-size:14px;font-weight:300;color:#4a5e4a !important;line-height:1.72;display:block;margin-bottom:0}
+.kv-faq-a a{color:#2a7a2a !important;font-weight:500}
+
+/* CTA */
+.kv-cta{width:100%;background:#f5f8f5;padding:100px 6%;display:block}
+.kv-cta-inner{display:grid;grid-template-columns:1fr 1.05fr;gap:72px;align-items:flex-start}
+.kv-cta-left .kv-h2{margin-bottom:20px}
+.kv-cta-left .kv-sub{margin-bottom:36px}
+.kv-cta-info{display:flex;flex-direction:column;gap:16px;margin-bottom:36px}
+.kv-cta-detail{display:flex;align-items:center;gap:16px;background:#ffffff;border:1.5px solid #e8ede8;border-radius:14px;padding:18px 22px;transition:border-color .25s,transform .2s}
+.kv-cta-detail:hover{border-color:#2a7a2a;transform:translateX(4px)}
+.kv-cta-detail-icon{font-size:1.4rem;flex-shrink:0}
+.kv-cta-detail-label{font-size:10px;font-weight:600;color:#8fa88f !important;letter-spacing:1.5px;text-transform:uppercase;display:block;margin-bottom:3px}
+.kv-cta-detail-val{font-size:16px;font-weight:700;color:#2a7a2a !important;text-decoration:none;display:block}
+.kv-cta-detail-val:hover{color:#0c1a0c !important}
+.kv-review-link{display:flex;align-items:center;gap:14px;background:#0c1a0c;border-radius:14px;padding:20px 24px;text-decoration:none;transition:background .2s}
+.kv-review-link:hover{background:#132613}
+.kv-review-stars{font-size:20px;letter-spacing:2px;flex-shrink:0}
+.kv-review-text{font-size:14px;font-weight:400;color:rgba(255,255,255,.75) !important;line-height:1.4}
+.kv-review-text strong{color:#e8c83a !important;font-weight:700;display:block;font-size:16px;margin-bottom:2px}
+.kv-form-card{background:#ffffff;border:1.5px solid #e8ede8;border-radius:22px;padding:44px 40px;box-shadow:0 8px 48px rgba(12,26,12,.07);position:sticky;top:24px}
+.kv-form-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;padding-bottom:22px;border-bottom:1px solid #e8ede8}
+.kv-form-title{font-size:18px;font-weight:700;color:#0c1a0c !important;display:block}
+.kv-form-sub{font-size:12px;font-weight:300;color:#8fa88f !important;display:block;margin-top:3px}
+.kv-form-badge{background:#edf5ed;border:1px solid rgba(42,122,42,.2);border-radius:30px;padding:6px 14px;font-size:11px;font-weight:600;color:#2a7a2a !important;white-space:nowrap}
+.kv-field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.kv-field-group{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+.kv-field-label{font-size:12px;font-weight:600;color:#0c1a0c !important;letter-spacing:.3px;display:block}
+.kv-field-opt{font-size:11px;font-weight:300;color:#8fa88f !important}
+.kv-field-input{font-family:'Poppins',sans-serif;font-size:14px;font-weight:400;color:#0c1a0c;background:#f8fbf8;border:1.5px solid #dde8dd;border-radius:10px;padding:14px 16px;width:100%;outline:none;transition:border-color .2s,box-shadow .2s,background .2s;-webkit-appearance:none;appearance:none;box-sizing:border-box}
+.kv-field-input:focus{border-color:#2a7a2a;background:#fff;box-shadow:0 0 0 3px rgba(42,122,42,.1)}
+.kv-field-input::placeholder{color:#b8cbb8;font-weight:300}
+.kv-field-select{cursor:pointer;background-color:#f8fbf8;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath fill='none' stroke='%232a7a2a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
+.kv-field-textarea{min-height:110px;resize:vertical;line-height:1.65}
+.kv-form-submit{width:100%;padding:18px 24px;background:#2a7a2a;color:#ffffff;border:none;border-radius:12px;font-family:'Poppins',sans-serif;font-size:16px;font-weight:700;cursor:pointer;margin-top:8px;box-shadow:0 6px 24px rgba(42,122,42,.35);transition:background .25s,transform .25s,box-shadow .25s}
+.kv-form-submit:hover{background:#3da83d;transform:translateY(-2px);box-shadow:0 10px 32px rgba(42,122,42,.45)}
+.kv-form-privacy{font-size:12px;font-weight:300;color:#8fa88f !important;text-align:center;margin-top:14px;margin-bottom:0;display:block}
+.kv-thankyou{text-align:center;padding:20px 0}
+.kv-thankyou__icon{font-size:3.5rem;display:block;margin-bottom:20px}
+.kv-thankyou__title{font-size:26px;font-weight:700;color:#0c1a0c !important;display:block;margin-bottom:12px}
+.kv-thankyou__msg{font-size:15px;font-weight:300;color:#4a5e4a !important;line-height:1.75;max-width:360px;margin:0 auto 28px}
+.kv-thankyou__msg strong{color:#2a7a2a;font-weight:600}
+
+@media(max-width:1100px){.kv-svc-grid{grid-template-columns:1fr 1fr}.kv-why-grid{grid-template-columns:1fr 1fr}.kv-nearby-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:960px){.kv-hero{grid-template-columns:1fr;gap:44px;padding:90px 6% 80px}.kv-hero__card{display:none}.kv-local-wrap{grid-template-columns:1fr;gap:44px}.kv-local-img{height:320px}.kv-cta-inner{grid-template-columns:1fr;gap:52px}.kv-form-card{position:static}.kv-testimonials{grid-template-columns:1fr;gap:28px}.kv-photos{grid-template-columns:1fr}.kv-photo{height:260px}}
+@media(max-width:768px){.kv-hero h1{font-size:36px}.kv-stats{grid-template-columns:repeat(3,1fr)}.kv-svc-grid,.kv-pest-grid,.kv-why-grid{grid-template-columns:1fr}.kv-nearby-grid{grid-template-columns:1fr 1fr}.kv-faq-grid{grid-template-columns:1fr}.kv-field-row{grid-template-columns:1fr}.kv-h2{font-size:32px}}
+@media(max-width:480px){.kv-hero h1{font-size:28px}.kv-stats{grid-template-columns:repeat(2,1fr)}.kv-stat:nth-child(5){grid-column:1/-1;border-right:none}.kv-nearby-grid{grid-template-columns:1fr}.kv-eco{flex-direction:column;text-align:center}.kv-eco-pills{justify-content:center}.kv-form-card{padding:32px 24px}.kv-h2{font-size:26px}}
+</style>
+
+<div class="kv-page">
+
+  <!-- ① HERO -->
+  <section class="kv-hero">
+    <div>
+      <div class="kv-hero__eyebrow">
+        <span class="kv-hero__dot"></span>
+        Kelseyville, CA · Lake County · Pear Capital &amp; Clear Lake AVA
+      </div>
+      <h1>Pest Control in Kelseyville —<br>Lake County's <em>Agricultural</em><br>Community.</h1>
+      <p class="kv-hero__sub">Kelseyville sits at the agricultural heart of Lake County — the Pear Capital of the World, home to Bartlett pear orchards, wine vineyards, and working farms in the shadow of Mount Konocti. Surrounded by orchards and vineyards on the Kelseyville plain between Clear Lake and the Mount Konocti foothills, Kelseyville faces agricultural pest pressures distinct from the lake-edge communities to the north and east. Parker Pest Pro's Lakeport team has served Kelseyville's families and farms for over 23 years.</p>
+      <div class="kv-hero__ctas">
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost kv-btn-green">Get a Free Kelseyville Inspection →</a>
+        <a href="parker-pest-pro-services.html" target="_blank" rel="noopener" class="kv-btn-outline-dark">All Services</a>
+      </div>
+      <div class="kv-hero__trust">
+        <span class="kv-trust-pill">🍐 Agricultural Community Specialists</span>
+        <span class="kv-trust-pill">🐀 Orchard Rodent Experts</span>
+        <span class="kv-trust-pill">⚡ Same-Day Response</span>
+        <span class="kv-trust-pill">🔁 Satisfaction Guaranteed</span>
+      </div>
+    </div>
+
+    <div class="kv-hero__card">
+      <div class="kv-hero__card-title">📞 Reach Our Kelseyville Team</div>
+      <div class="kv-info-row">
+        <span class="kv-info-icon">📍</span>
+        <div><span class="kv-info-name">Serving All of Kelseyville</span><span class="kv-info-desc">Main St · Konocti Rd · Merritt Rd · Kelsey Creek area</span></div>
+      </div>
+      <div class="kv-info-row">
+        <span class="kv-info-icon">📞</span>
+        <div><span class="kv-info-name">(707) 264-9372</span><span class="kv-info-desc">Lakeport office — Lake County's pest control team</span></div>
+      </div>
+      <div class="kv-info-row">
+        <span class="kv-info-icon">🍐</span>
+        <div><span class="kv-info-name">Orchard &amp; Vineyard Specialists</span><span class="kv-info-desc">Agricultural pest control — pollinator-safe always</span></div>
+      </div>
+      <div class="kv-info-row">
+        <span class="kv-info-icon">🐀</span>
+        <div><span class="kv-info-name">Rodent Control Experts</span><span class="kv-info-desc">Harvest migration · orchard rodent management</span></div>
+      </div>
+      <div class="kv-info-row">
+        <span class="kv-info-icon">⭐</span>
+        <div><span class="kv-info-name">4.9★ Google Rating</span><span class="kv-info-desc">Lake County's most trusted pest control</span></div>
+      </div>
+      <a href="tel:7072649372" class="kv-hero__card-cta">Call Now: (707) 264-9372</a>
+      <span class="kv-hero__card-note">Same-day response · 23+ years in Lake County</span>
+    </div>
+  </section>
+
+  <!-- ② STATS -->
+  <div class="kv-stats">
+    <div class="kv-stat"><span class="kv-stat__num">23+</span><span class="kv-stat__label">Years in Lake County</span></div>
+    <div class="kv-stat"><span class="kv-stat__num">4.9 ★</span><span class="kv-stat__label">Google Rating</span></div>
+    <div class="kv-stat"><span class="kv-stat__num">5,000+</span><span class="kv-stat__label">Homes Protected</span></div>
+    <div class="kv-stat"><span class="kv-stat__num">Same-Day</span><span class="kv-stat__label">Response Available</span></div>
+    <div class="kv-stat"><span class="kv-stat__num">100%</span><span class="kv-stat__label">Satisfaction Guaranteed</span></div>
+  </div>
+
+  <!-- ③ LOCAL CONTEXT -->
+  <section class="kv-local">
+    <div class="kv-local-head">
+      <span class="kv-label">The Kelseyville Pest Environment</span>
+      <h2 class="kv-h2">Orchards, vineyards, and Mount Konocti —<br>an agricultural pest picture <em>unlike the lakeside towns.</em></h2>
+      <p class="kv-sub" style="max-width:620px;">Kelseyville is Lake County's agricultural heartland — the community that has defined Lake County's farming identity for over a century. The Kelseyville Plain, spreading south from Clear Lake toward the Mount Konocti foothills, is home to pear orchards, wine vineyards, and working farms that create a pest environment fundamentally shaped by agricultural rhythms rather than lake-edge dynamics.</p>
+    </div>
+    <div class="kv-local-wrap">
+      <img
+        src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=900&auto=format&fit=crop&q=80"
+        alt="Kelseyville Lake County agricultural community Mount Konocti — Parker Pest Pro"
+        class="kv-local-img" loading="lazy"
+      >
+      <div>
+        <p class="kv-sub" style="margin-bottom:28px;">Where Lakeport faces Clear Lake from the western shore and Clearlake faces it from the south, Kelseyville occupies the agricultural plain between — close enough to the lake for summer heat and mild winters, but fundamentally defined by its orchards and vineyards rather than its lake frontage. The pear harvest in late summer, vineyard harvest in fall, and the year-round agricultural activity throughout the Kelseyville Plain creates pest pressures that are more similar to Redwood Valley than to Nice or Lucerne.</p>
+        <div class="kv-local-points">
+          <div class="kv-local-point">
+            <div class="kv-local-point-icon">🍐</div>
+            <div>
+              <h3>Pear Orchards &amp; Vineyards — Dual Harvest Pest Events</h3>
+              <p>Kelseyville's unique combination of pear orchards and wine vineyards creates two distinct harvest-season pest displacement events every year. Pear harvest in August and September displaces rodent populations from orchard margins first, followed by wine grape harvest in September and October displacing vineyard populations. Kelseyville homesteads on the agricultural plain between orchards and vineyards can face sequential fall rodent pressure events across a longer window than purely wine-country communities.</p>
+            </div>
+          </div>
+          <div class="kv-local-point">
+            <div class="kv-local-point-icon">🌡️</div>
+            <div>
+              <h3>Lake County Heat — Ant &amp; Spider Pressure</h3>
+              <p>Kelseyville's inland plain position, sheltered by Mount Konocti from direct lake cooling, means summer temperatures regularly exceed 95–100°F — driving Argentine ant supercolonies indoors aggressively from June through September. The combination of agricultural irrigation maintaining nearby soil moisture and summer heat forcing ants indoors creates the same sustained ant pressure dynamic that agricultural communities like Redwood Valley experience, without Clear Lake's moderating effect on summer temperatures.</p>
+            </div>
+          </div>
+          <div class="kv-local-point">
+            <div class="kv-local-point-icon">🌋</div>
+            <div>
+              <h3>Mount Konocti Foothills — Wildlife &amp; Woodland Pressure</h3>
+              <p>Mount Konocti — Lake County's dormant volcano — rises directly south of Kelseyville, and its oak woodland foothills sustain populations of deer, foxes, raccoons, and wild turkeys that move through residential areas along the agricultural-woodland boundary. Properties on Kelseyville's southern edges bordering the Mount Konocti foothills face wildlife-driven tick, flea, and rodent pressure from the surrounding oak woodland alongside the agricultural pest pressure from orchards and vineyards.</p>
+            </div>
+          </div>
+        </div>
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost kv-btn-green">Get a Free Kelseyville Assessment →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ PEST PRESSURE -->
+  <section class="kv-pests">
+    <span class="kv-label">Kelseyville's Most Common Pests</span>
+    <h2 class="kv-h2">The Pear Capital's pest calendar —<br>shaped by orchards, vineyards,<br>and Lake County heat.</h2>
+    <p class="kv-sub">Kelseyville's blend of pear orchard agriculture, wine viticulture, Lake County heat, and Mount Konocti oak woodland creates a pest profile that differs from both the lake-edge communities to the north and the purely viticultural communities to the south. These are the six pests generating the most service calls from Kelseyville and surrounding agricultural Lake County.</p>
+
+    <div class="kv-pest-grid">
+      <div class="kv-pest-card">
+        <span class="kv-pest-icon">🐀</span>
+        <h3>Norway Rats — Dual Harvest Displacement</h3>
+        <p>Kelseyville's combination of pear orchards and wine vineyards creates a uniquely extended fall rodent event. Pear harvest in August displaces orchard-margin rodent populations first — followed by vineyard harvest in September and October displacing a second wave. Kelseyville homesteads between orchards and vineyards on the agricultural plain can face sequential rodent pressure events across a 6–8 week window. Pre-harvest exclusion completed in July — before pear harvest begins — provides the most comprehensive protection.</p>
+      </div>
+      <div class="kv-pest-card">
+        <span class="kv-pest-icon">🐜</span>
+        <h3>Argentine Ants — Heat &amp; Irrigation</h3>
+        <p>Argentine ant supercolonies are Kelseyville's most common indoor pest — driven indoors aggressively by 95–100°F summer temperatures while sustained by the orchard and vineyard irrigation that keeps nearby soil moisture high throughout the growing season. The combination of Lake County heat forcing ants indoors and agricultural irrigation sustaining large colony populations creates more persistent summer ant pressure than in non-irrigated communities. Spring treatment before irrigation season ramps up is the most effective timing.</p>
+      </div>
+      <div class="kv-pest-card">
+        <span class="kv-pest-icon">⚫</span>
+        <h3>Black Widow Spiders — Year-Round</h3>
+        <p>Lake County's well-documented black widow density is present throughout Kelseyville — in garages, outbuildings, wood storage, and agricultural equipment storage areas. Kelseyville's rural and semi-rural properties with barns, sheds, and equipment storage typical of orchard and vineyard operations provide extensive black widow harborage. Annual inspection and treatment is a genuine safety measure for Kelseyville families, not an optional extra — particularly for properties with children and pets accessing storage structures.</p>
+      </div>
+      <div class="kv-pest-card">
+        <span class="kv-pest-icon">🦟</span>
+        <h3>Mosquitoes — Clear Lake Proximity</h3>
+        <p>Kelseyville's proximity to Clear Lake's southwestern corner — particularly properties near Kelsey Creek and the lake margins south of Lakeport — creates meaningful summer mosquito pressure from April through October. Agricultural irrigation channels and seasonal standing water in the Kelseyville Plain also sustain mosquito breeding habitat throughout the growing season. West Nile virus is confirmed annually in Lake County mosquito populations, making property-level management valuable for Kelseyville families.</p>
+      </div>
+      <div class="kv-pest-card">
+        <span class="kv-pest-icon">🦟</span>
+        <h3>Ticks &amp; Fleas — Mount Konocti Wildlife</h3>
+        <p>Properties on Kelseyville's southern edges bordering the Mount Konocti State Reserve oak woodland face consistent tick and flea pressure from the deer, foxes, and wild turkeys that move through residential areas from adjacent foothill habitat. Western black-legged ticks are present in Lake County's oak woodland environments. Properties between the agricultural plain and the Mount Konocti foothills face the highest residential tick exposure in the Kelseyville area.</p>
+      </div>
+      <div class="kv-pest-card">
+        <span class="kv-pest-icon">🐝</span>
+        <h3>Wasps &amp; Yellowjackets — Summer Peak</h3>
+        <p>Yellowjacket and paper wasp colonies peak in August and September across Kelseyville — coinciding with pear harvest activity and orchard operations. Ground-nesting yellowjacket colonies in agricultural land adjacent to residential properties create hazard zones for residents and agricultural workers during harvest-season outdoor activity. Same-day wasp removal is available for Kelseyville properties where nest location creates immediate safety risk during the harvest season.</p>
+      </div>
+    </div>
+
+    <div class="kv-pests-cta">
+      <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost kv-btn-green">Get a Free Kelseyville Assessment →</a>
+    </div>
+  </section>
+
+  <!-- ⑤ SERVICES -->
+  <section class="kv-services">
+    <div class="kv-services-head">
+      <span class="kv-label">Our Kelseyville Services</span>
+      <h2 class="kv-h2">Every pest problem in Kelseyville.<br><em>Agricultural expertise. Clear Lake safe.</em></h2>
+      <p class="kv-sub" style="max-width:580px;">Our Lakeport team serves all of Kelseyville and surrounding agricultural Lake County — from Kelsey Creek to Konocti Shores — with same-day response, orchard-and-vineyard-aware pest management, and Clear Lake ecosystem-compatible products.</p>
+    </div>
+    <div class="kv-svc-grid">
+
+      <div class="kv-svc-card">
+        <span class="kv-svc-icon">🐀</span>
+        <h3>Rodent Control</h3>
+        <p>Pre-harvest exclusion for Kelseyville's orchard-and-vineyard-adjacent homesteads — completed in July before pear harvest begins, addressing both the early pear displacement and the later vineyard displacement in one pre-season visit. Every foundation gap and crawl space vent sealed. Tamper-resistant monitoring stations. The Kelseyville dual-harvest window requires earlier exclusion timing than wine-only communities.</p>
+        <a href="general-pest-control.php" target="_blank" rel="noopener" class="kv-svc-link">Rodent Control →</a>
+      </div>
+
+      <div class="kv-svc-card">
+        <span class="kv-svc-icon">🐜</span>
+        <h3>Ant Control</h3>
+        <p>Colony-targeting non-repellent gel bait for Argentine ant supercolonies sustained by orchard and vineyard irrigation. Exterior barrier renewed before the irrigation season accelerates ant pressure. Spring treatment in April — before irrigation begins and before summer heat drives ants indoors — is the most effective timing for Kelseyville's agricultural environment.</p>
+        <a href="ant-control.php" target="_blank" rel="noopener" class="kv-svc-link">Ant Control →</a>
+      </div>
+
+      <div class="kv-svc-card">
+        <span class="kv-svc-icon">⚫</span>
+        <h3>Spider &amp; Black Widow Control</h3>
+        <p>Full web and egg sac removal from Kelseyville garages, barns, equipment storage, and outbuildings. Annual inspection recommended for properties with agricultural storage structures — barns, pump houses, and equipment sheds provide extensive undisturbed black widow harborage. Exterior perimeter barrier treatment included.</p>
+        <a href="/spider-control" target="_blank" rel="noopener" class="kv-svc-link">Spider Control →</a>
+      </div>
+
+      <div class="kv-svc-card">
+        <span class="kv-svc-icon">🦟</span>
+        <h3>Mosquito Control</h3>
+        <p>Bti biological larvicide for property-level breeding sources including irrigation drainage areas and seasonal standing water on the Kelseyville Plain. Pollinator-safe barrier spray for outdoor living areas. Clear Lake ecosystem-compatible products — Kelseyville's proximity to Clear Lake makes watershed compatibility a priority in every service visit.</p>
+        <a href="/mosquito-control" target="_blank" rel="noopener" class="kv-svc-link">Mosquito Control →</a>
+      </div>
+
+      <div class="kv-svc-card">
+        <span class="kv-svc-icon">🦟</span>
+        <h3>Flea &amp; Tick Control</h3>
+        <p>Yard perimeter treatment for Kelseyville properties on the Mount Konocti foothill boundary — targeting the wildlife corridors where deer and foxes from the oak woodland introduce ticks. IGR-based flea cycle elimination. Particularly important for Kelseyville households with pets and children accessing yards that border foothill or agricultural open land.</p>
+        <a href="flea-tick-control.php" target="_blank" rel="noopener" class="kv-svc-link">Flea &amp; Tick Control →</a>
+      </div>
+
+      <div class="kv-svc-card">
+        <span class="kv-svc-icon">🐝</span>
+        <h3>Wasp &amp; Bee Removal</h3>
+        <p>Same-day response for yellowjacket and paper wasp nests on Kelseyville residential and agricultural properties during harvest season. Complete nest removal. Honey bees relocated to Lake County beekeepers — important in Kelseyville's pear-orchard pollinator environment. Underground yellowjacket nests in agricultural land adjacent to residential areas assessed and treated safely.</p>
+        <a href="/wasp-and-bee-removal" target="_blank" rel="noopener" class="kv-svc-link">Wasp &amp; Bee Removal →</a>
+      </div>
+
+      <div class="kv-svc-card">
+        <span class="kv-svc-icon">🐾</span>
+        <h3>Crawl Space Treatment</h3>
+        <p>Kelseyville crawl spaces face rodent entry from surrounding orchard and vineyard land, black widow establishment, and moisture-related pest activity. Full access inspection, pest treatment, exclusion, and written report. Pre-harvest crawl space assessment strongly recommended for homesteads directly adjacent to pear orchards or vineyards.</p>
+        <a href="/crawl-space-treatment" target="_blank" rel="noopener" class="kv-svc-link">Crawl Space →</a>
+      </div>
+
+      <div class="kv-svc-card">
+        <span class="kv-svc-icon">🪳</span>
+        <h3>Cockroach Control</h3>
+        <p>Targeted gel bait and IGR for German cockroach elimination in Kelseyville homes and commercial properties including restaurants and food service businesses. Health department documentation for Kelseyville commercial clients. No broadcast spray — precision harborage placement for complete colony elimination.</p>
+        <a href="cockroach-control.php" target="_blank" rel="noopener" class="kv-svc-link">Cockroach Control →</a>
+      </div>
+
+      <div class="kv-svc-card">
+        <span class="kv-svc-icon">📅</span>
+        <h3>Year-Round Protection Plan</h3>
+        <p>Kelseyville's agricultural calendar — pear harvest in August, vineyard harvest in September–October, irrigation-sustained ants spring through fall, black widows year-round — means pest pressure follows the farming calendar. Quarterly management timed to Kelseyville's agricultural rhythms with unlimited between-visit callbacks.</p>
+        <a href="all-seasons-pest-control.php" target="_blank" rel="noopener" class="kv-svc-link">Seasonal Plan →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑥ PHOTOS -->
+  <div class="kv-photos">
+    <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=800&auto=format&fit=crop&q=80"
+         alt="Parker Pest Pro technician inspection Kelseyville Lake County agricultural"
+         class="kv-photo" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1416169607655-0c2b3ce2e1cc?w=800&auto=format&fit=crop&q=80"
+         alt="Kelseyville Lake County pear orchard agricultural community pest management"
+         class="kv-photo" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&auto=format&fit=crop&q=80"
+         alt="Professional pest control Kelseyville CA agricultural Lake County California"
+         class="kv-photo" loading="lazy">
+  </div>
+
+  <!-- ⑦ WHY PARKER -->
+  <section class="kv-why">
+    <div class="kv-why-head">
+      <span class="kv-label">Why Kelseyville Chooses Parker Pest Pro</span>
+      <h2 class="kv-h2">Lake County's agricultural pest control —<br>built for the <em>Pear Capital.</em></h2>
+    </div>
+
+    <div class="kv-why-grid">
+      <div class="kv-why-card">
+        <div class="kv-why-icon">🍐</div>
+        <h3>Orchard &amp; Vineyard Agriculture Expertise</h3>
+        <p>Kelseyville's dual agricultural character — pear orchards alongside wine vineyards — creates pest management timing requirements that differ from purely wine-country communities. We understand that pear harvest in August is the first rodent displacement event, that irrigation timing affects ant colony dynamics in orchard environments differently than in vineyard-only contexts, and that Kelseyville's agricultural pest calendar runs from early summer through late October. Our programme is built around Kelseyville's specific farming rhythms, not a standard Lake County template.</p>
+      </div>
+      <div class="kv-why-card">
+        <div class="kv-why-icon">🌸</div>
+        <h3>Pollinator-Safe — Critical for Pear Orchards</h3>
+        <p>Bartlett pear orchards depend on bees for pollination — and Kelseyville's pear-growing heritage makes pollinator safety not just an environmental commitment but an agricultural necessity. We never apply barrier treatments to flowering orchard trees, blooming cover crops, or areas with active bee foraging. Our Bti-only mosquito larvicide policy near any water feature, and product selection reviewed for orchard-proximity compatibility, reflects our understanding of what pollinator protection means in Kelseyville's agricultural context.</p>
+      </div>
+      <div class="kv-why-card">
+        <div class="kv-why-icon">💧</div>
+        <h3>Clear Lake Ecosystem Responsible</h3>
+        <p>Clear Lake's southwestern corner touches Kelseyville's northern edge — and the Clear Lake hitch, the endemic native fish found nowhere else on earth, inhabits the lake margin adjacent to Kelseyville's agricultural land. Every product we use in Kelseyville is reviewed for Clear Lake compatibility. We follow buffer zones near Kelsey Creek and agricultural drainage channels, and select low-leaching formulations appropriate for the agricultural proximity of Clear Lake's southern shoreline.</p>
+      </div>
+      <div class="kv-why-card">
+        <div class="kv-why-icon">📍</div>
+        <h3>Serving All of Kelseyville</h3>
+        <p>Our Lakeport team at 923 Parallel Drive serves all of Kelseyville — Main Street, Konocti Road, Merritt Road, the Kelsey Creek corridor, Konocti Shores, and the surrounding agricultural plain. Same-day response is available across Kelseyville when you call (707) 264-9372 before noon. Kelseyville is a regular part of our Lake County service route — just minutes from our Lakeport office along Highway 29.</p>
+      </div>
+      <div class="kv-why-card">
+        <div class="kv-why-icon">⚡</div>
+        <h3>Same-Day Response</h3>
+        <p>Our Lakeport office means Kelseyville is just minutes down Highway 29 from our team. Same-day response is available across Kelseyville when you call before noon. During pear and grape harvest seasons, we understand the urgency of pest situations that arise during active agricultural operations — same-day response is prioritised for Kelseyville clients during the August–October harvest window.</p>
+      </div>
+      <div class="kv-why-card">
+        <div class="kv-why-icon">🔁</div>
+        <h3>23 Years in Lake County</h3>
+        <p>Our Lakeport team has been serving Kelseyville since we opened — understanding the Kelseyville Plain's agricultural pest dynamics, the Mount Konocti foothill wildlife pressure, and the specific timing of Lake County's agricultural pest calendar for over two decades. Long-term Kelseyville clients who've been with us for 10+ years are the best evidence of what that local knowledge and commitment actually produces.</p>
+      </div>
+    </div>
+
+    <div class="kv-testimonials">
+      <div class="kv-test">
+        <span class="kv-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="kv-test-text">"We have pear orchards on two sides and a vineyard to the south — the fall rat situation has always been a multi-wave problem, the pears first and then the grapes. Parker explained this before I even mentioned it, did the exclusion in July before either harvest, and the difference was dramatic. First fall in years without rats entering the house at all. They clearly know the Kelseyville agricultural calendar."</span>
+        <span class="kv-test-name">Richard B.</span>
+        <span class="kv-test-city">Kelseyville, CA · Google Review</span>
+      </div>
+      <div class="kv-test">
+        <span class="kv-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="kv-test-text">"The ant problem every summer was relentless — with the orchard irrigation going right through summer, the moisture keeps the colonies huge. Parker's spring visit before the irrigation season starts makes a real difference. Two full growing seasons without an indoor ant problem. The timing advice alone — treat before the irrigation ramps up — was worth the whole programme."</span>
+        <span class="kv-test-name">Carol &amp; Jim T.</span>
+        <span class="kv-test-city">Kelseyville, CA · Google Review</span>
+      </div>
+      <div class="kv-test">
+        <span class="kv-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="kv-test-text">"Found black widows in our barn and equipment shed — we hadn't had anyone properly inspect those structures in years. Parker went through everything systematically, removed egg sacs behind equipment and in corners I couldn't access, and treated all the harborage areas. The written report they gave us documented every location they found activity. First time we've felt confident the whole property is actually treated."</span>
+        <span class="kv-test-name">Mike &amp; Donna R.</span>
+        <span class="kv-test-city">Kelseyville, CA · Google Review</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑧ NEARBY -->
+  <section class="kv-nearby">
+    <div class="kv-nearby-head">
+      <span class="kv-label">Also Serving Nearby Communities</span>
+      <h2 class="kv-h2">We serve Kelseyville and the full<br>Clear Lake basin.</h2>
+      <p class="kv-sub" style="max-width:560px;">Our Lakeport team covers all of Lake County — from Kelseyville and Lakeport on the west shore through Clearlake, Nice, and Lucerne around the basin.</p>
+    </div>
+    <div class="kv-nearby-grid">
+      <a href="lakeport-ca.php" target="_blank" rel="noopener" class="kv-nearby-card">
+        <span class="kv-nearby-icon">📍</span>
+        <div><span class="kv-nearby-name">Lakeport</span><span class="kv-nearby-county">Lake County</span></div>
+      </a>
+      <a href="clearlake-ca.php" target="_blank" rel="noopener" class="kv-nearby-card">
+        <span class="kv-nearby-icon">📍</span>
+        <div><span class="kv-nearby-name">Clearlake</span><span class="kv-nearby-county">Lake County</span></div>
+      </a>
+      <a href="nice-ca.php" target="_blank" rel="noopener" class="kv-nearby-card">
+        <span class="kv-nearby-icon">📍</span>
+        <div><span class="kv-nearby-name">Nice</span><span class="kv-nearby-county">Lake County</span></div>
+      </a>
+      <a href="lucerne-ca.php" target="_blank" rel="noopener" class="kv-nearby-card">
+        <span class="kv-nearby-icon">📍</span>
+        <div><span class="kv-nearby-name">Lucerne</span><span class="kv-nearby-county">Lake County</span></div>
+      </a>
+      <a href="ukiah-ca.php" target="_blank" rel="noopener" class="kv-nearby-card">
+        <span class="kv-nearby-icon">📍</span>
+        <div><span class="kv-nearby-name">Ukiah</span><span class="kv-nearby-county">Mendocino County</span></div>
+      </a>
+      <a href="cloverdale-ca.php" target="_blank" rel="noopener" class="kv-nearby-card">
+        <span class="kv-nearby-icon">📍</span>
+        <div><span class="kv-nearby-name">Cloverdale</span><span class="kv-nearby-county">Sonoma County</span></div>
+      </a>
+      <a href="healdsburg-ca.php" target="_blank" rel="noopener" class="kv-nearby-card">
+        <span class="kv-nearby-icon">📍</span>
+        <div><span class="kv-nearby-name">Healdsburg</span><span class="kv-nearby-county">Sonoma County</span></div>
+      </a>
+      <a href="windsor-ca.php" target="_blank" rel="noopener" class="kv-nearby-card">
+        <span class="kv-nearby-icon">📍</span>
+        <div><span class="kv-nearby-name">Windsor</span><span class="kv-nearby-county">Sonoma County</span></div>
+      </a>
+    </div>
+    <div style="text-align:center;">
+      <a href="/service-areas" target="_blank" rel="noopener" class="btn btn-ghost kv-btn-green">View All 18 Service Areas →</a>
+    </div>
+  </section>
+
+  <!-- ⑨ ECO -->
+  <div class="kv-eco">
+    <span class="kv-eco-icon">🍐</span>
+    <div class="kv-eco-body">
+      <h3>Clear Lake &amp; Orchard Compatible — Every Treatment in Kelseyville</h3>
+      <p>Kelseyville's pear orchards depend on healthy bees for pollination, and Clear Lake's southwestern margin touches Kelseyville's agricultural land. Our treatment approach reflects both realities — pollinator-safe application protocols without exception, and Clear Lake ecosystem-compatible product selection throughout. The Clear Lake hitch and Kelseyville's pear-growing heritage both matter to us. Learn more about our <a href="eco-friendly-pest-control.php" target="_blank" rel="noopener">full eco-friendly approach</a>.</p>
+    </div>
+    <div class="kv-eco-pills">
+      <span class="kv-eco-pill">🐝 Pollinator-Safe</span>
+      <span class="kv-eco-pill">🐟 Clear Lake Safe</span>
+      <span class="kv-eco-pill">🍐 Orchard Compatible</span>
+      <span class="kv-eco-pill">🎯 Targeted IPM</span>
+    </div>
+  </div>
+
+  <!-- ⑩ FAQ -->
+  <section class="kv-faq">
+    <div class="kv-faq-head">
+      <span class="kv-label">Kelseyville Pest Control FAQ</span>
+      <h2 class="kv-h2">Questions from Kelseyville homeowners<br>and agricultural property owners.</h2>
+    </div>
+    <div class="kv-faq-grid">
+
+      <div class="kv-faq-card">
+        <span class="kv-faq-q">Why does Kelseyville have a longer fall rodent season than wine-only communities?</span>
+        <p class="kv-faq-a">Because of the dual agricultural calendar. Pear orchards produce Bartlett pears in August — and orchard harvest activity in August and September displaces the first wave of rodent populations from pear orchard margins into adjacent residential areas. Wine grape harvest follows in September and October, displacing a second wave from vineyard margins. Kelseyville homesteads between orchards and vineyards face sequential displacement events across a 6–8 week window that wine-only communities like Cloverdale or Healdsburg don't experience. Pre-harvest exclusion in July — before pear harvest begins — provides the most comprehensive protection against both events.</p>
+      </div>
+
+      <div class="kv-faq-card">
+        <span class="kv-faq-q">Are your treatments safe near Kelseyville's pear orchards and pollinating bees?</span>
+        <p class="kv-faq-a">Yes — pollinator safety is a mandatory requirement in every product and application decision we make in Kelseyville. Pear orchards require bee pollination, and we never apply barrier treatments to flowering orchard trees, blooming cover crops, or areas with active bee foraging. Exterior perimeter treatments go on foundation walls and non-flowering vegetation only. Bti is our only mosquito larvicide near any irrigation or water feature — completely safe for bees and all beneficial insects. We advise on specific timing and buffer distances during the initial Kelseyville assessment to ensure zero risk to your orchard's pollinator population.</p>
+      </div>
+
+      <div class="kv-faq-card">
+        <span class="kv-faq-q">Do you serve agricultural properties and farms in the Kelseyville area?</span>
+        <p class="kv-faq-a">Yes — residential pest control for homesteads within and adjacent to agricultural land is our standard Kelseyville service. We manage rodent exclusion, black widow treatment in barns and equipment storage, ant control, and general pest management for Kelseyville's agricultural-residential properties. For active farm operations requiring pest management within working orchard or vineyard environments, we can discuss the scope and product requirements appropriate to the agricultural production context. Call (707) 264-9372 to discuss your specific property and needs.</p>
+      </div>
+
+      <div class="kv-faq-card">
+        <span class="kv-faq-q">How quickly can you respond to a Kelseyville pest emergency?</span>
+        <p class="kv-faq-a">Our Lakeport office at 923 Parallel Drive is just minutes north of Kelseyville along Highway 29 — making Kelseyville one of our fastest response areas in Lake County. Same-day response is available across Kelseyville when you call (707) 264-9372 before noon. During pear and grape harvest seasons we prioritise emergency response for Kelseyville agricultural-border properties facing sudden rodent pressure from adjacent harvest activity.</p>
+      </div>
+
+      <div class="kv-faq-card">
+        <span class="kv-faq-q">Do ticks from Mount Konocti's oak woodland really reach residential areas in Kelseyville?</span>
+        <p class="kv-faq-a">Yes — for properties on Kelseyville's southern edges bordering the Mount Konocti State Reserve oak woodland, residential tick exposure from wildlife is genuine. Deer, foxes, and wild turkeys move freely between the foothill oak woodland and adjacent residential properties, particularly in the early morning and evening. Western black-legged ticks (deer ticks) are present in Lake County's oak woodland environments, and properties that border the foothill edge face the highest residential exposure. Our yard perimeter treatment targets the specific wildlife corridors where ticks enter the property — significantly reducing exposure for pets and people. Properties in central Kelseyville away from the foothill boundary face much lower tick risk.</p>
+      </div>
+
+      <div class="kv-faq-card">
+        <span class="kv-faq-q">Do you serve Konocti Shores and other Kelseyville lake-edge communities?</span>
+        <p class="kv-faq-a">Yes — we serve Konocti Shores, the Kelsey Creek corridor, and all Kelseyville-area communities including the agricultural plain, the Highway 29 corridor, and residential areas in all directions from central Kelseyville. Call (707) 264-9372 to confirm same-day availability for your specific address — we cover all of Kelseyville and surrounding unincorporated Lake County agricultural areas regularly from our Lakeport base.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑪ CTA + FORM -->
+  <section class="kv-cta">
+    <div class="kv-cta-inner">
+      <div class="kv-cta-left">
+        <span class="kv-label">Your Kelseyville Pest Control Team</span>
+        <h2 class="kv-h2">Get a free inspection for<br>your <em>Kelseyville property</em> today.</h2>
+        <p class="kv-sub" style="margin-bottom:36px;">Same-day response available across Kelseyville from our Lakeport office — just minutes down Highway 29. Call direct or complete the form and we'll be in touch within 1 hour during business hours.</p>
+
+        <div class="kv-cta-info">
+          <div class="kv-cta-detail">
+            <span class="kv-cta-detail-icon">📞</span>
+            <div>
+              <span class="kv-cta-detail-label">Lake County Line</span>
+              <a href="tel:7072649372" class="kv-cta-detail-val">(707) 264-9372</a>
+            </div>
+          </div>
+          <div class="kv-cta-detail">
+            <span class="kv-cta-detail-icon">📍</span>
+            <div>
+              <span class="kv-cta-detail-label">Serving Kelseyville &amp; Surrounding Area</span>
+              <span class="kv-cta-detail-val" style="font-size:14px;color:#0c1a0c !important;font-weight:500;">Kelseyville · Konocti Shores · Kelsey Creek · Kelseyville Plain</span>
+            </div>
+          </div>
+          <div class="kv-cta-detail">
+            <span class="kv-cta-detail-icon">🕐</span>
+            <div>
+              <span class="kv-cta-detail-label">Response Time</span>
+              <span class="kv-cta-detail-val" style="font-size:14px;color:#0c1a0c !important;font-weight:500;">Same-day — just minutes from our Lakeport office</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://g.page/r/CZKt4xKKv3ceEBM/review" target="_blank" rel="noopener" class="kv-review-link">
+          <span class="kv-review-stars">⭐⭐⭐⭐⭐</span>
+          <span class="kv-review-text">
+            <strong>4.9★ on Google</strong>
+            Leave us a review — Lakeport / Lake County
+          </span>
+        </a>
+      </div>
+
+      <div>
+        <div class="kv-form-card" id="kvFormCard">
+          <div class="kv-form-head">
+            <div>
+              <span class="kv-form-title">Free Kelseyville Inspection</span>
+              <span class="kv-form-sub">Lake County · Same-day available · 1-hour response</span>
+            </div>
+            <span class="kv-form-badge">📍 Kelseyville</span>
+          </div>
+
+          <form id="kvContactForm" action="https://formspree.io/f/xgorbaba" method="POST">
+            <div class="kv-field-row">
+              <div class="kv-field-group">
+                <label class="kv-field-label" for="kv_fname">First Name</label>
+                <input class="kv-field-input" type="text" id="kv_fname" name="first_name" placeholder="John" required>
+              </div>
+              <div class="kv-field-group">
+                <label class="kv-field-label" for="kv_lname">Last Name</label>
+                <input class="kv-field-input" type="text" id="kv_lname" name="last_name" placeholder="Smith" required>
+              </div>
+            </div>
+            <div class="kv-field-row">
+              <div class="kv-field-group">
+                <label class="kv-field-label" for="kv_email">Email</label>
+                <input class="kv-field-input" type="email" id="kv_email" name="email" placeholder="john@email.com" required>
+              </div>
+              <div class="kv-field-group">
+                <label class="kv-field-label" for="kv_phone">Phone</label>
+                <input class="kv-field-input" type="tel" id="kv_phone" name="phone" placeholder="(707) 000-0000" required>
+              </div>
+            </div>
+            <div class="kv-field-group">
+              <label class="kv-field-label" for="kv_address">Property Address <span class="kv-field-opt">(optional)</span></label>
+              <input class="kv-field-input" type="text" id="kv_address" name="address" placeholder="123 Main St, Kelseyville, CA">
+            </div>
+            <div class="kv-field-group">
+              <label class="kv-field-label" for="kv_service">Service Needed</label>
+              <select class="kv-field-input kv-field-select" id="kv_service" name="service" required>
+                <option value="" disabled selected>What can we help with?</option>
+                <option>Rodents — orchard / vineyard border</option>
+                <option>Rodents — general</option>
+                <option>Ants — irrigation-sustained / summer</option>
+                <option>Black Widows / Spiders — barn / outbuildings</option>
+                <option>Mosquitoes</option>
+                <option>Ticks — Mount Konocti foothill area</option>
+                <option>Fleas</option>
+                <option>Wasps or Bees</option>
+                <option>Crawl Space Inspection</option>
+                <option>Seasonal Protection Plan</option>
+                <option>General inspection — not sure</option>
+              </select>
+            </div>
+            <div class="kv-field-group">
+              <label class="kv-field-label" for="kv_msg">Tell Us More <span class="kv-field-opt">(optional)</span></label>
+              <textarea class="kv-field-input kv-field-textarea" id="kv_msg" name="message" placeholder="Do you border pear orchards, vineyards, or both? Do you have a barn or agricultural outbuildings? Are you near the Mount Konocti foothills? What pests are you dealing with and where? Agricultural or residential property? The more context, the better prepared we'll be..."></textarea>
+            </div>
+            <input type="hidden" name="location" value="Kelseyville, CA">
+            <input type="hidden" name="office" value="Lake County — (707) 264-9372">
+            <button type="submit" class="kv-form-submit" id="kvSubmitBtn">
+              <span id="kvBtnText">Request Free Kelseyville Inspection →</span>
+              <span id="kvBtnLoad" style="display:none;">Sending your request...</span>
+            </button>
+            <p class="kv-form-privacy">🔒 Private &amp; never shared · No spam · No obligation</p>
+          </form>
+
+          <div class="kv-thankyou" id="kvThankYou" style="display:none;">
+            <span class="kv-thankyou__icon">✅</span>
+            <span class="kv-thankyou__title">Request Received!</span>
+            <p class="kv-thankyou__msg">Our Lake County team will be in touch within <strong>1 hour</strong> during business hours. Same-day inspection available across Kelseyville.</p>
+            <div style="background:#edf5ed;border-radius:14px;padding:22px 24px;text-align:center;">
+              <p style="font-size:11px;font-weight:600;color:#8fa88f;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;">Or call us direct</p>
+              <a href="tel:7072649372" style="font-size:22px;font-weight:800;color:#2a7a2a;display:block;">(707) 264-9372</a>
+              <p style="font-size:12px;color:#4a5e4a;margin-top:4px;margin-bottom:0;">Lakeport office · Serving Kelseyville &amp; Lake County</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  var form=document.getElementById('kvContactForm'),thanks=document.getElementById('kvThankYou'),btnText=document.getElementById('kvBtnText'),btnLoad=document.getElementById('kvBtnLoad'),btn=document.getElementById('kvSubmitBtn');
+  if(!form)return;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();btnText.style.display='none';btnLoad.style.display='inline';btn.disabled=true;btn.style.opacity='.72';
+    fetch('https://formspree.io/f/xgorbaba',{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
+    .then(function(r){
+      if(r.ok){form.style.transition='opacity .3s ease';form.style.opacity='0';setTimeout(function(){form.style.display='none';thanks.style.display='block';thanks.style.opacity='0';thanks.style.transition='opacity .35s ease';setTimeout(function(){thanks.style.opacity='1'},20);thanks.scrollIntoView({behavior:'smooth',block:'center'})},300)}
+      else{btnText.textContent='Something went wrong — please try again';btnText.style.display='inline';btnLoad.style.display='none';btn.disabled=false;btn.style.opacity='1';btn.style.background='#c0392b'}
+    }).catch(function(){btnText.textContent='Connection error — please try again';btnText.style.display='inline';btnLoad.style.display='none';btn.disabled=false;btn.style.opacity='1';btn.style.background='#c0392b'});
+  });
+})();
+</script>

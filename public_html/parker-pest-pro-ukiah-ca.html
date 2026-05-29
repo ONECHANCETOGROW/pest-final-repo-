@@ -1,0 +1,1011 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ─── RESET ─────────────────────────────── */
+.uk-page *, .uk-page *::before, .uk-page *::after { box-sizing: border-box; }
+.uk-page {
+  font-family: 'Poppins', sans-serif;
+  color: #0c1a0c; line-height: 1.6; width: 100%; display: block;
+}
+.uk-page a   { text-decoration: none; }
+.uk-page img { display: block; max-width: 100%; }
+.uk-page h1, .uk-page h2, .uk-page h3, .uk-page h4 { margin: 0; padding: 0; }
+.uk-page ul  { list-style: none; margin: 0; padding: 0; }
+.uk-page p   { margin: 0 0 16px 0; padding: 0; }
+.uk-page p:last-child { margin-bottom: 0; }
+
+/* ─── SHARED ─────────────────────────────── */
+.uk-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 2.5px;
+  text-transform: uppercase; color: #2a7a2a !important;
+  margin-bottom: 14px; display: block;
+}
+.uk-h2 {
+  font-size: 42px; font-weight: 700; color: #0c1a0c !important;
+  line-height: 1.15; margin-bottom: 16px; display: block;
+}
+.uk-h2 em { font-style: normal; color: #2a7a2a; }
+.uk-sub {
+  font-size: 16px; font-weight: 300; color: #4a5e4a !important;
+  line-height: 1.75; display: block;
+}
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-family: 'Poppins', sans-serif; text-decoration: none; transition: background .25s, transform .25s, box-shadow .25s, border-color .25s; }
+.btn-ghost { border-radius: 10px; }
+.uk-btn-green {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: #2a7a2a; color: #ffffff !important;
+  padding: 14px 30px; border-radius: 10px;
+  font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 600;
+  text-decoration: none; box-shadow: 0 6px 24px rgba(42,122,42,.32);
+  transition: background .25s, transform .25s, box-shadow .25s;
+}
+.uk-btn-green:hover { background: #3da83d; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(42,122,42,.45); }
+.uk-btn-outline-dark {
+  display: inline-flex; align-items: center; gap: 10px;
+  border: 1.5px solid rgba(255,255,255,.32); color: #ffffff !important;
+  padding: 14px 26px; border-radius: 10px;
+  font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 500;
+  text-decoration: none; transition: border-color .25s, background .25s;
+}
+.uk-btn-outline-dark:hover { border-color: rgba(255,255,255,.65); background: rgba(255,255,255,.07); }
+
+/* ══════════════════════════════════════════
+   ① HERO
+══════════════════════════════════════════ */
+.uk-hero {
+  width: 100%; padding: 130px 6% 110px;
+  background-color: #0c1a0c;
+  background-image:
+    linear-gradient(135deg, rgba(12,26,12,.95) 0%, rgba(20,46,20,.88) 55%, rgba(42,122,42,.22) 100%),
+    url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiRUozHaYqVTddhU8ZB72lqMKD_JyuKUTmmA&s');
+  background-size: cover; background-position: center;
+  display: grid; grid-template-columns: 1fr 420px; gap: 64px; align-items: center;
+}
+.uk-hero__eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(232,200,58,.12); border: 1px solid rgba(232,200,58,.3);
+  border-radius: 40px; padding: 6px 18px;
+  font-size: 11px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: #e8c83a !important; margin-bottom: 26px;
+}
+.uk-hero__dot { width: 7px; height: 7px; border-radius: 50%; background: #e8c83a; animation: uk-pulse 2s infinite; }
+@keyframes uk-pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.5)} }
+.uk-hero h1 {
+  font-size: 54px; font-weight: 700; line-height: 1.1;
+  color: #ffffff !important; margin-bottom: 22px; display: block;
+}
+.uk-hero h1 em { font-style: normal; color: #3da83d; }
+.uk-hero__sub {
+  font-size: 17px; font-weight: 300; color: rgba(255,255,255,.65) !important;
+  max-width: 520px; margin-bottom: 36px; line-height: 1.75; display: block;
+}
+.uk-hero__ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 44px; }
+.uk-hero__trust { display: flex; gap: 10px; flex-wrap: wrap; }
+.uk-trust-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+  border-radius: 40px; padding: 7px 14px;
+  font-size: 12px; font-weight: 400; color: rgba(255,255,255,.76) !important;
+}
+/* Office card */
+.uk-hero__card {
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14);
+  border-radius: 20px; padding: 36px 32px;
+}
+.uk-hero__card-title {
+  font-size: 11px; font-weight: 600; letter-spacing: 2.5px;
+  text-transform: uppercase; color: #e8c83a !important;
+  margin-bottom: 22px; display: flex; align-items: center; gap: 8px;
+}
+.uk-office-detail {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 13px 16px; background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.08); border-radius: 10px;
+  margin-bottom: 10px;
+}
+.uk-office-detail-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 3px; }
+.uk-office-detail-label { font-size: 10px; font-weight: 600; color: rgba(255,255,255,.38) !important; letter-spacing: 1.5px; text-transform: uppercase; display: block; margin-bottom: 3px; }
+.uk-office-detail-val   { font-size: 14px; font-weight: 500; color: rgba(255,255,255,.88) !important; display: block; }
+.uk-office-detail:last-of-type { margin-bottom: 22px; }
+.uk-hero__card-cta {
+  display: block; text-align: center; background: #2a7a2a;
+  color: #ffffff !important; padding: 16px; border-radius: 10px;
+  font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 700;
+  text-decoration: none; box-shadow: 0 4px 20px rgba(42,122,42,.4);
+  margin-bottom: 12px; transition: background .2s, transform .2s;
+}
+.uk-hero__card-cta:hover { background: #3da83d; transform: translateY(-2px); }
+.uk-hero__card-note { text-align: center; font-size: 11px; color: rgba(255,255,255,.35) !important; display: block; }
+
+/* ══════════════════════════════════════════
+   ② STATS
+══════════════════════════════════════════ */
+.uk-stats {
+  width: 100%; background: #2a7a2a; padding: 32px 6%;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+}
+.uk-stat { text-align: center; padding: 10px 16px; border-right: 1px solid rgba(255,255,255,.2); }
+.uk-stat:last-child { border-right: none; }
+.uk-stat__num   { font-size: 36px; font-weight: 700; color: #ffffff !important; line-height: 1; margin-bottom: 5px; display: block; }
+.uk-stat__label { font-size: 10px; font-weight: 400; color: rgba(255,255,255,.75) !important; text-transform: uppercase; letter-spacing: 1.5px; display: block; }
+
+/* ══════════════════════════════════════════
+   ③ LOCAL CONTEXT
+══════════════════════════════════════════ */
+.uk-local {
+  width: 100%; background: #ffffff; padding: 100px 6%; display: block;
+}
+.uk-local-head { margin-bottom: 60px; }
+.uk-local-wrap {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center;
+}
+.uk-local-img {
+  width: 100%; height: 480px; object-fit: cover; object-position: center;
+  border-radius: 20px; box-shadow: 0 20px 60px rgba(12,26,12,.14); display: block;
+}
+.uk-local-points { display: flex; flex-direction: column; gap: 18px; margin-top: 28px; margin-bottom: 32px; }
+.uk-local-point {
+  display: flex; align-items: flex-start; gap: 16px;
+  background: #f5f8f5; border: 1.5px solid #e8ede8;
+  border-radius: 14px; padding: 22px 22px;
+  transition: border-color .25s, transform .2s;
+}
+.uk-local-point:hover { border-color: rgba(42,122,42,.3); transform: translateX(4px); }
+.uk-local-point-icon {
+  width: 46px; height: 46px; border-radius: 12px; background: #edf5ed;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; flex-shrink: 0; transition: background .25s;
+}
+.uk-local-point:hover .uk-local-point-icon { background: #2a7a2a; }
+.uk-local-point h3 { font-size: 15px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 5px; display: block; }
+.uk-local-point p  { font-size: 13px; font-weight: 300; color: #4a5e4a !important; line-height: 1.65; margin-bottom: 0; }
+
+/* ══════════════════════════════════════════
+   ④ SERVICES GRID
+══════════════════════════════════════════ */
+.uk-services {
+  width: 100%; background: #f5f8f5; padding: 100px 6%; display: block;
+}
+.uk-services-head { margin-bottom: 60px; }
+.uk-svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.uk-svc-card {
+  background: #ffffff; border: 1.5px solid #e8ede8;
+  border-radius: 20px; padding: 36px 30px;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+  position: relative; overflow: hidden;
+}
+.uk-svc-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, #2a7a2a, #3da83d);
+  transform: scaleX(0); transform-origin: left; transition: transform .3s;
+}
+.uk-svc-card:hover { transform: translateY(-5px); box-shadow: 0 14px 48px rgba(12,26,12,.11); border-color: rgba(42,122,42,.2); }
+.uk-svc-card:hover::after { transform: scaleX(1); }
+.uk-svc-icon { font-size: 2.4rem; margin-bottom: 16px; display: block; }
+.uk-svc-card h3 { font-size: 18px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 10px; display: block; }
+.uk-svc-card p  { font-size: 14px; font-weight: 300; color: #4a5e4a !important; line-height: 1.7; margin-bottom: 18px; }
+.uk-svc-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 600; color: #2a7a2a !important;
+  transition: gap .2s;
+}
+.uk-svc-card:hover .uk-svc-link { gap: 10px; }
+
+/* ══════════════════════════════════════════
+   ⑤ PEST PRESSURE — UKIAH SPECIFIC
+══════════════════════════════════════════ */
+.uk-pests {
+  width: 100%; background: #0c1a0c; padding: 100px 6%; display: block;
+}
+.uk-pests .uk-label { color: #e8c83a !important; }
+.uk-pests .uk-h2   { color: #ffffff !important; }
+.uk-pests .uk-sub  { color: rgba(255,255,255,.52) !important; max-width: 560px; margin-bottom: 56px; }
+.uk-pest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.uk-pest-card {
+  background: #132613; border: 1px solid #1e4a1e;
+  border-radius: 18px; padding: 34px 28px;
+  transition: border-color .25s, transform .25s;
+}
+.uk-pest-card:hover { border-color: #2a7a2a; transform: translateY(-4px); }
+.uk-pest-icon { font-size: 2rem; margin-bottom: 16px; display: block; }
+.uk-pest-card h3 { font-size: 16px; font-weight: 700; color: #ffffff !important; margin-bottom: 10px; display: block; }
+.uk-pest-card p  { font-size: 13px; font-weight: 300; color: rgba(255,255,255,.58) !important; line-height: 1.7; margin-bottom: 0; }
+.uk-pests-cta { margin-top: 52px; text-align: center; }
+
+/* ══════════════════════════════════════════
+   ⑥ PHOTO STRIP
+══════════════════════════════════════════ */
+.uk-photos {
+  width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+}
+.uk-photo { width: 100%; height: 320px; object-fit: cover; object-position: center; display: block; }
+
+/* ══════════════════════════════════════════
+   ⑦ WHY PARKER UKIAH
+══════════════════════════════════════════ */
+.uk-why {
+  width: 100%; background: #ffffff; padding: 100px 6%; display: block;
+}
+.uk-why-head { margin-bottom: 60px; }
+.uk-why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 52px; }
+.uk-why-card {
+  background: #f5f8f5; border: 1.5px solid #e8ede8;
+  border-radius: 20px; padding: 40px 34px;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.uk-why-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(12,26,12,.09); border-color: rgba(42,122,42,.2); }
+.uk-why-icon {
+  width: 54px; height: 54px; border-radius: 14px; background: #edf5ed;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; margin-bottom: 20px; transition: background .25s;
+}
+.uk-why-card:hover .uk-why-icon { background: #2a7a2a; }
+.uk-why-card h3 { font-size: 17px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 12px; display: block; }
+.uk-why-card p  { font-size: 14px; font-weight: 300; color: #4a5e4a !important; line-height: 1.72; margin-bottom: 0; }
+.uk-testimonials {
+  background: #0c1a0c; border-radius: 20px; padding: 44px 48px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
+}
+.uk-test { display: flex; flex-direction: column; gap: 14px; }
+.uk-test-stars { font-size: 16px; letter-spacing: 2px; display: block; }
+.uk-test-text  { font-size: 14px; font-weight: 300; color: rgba(255,255,255,.7) !important; line-height: 1.72; font-style: italic; display: block; }
+.uk-test-name  { font-size: 13px; font-weight: 600; color: #ffffff !important; display: block; }
+.uk-test-city  { font-size: 11px; font-weight: 300; color: rgba(255,255,255,.38) !important; display: block; }
+
+/* ══════════════════════════════════════════
+   ⑧ NEARBY CITIES
+══════════════════════════════════════════ */
+.uk-nearby {
+  width: 100%; background: #f5f8f5; padding: 100px 6%; display: block;
+}
+.uk-nearby-head { margin-bottom: 56px; }
+.uk-nearby-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 44px; }
+.uk-nearby-card {
+  background: #ffffff; border: 1.5px solid #e8ede8;
+  border-radius: 14px; padding: 24px 22px;
+  display: flex; align-items: center; gap: 14px;
+  text-decoration: none; transition: border-color .25s, transform .2s;
+}
+.uk-nearby-card:hover { border-color: #2a7a2a; transform: translateY(-3px); }
+.uk-nearby-icon { font-size: 1.5rem; flex-shrink: 0; }
+.uk-nearby-name { font-size: 14px; font-weight: 600; color: #0c1a0c !important; display: block; margin-bottom: 2px; }
+.uk-nearby-county { font-size: 11px; font-weight: 300; color: #8fa88f !important; display: block; }
+
+/* ══════════════════════════════════════════
+   ⑨ ECO STRIP
+══════════════════════════════════════════ */
+.uk-eco {
+  width: 100%; background: #edf5ed;
+  border-top: 3px solid rgba(42,122,42,.15);
+  border-bottom: 3px solid rgba(42,122,42,.15);
+  padding: 52px 6%; display: flex; align-items: center; gap: 40px; flex-wrap: wrap;
+}
+.uk-eco-icon { font-size: 3.5rem; flex-shrink: 0; }
+.uk-eco-body { flex: 1; min-width: 260px; }
+.uk-eco-body h3 { font-size: 20px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 10px; display: block; }
+.uk-eco-body p  { font-size: 15px; font-weight: 300; color: #4a5e4a !important; line-height: 1.7; margin-bottom: 0; }
+.uk-eco-body a  { color: #2a7a2a !important; font-weight: 500; }
+.uk-eco-pills   { display: flex; gap: 10px; flex-wrap: wrap; flex-shrink: 0; }
+.uk-eco-pill {
+  background: rgba(42,122,42,.1); border: 1px solid rgba(42,122,42,.22);
+  border-radius: 40px; padding: 8px 18px;
+  font-size: 13px; font-weight: 500; color: #2a7a2a !important;
+}
+
+/* ══════════════════════════════════════════
+   ⑩ FAQ
+══════════════════════════════════════════ */
+.uk-faq {
+  width: 100%; background: #ffffff; padding: 100px 6%; display: block;
+}
+.uk-faq-head { margin-bottom: 56px; }
+.uk-faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.uk-faq-card {
+  background: #f5f8f5; border: 1.5px solid #e8ede8;
+  border-radius: 16px; padding: 34px 30px;
+  transition: border-color .25s, transform .25s;
+}
+.uk-faq-card:hover { border-color: rgba(42,122,42,.25); transform: translateY(-3px); }
+.uk-faq-q { font-size: 15px; font-weight: 700; color: #0c1a0c !important; display: block; margin-bottom: 12px; }
+.uk-faq-a { font-size: 14px; font-weight: 300; color: #4a5e4a !important; line-height: 1.72; display: block; margin-bottom: 0; }
+.uk-faq-a a { color: #2a7a2a !important; font-weight: 500; }
+
+/* ══════════════════════════════════════════
+   ⑪ CTA + FORM
+══════════════════════════════════════════ */
+.uk-cta {
+  width: 100%; background: #f5f8f5; padding: 100px 6%; display: block;
+}
+.uk-cta-inner {
+  display: grid; grid-template-columns: 1fr 1.05fr; gap: 72px; align-items: flex-start;
+}
+.uk-cta-left .uk-h2  { margin-bottom: 20px; }
+.uk-cta-left .uk-sub { margin-bottom: 36px; }
+.uk-cta-info { display: flex; flex-direction: column; gap: 16px; margin-bottom: 36px; }
+.uk-cta-detail {
+  display: flex; align-items: center; gap: 16px;
+  background: #ffffff; border: 1.5px solid #e8ede8;
+  border-radius: 14px; padding: 18px 22px;
+  transition: border-color .25s, transform .2s;
+}
+.uk-cta-detail:hover { border-color: #2a7a2a; transform: translateX(4px); }
+.uk-cta-detail-icon { font-size: 1.4rem; flex-shrink: 0; }
+.uk-cta-detail-label { font-size: 10px; font-weight: 600; color: #8fa88f !important; letter-spacing: 1.5px; text-transform: uppercase; display: block; margin-bottom: 3px; }
+.uk-cta-detail-val   { font-size: 16px; font-weight: 700; color: #2a7a2a !important; text-decoration: none; display: block; }
+.uk-cta-detail-val:hover { color: #0c1a0c !important; }
+.uk-review-link {
+  display: flex; align-items: center; gap: 14px;
+  background: #0c1a0c; border-radius: 14px; padding: 20px 24px;
+  text-decoration: none; transition: background .2s;
+}
+.uk-review-link:hover { background: #132613; }
+.uk-review-stars { font-size: 20px; letter-spacing: 2px; flex-shrink: 0; }
+.uk-review-text  { font-size: 14px; font-weight: 400; color: rgba(255,255,255,.75) !important; line-height: 1.4; }
+.uk-review-text strong { color: #e8c83a !important; font-weight: 700; display: block; font-size: 16px; margin-bottom: 2px; }
+.uk-form-card {
+  background: #ffffff; border: 1.5px solid #e8ede8;
+  border-radius: 22px; padding: 44px 40px;
+  box-shadow: 0 8px 48px rgba(12,26,12,.07); position: sticky; top: 24px;
+}
+.uk-form-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 32px; padding-bottom: 22px; border-bottom: 1px solid #e8ede8;
+}
+.uk-form-title  { font-size: 18px; font-weight: 700; color: #0c1a0c !important; display: block; }
+.uk-form-sub    { font-size: 12px; font-weight: 300; color: #8fa88f !important; display: block; margin-top: 3px; }
+.uk-form-badge  {
+  background: #edf5ed; border: 1px solid rgba(42,122,42,.2);
+  border-radius: 30px; padding: 6px 14px;
+  font-size: 11px; font-weight: 600; color: #2a7a2a !important; white-space: nowrap;
+}
+.uk-field-row   { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.uk-field-group { display: flex; flex-direction: column; gap: 7px; margin-bottom: 18px; }
+.uk-field-label { font-size: 12px; font-weight: 600; color: #0c1a0c !important; letter-spacing: .3px; display: block; }
+.uk-field-opt   { font-size: 11px; font-weight: 300; color: #8fa88f !important; }
+.uk-field-input {
+  font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 400;
+  color: #0c1a0c; background: #f8fbf8; border: 1.5px solid #dde8dd;
+  border-radius: 10px; padding: 14px 16px; width: 100%; outline: none;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+  -webkit-appearance: none; appearance: none; box-sizing: border-box;
+}
+.uk-field-input:focus { border-color: #2a7a2a; background: #fff; box-shadow: 0 0 0 3px rgba(42,122,42,.1); }
+.uk-field-input::placeholder { color: #b8cbb8; font-weight: 300; }
+.uk-field-select {
+  cursor: pointer; background-color: #f8fbf8;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath fill='none' stroke='%232a7a2a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center; padding-right: 42px;
+}
+.uk-field-textarea { min-height: 110px; resize: vertical; line-height: 1.65; }
+.uk-form-submit {
+  width: 100%; padding: 18px 24px; background: #2a7a2a; color: #ffffff;
+  border: none; border-radius: 12px; font-family: 'Poppins', sans-serif;
+  font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 8px;
+  box-shadow: 0 6px 24px rgba(42,122,42,.35);
+  transition: background .25s, transform .25s, box-shadow .25s;
+}
+.uk-form-submit:hover { background: #3da83d; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(42,122,42,.45); }
+.uk-form-privacy { font-size: 12px; font-weight: 300; color: #8fa88f !important; text-align: center; margin-top: 14px; margin-bottom: 0; display: block; }
+.uk-thankyou { text-align: center; padding: 20px 0; }
+.uk-thankyou__icon  { font-size: 3.5rem; display: block; margin-bottom: 20px; }
+.uk-thankyou__title { font-size: 26px; font-weight: 700; color: #0c1a0c !important; display: block; margin-bottom: 12px; }
+.uk-thankyou__msg   { font-size: 15px; font-weight: 300; color: #4a5e4a !important; line-height: 1.75; max-width: 360px; margin: 0 auto 28px; }
+.uk-thankyou__msg strong { color: #2a7a2a; font-weight: 600; }
+
+/* ─── RESPONSIVE ────────────────────────── */
+@media (max-width: 1100px) {
+  .uk-svc-grid    { grid-template-columns: 1fr 1fr; }
+  .uk-why-grid    { grid-template-columns: 1fr 1fr; }
+  .uk-nearby-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 960px) {
+  .uk-hero        { grid-template-columns: 1fr; gap: 44px; padding: 90px 6% 80px; }
+  .uk-hero__card  { display: none; }
+  .uk-local-wrap  { grid-template-columns: 1fr; gap: 44px; }
+  .uk-local-img   { height: 320px; }
+  .uk-cta-inner   { grid-template-columns: 1fr; gap: 52px; }
+  .uk-form-card   { position: static; }
+  .uk-testimonials{ grid-template-columns: 1fr; gap: 28px; }
+  .uk-photos      { grid-template-columns: 1fr; }
+  .uk-photo       { height: 260px; }
+}
+@media (max-width: 768px) {
+  .uk-hero h1     { font-size: 36px; }
+  .uk-stats       { grid-template-columns: repeat(3, 1fr); }
+  .uk-svc-grid    { grid-template-columns: 1fr; }
+  .uk-pest-grid   { grid-template-columns: 1fr; }
+  .uk-why-grid    { grid-template-columns: 1fr; }
+  .uk-nearby-grid { grid-template-columns: 1fr 1fr; }
+  .uk-faq-grid    { grid-template-columns: 1fr; }
+  .uk-field-row   { grid-template-columns: 1fr; }
+  .uk-h2          { font-size: 32px; }
+}
+@media (max-width: 480px) {
+  .uk-hero h1     { font-size: 28px; }
+  .uk-stats       { grid-template-columns: repeat(2, 1fr); }
+  .uk-stat:nth-child(5) { grid-column: 1/-1; border-right: none; }
+  .uk-nearby-grid { grid-template-columns: 1fr; }
+  .uk-eco         { flex-direction: column; text-align: center; }
+  .uk-eco-pills   { justify-content: center; }
+  .uk-form-card   { padding: 32px 24px; }
+  .uk-h2          { font-size: 26px; }
+}
+</style>
+
+<div class="uk-page">
+
+  <!-- ① HERO -->
+  <section class="uk-hero">
+    <div>
+      <div class="uk-hero__eyebrow">
+        <span class="uk-hero__dot"></span>
+        Ukiah, CA · Mendocino County
+      </div>
+      <h1>Pest Control in Ukiah<br>You Can <em>Actually Count On.</em></h1>
+      <p class="uk-hero__sub">Parker Pest Pro has been protecting Ukiah homes and businesses from rodents, ants, spiders, cockroaches, and more for over 23 years. Our Ukiah office on Airport Park Blvd means same-day response across the Ukiah Valley — local technicians who know Mendocino County pests inside and out.</p>
+      <div class="uk-hero__ctas">
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost uk-btn-green">Get a Free Ukiah Inspection →</a>
+        <a href="parker-pest-pro-services.html" target="_blank" rel="noopener" class="uk-btn-outline-dark">All Services</a>
+      </div>
+      <div class="uk-hero__trust">
+        <span class="uk-trust-pill">📍 Ukiah Office on Airport Park Blvd</span>
+        <span class="uk-trust-pill">⚡ Same-Day Response</span>
+        <span class="uk-trust-pill">🌿 IPM Eco-Friendly</span>
+        <span class="uk-trust-pill">🔁 Satisfaction Guaranteed</span>
+      </div>
+    </div>
+
+    <div class="uk-hero__card">
+      <div class="uk-hero__card-title">📍 Our Ukiah Office</div>
+      <div class="uk-office-detail">
+        <span class="uk-office-detail-icon">🏢</span>
+        <div>
+          <span class="uk-office-detail-label">Address</span>
+          <span class="uk-office-detail-val">1212 Airport Park Blvd, Suite C<br>Ukiah, CA 95482</span>
+        </div>
+      </div>
+      <div class="uk-office-detail">
+        <span class="uk-office-detail-icon">📞</span>
+        <div>
+          <span class="uk-office-detail-label">Phone</span>
+          <span class="uk-office-detail-val">(707) 513-6283</span>
+        </div>
+      </div>
+      <div class="uk-office-detail">
+        <span class="uk-office-detail-icon">🕐</span>
+        <div>
+          <span class="uk-office-detail-label">Response Time</span>
+          <span class="uk-office-detail-val">Same-day in most areas</span>
+        </div>
+      </div>
+      <div class="uk-office-detail">
+        <span class="uk-office-detail-icon">⭐</span>
+        <div>
+          <span class="uk-office-detail-label">Google Rating</span>
+          <span class="uk-office-detail-val">4.9★ — Ukiah Reviews</span>
+        </div>
+      </div>
+      <a href="tel:7075136283" class="uk-hero__card-cta">Call Ukiah: (707) 513-6283</a>
+      <span class="uk-hero__card-note">Mendocino County's most trusted pest control</span>
+    </div>
+  </section>
+
+  <!-- ② STATS -->
+  <div class="uk-stats">
+    <div class="uk-stat"><span class="uk-stat__num">23+</span><span class="uk-stat__label">Years in Ukiah</span></div>
+    <div class="uk-stat"><span class="uk-stat__num">4.9 ★</span><span class="uk-stat__label">Google Rating</span></div>
+    <div class="uk-stat"><span class="uk-stat__num">5,000+</span><span class="uk-stat__label">Homes Protected</span></div>
+    <div class="uk-stat"><span class="uk-stat__num">Same-Day</span><span class="uk-stat__label">Response Available</span></div>
+    <div class="uk-stat"><span class="uk-stat__num">100%</span><span class="uk-stat__label">Satisfaction Guaranteed</span></div>
+  </div>
+
+  <!-- ③ LOCAL CONTEXT -->
+  <section class="uk-local">
+    <div class="uk-local-head">
+      <span class="uk-label">Ukiah's Pest Environment</span>
+      <h2 class="uk-h2">Ukiah's warm valley climate<br>creates year-round <em>pest pressure.</em></h2>
+      <p class="uk-sub" style="max-width:620px;">The Ukiah Valley sits in a warm inland basin surrounded by agricultural land, vineyards, and hillside oak woodland — a combination that drives persistent pest pressure on residential and commercial properties throughout Mendocino County's largest city.</p>
+    </div>
+    <div class="uk-local-wrap">
+      <img
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqFWfIWdSj28-bnHS4Yh-gtu1Yjl1OxErWbg&s"
+        alt="Ukiah CA pest control service — Parker Pest Pro Mendocino County"
+        class="uk-local-img" loading="lazy"
+      >
+      <div>
+        <p class="uk-sub" style="margin-bottom:28px;">Unlike coastal areas where marine layers moderate temperatures, Ukiah's inland position means hot, dry summers and mild winters — conditions that accelerate pest breeding cycles, drive ants and rodents indoors when the heat peaks, and allow pest populations to remain active well into fall and even winter.</p>
+        <div class="uk-local-points">
+          <div class="uk-local-point">
+            <div class="uk-local-point-icon">🌡️</div>
+            <div>
+              <h3>Hot Summers Drive Indoor Migration</h3>
+              <p>Ukiah regularly sees summer highs above 100°F — driving ants, cockroaches, and spiders indoors in search of moisture and cooler conditions. Argentine ant supercolonies are particularly aggressive in Ukiah during July and August when outdoor foraging conditions become extreme.</p>
+            </div>
+          </div>
+          <div class="uk-local-point">
+            <div class="uk-local-point-icon">🌾</div>
+            <div>
+              <h3>Agricultural Surroundings Fuel Rodent Pressure</h3>
+              <p>Ukiah's position at the centre of Mendocino County's agricultural and wine grape growing region means residential properties on the edges of town face significant rodent pressure from surrounding fields and vineyards — particularly in fall when harvest activity displaces large populations of Norway rats and mice from agricultural areas into residential zones.</p>
+            </div>
+          </div>
+          <div class="uk-local-point">
+            <div class="uk-local-point-icon">🌿</div>
+            <div>
+              <h3>Year-Round Activity — No True Dormant Season</h3>
+              <p>Ukiah's mild winters mean pest populations never fully collapse. Argentine ants remain active in heated structures through December and January. Black widows overwinter in garages and crawl spaces across the valley. A year-round management programme — not seasonal reactive treatment — is the right approach for Ukiah properties.</p>
+            </div>
+          </div>
+        </div>
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost uk-btn-green">Get a Free Ukiah Assessment →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ SERVICES -->
+  <section class="uk-services">
+    <div class="uk-services-head">
+      <span class="uk-label">Our Ukiah Services</span>
+      <h2 class="uk-h2">Every pest problem in Ukiah.<br><em>One local team to solve it.</em></h2>
+      <p class="uk-sub" style="max-width:580px;">From our Airport Park Blvd office we serve the entire Ukiah Valley — residential and commercial — with same-day response across central Ukiah, Redwood Valley, and surrounding Mendocino County communities.</p>
+    </div>
+    <div class="uk-svc-grid">
+
+      <div class="uk-svc-card">
+        <span class="uk-svc-icon">🐜</span>
+        <h3>Ant Control</h3>
+        <p>Argentine ant supercolonies are Ukiah's most common and persistent pest — invading kitchens and bathrooms every summer and during fall rains. We target colonies at their source with non-repellent gel bait, not surface sprays that only scatter workers.</p>
+        <a href="ant-control.php" target="_blank" rel="noopener" class="uk-svc-link">Ant Control →</a>
+      </div>
+
+      <div class="uk-svc-card">
+        <span class="uk-svc-icon">🐀</span>
+        <h3>Rodent Control</h3>
+        <p>Norway rats and house mice pressure Ukiah properties year-round, with peak fall entry when agricultural harvests displace large populations. We provide exclusion-first rodent control — sealing every entry point and monitoring with tamper-resistant stations.</p>
+        <a href="general-pest-control.php" target="_blank" rel="noopener" class="uk-svc-link">Rodent Control →</a>
+      </div>
+
+      <div class="uk-svc-card">
+        <span class="uk-svc-icon">🕷️</span>
+        <h3>Spider Control</h3>
+        <p>Black widows are genuinely common in Ukiah garages, sheds, and wood piles. Our spider service includes complete web and egg sac removal — the step most companies skip — plus targeted harborage treatment and a perimeter barrier.</p>
+        <a href="/spider-control" target="_blank" rel="noopener" class="uk-svc-link">Spider Control →</a>
+      </div>
+
+      <div class="uk-svc-card">
+        <span class="uk-svc-icon">🪳</span>
+        <h3>Cockroach Control</h3>
+        <p>German cockroaches establish rapidly in Ukiah kitchens, restaurants, and multi-unit buildings. We use targeted gel bait and IGR products — no broadcast spraying — to eliminate colonies completely, not just suppress visible activity.</p>
+        <a href="cockroach-control.php" target="_blank" rel="noopener" class="uk-svc-link">Cockroach Control →</a>
+      </div>
+
+      <div class="uk-svc-card">
+        <span class="uk-svc-icon">🦟</span>
+        <h3>Mosquito Control</h3>
+        <p>Ukiah's warm inland valley and irrigation water create productive mosquito breeding habitat from April through October. We treat breeding sources with Bti biological larvicide and apply pollinator-safe perimeter barrier spray.</p>
+        <a href="/mosquito-control" target="_blank" rel="noopener" class="uk-svc-link">Mosquito Control →</a>
+      </div>
+
+      <div class="uk-svc-card">
+        <span class="uk-svc-icon">🐝</span>
+        <h3>Wasp &amp; Bee Removal</h3>
+        <p>Paper wasps and yellowjackets build actively throughout Ukiah during summer. We remove nests completely — not just spray — and seal entry points to prevent re-nesting. Honey bees relocated to local Mendocino County beekeepers wherever possible.</p>
+        <a href="/wasp-and-bee-removal" target="_blank" rel="noopener" class="uk-svc-link">Wasp &amp; Bee Removal →</a>
+      </div>
+
+      <div class="uk-svc-card">
+        <span class="uk-svc-icon">🦟</span>
+        <h3>Flea &amp; Tick Control</h3>
+        <p>Ukiah's surrounding oak woodland and deer trails create consistent flea and tick pressure for homes with pets and yards bordering open space. We treat interior and exterior with IGR products that break the breeding cycle — not just kill adults.</p>
+        <a href="flea-tick-control.php" target="_blank" rel="noopener" class="uk-svc-link">Flea &amp; Tick Control →</a>
+      </div>
+
+      <div class="uk-svc-card">
+        <span class="uk-svc-icon">🐾</span>
+        <h3>Crawl Space Treatment</h3>
+        <p>Ukiah crawl spaces face rodent entry from surrounding agricultural land, black widow establishment, and moisture-related pest activity. We access, inspect, treat, and exclude — with full documentation and written inspection report included.</p>
+        <a href="/crawl-space-treatment" target="_blank" rel="noopener" class="uk-svc-link">Crawl Space Treatment →</a>
+      </div>
+
+      <div class="uk-svc-card">
+        <span class="uk-svc-icon">📅</span>
+        <h3>Seasonal Protection Plan</h3>
+        <p>Ukiah's year-round pest activity means a quarterly protection plan outperforms reactive one-off treatment every time. Four scheduled visits timed to Mendocino County pest cycles — with unlimited between-visit callbacks included.</p>
+        <a href="all-seasons-pest-control.php" target="_blank" rel="noopener" class="uk-svc-link">Seasonal Plan →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑤ PEST PRESSURE -->
+  <section class="uk-pests">
+    <span class="uk-label">Ukiah's Most Common Pests</span>
+    <h2 class="uk-h2">What Ukiah homeowners<br>deal with most — by season.</h2>
+    <p class="uk-sub">Ukiah's inland valley position, agricultural surroundings, and warm summers create specific seasonal pest patterns. Know what's coming — and have a plan in place before it arrives.</p>
+
+    <div class="uk-pest-grid">
+      <div class="uk-pest-card">
+        <span class="uk-pest-icon">🐜</span>
+        <h3>Argentine Ants — Spring &amp; Summer</h3>
+        <p>Ukiah's most common indoor pest. Supercolonies containing millions of workers flood kitchens and bathrooms from March through September. Peak pressure during July–August heat when outdoor foraging fails. The Argentine ant's multi-queen colony structure makes repellent sprays ineffective — only colony-targeting bait eliminates the problem.</p>
+      </div>
+      <div class="uk-pest-card">
+        <span class="uk-pest-icon">🐀</span>
+        <h3>Norway Rats — Fall Peak</h3>
+        <p>Agricultural harvest throughout the Ukiah Valley displaces large rodent populations into residential areas every October and November. Properties on the edges of Ukiah — particularly near vineyards, orchards, and open fields — face the highest fall rodent pressure. Exclusion before the fall migration is the most cost-effective rodent control strategy in Ukiah.</p>
+      </div>
+      <div class="uk-pest-card">
+        <span class="uk-pest-icon">⚫</span>
+        <h3>Black Widow Spiders — Year-Round</h3>
+        <p>Black widows are consistently present in Ukiah garages, sheds, wood piles, and crawl spaces throughout the year — with population peaks in summer when prey insects are abundant. Properties in older Ukiah neighbourhoods with wooden outbuildings face particularly high black widow density. Not a seasonal problem — an ongoing one that requires annual professional treatment.</p>
+      </div>
+      <div class="uk-pest-card">
+        <span class="uk-pest-icon">🪳</span>
+        <h3>German Cockroaches — Indoor Year-Round</h3>
+        <p>German cockroaches in Ukiah kitchens, restaurants, and apartments breed continuously in heated indoor environments regardless of season. Introductions occur through grocery deliveries, appliance purchases, and multi-unit wall-to-wall migration. A single unaddressed population doubles in 60 days — professional gel bait treatment is the only effective approach.</p>
+      </div>
+      <div class="uk-pest-card">
+        <span class="uk-pest-icon">🦟</span>
+        <h3>Mosquitoes — April to October</h3>
+        <p>Ukiah's inland valley traps warm air and irrigation water creates productive mosquito breeding habitat from early spring through late fall — a significantly longer season than coastal areas of Mendocino County. West Nile virus is documented in Ukiah area mosquito populations annually. Source elimination combined with barrier spray provides the most durable protection.</p>
+      </div>
+      <div class="uk-pest-card">
+        <span class="uk-pest-icon">🐝</span>
+        <h3>Yellowjackets — Summer Peak</h3>
+        <p>Yellowjacket colonies build throughout Ukiah during summer — reaching maximum size and maximum aggression in August and September when food becomes scarce. Underground nests in Ukiah lawns and garden beds are a particular hazard — invisible until disturbed by lawn mowing or garden work. Early-season treatment when nests are small is far safer and more effective.</p>
+      </div>
+    </div>
+
+    <div class="uk-pests-cta">
+      <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost uk-btn-green">Get a Free Ukiah Pest Assessment →</a>
+    </div>
+  </section>
+
+  <!-- ⑥ PHOTO STRIP -->
+  <div class="uk-photos">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZw-2K1zLIHSniEupoFYKhYAaiE5zxgCAUhg&s"
+         alt="Parker Pest Pro pest control technician Ukiah CA"
+         class="uk-photo" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=800&auto=format&fit=crop&q=80"
+         alt="Professional pest inspection service in Ukiah California"
+         class="uk-photo" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&auto=format&fit=crop&q=80"
+         alt="Ukiah CA home pest protection and treatment service"
+         class="uk-photo" loading="lazy">
+  </div>
+
+  <!-- ⑦ WHY PARKER UKIAH -->
+  <section class="uk-why">
+    <div class="uk-why-head">
+      <span class="uk-label">Why Ukiah Chooses Parker Pest Pro</span>
+      <h2 class="uk-h2">Mendocino County's most trusted<br>pest control — <em>based right here.</em></h2>
+    </div>
+
+    <div class="uk-why-grid">
+      <div class="uk-why-card">
+        <div class="uk-why-icon">📍</div>
+        <h3>Local Ukiah Office</h3>
+        <p>Our Ukiah office at 1212 Airport Park Blvd Suite C is staffed by technicians who live in Mendocino County. They know which Ukiah neighbourhoods face the worst fall rodent pressure from adjacent vineyards, where Argentine ant supercolonies peak, and which areas near the Russian River carry the highest mosquito exposure. Local knowledge drives faster, better results.</p>
+      </div>
+      <div class="uk-why-card">
+        <div class="uk-why-icon">⚡</div>
+        <h3>Same-Day Response</h3>
+        <p>Because our Ukiah technicians are already in the field across Mendocino County every day, same-day response is available to most Ukiah addresses when you call before noon. A pest problem in the morning becomes a treated property that afternoon — not a wait-until-next-week appointment.</p>
+      </div>
+      <div class="uk-why-card">
+        <div class="uk-why-icon">🌿</div>
+        <h3>Watershed-Responsible Treatment</h3>
+        <p>Ukiah sits within the Russian River watershed — one of Northern California's most ecologically important river systems. We select every product we use in Ukiah with Russian River watershed compatibility in mind. Our IPM approach uses targeted, low-toxicity products that protect your family, your pets, and Mendocino County's environment.</p>
+      </div>
+      <div class="uk-why-card">
+        <div class="uk-why-icon">🏢</div>
+        <h3>Commercial Pest Control</h3>
+        <p>Ukiah's restaurant district, healthcare facilities, and commercial properties along State Street and Airport Park Blvd receive dedicated commercial pest management — with health department documentation, after-hours scheduling, and 4-hour emergency response. Compliance-ready service designed for Mendocino County businesses.</p>
+      </div>
+      <div class="uk-why-card">
+        <div class="uk-why-icon">📋</div>
+        <h3>Detailed Service Reports</h3>
+        <p>Every service visit includes a written report — what was found, what was treated, where products were applied, and what we recommend. These reports are valuable for rental property owners, commercial clients facing inspections, and homeowners who want a documented record of their property's pest protection history.</p>
+      </div>
+      <div class="uk-why-card">
+        <div class="uk-why-icon">🔁</div>
+        <h3>Guaranteed Results</h3>
+        <p>If pests return between scheduled visits, we return and retreat at no charge. Our guarantee applies to every service — one-time treatments with 30-day callback protection, and ongoing plan clients with unlimited between-visit response. Results, not promises, are what 23 years in Ukiah have been built on.</p>
+      </div>
+    </div>
+
+    <div class="uk-testimonials">
+      <div class="uk-test">
+        <span class="uk-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="uk-test-text">"Had a severe Norwegian rat problem in my crawl space — probably from the vineyard next door during harvest. Parker came out same day, found five entry points I never would have identified, sealed them all, and set monitoring stations. No rats six months later. Worth every penny for the peace of mind alone."</span>
+        <span class="uk-test-name">Michael R.</span>
+        <span class="uk-test-city">Ukiah, CA · Google Review</span>
+      </div>
+      <div class="uk-test">
+        <span class="uk-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="uk-test-text">"We've used Parker for our Ukiah restaurant for three years. Their documentation is exactly what the county health inspector wants to see — organised, complete, always current. We've passed every inspection without a single pest-related citation. Their emergency response the one time we needed it was within two hours."</span>
+        <span class="uk-test-name">Robert K.</span>
+        <span class="uk-test-city">Ukiah, CA · Google Review</span>
+      </div>
+      <div class="uk-test">
+        <span class="uk-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="uk-test-text">"The ant problem we had every summer for four years — completely solved after one season on Parker's protection plan. They treated in spring before the ants even appeared, and we made it through July and August without a single ant in the kitchen. The proactive approach is completely different from calling when you already have a problem."</span>
+        <span class="uk-test-name">Sandra T.</span>
+        <span class="uk-test-city">Ukiah, CA · Google Review</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑧ NEARBY CITIES -->
+  <section class="uk-nearby">
+    <div class="uk-nearby-head">
+      <span class="uk-label">Also Serving Nearby Communities</span>
+      <h2 class="uk-h2">We serve all of Mendocino County<br>and surrounding areas.</h2>
+      <p class="uk-sub" style="max-width:560px;">Our Ukiah team covers the entire surrounding region — from Redwood Valley in the north to Boonville in the south, and all of Mendocino County's wine country communities.</p>
+    </div>
+    <div class="uk-nearby-grid">
+      <a href="redwood-valley-ca.php" target="_blank" rel="noopener" class="uk-nearby-card">
+        <span class="uk-nearby-icon">📍</span>
+        <div><span class="uk-nearby-name">Redwood Valley</span><span class="uk-nearby-county">Mendocino County</span></div>
+      </a>
+      <a href="willits-ca.php" target="_blank" rel="noopener" class="uk-nearby-card">
+        <span class="uk-nearby-icon">📍</span>
+        <div><span class="uk-nearby-name">Willits</span><span class="uk-nearby-county">Mendocino County</span></div>
+      </a>
+      <a href="boonville-ca.php" target="_blank" rel="noopener" class="uk-nearby-card">
+        <span class="uk-nearby-icon">📍</span>
+        <div><span class="uk-nearby-name">Boonville</span><span class="uk-nearby-county">Anderson Valley</span></div>
+      </a>
+      <a href="mendocino-ca.php" target="_blank" rel="noopener" class="uk-nearby-card">
+        <span class="uk-nearby-icon">📍</span>
+        <div><span class="uk-nearby-name">Mendocino</span><span class="uk-nearby-county">Mendocino County</span></div>
+      </a>
+      <a href="fort-bragg-ca.php" target="_blank" rel="noopener" class="uk-nearby-card">
+        <span class="uk-nearby-icon">📍</span>
+        <div><span class="uk-nearby-name">Fort Bragg</span><span class="uk-nearby-county">Mendocino Coast</span></div>
+      </a>
+      <a href="gualala-ca.php" target="_blank" rel="noopener" class="uk-nearby-card">
+        <span class="uk-nearby-icon">📍</span>
+        <div><span class="uk-nearby-name">Gualala</span><span class="uk-nearby-county">Mendocino County</span></div>
+      </a>
+      <a href="lakeport-ca.php" target="_blank" rel="noopener" class="uk-nearby-card">
+        <span class="uk-nearby-icon">📍</span>
+        <div><span class="uk-nearby-name">Lakeport</span><span class="uk-nearby-county">Lake County</span></div>
+      </a>
+      <a href="cloverdale-ca.php" target="_blank" rel="noopener" class="uk-nearby-card">
+        <span class="uk-nearby-icon">📍</span>
+        <div><span class="uk-nearby-name">Cloverdale</span><span class="uk-nearby-county">Sonoma County</span></div>
+      </a>
+    </div>
+    <div style="text-align:center;">
+      <a href="/service-areas" target="_blank" rel="noopener" class="btn btn-ghost uk-btn-green">View All 18 Service Areas →</a>
+    </div>
+  </section>
+
+  <!-- ⑨ ECO STRIP -->
+  <div class="uk-eco">
+    <span class="uk-eco-icon">🌿</span>
+    <div class="uk-eco-body">
+      <h3>IPM-Based Pest Control — Safe for Ukiah &amp; the Russian River Watershed</h3>
+      <p>Every treatment we perform in Ukiah is designed for the Russian River watershed environment — targeted products, precision application, and no unnecessary chemicals. Safe for your family, pets, and Mendocino County's agricultural and ecological communities. Learn more about our <a href="eco-friendly-pest-control.php" target="_blank" rel="noopener">eco-friendly approach</a>.</p>
+    </div>
+    <div class="uk-eco-pills">
+      <span class="uk-eco-pill">🐾 Pet Safe</span>
+      <span class="uk-eco-pill">💧 Watershed Safe</span>
+      <span class="uk-eco-pill">🌸 Pollinator Aware</span>
+      <span class="uk-eco-pill">🎯 Targeted IPM</span>
+    </div>
+  </div>
+
+  <!-- ⑩ FAQ -->
+  <section class="uk-faq">
+    <div class="uk-faq-head">
+      <span class="uk-label">Ukiah Pest Control FAQ</span>
+      <h2 class="uk-h2">Questions from Ukiah<br>homeowners and businesses.</h2>
+    </div>
+    <div class="uk-faq-grid">
+
+      <div class="uk-faq-card">
+        <span class="uk-faq-q">How quickly can you get to my Ukiah property?</span>
+        <p class="uk-faq-a">Our Ukiah office at Airport Park Blvd means same-day response is available across central Ukiah and most of the surrounding valley in most cases. Call us before noon and we typically have a technician at your property the same afternoon. For commercial emergencies, we offer 4-hour response during business hours.</p>
+      </div>
+
+      <div class="uk-faq-card">
+        <span class="uk-faq-q">Why do ants invade Ukiah homes so aggressively every summer?</span>
+        <p class="uk-faq-a">Argentine ants — the dominant species in Ukiah — form supercolonies containing millions of workers with multiple queens. When outdoor temperatures spike above 95°F, these colonies send foraging workers indoors in search of moisture and food. The Ukiah Valley's hot summers create extreme foraging pressure from July through September. Standard repellent sprays scatter workers but don't touch the colony — professional gel bait that workers carry back to queens is the only lasting solution.</p>
+      </div>
+
+      <div class="uk-faq-card">
+        <span class="uk-faq-q">Do you serve properties outside central Ukiah?</span>
+        <p class="uk-faq-a">Yes — our Ukiah team serves the entire greater Ukiah Valley including Redwood Valley, Talmage, Calpella, Hopland, and all surrounding Mendocino County communities. We also cover Willits, Boonville, Mendocino, Fort Bragg, and the broader Mendocino County service area. If you're unsure whether we cover your specific address, call our Ukiah office at (707) 513-6283.</p>
+      </div>
+
+      <div class="uk-faq-card">
+        <span class="uk-faq-q">Why does my property get worse rodent pressure in fall?</span>
+        <p class="uk-faq-a">Ukiah sits at the centre of Mendocino County's wine grape and agricultural growing region. Harvest activity in September and October — combined with the cooling of outdoor temperatures — displaces large rodent populations from surrounding fields and vineyards into residential areas. Properties on the east and north edges of Ukiah bordering agricultural land face the most acute fall rodent pressure. Having exclusion work completed by September is the most effective prevention strategy.</p>
+      </div>
+
+      <div class="uk-faq-card">
+        <span class="uk-faq-q">Are your products safe near Ukiah's waterways?</span>
+        <p class="uk-faq-a">Yes — watershed compatibility is built into our product selection criteria for every Ukiah service. Ukiah is positioned within the Russian River watershed, and we avoid products with high aquatic toxicity, follow buffer zone guidelines around drainage channels, and select low-leaching formulations for properties near waterways. Our Bti mosquito larvicide is completely safe for aquatic organisms and is used by the county mosquito abatement district itself.</p>
+      </div>
+
+      <div class="uk-faq-card">
+        <span class="uk-faq-q">Do you offer commercial pest control for Ukiah businesses?</span>
+        <p class="uk-faq-a">Yes — we serve restaurants, cafés, offices, retail spaces, multi-unit properties, and healthcare facilities throughout Ukiah with dedicated <a href="commercial-pest-control.php" target="_blank" rel="noopener">commercial pest management programs</a>. We provide full health department documentation after every visit, schedule service around your operating hours, and offer 4-hour emergency response for commercial clients. Several of Ukiah's longest-established restaurants have been on our commercial program for 10+ years.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑪ CTA + FORM -->
+  <section class="uk-cta">
+    <div class="uk-cta-inner">
+      <div class="uk-cta-left">
+        <span class="uk-label">Your Local Ukiah Pest Control Team</span>
+        <h2 class="uk-h2">Get a free inspection from<br>our <em>Ukiah office</em> today.</h2>
+        <p class="uk-sub" style="margin-bottom:36px;">Same-day response available across Ukiah and the Mendocino County valley. Call our Airport Park Blvd office direct, or submit the form and we'll be in touch within 1 hour during business hours.</p>
+
+        <div class="uk-cta-info">
+          <div class="uk-cta-detail">
+            <span class="uk-cta-detail-icon">📞</span>
+            <div>
+              <span class="uk-cta-detail-label">Ukiah Office</span>
+              <a href="tel:7075136283" class="uk-cta-detail-val">(707) 513-6283</a>
+            </div>
+          </div>
+          <div class="uk-cta-detail">
+            <span class="uk-cta-detail-icon">🏢</span>
+            <div>
+              <span class="uk-cta-detail-label">Address</span>
+              <span class="uk-cta-detail-val" style="font-size:14px;color:#0c1a0c !important;font-weight:500;">1212 Airport Park Blvd, Suite C, Ukiah CA 95482</span>
+            </div>
+          </div>
+          <div class="uk-cta-detail">
+            <span class="uk-cta-detail-icon">🕐</span>
+            <div>
+              <span class="uk-cta-detail-label">Response Time</span>
+              <span class="uk-cta-detail-val" style="font-size:14px;color:#0c1a0c !important;font-weight:500;">Same-day in most Ukiah areas</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://g.page/r/CUEE3nSiHlKEEBM/review" target="_blank" rel="noopener" class="uk-review-link">
+          <span class="uk-review-stars">⭐⭐⭐⭐⭐</span>
+          <span class="uk-review-text">
+            <strong>4.9★ on Google</strong>
+            Leave us a review — Ukiah Office
+          </span>
+        </a>
+      </div>
+
+      <div>
+        <div class="uk-form-card" id="ukFormCard">
+          <div class="uk-form-head">
+            <div>
+              <span class="uk-form-title">Free Ukiah Inspection</span>
+              <span class="uk-form-sub">Mendocino County · Same-day available · 1-hour response</span>
+            </div>
+            <span class="uk-form-badge">📍 Ukiah</span>
+          </div>
+
+          <form id="ukContactForm" action="https://formspree.io/f/xgorbaba" method="POST">
+
+            <div class="uk-field-row">
+              <div class="uk-field-group">
+                <label class="uk-field-label" for="uk_fname">First Name</label>
+                <input class="uk-field-input" type="text" id="uk_fname" name="first_name" placeholder="John" required>
+              </div>
+              <div class="uk-field-group">
+                <label class="uk-field-label" for="uk_lname">Last Name</label>
+                <input class="uk-field-input" type="text" id="uk_lname" name="last_name" placeholder="Smith" required>
+              </div>
+            </div>
+
+            <div class="uk-field-row">
+              <div class="uk-field-group">
+                <label class="uk-field-label" for="uk_email">Email</label>
+                <input class="uk-field-input" type="email" id="uk_email" name="email" placeholder="john@email.com" required>
+              </div>
+              <div class="uk-field-group">
+                <label class="uk-field-label" for="uk_phone">Phone</label>
+                <input class="uk-field-input" type="tel" id="uk_phone" name="phone" placeholder="(707) 000-0000" required>
+              </div>
+            </div>
+
+            <div class="uk-field-group">
+              <label class="uk-field-label" for="uk_address">Property Address in Ukiah <span class="uk-field-opt">(optional)</span></label>
+              <input class="uk-field-input" type="text" id="uk_address" name="address" placeholder="123 Main St, Ukiah, CA">
+            </div>
+
+            <div class="uk-field-group">
+              <label class="uk-field-label" for="uk_service">Service Needed</label>
+              <select class="uk-field-input uk-field-select" id="uk_service" name="service" required>
+                <option value="" disabled selected>What can we help with?</option>
+                <option>Ants — seasonal or ongoing</option>
+                <option>Rodents — rats or mice</option>
+                <option>Spiders / Black Widows</option>
+                <option>Cockroaches</option>
+                <option>Mosquitoes</option>
+                <option>Wasps or Bees</option>
+                <option>Fleas or Ticks</option>
+                <option>Crawl Space Inspection</option>
+                <option>Seasonal Protection Plan</option>
+                <option>Commercial Pest Control</option>
+                <option>General inspection — not sure</option>
+              </select>
+            </div>
+
+            <div class="uk-field-group">
+              <label class="uk-field-label" for="uk_msg">Tell Us More <span class="uk-field-opt">(optional)</span></label>
+              <textarea class="uk-field-input uk-field-textarea" id="uk_msg" name="message" placeholder="Describe what you're seeing — where in the property, how long it's been happening, anything else that might help us prepare for your visit..."></textarea>
+            </div>
+
+            <input type="hidden" name="location" value="Ukiah, CA">
+            <input type="hidden" name="office" value="Ukiah — (707) 513-6283">
+
+            <button type="submit" class="uk-form-submit" id="ukSubmitBtn">
+              <span id="ukBtnText">Request Free Ukiah Inspection →</span>
+              <span id="ukBtnLoad" style="display:none;">Sending your request...</span>
+            </button>
+            <p class="uk-form-privacy">🔒 Private &amp; never shared · No spam · No obligation</p>
+          </form>
+
+          <div class="uk-thankyou" id="ukThankYou" style="display:none;">
+            <span class="uk-thankyou__icon">✅</span>
+            <span class="uk-thankyou__title">Request Received!</span>
+            <p class="uk-thankyou__msg">Our Ukiah team will be in touch within <strong>1 hour</strong> during business hours. Same-day inspection available in most Ukiah areas.</p>
+            <div style="background:#edf5ed;border-radius:14px;padding:22px 24px;text-align:center;">
+              <p style="font-size:11px;font-weight:600;color:#8fa88f;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;">Or call us direct</p>
+              <a href="tel:7075136283" style="font-size:22px;font-weight:800;color:#2a7a2a;display:block;">(707) 513-6283</a>
+              <p style="font-size:12px;color:#4a5e4a;margin-top:4px;margin-bottom:0;">Ukiah · 1212 Airport Park Blvd Suite C</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function() {
+  var form    = document.getElementById('ukContactForm');
+  var thanks  = document.getElementById('ukThankYou');
+  var btnText = document.getElementById('ukBtnText');
+  var btnLoad = document.getElementById('ukBtnLoad');
+  var btn     = document.getElementById('ukSubmitBtn');
+  if (!form) return;
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    btnText.style.display = 'none'; btnLoad.style.display = 'inline';
+    btn.disabled = true; btn.style.opacity = '.72';
+    fetch('https://formspree.io/f/xgorbaba', {
+      method:'POST', body: new FormData(form), headers:{'Accept':'application/json'}
+    })
+    .then(function(r) {
+      if (r.ok) {
+        form.style.transition = 'opacity .3s ease'; form.style.opacity = '0';
+        setTimeout(function() {
+          form.style.display = 'none';
+          thanks.style.display = 'block'; thanks.style.opacity = '0';
+          thanks.style.transition = 'opacity .35s ease';
+          setTimeout(function() { thanks.style.opacity = '1'; }, 20);
+          thanks.scrollIntoView({ behavior:'smooth', block:'center' });
+        }, 300);
+      } else {
+        btnText.textContent = 'Something went wrong — please try again';
+        btnText.style.display = 'inline'; btnLoad.style.display = 'none';
+        btn.disabled = false; btn.style.opacity = '1'; btn.style.background = '#c0392b';
+      }
+    })
+    .catch(function() {
+      btnText.textContent = 'Connection error — please try again';
+      btnText.style.display = 'inline'; btnLoad.style.display = 'none';
+      btn.disabled = false; btn.style.opacity = '1'; btn.style.background = '#c0392b';
+    });
+  });
+})();
+</script>

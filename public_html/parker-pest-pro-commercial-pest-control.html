@@ -1,0 +1,1179 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ─── RESET ─────────────────────────────── */
+.cm-page *, .cm-page *::before, .cm-page *::after { box-sizing: border-box; }
+.cm-page {
+  font-family: 'Poppins', sans-serif;
+  color: #0c1a0c; line-height: 1.6; width: 100%; display: block;
+}
+.cm-page a   { text-decoration: none; }
+.cm-page img { display: block; max-width: 100%; }
+.cm-page h1, .cm-page h2, .cm-page h3, .cm-page h4 { margin: 0; padding: 0; }
+.cm-page ul  { list-style: none; margin: 0; padding: 0; }
+.cm-page p   { margin: 0 0 16px 0; padding: 0; }
+.cm-page p:last-child { margin-bottom: 0; }
+
+/* ─── SHARED ─────────────────────────────── */
+.cm-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 2.5px;
+  text-transform: uppercase; color: #2a7a2a !important;
+  margin-bottom: 14px; display: block;
+}
+.cm-h2 {
+  font-size: 42px; font-weight: 700; color: #0c1a0c !important;
+  line-height: 1.15; margin-bottom: 16px; display: block;
+}
+.cm-h2 em { font-style: normal; color: #2a7a2a; }
+.cm-sub {
+  font-size: 16px; font-weight: 300; color: #4a5e4a !important;
+  line-height: 1.75; display: block;
+}
+.cm-btn-green {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: #2a7a2a; color: #ffffff !important;
+  padding: 14px 30px; border-radius: 10px;
+  font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 600;
+  text-decoration: none; box-shadow: 0 6px 24px rgba(42,122,42,.32);
+  transition: background .25s, transform .25s, box-shadow .25s;
+}
+.cm-btn-green:hover { background: #3da83d; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(42,122,42,.45); }
+.cm-btn-outline-dark {
+  display: inline-flex; align-items: center; gap: 10px;
+  border: 1.5px solid rgba(255,255,255,.32); color: #ffffff !important;
+  padding: 14px 26px; border-radius: 10px;
+  font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 500;
+  text-decoration: none; transition: border-color .25s, background .25s;
+}
+.cm-btn-outline-dark:hover { border-color: rgba(255,255,255,.65); background: rgba(255,255,255,.07); }
+
+/* ══════════════════════════════════════════
+   ① HERO
+══════════════════════════════════════════ */
+.cm-hero {
+  width: 100%; padding: 130px 6% 110px;
+  background-color: #0c1a0c;
+  background-image:
+    linear-gradient(135deg, rgba(12,26,12,.97) 0%, rgba(20,40,20,.92) 55%, rgba(42,122,42,.2) 100%),
+    url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1800&auto=format&fit=crop&q=80');
+  background-size: cover; background-position: center;
+  display: grid; grid-template-columns: 1fr 420px; gap: 64px; align-items: center;
+}
+.cm-hero__eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(232,200,58,.12); border: 1px solid rgba(232,200,58,.3);
+  border-radius: 40px; padding: 6px 18px;
+  font-size: 11px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: #e8c83a !important; margin-bottom: 26px;
+}
+.cm-hero__dot { width: 7px; height: 7px; border-radius: 50%; background: #e8c83a; animation: cm-pulse 2s infinite; }
+@keyframes cm-pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.5)} }
+.cm-hero h1 {
+  font-size: 54px; font-weight: 700; line-height: 1.1;
+  color: #ffffff !important; margin-bottom: 22px; display: block;
+}
+.cm-hero h1 em { font-style: normal; color: #3da83d; }
+.cm-hero__sub {
+  font-size: 17px; font-weight: 300; color: rgba(255,255,255,.65) !important;
+  max-width: 520px; margin-bottom: 36px; line-height: 1.75; display: block;
+}
+.cm-hero__ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 44px; }
+.cm-hero__trust { display: flex; gap: 10px; flex-wrap: wrap; }
+.cm-trust-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+  border-radius: 40px; padding: 7px 14px;
+  font-size: 12px; font-weight: 400; color: rgba(255,255,255,.76) !important;
+}
+.cm-hero__card {
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14);
+  border-radius: 20px; padding: 36px 32px;
+}
+.cm-hero__card-title {
+  font-size: 11px; font-weight: 600; letter-spacing: 2.5px;
+  text-transform: uppercase; color: #e8c83a !important;
+  margin-bottom: 22px; display: flex; align-items: center; gap: 8px;
+}
+.cm-industry-row {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px 16px; background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.08); border-radius: 10px;
+  margin-bottom: 10px; transition: border-color .2s;
+}
+.cm-industry-row:hover { border-color: rgba(42,122,42,.45); }
+.cm-industry-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+.cm-industry-name { font-size: 14px; font-weight: 600; color: rgba(255,255,255,.88) !important; display: block; margin-bottom: 2px; }
+.cm-industry-desc { font-size: 11px; font-weight: 300; color: rgba(255,255,255,.42) !important; display: block; }
+.cm-industry-row:last-of-type { margin-bottom: 22px; }
+.cm-hero__card-cta {
+  display: block; text-align: center; background: #2a7a2a;
+  color: #ffffff !important; padding: 16px; border-radius: 10px;
+  font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 700;
+  text-decoration: none; box-shadow: 0 4px 20px rgba(42,122,42,.4);
+  margin-bottom: 12px; transition: background .2s, transform .2s;
+}
+.cm-hero__card-cta:hover { background: #3da83d; transform: translateY(-2px); }
+.cm-hero__card-note { text-align: center; font-size: 11px; color: rgba(255,255,255,.35) !important; display: block; }
+
+/* ══════════════════════════════════════════
+   ② STATS
+══════════════════════════════════════════ */
+.cm-stats {
+  width: 100%; background: #2a7a2a; padding: 32px 6%;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+}
+.cm-stat { text-align: center; padding: 10px 16px; border-right: 1px solid rgba(255,255,255,.2); }
+.cm-stat:last-child { border-right: none; }
+.cm-stat__num   { font-size: 36px; font-weight: 700; color: #ffffff !important; line-height: 1; margin-bottom: 5px; display: block; }
+.cm-stat__label { font-size: 10px; font-weight: 400; color: rgba(255,255,255,.75) !important; text-transform: uppercase; letter-spacing: 1.5px; display: block; }
+
+/* ══════════════════════════════════════════
+   ③ WHY COMMERCIAL NEEDS SPECIALIST APPROACH
+══════════════════════════════════════════ */
+.cm-why-comm {
+  width: 100%; background: #0c1a0c; padding: 100px 6%; display: block;
+}
+.cm-why-comm .cm-label { color: #e8c83a !important; }
+.cm-why-comm .cm-h2   { color: #ffffff !important; }
+.cm-why-comm .cm-sub  { color: rgba(255,255,255,.52) !important; max-width: 560px; margin-bottom: 56px; }
+.cm-why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.cm-why-card {
+  background: #132613; border: 1px solid #1e4a1e;
+  border-radius: 18px; padding: 36px 30px;
+  transition: border-color .25s, transform .25s;
+}
+.cm-why-card:hover { border-color: #2a7a2a; transform: translateY(-4px); }
+.cm-why-icon { font-size: 2rem; margin-bottom: 18px; display: block; }
+.cm-why-card h3 { font-size: 17px; font-weight: 700; color: #ffffff !important; margin-bottom: 12px; display: block; }
+.cm-why-card p  { font-size: 14px; font-weight: 300; color: rgba(255,255,255,.58) !important; line-height: 1.72; margin-bottom: 0; }
+.cm-why-cta { margin-top: 56px; text-align: center; }
+
+/* ══════════════════════════════════════════
+   ④ INDUSTRIES WE SERVE
+══════════════════════════════════════════ */
+.cm-industries {
+  width: 100%; background: #f5f8f5; padding: 100px 6%; display: block;
+}
+.cm-industries-head { margin-bottom: 60px; }
+.cm-ind-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.cm-ind-card {
+  background: #ffffff; border: 1.5px solid #e8ede8;
+  border-radius: 20px; padding: 40px 34px;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+  position: relative; overflow: hidden;
+}
+.cm-ind-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, #2a7a2a, #3da83d);
+  transform: scaleX(0); transform-origin: left; transition: transform .3s;
+}
+.cm-ind-card:hover { transform: translateY(-5px); box-shadow: 0 14px 48px rgba(12,26,12,.11); border-color: rgba(42,122,42,.2); }
+.cm-ind-card:hover::after { transform: scaleX(1); }
+.cm-ind-icon { font-size: 2.4rem; margin-bottom: 18px; display: block; }
+.cm-ind-card h3 { font-size: 20px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 12px; display: block; }
+.cm-ind-card p  { font-size: 14px; font-weight: 300; color: #4a5e4a !important; line-height: 1.72; margin-bottom: 18px; }
+.cm-ind-pests { display: flex; flex-wrap: wrap; gap: 6px; }
+.cm-ind-pest-tag {
+  display: inline-block; background: #edf5ed; border: 1px solid rgba(42,122,42,.15);
+  border-radius: 20px; padding: 3px 10px;
+  font-size: 11px; font-weight: 500; color: #2a7a2a !important;
+}
+
+/* ══════════════════════════════════════════
+   ⑤ WHAT'S DIFFERENT — COMMERCIAL vs RESIDENTIAL
+══════════════════════════════════════════ */
+.cm-diff {
+  width: 100%; background: #ffffff; padding: 100px 6%; display: block;
+}
+.cm-diff-head { margin-bottom: 60px; }
+.cm-diff-wrap {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center;
+}
+.cm-diff-img {
+  width: 100%; height: 500px; object-fit: cover; object-position: center;
+  border-radius: 20px; box-shadow: 0 20px 60px rgba(12,26,12,.14); display: block;
+}
+.cm-diff-points { display: flex; flex-direction: column; gap: 16px; }
+.cm-diff-point {
+  display: flex; align-items: flex-start; gap: 16px;
+  background: #f5f8f5; border: 1.5px solid #e8ede8;
+  border-radius: 14px; padding: 22px 22px;
+  transition: border-color .25s, transform .2s;
+}
+.cm-diff-point:hover { border-color: rgba(42,122,42,.3); transform: translateX(4px); }
+.cm-diff-icon {
+  width: 46px; height: 46px; border-radius: 12px; background: #edf5ed;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; flex-shrink: 0; transition: background .25s;
+}
+.cm-diff-point:hover .cm-diff-icon { background: #2a7a2a; }
+.cm-diff-point h3 { font-size: 15px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 5px; display: block; }
+.cm-diff-point p  { font-size: 13px; font-weight: 300; color: #4a5e4a !important; line-height: 1.65; margin-bottom: 0; }
+
+/* ══════════════════════════════════════════
+   ⑥ OUR COMMERCIAL PROGRAM — HOW IT WORKS
+══════════════════════════════════════════ */
+.cm-program {
+  width: 100%; background: #f5f8f5; padding: 100px 6%; display: block;
+}
+.cm-program-head { margin-bottom: 60px; }
+.cm-program-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 52px; }
+.cm-prog-card {
+  background: #ffffff; border: 1.5px solid #e8ede8;
+  border-radius: 18px; padding: 34px 30px;
+  display: flex; gap: 20px; align-items: flex-start;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.cm-prog-card:hover { transform: translateY(-3px); box-shadow: 0 10px 36px rgba(12,26,12,.09); border-color: rgba(42,122,42,.2); }
+.cm-prog-num {
+  width: 48px; height: 48px; border-radius: 12px; background: #2a7a2a;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 800; color: #ffffff !important;
+  flex-shrink: 0; box-shadow: 0 4px 14px rgba(42,122,42,.3);
+}
+.cm-prog-title { font-size: 15px; font-weight: 700; color: #0c1a0c !important; display: block; margin-bottom: 8px; }
+.cm-prog-desc  { font-size: 14px; font-weight: 300; color: #4a5e4a !important; line-height: 1.7; display: block; margin-bottom: 0; }
+.cm-program-cta { text-align: center; }
+
+/* ══════════════════════════════════════════
+   ⑦ DOCUMENTATION & COMPLIANCE
+══════════════════════════════════════════ */
+.cm-compliance {
+  width: 100%; background: #0c1a0c; padding: 100px 6%; display: block;
+}
+.cm-compliance .cm-label { color: #e8c83a !important; }
+.cm-compliance .cm-h2   { color: #ffffff !important; }
+.cm-compliance .cm-sub  { color: rgba(255,255,255,.52) !important; max-width: 560px; margin-bottom: 56px; }
+.cm-comp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 52px; }
+.cm-comp-card {
+  background: #132613; border: 1px solid #1e4a1e;
+  border-radius: 18px; padding: 36px 28px;
+  transition: border-color .25s, transform .25s;
+}
+.cm-comp-card:hover { border-color: #e8c83a; transform: translateY(-4px); }
+.cm-comp-icon { font-size: 2rem; margin-bottom: 18px; display: block; }
+.cm-comp-card h3 { font-size: 16px; font-weight: 700; color: #ffffff !important; margin-bottom: 10px; display: block; }
+.cm-comp-card p  { font-size: 13px; font-weight: 300; color: rgba(255,255,255,.58) !important; line-height: 1.7; margin-bottom: 0; }
+.cm-compliance-cta { text-align: center; }
+
+/* ══════════════════════════════════════════
+   ⑧ ECO STRIP
+══════════════════════════════════════════ */
+.cm-eco {
+  width: 100%; background: #edf5ed;
+  border-top: 3px solid rgba(42,122,42,.15);
+  border-bottom: 3px solid rgba(42,122,42,.15);
+  padding: 52px 6%; display: flex; align-items: center; gap: 40px; flex-wrap: wrap;
+}
+.cm-eco-icon { font-size: 3.5rem; flex-shrink: 0; }
+.cm-eco-body { flex: 1; min-width: 260px; }
+.cm-eco-body h3 { font-size: 20px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 10px; display: block; }
+.cm-eco-body p  { font-size: 15px; font-weight: 300; color: #4a5e4a !important; line-height: 1.7; margin-bottom: 0; }
+.cm-eco-body a  { color: #2a7a2a !important; font-weight: 500; }
+.cm-eco-pills   { display: flex; gap: 10px; flex-wrap: wrap; flex-shrink: 0; }
+.cm-eco-pill {
+  background: rgba(42,122,42,.1); border: 1px solid rgba(42,122,42,.22);
+  border-radius: 40px; padding: 8px 18px;
+  font-size: 13px; font-weight: 500; color: #2a7a2a !important;
+}
+
+/* ══════════════════════════════════════════
+   ⑨ WHY PARKER FOR COMMERCIAL
+══════════════════════════════════════════ */
+.cm-why-pp {
+  width: 100%; background: #ffffff; padding: 100px 6%; display: block;
+}
+.cm-why-pp-head { margin-bottom: 60px; }
+.cm-why-pp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 52px; }
+.cm-why-pp-card {
+  background: #f5f8f5; border: 1.5px solid #e8ede8;
+  border-radius: 20px; padding: 40px 34px;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.cm-why-pp-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(12,26,12,.09); border-color: rgba(42,122,42,.2); }
+.cm-why-pp-icon {
+  width: 54px; height: 54px; border-radius: 14px; background: #edf5ed;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; margin-bottom: 20px; transition: background .25s;
+}
+.cm-why-pp-card:hover .cm-why-pp-icon { background: #2a7a2a; }
+.cm-why-pp-card h3 { font-size: 17px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 12px; display: block; }
+.cm-why-pp-card p  { font-size: 14px; font-weight: 300; color: #4a5e4a !important; line-height: 1.72; margin-bottom: 0; }
+.cm-testimonials {
+  background: #0c1a0c; border-radius: 20px; padding: 44px 48px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
+}
+.cm-test { display: flex; flex-direction: column; gap: 14px; }
+.cm-test-stars { font-size: 16px; letter-spacing: 2px; display: block; }
+.cm-test-text  { font-size: 14px; font-weight: 300; color: rgba(255,255,255,.7) !important; line-height: 1.72; font-style: italic; display: block; }
+.cm-test-name  { font-size: 13px; font-weight: 600; color: #ffffff !important; display: block; }
+.cm-test-city  { font-size: 11px; font-weight: 300; color: rgba(255,255,255,.38) !important; display: block; }
+
+/* ══════════════════════════════════════════
+   ⑩ SERVICE AREAS
+══════════════════════════════════════════ */
+.cm-areas {
+  width: 100%; background: #f5f8f5; padding: 100px 6%; display: block;
+}
+.cm-areas-head { margin-bottom: 60px; }
+.cm-areas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 52px; }
+.cm-area-county {
+  background: #ffffff; border: 1.5px solid #e8ede8;
+  border-radius: 16px; padding: 32px 28px;
+}
+.cm-area-name {
+  font-size: 13px; font-weight: 700; color: #2a7a2a !important;
+  letter-spacing: 1.5px; text-transform: uppercase; display: block;
+  margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid #e8ede8;
+}
+.cm-area-cities { display: flex; flex-direction: column; gap: 6px; }
+.cm-area-city {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14px; font-weight: 400; color: #0c1a0c !important;
+  text-decoration: none; padding: 5px 0;
+  transition: color .2s, padding-left .2s;
+}
+.cm-area-city::before { content: '→'; color: #2a7a2a; font-weight: 700; font-size: 12px; flex-shrink: 0; transition: transform .2s; }
+.cm-area-city:hover { color: #2a7a2a !important; padding-left: 4px; }
+.cm-area-city:hover::before { transform: translateX(3px); }
+.cm-areas-cta { text-align: center; }
+
+/* ══════════════════════════════════════════
+   ⑪ FAQ
+══════════════════════════════════════════ */
+.cm-faq {
+  width: 100%; background: #ffffff; padding: 100px 6%; display: block;
+}
+.cm-faq-head { margin-bottom: 56px; }
+.cm-faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.cm-faq-card {
+  background: #f5f8f5; border: 1.5px solid #e8ede8;
+  border-radius: 16px; padding: 34px 30px;
+  transition: border-color .25s, transform .25s;
+}
+.cm-faq-card:hover { border-color: rgba(42,122,42,.25); transform: translateY(-3px); }
+.cm-faq-q { font-size: 15px; font-weight: 700; color: #0c1a0c !important; display: block; margin-bottom: 12px; }
+.cm-faq-a { font-size: 14px; font-weight: 300; color: #4a5e4a !important; line-height: 1.72; display: block; margin-bottom: 0; }
+.cm-faq-a a { color: #2a7a2a !important; font-weight: 500; }
+
+/* ══════════════════════════════════════════
+   ⑫ CTA + FORM
+══════════════════════════════════════════ */
+.cm-cta {
+  width: 100%; background: #f5f8f5; padding: 100px 6%; display: block;
+}
+.cm-cta-inner {
+  display: grid; grid-template-columns: 1fr 1.05fr; gap: 72px; align-items: flex-start;
+}
+.cm-cta-left .cm-h2  { margin-bottom: 20px; }
+.cm-cta-left .cm-sub { margin-bottom: 36px; }
+.cm-cta-phones { display: flex; flex-direction: column; gap: 12px; margin-bottom: 36px; }
+.cm-cta-phone {
+  display: flex; align-items: center; gap: 16px;
+  background: #ffffff; border: 1.5px solid #e8ede8;
+  border-radius: 14px; padding: 18px 22px; transition: border-color .25s, transform .2s;
+}
+.cm-cta-phone:hover { border-color: #2a7a2a; transform: translateX(4px); }
+.cm-cta-phone-icon { font-size: 1.4rem; flex-shrink: 0; }
+.cm-cta-phone-city { font-size: 10px; font-weight: 600; color: #8fa88f !important; letter-spacing: 1.5px; text-transform: uppercase; display: block; margin-bottom: 3px; }
+.cm-cta-phone-num  { font-size: 18px; font-weight: 700; color: #2a7a2a !important; text-decoration: none; display: block; transition: color .2s; }
+.cm-cta-phone-num:hover { color: #0c1a0c !important; }
+.cm-cta-note {
+  background: #0c1a0c; border-radius: 14px; padding: 24px 28px;
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.cm-cta-note-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+.cm-cta-note-text { font-size: 14px; font-weight: 300; color: rgba(255,255,255,.65) !important; line-height: 1.7; margin-bottom: 0; }
+.cm-cta-note-text strong { color: #e8c83a !important; font-weight: 600; }
+.cm-form-card {
+  background: #ffffff; border: 1.5px solid #e8ede8;
+  border-radius: 22px; padding: 44px 40px;
+  box-shadow: 0 8px 48px rgba(12,26,12,.07); position: sticky; top: 24px;
+}
+.cm-form-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 32px; padding-bottom: 22px; border-bottom: 1px solid #e8ede8;
+}
+.cm-form-title  { font-size: 18px; font-weight: 700; color: #0c1a0c !important; display: block; }
+.cm-form-sub    { font-size: 12px; font-weight: 300; color: #8fa88f !important; display: block; margin-top: 3px; }
+.cm-form-badge  {
+  background: #edf5ed; border: 1px solid rgba(42,122,42,.2);
+  border-radius: 30px; padding: 6px 14px;
+  font-size: 11px; font-weight: 600; color: #2a7a2a !important; white-space: nowrap;
+}
+.cm-field-row   { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cm-field-group { display: flex; flex-direction: column; gap: 7px; margin-bottom: 18px; }
+.cm-field-label { font-size: 12px; font-weight: 600; color: #0c1a0c !important; letter-spacing: .3px; display: block; }
+.cm-field-opt   { font-size: 11px; font-weight: 300; color: #8fa88f !important; }
+.cm-field-input {
+  font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 400;
+  color: #0c1a0c; background: #f8fbf8; border: 1.5px solid #dde8dd;
+  border-radius: 10px; padding: 14px 16px; width: 100%; outline: none;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+  -webkit-appearance: none; appearance: none; box-sizing: border-box;
+}
+.cm-field-input:focus { border-color: #2a7a2a; background: #fff; box-shadow: 0 0 0 3px rgba(42,122,42,.1); }
+.cm-field-input::placeholder { color: #b8cbb8; font-weight: 300; }
+.cm-field-select {
+  cursor: pointer; background-color: #f8fbf8;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath fill='none' stroke='%232a7a2a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center; padding-right: 42px;
+}
+.cm-field-textarea { min-height: 110px; resize: vertical; line-height: 1.65; }
+.cm-form-submit {
+  width: 100%; padding: 18px 24px; background: #2a7a2a; color: #ffffff;
+  border: none; border-radius: 12px; font-family: 'Poppins', sans-serif;
+  font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 8px;
+  box-shadow: 0 6px 24px rgba(42,122,42,.35);
+  transition: background .25s, transform .25s, box-shadow .25s;
+}
+.cm-form-submit:hover { background: #3da83d; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(42,122,42,.45); }
+.cm-form-privacy { font-size: 12px; font-weight: 300; color: #8fa88f !important; text-align: center; margin-top: 14px; margin-bottom: 0; display: block; }
+.cm-thankyou { text-align: center; padding: 20px 0; }
+.cm-thankyou__icon  { font-size: 3.5rem; display: block; margin-bottom: 20px; }
+.cm-thankyou__title { font-size: 26px; font-weight: 700; color: #0c1a0c !important; display: block; margin-bottom: 12px; }
+.cm-thankyou__msg   { font-size: 15px; font-weight: 300; color: #4a5e4a !important; line-height: 1.75; max-width: 360px; margin: 0 auto 28px; }
+.cm-thankyou__msg strong { color: #2a7a2a; font-weight: 600; }
+.cm-thankyou__phones { background: #edf5ed; border-radius: 14px; padding: 22px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cm-thankyou__phones a { font-size: 13px; font-weight: 600; color: #2a7a2a !important; text-decoration: none; display: block; }
+.cm-thankyou__phones span { font-size: 10px; font-weight: 400; color: #8fa88f !important; display: block; margin-bottom: 2px; letter-spacing: 1px; text-transform: uppercase; }
+
+/* ─── RESPONSIVE ────────────────────────── */
+@media (max-width: 1100px) {
+  .cm-ind-grid      { grid-template-columns: 1fr 1fr; }
+  .cm-why-pp-grid   { grid-template-columns: 1fr 1fr; }
+  .cm-comp-grid     { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 960px) {
+  .cm-hero          { grid-template-columns: 1fr; gap: 44px; padding: 90px 6% 80px; }
+  .cm-hero__card    { display: none; }
+  .cm-diff-wrap     { grid-template-columns: 1fr; gap: 44px; }
+  .cm-diff-img      { height: 320px; }
+  .cm-cta-inner     { grid-template-columns: 1fr; gap: 52px; }
+  .cm-form-card     { position: static; }
+  .cm-testimonials  { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 768px) {
+  .cm-hero h1       { font-size: 36px; }
+  .cm-stats         { grid-template-columns: repeat(3, 1fr); }
+  .cm-why-grid      { grid-template-columns: 1fr; }
+  .cm-ind-grid      { grid-template-columns: 1fr; }
+  .cm-program-grid  { grid-template-columns: 1fr; }
+  .cm-comp-grid     { grid-template-columns: 1fr; }
+  .cm-why-pp-grid   { grid-template-columns: 1fr; }
+  .cm-areas-grid    { grid-template-columns: 1fr; }
+  .cm-faq-grid      { grid-template-columns: 1fr; }
+  .cm-field-row     { grid-template-columns: 1fr; }
+  .cm-h2            { font-size: 32px; }
+}
+@media (max-width: 480px) {
+  .cm-hero h1       { font-size: 28px; }
+  .cm-stats         { grid-template-columns: repeat(2, 1fr); }
+  .cm-stat:nth-child(5) { grid-column: 1/-1; border-right: none; }
+  .cm-eco           { flex-direction: column; text-align: center; }
+  .cm-eco-pills     { justify-content: center; }
+  .cm-form-card     { padding: 32px 24px; }
+  .cm-thankyou__phones { grid-template-columns: 1fr; }
+  .cm-h2            { font-size: 26px; }
+}
+
+/* ─── HOSTINGER BTN HELPERS ─────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: 'Poppins', sans-serif;
+  text-decoration: none;
+  transition: background .25s, transform .25s, box-shadow .25s, border-color .25s;
+}
+.btn-ghost {
+  border-radius: 10px;
+}
+
+</style>
+
+<div class="cm-page">
+
+  <!-- ① HERO -->
+  <section class="cm-hero">
+    <div>
+      <div class="cm-hero__eyebrow">
+        <span class="cm-hero__dot"></span>
+        Lakeport · Windsor · Ukiah · Fort Bragg
+      </div>
+      <h1>Commercial Pest Control<br>Built for <em>Compliance,</em><br>Not Just Control.</h1>
+      <p class="cm-hero__sub">A pest sighting in a restaurant, hotel, or retail space costs more than a service call — it costs customer trust, online reviews, and in the worst case, a failed health inspection. Parker Pest Pro provides scheduled, documented, compliance-ready commercial pest control across Northern California. Discreet. Effective. Guaranteed.</p>
+      <div class="cm-hero__ctas">
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost cm-btn-green">Get a Commercial Assessment →</a>
+        <a href="parker-pest-pro-services.html" target="_blank" rel="noopener" class="btn btn-ghost cm-btn-outline-dark">All Services</a>
+      </div>
+      <div class="cm-hero__trust">
+        <span class="cm-trust-pill">📄 Health Dept. Documentation</span>
+        <span class="cm-trust-pill">🕐 After-Hours Scheduling</span>
+        <span class="cm-trust-pill">📅 Monthly Programs</span>
+        <span class="cm-trust-pill">⚡ Emergency Response</span>
+      </div>
+    </div>
+
+    <div class="cm-hero__card">
+      <div class="cm-hero__card-title">🏢 Industries We Serve</div>
+      <div class="cm-industry-row">
+        <span class="cm-industry-icon">🍽️</span>
+        <div><span class="cm-industry-name">Restaurants &amp; Food Service</span><span class="cm-industry-desc">Health inspection compliance · Kitchen-focused programs</span></div>
+      </div>
+      <div class="cm-industry-row">
+        <span class="cm-industry-icon">🏨</span>
+        <div><span class="cm-industry-name">Hotels &amp; Short-Term Rentals</span><span class="cm-industry-desc">Discreet · Bed bug protocols · Guest-safe treatments</span></div>
+      </div>
+      <div class="cm-industry-row">
+        <span class="cm-industry-icon">🏢</span>
+        <div><span class="cm-industry-name">Offices &amp; Retail</span><span class="cm-industry-desc">After-hours service · Minimal operation disruption</span></div>
+      </div>
+      <div class="cm-industry-row">
+        <span class="cm-industry-icon">🏗️</span>
+        <div><span class="cm-industry-name">Multi-Unit Properties</span><span class="cm-industry-desc">Per-unit programs · Common area management</span></div>
+      </div>
+      <div class="cm-industry-row">
+        <span class="cm-industry-icon">🏥</span>
+        <div><span class="cm-industry-name">Healthcare &amp; Care Facilities</span><span class="cm-industry-desc">Low-toxicity IPM · Regulatory-compliant protocols</span></div>
+      </div>
+      <a href="contact.php" class="cm-hero__card-cta" target="_blank" rel="noopener">Get a Commercial Quote</a>
+      <span class="cm-hero__card-note">Same-day inspection · Documentation provided</span>
+    </div>
+  </section>
+
+  <!-- ② STATS -->
+  <div class="cm-stats">
+    <div class="cm-stat"><span class="cm-stat__num">23+</span><span class="cm-stat__label">Years Commercial Experience</span></div>
+    <div class="cm-stat"><span class="cm-stat__num">4</span><span class="cm-stat__label">Local Offices</span></div>
+    <div class="cm-stat"><span class="cm-stat__num">100%</span><span class="cm-stat__label">Documentation Provided</span></div>
+    <div class="cm-stat"><span class="cm-stat__num">4.9 ★</span><span class="cm-stat__label">Google Rating</span></div>
+    <div class="cm-stat"><span class="cm-stat__num">4-Hr</span><span class="cm-stat__label">Emergency Response</span></div>
+  </div>
+
+  <!-- ③ WHY COMMERCIAL NEEDS SPECIALIST APPROACH -->
+  <section class="cm-why-comm">
+    <span class="cm-label">The Commercial Difference</span>
+    <h2 class="cm-h2">Commercial pest control is not<br>residential pest control at scale.</h2>
+    <p class="cm-sub">A home pest problem costs comfort. A commercial pest problem costs your reputation, your licence, and your customers. The stakes are categorically different — and so is our approach.</p>
+
+    <div class="cm-why-grid">
+      <div class="cm-why-card">
+        <span class="cm-why-icon">📋</span>
+        <h3>Compliance is Not Optional</h3>
+        <p>California food service businesses, healthcare facilities, and multi-unit housing are subject to health department inspections that specifically assess pest control programmes — not just pest presence. A failed inspection can result in closure orders, fines, and mandatory remediation. Our commercial programs are designed and documented to satisfy California Environmental Health Department requirements and provide the evidence you need during inspections.</p>
+      </div>
+      <div class="cm-why-card">
+        <span class="cm-why-icon">⭐</span>
+        <h3>One Sighting Can Cost You Everything</h3>
+        <p>A single verified pest sighting in a restaurant review platform can damage months of reputation building. A guest photo of a cockroach posted online has ended otherwise excellent hospitality businesses. A rodent sighting reported to the health department triggers mandatory inspection. Commercial pest control is reputation insurance — the cost of prevention is a fraction of the cost of a single high-profile incident.</p>
+      </div>
+      <div class="cm-why-card">
+        <span class="cm-why-icon">🔄</span>
+        <h3>Commercial Properties Require Ongoing Programs</h3>
+        <p>The continuous flow of staff, suppliers, customers, and deliveries through commercial properties creates continuous pest exposure risk that residential properties simply do not face. A restaurant receiving daily produce deliveries has daily exposure to cockroach introduction through cardboard packaging. A hotel with daily guest turnover has daily bed bug risk. Prevention requires ongoing scheduled monitoring — not reactive one-off treatments.</p>
+      </div>
+    </div>
+
+    <div class="cm-why-cta">
+      <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost cm-btn-green">Discuss Your Commercial Program →</a>
+    </div>
+  </section>
+
+  <!-- ④ INDUSTRIES -->
+  <section class="cm-industries">
+    <div class="cm-industries-head">
+      <span class="cm-label">Industries We Serve</span>
+      <h2 class="cm-h2">Tailored programs for every<br>commercial property type in<br><em>Northern California.</em></h2>
+      <p class="cm-sub" style="max-width:600px;">Every industry has different pest risks, different compliance requirements, and different operational constraints. Our commercial programs are built around your specific property type — not a generic one-size-fits-all service schedule.</p>
+    </div>
+    <div class="cm-ind-grid">
+
+      <div class="cm-ind-card">
+        <span class="cm-ind-icon">🍽️</span>
+        <h3>Restaurants &amp; Food Service</h3>
+        <p>Food service is the highest-risk commercial pest environment — and the most regulated. German cockroaches, rodents, flies, and stored product pests are the primary concerns. Our restaurant programs use kitchen-specific gel bait placement, drain treatment for American cockroaches, and fly management protocols — with full health department documentation after every service.</p>
+        <div class="cm-ind-pests">
+          <span class="cm-ind-pest-tag">Cockroaches</span>
+          <span class="cm-ind-pest-tag">Rodents</span>
+          <span class="cm-ind-pest-tag">Flies</span>
+          <span class="cm-ind-pest-tag">Stored Product Pests</span>
+          <span class="cm-ind-pest-tag">Ants</span>
+        </div>
+      </div>
+
+      <div class="cm-ind-card">
+        <span class="cm-ind-icon">🏨</span>
+        <h3>Hotels, Motels &amp; Short-Term Rentals</h3>
+        <p>Hospitality properties face constant pest introduction risk from guest turnover, laundry operations, and kitchen facilities. Bed bug prevention and rapid response protocols are critical for maintaining review ratings. Our hotel programs combine scheduled room inspection, kitchen and laundry treatment, and rapid response for any between-visit guest complaints — with discreet scheduling outside guest-facing hours.</p>
+        <div class="cm-ind-pests">
+          <span class="cm-ind-pest-tag">Bed Bugs</span>
+          <span class="cm-ind-pest-tag">Cockroaches</span>
+          <span class="cm-ind-pest-tag">Rodents</span>
+          <span class="cm-ind-pest-tag">Ants</span>
+        </div>
+      </div>
+
+      <div class="cm-ind-card">
+        <span class="cm-ind-icon">🏢</span>
+        <h3>Offices &amp; Retail</h3>
+        <p>Office and retail environments face ant, cockroach, and rodent pressure — particularly in break rooms and kitchen areas. Retail food storage areas face stored product pest risk. Our office programs schedule treatment outside business hours, use odourless gel bait formulations, and provide service records suitable for building management documentation requirements.</p>
+        <div class="cm-ind-pests">
+          <span class="cm-ind-pest-tag">Ants</span>
+          <span class="cm-ind-pest-tag">Cockroaches</span>
+          <span class="cm-ind-pest-tag">Rodents</span>
+          <span class="cm-ind-pest-tag">Stored Product Pests</span>
+        </div>
+      </div>
+
+      <div class="cm-ind-card">
+        <span class="cm-ind-icon">🏗️</span>
+        <h3>Multi-Unit Residential Buildings</h3>
+        <p>Pest infestations in multi-unit buildings require coordinated treatment across units — not individual unit-by-unit one-off calls. Cockroaches, rodents, and bed bugs travel between units through shared walls and utility conduits. Our multi-unit programs treat confirmed units, inspect adjacent units, manage common areas, and provide property manager documentation. We offer volume pricing for portfolio landlords.</p>
+        <div class="cm-ind-pests">
+          <span class="cm-ind-pest-tag">Cockroaches</span>
+          <span class="cm-ind-pest-tag">Bed Bugs</span>
+          <span class="cm-ind-pest-tag">Rodents</span>
+          <span class="cm-ind-pest-tag">Ants</span>
+        </div>
+      </div>
+
+      <div class="cm-ind-card">
+        <span class="cm-ind-icon">🏥</span>
+        <h3>Healthcare &amp; Care Facilities</h3>
+        <p>Healthcare facilities require pest control programmes that meet stringent regulatory standards while protecting vulnerable patient populations. Our healthcare programs use IPM-based, low-toxicity approaches — gel bait over spray wherever possible, monitoring systems over reactive treatment, and detailed service records in a format compatible with CDPH inspection requirements.</p>
+        <div class="cm-ind-pests">
+          <span class="cm-ind-pest-tag">Cockroaches</span>
+          <span class="cm-ind-pest-tag">Ants</span>
+          <span class="cm-ind-pest-tag">Rodents</span>
+          <span class="cm-ind-pest-tag">Flies</span>
+        </div>
+      </div>
+
+      <div class="cm-ind-card">
+        <span class="cm-ind-icon">🏭</span>
+        <h3>Warehouses, Food Storage &amp; Agricultural</h3>
+        <p>Large-format commercial and agricultural properties in Lake, Mendocino, and Sonoma Counties face rodent pressure from surrounding agricultural land and stored grain. Our warehouse programs use perimeter exclusion, interior monitoring stations, loading dock treatment, and stored product pest management — with service records suitable for food safety audits and agricultural compliance requirements.</p>
+        <div class="cm-ind-pests">
+          <span class="cm-ind-pest-tag">Rodents</span>
+          <span class="cm-ind-pest-tag">Stored Product Pests</span>
+          <span class="cm-ind-pest-tag">Cockroaches</span>
+          <span class="cm-ind-pest-tag">Flies</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑤ WHAT'S DIFFERENT -->
+  <section class="cm-diff">
+    <div class="cm-diff-head">
+      <span class="cm-label">Commercial vs Residential</span>
+      <h2 class="cm-h2">How our commercial programs<br>go beyond residential service.</h2>
+      <p class="cm-sub" style="max-width:580px;">Our commercial clients get everything residential clients get — plus a layer of service features specific to commercial property needs, compliance requirements, and operational constraints.</p>
+    </div>
+    <div class="cm-diff-wrap">
+      <img
+        src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=900&auto=format&fit=crop&q=80"
+        alt="Parker Pest Pro commercial pest control service in Northern California restaurant"
+        class="cm-diff-img" loading="lazy"
+      >
+      <div class="cm-diff-points">
+        <div class="cm-diff-point">
+          <div class="cm-diff-icon">📄</div>
+          <div>
+            <h3>Health Department Documentation</h3>
+            <p>Written service logs, pest activity reports, and treatment records in the format required by California county environmental health departments. Provided after every service visit — automatically, without requesting.</p>
+          </div>
+        </div>
+        <div class="cm-diff-point">
+          <div class="cm-diff-icon">🕐</div>
+          <div>
+            <h3>After-Hours &amp; Pre-Opening Scheduling</h3>
+            <p>We schedule commercial visits before opening, after closing, or during quiet periods — minimising disruption to your operation and customers. Treatment time is built around your hours, not ours.</p>
+          </div>
+        </div>
+        <div class="cm-diff-point">
+          <div class="cm-diff-icon">⚡</div>
+          <div>
+            <h3>Emergency Response — 4-Hour Guarantee</h3>
+            <p>A pest sighting before a health inspection or before a full-house weekend cannot wait until Monday. Commercial clients receive emergency response within 4 hours during business hours across all our service areas.</p>
+          </div>
+        </div>
+        <div class="cm-diff-point">
+          <div class="cm-diff-icon">📊</div>
+          <div>
+            <h3>Trend Reporting &amp; Pest Pressure Analysis</h3>
+            <p>For ongoing program clients, we track pest activity across visits — identifying seasonal patterns, high-risk zones, and the effectiveness of exclusion work over time. This analysis informs adjustments to your program before problems escalate.</p>
+          </div>
+        </div>
+        <div class="cm-diff-point">
+          <div class="cm-diff-icon">🔒</div>
+          <div>
+            <h3>Fully Discreet Operations</h3>
+            <p>Unmarked vehicles. Technicians in non-branded work attire where requested. Service visits scheduled to avoid customer-facing peak times. Discreet treatment of guest rooms in hotels. We protect your reputation while we protect your property.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑥ HOW THE COMMERCIAL PROGRAM WORKS -->
+  <section class="cm-program">
+    <div class="cm-program-head">
+      <span class="cm-label">Our Commercial Program</span>
+      <h2 class="cm-h2">Scheduled. Documented.<br>Continuously effective.</h2>
+      <p class="cm-sub" style="max-width:540px;">Our commercial pest management program is structured around your property's specific pest risks and compliance requirements — with a clear process from assessment through ongoing management.</p>
+    </div>
+    <div class="cm-program-grid">
+      <div class="cm-prog-card">
+        <div class="cm-prog-num">1</div>
+        <div>
+          <span class="cm-prog-title">Commercial Property Assessment</span>
+          <p class="cm-prog-desc">A licensed technician conducts a full commercial property inspection — identifying existing pest activity, entry points, high-risk zones specific to your industry (kitchen drains, loading docks, guest room areas), and documentation gaps. We assess your current compliance status and identify what's needed to meet California health department standards.</p>
+        </div>
+      </div>
+      <div class="cm-prog-card">
+        <div class="cm-prog-num">2</div>
+        <div>
+          <span class="cm-prog-title">Custom Program Design</span>
+          <p class="cm-prog-desc">We design a program specific to your property type, pest risk profile, operating hours, and compliance requirements. Program frequency options range from weekly (high-risk food service) through monthly and quarterly (lower-risk commercial). We present the program, the schedule, and the expected documentation output before any agreement.</p>
+        </div>
+      </div>
+      <div class="cm-prog-card">
+        <div class="cm-prog-num">3</div>
+        <div>
+          <span class="cm-prog-title">Scheduled Service Visits</span>
+          <p class="cm-prog-desc">Treatments are scheduled around your operating hours — before opening, during quiet periods, or after closing. Each visit follows a consistent protocol for your property type: inspection of monitoring stations, treatment of active areas, bait refresh, drain treatment where applicable, and documentation of all findings and actions taken.</p>
+        </div>
+      </div>
+      <div class="cm-prog-card">
+        <div class="cm-prog-num">4</div>
+        <div>
+          <span class="cm-prog-title">Documentation After Every Visit</span>
+          <p class="cm-prog-desc">A complete service report is provided after every scheduled and emergency visit — including pest activity observed, treatment applied, products used with registration numbers, and recommendations. This documentation is formatted for California county health department inspections and can be maintained as a digital or physical file.</p>
+        </div>
+      </div>
+      <div class="cm-prog-card">
+        <div class="cm-prog-num">5</div>
+        <div>
+          <span class="cm-prog-title">Between-Visit Emergency Response</span>
+          <p class="cm-prog-desc">If pest activity appears between scheduled visits, commercial clients receive priority emergency response within 4 hours during business hours. Emergency visits are documented, reported to the account manager, and assessed for whether the scheduled program requires adjustment to prevent recurrence.</p>
+        </div>
+      </div>
+      <div class="cm-prog-card">
+        <div class="cm-prog-num">6</div>
+        <div>
+          <span class="cm-prog-title">Quarterly Review &amp; Program Adjustment</span>
+          <p class="cm-prog-desc">Every quarter, we review pest activity trends across your service history, assess seasonal pressure changes specific to your location, and adjust the program as needed. Your program evolves with your property — seasonal staffing changes, new menu items attracting different pests, or structural changes that create new entry points are all addressed.</p>
+        </div>
+      </div>
+    </div>
+    <div class="cm-program-cta">
+      <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost cm-btn-green">Design Your Commercial Program →</a>
+    </div>
+  </section>
+
+  <!-- ⑦ DOCUMENTATION & COMPLIANCE -->
+  <section class="cm-compliance">
+    <span class="cm-label">Compliance &amp; Documentation</span>
+    <h2 class="cm-h2">Everything your health inspector<br>needs to see. <em>Ready before they ask.</em></h2>
+    <p class="cm-sub">California food service and commercial property inspections specifically assess pest control programme documentation — not just whether pests are present. Our documentation package is designed to satisfy California county Environmental Health Department requirements across all three counties we serve.</p>
+
+    <div class="cm-comp-grid">
+      <div class="cm-comp-card">
+        <span class="cm-comp-icon">📋</span>
+        <h3>Service Logs</h3>
+        <p>Dated, signed service records for every visit — technician name, licence number, date, time, areas treated, pest activity observed, and actions taken. Available in physical copies or digital format. Updated after every visit without your having to request them.</p>
+      </div>
+      <div class="cm-comp-card">
+        <span class="cm-comp-icon">🧪</span>
+        <h3>Product Documentation</h3>
+        <p>Complete product records for every chemical applied — product name, EPA registration number, active ingredient, application rate, application location, and Safety Data Sheet. Required by California county health departments and available for immediate presentation during inspections.</p>
+      </div>
+      <div class="cm-comp-card">
+        <span class="cm-comp-icon">📊</span>
+        <h3>Pest Activity Reports</h3>
+        <p>Trend analysis showing pest activity levels across your service history — high-activity dates, seasonal patterns, and zones of persistent activity. This report demonstrates an active, responsive pest management programme to inspectors and helps your operations team anticipate and prevent seasonal pressure spikes.</p>
+      </div>
+      <div class="cm-comp-card">
+        <span class="cm-comp-icon">🗺️</span>
+        <h3>Property Pest Maps</h3>
+        <p>A schematic of your property showing monitoring station locations, bait station placements, known entry points, and high-risk zones. Maintained and updated after each quarterly review. Demonstrates systematic, location-specific pest management — the gold standard for health inspection compliance.</p>
+      </div>
+      <div class="cm-comp-card">
+        <span class="cm-comp-icon">⚡</span>
+        <h3>Corrective Action Records</h3>
+        <p>When pest activity is identified, we document the corrective action taken, the follow-up visit date, and the outcome. This record shows inspectors that your programme responds to pest pressure — a critical component of compliance programmes that separates proactive pest management from reactive pest control.</p>
+      </div>
+      <div class="cm-comp-card">
+        <span class="cm-comp-icon">🏆</span>
+        <h3>Annual Programme Summary</h3>
+        <p>A year-end summary report suitable for corporate compliance files, franchise audit requirements, food safety certification renewals, and multi-property portfolio reporting. Prepared annually for all active commercial program clients at no additional charge.</p>
+      </div>
+    </div>
+
+    <div class="cm-compliance-cta">
+      <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost cm-btn-green">Get a Compliance Assessment →</a>
+    </div>
+  </section>
+
+  <!-- ⑧ ECO STRIP -->
+  <div class="cm-eco">
+    <span class="cm-eco-icon">🌿</span>
+    <div class="cm-eco-body">
+      <h3>IPM-Based Commercial Treatment — Safe for Staff, Customers &amp; Environment</h3>
+      <p>Our commercial programs use <a href="eco-friendly-pest-control.php" target="_blank" rel="noopener">Integrated Pest Management</a> — targeted gel bait over broadcast spray, monitoring-first approaches, and product selection reviewed for food safety and environmental compliance. Products safe for food handling environments. No unnecessary chemical use. Documentation for every application.</p>
+    </div>
+    <div class="cm-eco-pills">
+      <span class="cm-eco-pill">🍽️ Food Safe Formulations</span>
+      <span class="cm-eco-pill">📄 Every Application Documented</span>
+      <span class="cm-eco-pill">🎯 Targeted IPM</span>
+      <span class="cm-eco-pill">💧 Watershed Compliant</span>
+    </div>
+  </div>
+
+  <!-- ⑨ WHY PARKER FOR COMMERCIAL -->
+  <section class="cm-why-pp">
+    <div class="cm-why-pp-head">
+      <span class="cm-label">Why Parker Pest Pro</span>
+      <h2 class="cm-h2">Northern California's commercial<br>pest control specialists.</h2>
+    </div>
+
+    <div class="cm-why-pp-grid">
+      <div class="cm-why-pp-card">
+        <div class="cm-why-pp-icon">📄</div>
+        <h3>Compliance-Ready Documentation</h3>
+        <p>We have provided pest control documentation for health department inspections across Lake, Mendocino, and Sonoma Counties for over 23 years. Our service records are formatted specifically for California county Environmental Health Department requirements — not generic forms adapted from residential templates. Your inspector will recognise our documentation immediately.</p>
+      </div>
+      <div class="cm-why-pp-card">
+        <div class="cm-why-pp-icon">⚡</div>
+        <h3>4-Hour Emergency Response</h3>
+        <p>When a guest finds a cockroach, a pest is spotted before service, or a health inspector is scheduled and an issue is identified — commercial clients reach a live person and receive a response commitment within 4 hours during business hours. Four local offices across the region means fast arrival is not just a promise.</p>
+      </div>
+      <div class="cm-why-pp-card">
+        <div class="cm-why-pp-icon">🏠</div>
+        <h3>4 Offices — Deep Local Presence</h3>
+        <p>Our commercial clients in Lakeport, Windsor, Ukiah, and Fort Bragg have a locally-based account technician who knows their property, their seasonal pest patterns, and their compliance history. You are not dealing with a rotating roster of unfamiliar faces — you have a consistent technician who knows your business.</p>
+      </div>
+      <div class="cm-why-pp-card">
+        <div class="cm-why-pp-icon">🔒</div>
+        <h3>Complete Operational Discretion</h3>
+        <p>Unmarked vehicles, non-branded technician attire where needed, service during off-peak hours, and discreet communication with front-of-house staff. A pest control visit should never be visible to your customers — and with Parker Pest Pro, it never is.</p>
+      </div>
+      <div class="cm-why-pp-card">
+        <div class="cm-why-pp-icon">📅</div>
+        <h3>Flexible Program Scheduling</h3>
+        <p>Weekly, bi-weekly, monthly, and quarterly programs available — with program frequency adjusted to your specific property type and pest pressure. Seasonal increases in frequency during peak pest seasons, and reduced frequency during proven low-pressure periods. Your program adapts as your needs change.</p>
+      </div>
+      <div class="cm-why-pp-card">
+        <div class="cm-why-pp-icon">🤝</div>
+        <h3>23 Years of Commercial Relationships</h3>
+        <p>We have maintained commercial pest control relationships across Northern California for over two decades — the foundation of which is consistent results, reliable documentation, and immediate response when it matters most. Many of our commercial clients have worked with us for 10 or more consecutive years.</p>
+      </div>
+    </div>
+
+    <div class="cm-testimonials">
+      <div class="cm-test">
+        <span class="cm-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="cm-test-text">"We've used Parker Pest Pro for our restaurant for three years. Their documentation is exactly what the county health inspector wants to see — organised, complete, and always current. We've passed every inspection with zero pest-related citations. Their emergency response the one time we needed it was within two hours. Outstanding commercial service."</span>
+        <span class="cm-test-name">Robert K.</span>
+        <span class="cm-test-city">Ukiah, CA · Google Review</span>
+      </div>
+      <div class="cm-test">
+        <span class="cm-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="cm-test-text">"As a property manager with multiple residential units in Lakeport, Parker handles coordinated treatment across our building portfolio. They treat confirmed units, inspect adjacent ones, and provide the documentation we need for our records and for our tenants. Coordinated multi-unit treatment done properly for the first time."</span>
+        <span class="cm-test-name">Sandra T.</span>
+        <span class="cm-test-city">Lakeport, CA · Google Review</span>
+      </div>
+      <div class="cm-test">
+        <span class="cm-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="cm-test-text">"Running a hotel in the wine country means bed bugs are a constant concern with weekly guest turnover. Parker's program includes regular room inspection cycles, immediate response protocols for any guest complaint, and discreet scheduling around check-in and check-out. In two years we've had zero online reviews mentioning pest issues. That's the value."</span>
+        <span class="cm-test-name">James &amp; Meredith F.</span>
+        <span class="cm-test-city">Healdsburg, CA · Google Review</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑩ SERVICE AREAS -->
+  <section class="cm-areas">
+    <div class="cm-areas-head">
+      <span class="cm-label">Where We Serve</span>
+      <h2 class="cm-h2">Commercial pest control across<br>18 Northern California communities.</h2>
+      <p class="cm-sub" style="max-width:580px;">4 local offices across Lake, Mendocino, and Sonoma Counties — providing commercial-grade pest control, compliance documentation, and emergency response to every business community we serve.</p>
+    </div>
+
+    <div class="cm-areas-grid">
+      <div class="cm-area-county">
+        <span class="cm-area-name">📍 Lake County</span>
+        <div class="cm-area-cities">
+          <a href="lakeport-ca.php" class="cm-area-city" target="_blank" rel="noopener">Lakeport, CA</a>
+          <a href="clearlake-ca.php" class="cm-area-city" target="_blank" rel="noopener">Clearlake, CA</a>
+          <a href="nice-ca.php" class="cm-area-city" target="_blank" rel="noopener">Nice, CA</a>
+          <a href="lucerne-ca.php" class="cm-area-city" target="_blank" rel="noopener">Lucerne, CA</a>
+          <a href="kelseyville-ca.php" class="cm-area-city" target="_blank" rel="noopener">Kelseyville, CA</a>
+        </div>
+      </div>
+      <div class="cm-area-county">
+        <span class="cm-area-name">📍 Mendocino County</span>
+        <div class="cm-area-cities">
+          <a href="ukiah-ca.php" class="cm-area-city" target="_blank" rel="noopener">Ukiah, CA</a>
+          <a href="fort-bragg-ca.php" class="cm-area-city" target="_blank" rel="noopener">Fort Bragg, CA</a>
+          <a href="willits-ca.php" class="cm-area-city" target="_blank" rel="noopener">Willits, CA</a>
+          <a href="redwood-valley-ca.php" class="cm-area-city" target="_blank" rel="noopener">Redwood Valley, CA</a>
+          <a href="mendocino-ca.php" class="cm-area-city" target="_blank" rel="noopener">Mendocino, CA</a>
+          <a href="boonville-ca.php" class="cm-area-city" target="_blank" rel="noopener">Boonville, CA</a>
+          <a href="gualala-ca.php" class="cm-area-city" target="_blank" rel="noopener">Gualala, CA</a>
+        </div>
+      </div>
+      <div class="cm-area-county">
+        <span class="cm-area-name">📍 Sonoma County</span>
+        <div class="cm-area-cities">
+          <a href="windsor-ca.php" class="cm-area-city" target="_blank" rel="noopener">Windsor, CA</a>
+          <a href="healdsburg-ca.php" class="cm-area-city" target="_blank" rel="noopener">Healdsburg, CA</a>
+          <a href="cloverdale-ca.php" class="cm-area-city" target="_blank" rel="noopener">Cloverdale, CA</a>
+          <a href="santa-rosa-ca.php" class="cm-area-city" target="_blank" rel="noopener">Santa Rosa, CA</a>
+          <a href="hillsborough-ca.php" class="cm-area-city" target="_blank" rel="noopener">Hillsborough, CA</a>
+          <a href="calistoga-ca.php" class="cm-area-city" target="_blank" rel="noopener">Calistoga, CA</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cm-areas-cta">
+      <a href="/service-areas" target="_blank" rel="noopener" class="btn btn-ghost cm-btn-green">View All Service Areas →</a>
+    </div>
+  </section>
+
+  <!-- ⑪ FAQ -->
+  <section class="cm-faq">
+    <div class="cm-faq-head">
+      <span class="cm-label">Questions &amp; Answers</span>
+      <h2 class="cm-h2">Everything you want to know<br>about commercial pest control.</h2>
+    </div>
+    <div class="cm-faq-grid">
+
+      <div class="cm-faq-card">
+        <span class="cm-faq-q">What documentation do you provide for health inspections?</span>
+        <p class="cm-faq-a">After every service visit we provide: a dated, signed service log with technician licence number; a complete list of products applied with EPA registration numbers and SDS references; pest activity observed and locations; corrective actions taken; and recommendations. For ongoing program clients we also maintain a property pest map showing station locations and known entry points. All documentation is formatted for California county Environmental Health Department requirements.</p>
+      </div>
+
+      <div class="cm-faq-card">
+        <span class="cm-faq-q">How quickly can you respond to a commercial emergency?</span>
+        <p class="cm-faq-a">Commercial program clients receive a response commitment within 4 hours during business hours across all our service areas. With four local offices in Lakeport, Windsor, Ukiah, and Fort Bragg, we have technicians already in your area. If you have a health inspection scheduled, a pest incident before a full house, or a guest complaint requiring immediate action — call your nearest office directly for the fastest response.</p>
+      </div>
+
+      <div class="cm-faq-card">
+        <span class="cm-faq-q">Can you schedule service outside our business hours?</span>
+        <p class="cm-faq-a">Yes — commercial scheduling around your operating hours is standard for all our commercial programs. We commonly service restaurants before opening (typically 6–9am) or after closing, hotels during early morning check-out periods, and retail and office properties on weekends or evenings. We build the schedule around your operation from the start — not as an exception request.</p>
+      </div>
+
+      <div class="cm-faq-card">
+        <span class="cm-faq-q">How do you handle a multi-unit building with one confirmed infestation?</span>
+        <p class="cm-faq-a">We treat the confirmed unit, inspect all adjacent units (sharing walls, above, and below), inspect common areas including laundry and utility rooms, and advise on a monitoring protocol for the building. For ongoing management of multi-unit buildings, we offer portfolio pricing and coordinated visit scheduling. Pest infestations in multi-unit buildings require building-level treatment — not isolated unit-by-unit response.</p>
+      </div>
+
+      <div class="cm-faq-card">
+        <span class="cm-faq-q">What's the difference between your commercial and residential services?</span>
+        <p class="cm-faq-a">Commercial clients receive: health department-formatted documentation after every visit; 4-hour emergency response guarantee; after-hours and pre-opening scheduling; designated account technician; quarterly trend reporting; pest activity maps; discreet unmarked vehicle service; and volume pricing for multi-property portfolios. The treatment methods are largely the same — the service structure, documentation, and response protocols are categorically different.</p>
+      </div>
+
+      <div class="cm-faq-card">
+        <span class="cm-faq-q">Are your products safe to use in food preparation areas?</span>
+        <p class="cm-faq-a">Yes — we use professional gel bait formulations specifically rated for use in food handling environments. These are placed inside harborage zones (cabinet hinges, drawer tracks, under equipment) — not applied to food contact surfaces. Spray treatments, when required, use products with food-safe formulations and are applied to non-food-contact areas. We never treat food contact surfaces or open food storage areas. All product use is documented with EPA registration numbers.</p>
+      </div>
+
+      <div class="cm-faq-card">
+        <span class="cm-faq-q">Do you offer pricing for property management companies with multiple buildings?</span>
+        <p class="cm-faq-a">Yes — portfolio pricing is available for property management companies, franchise operators, and businesses with multiple commercial locations across our service area. Portfolio clients also receive a single point of contact for all properties, consolidated reporting across the portfolio, and coordinated scheduling that minimises your administrative overhead. Contact us to discuss your portfolio and we will prepare a custom program proposal.</p>
+      </div>
+
+      <div class="cm-faq-card">
+        <span class="cm-faq-q">What pests are most common in Northern California food service businesses?</span>
+        <p class="cm-faq-a">German cockroaches are the most common and most critical food service pest — breeding in kitchen equipment, drain areas, and cabinet hinges. Rodents (Norway rats and house mice) are the second most common, typically entering through receiving docks and plumbing penetrations. American cockroaches enter through drainage systems in older commercial buildings. Fruit flies and fungus gnats proliferate in beverage dispensing areas and floor drains. Stored product pests infest dry goods storage. Our restaurant programs address all of these in a single coordinated monthly service. See our <a href="cockroach-control.php" target="_blank" rel="noopener">cockroach control</a> and <a href="general-pest-control.php" target="_blank" rel="noopener">rodent control</a> pages for more detail.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑫ CTA + FORM -->
+  <section class="cm-cta">
+    <div class="cm-cta-inner">
+      <div class="cm-cta-left">
+        <span class="cm-label">Protect Your Business</span>
+        <h2 class="cm-h2">Request your free commercial<br><em>pest assessment</em> today.</h2>
+        <p class="cm-sub" style="margin-bottom:36px;">Same-day assessment available across all four offices. A licensed commercial pest control specialist will inspect your property, identify your compliance requirements, and present a tailored program proposal — before any agreement is made.</p>
+
+        <div class="cm-cta-phones">
+          <div class="cm-cta-phone">
+            <span class="cm-cta-phone-icon">📞</span>
+            <div><span class="cm-cta-phone-city">Lakeport — Lake County</span><a href="tel:7072649372" class="cm-cta-phone-num">(707) 264-9372</a></div>
+          </div>
+          <div class="cm-cta-phone">
+            <span class="cm-cta-phone-icon">📞</span>
+            <div><span class="cm-cta-phone-city">Windsor — Sonoma County</span><a href="tel:7078376317" class="cm-cta-phone-num">(707) 837-6317</a></div>
+          </div>
+          <div class="cm-cta-phone">
+            <span class="cm-cta-phone-icon">📞</span>
+            <div><span class="cm-cta-phone-city">Ukiah — Mendocino County</span><a href="tel:7075136283" class="cm-cta-phone-num">(707) 513-6283</a></div>
+          </div>
+          <div class="cm-cta-phone">
+            <span class="cm-cta-phone-icon">📞</span>
+            <div><span class="cm-cta-phone-city">Fort Bragg — Mendocino Coast</span><a href="tel:7079627015" class="cm-cta-phone-num">(707) 962-7015</a></div>
+          </div>
+        </div>
+
+        <div class="cm-cta-note">
+          <span class="cm-cta-note-icon">📄</span>
+          <p class="cm-cta-note-text">Every commercial program includes <strong>full compliance documentation</strong> after every service visit — formatted for California county health department inspections. No additional charge. No separate request needed.</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="cm-form-card" id="cmFormCard">
+          <div class="cm-form-head">
+            <div>
+              <span class="cm-form-title">Commercial Pest Assessment</span>
+              <span class="cm-form-sub">Documentation included · Same-day available · 1-hour response</span>
+            </div>
+            <span class="cm-form-badge">📄 Compliance Ready</span>
+          </div>
+
+          <form id="cmContactForm" action="https://formspree.io/f/xgorbaba" method="POST">
+
+            <div class="cm-field-row">
+              <div class="cm-field-group">
+                <label class="cm-field-label" for="cm_fname">First Name</label>
+                <input class="cm-field-input" type="text" id="cm_fname" name="first_name" placeholder="John" required>
+              </div>
+              <div class="cm-field-group">
+                <label class="cm-field-label" for="cm_lname">Last Name</label>
+                <input class="cm-field-input" type="text" id="cm_lname" name="last_name" placeholder="Smith" required>
+              </div>
+            </div>
+
+            <div class="cm-field-row">
+              <div class="cm-field-group">
+                <label class="cm-field-label" for="cm_email">Email</label>
+                <input class="cm-field-input" type="email" id="cm_email" name="email" placeholder="john@business.com" required>
+              </div>
+              <div class="cm-field-group">
+                <label class="cm-field-label" for="cm_phone">Phone</label>
+                <input class="cm-field-input" type="tel" id="cm_phone" name="phone" placeholder="(707) 000-0000" required>
+              </div>
+            </div>
+
+            <div class="cm-field-group">
+              <label class="cm-field-label" for="cm_business">Business Name</label>
+              <input class="cm-field-input" type="text" id="cm_business" name="business_name" placeholder="Your business name" required>
+            </div>
+
+            <div class="cm-field-row">
+              <div class="cm-field-group">
+                <label class="cm-field-label" for="cm_city">City</label>
+                <select class="cm-field-input cm-field-select" id="cm_city" name="city" required>
+                  <option value="" disabled selected>Select your city</option>
+                  <optgroup label="Lake County">
+                    <option>Lakeport, CA</option><option>Clearlake, CA</option>
+                    <option>Nice, CA</option><option>Lucerne, CA</option><option>Kelseyville, CA</option>
+                  </optgroup>
+                  <optgroup label="Mendocino County">
+                    <option>Ukiah, CA</option><option>Fort Bragg, CA</option>
+                    <option>Willits, CA</option><option>Redwood Valley, CA</option>
+                    <option>Mendocino, CA</option><option>Boonville, CA</option><option>Gualala, CA</option>
+                  </optgroup>
+                  <optgroup label="Sonoma County">
+                    <option>Windsor, CA</option><option>Healdsburg, CA</option>
+                    <option>Cloverdale, CA</option><option>Santa Rosa, CA</option>
+                    <option>Hillsborough, CA</option><option>Calistoga, CA</option>
+                  </optgroup>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="cm-field-group">
+                <label class="cm-field-label" for="cm_type">Property Type</label>
+                <select class="cm-field-input cm-field-select" id="cm_type" name="property_type" required>
+                  <option value="" disabled selected>Business type</option>
+                  <option>Restaurant / Café / Bar</option>
+                  <option>Hotel / Motel / Short-term rental</option>
+                  <option>Office / Retail</option>
+                  <option>Multi-unit residential building</option>
+                  <option>Healthcare / Care facility</option>
+                  <option>Warehouse / Food storage</option>
+                  <option>Agricultural / Vineyard</option>
+                  <option>Other commercial</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="cm-field-group">
+              <label class="cm-field-label" for="cm_msg">Current Pest Concerns &amp; Program Needs <span class="cm-field-opt">(optional)</span></label>
+              <textarea class="cm-field-input cm-field-textarea" id="cm_msg" name="message" placeholder="What pests are you currently dealing with or trying to prevent? Do you have a health inspection coming up? Are you looking for a monthly program or urgent one-time service? How many locations? The more detail, the more tailored our assessment will be..."></textarea>
+            </div>
+
+            <button type="submit" class="cm-form-submit" id="cmSubmitBtn">
+              <span id="cmBtnText">Request Commercial Assessment →</span>
+              <span id="cmBtnLoad" style="display:none;">Sending your request...</span>
+            </button>
+            <p class="cm-form-privacy">🔒 Confidential · No spam · No obligation · Quick response guaranteed</p>
+          </form>
+
+          <div class="cm-thankyou" id="cmThankYou" style="display:none;">
+            <span class="cm-thankyou__icon">✅</span>
+            <span class="cm-thankyou__title">Assessment Requested!</span>
+            <p class="cm-thankyou__msg">A commercial pest control specialist will be in touch within <strong>1 hour</strong> during business hours. Emergency response available for urgent situations.</p>
+            <div class="cm-thankyou__phones">
+              <a href="tel:7072649372"><span>Lakeport</span>(707) 264-9372</a>
+              <a href="tel:7078376317"><span>Windsor</span>(707) 837-6317</a>
+              <a href="tel:7075136283"><span>Ukiah</span>(707) 513-6283</a>
+              <a href="tel:7079627015"><span>Fort Bragg</span>(707) 962-7015</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function() {
+  var form    = document.getElementById('cmContactForm');
+  var thanks  = document.getElementById('cmThankYou');
+  var btnText = document.getElementById('cmBtnText');
+  var btnLoad = document.getElementById('cmBtnLoad');
+  var btn     = document.getElementById('cmSubmitBtn');
+  if (!form) return;
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    btnText.style.display = 'none'; btnLoad.style.display = 'inline';
+    btn.disabled = true; btn.style.opacity = '.72';
+    fetch('https://formspree.io/f/xgorbaba', {
+      method:'POST', body: new FormData(form), headers:{'Accept':'application/json'}
+    })
+    .then(function(r) {
+      if (r.ok) {
+        form.style.transition = 'opacity .3s ease'; form.style.opacity = '0';
+        setTimeout(function() {
+          form.style.display = 'none';
+          thanks.style.display = 'block'; thanks.style.opacity = '0';
+          thanks.style.transition = 'opacity .35s ease';
+          setTimeout(function() { thanks.style.opacity = '1'; }, 20);
+          thanks.scrollIntoView({ behavior:'smooth', block:'center' });
+        }, 300);
+      } else {
+        btnText.textContent = 'Something went wrong — please try again';
+        btnText.style.display = 'inline'; btnLoad.style.display = 'none';
+        btn.disabled = false; btn.style.opacity = '1'; btn.style.background = '#c0392b';
+      }
+    })
+    .catch(function() {
+      btnText.textContent = 'Connection error — please try again';
+      btnText.style.display = 'inline'; btnLoad.style.display = 'none';
+      btn.disabled = false; btn.style.opacity = '1'; btn.style.background = '#c0392b';
+    });
+  });
+})();
+</script>

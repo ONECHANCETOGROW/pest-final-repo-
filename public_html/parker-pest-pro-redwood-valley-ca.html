@@ -1,0 +1,726 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+.rv-page*,.rv-page *::before,.rv-page *::after{box-sizing:border-box}
+.rv-page{font-family:'Poppins',sans-serif;color:#0c1a0c;line-height:1.6;width:100%;display:block}
+.rv-page a{text-decoration:none}.rv-page img{display:block;max-width:100%}
+.rv-page h1,.rv-page h2,.rv-page h3,.rv-page h4{margin:0;padding:0}
+.rv-page ul{list-style:none;margin:0;padding:0}
+.rv-page p{margin:0 0 16px 0;padding:0}.rv-page p:last-child{margin-bottom:0}
+
+.rv-label{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#2a7a2a !important;margin-bottom:14px;display:block}
+.rv-h2{font-size:42px;font-weight:700;color:#0c1a0c !important;line-height:1.15;margin-bottom:16px;display:block}
+.rv-h2 em{font-style:normal;color:#2a7a2a}
+.rv-sub{font-size:16px;font-weight:300;color:#4a5e4a !important;line-height:1.75;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:'Poppins',sans-serif;text-decoration:none;transition:background .25s,transform .25s,box-shadow .25s,border-color .25s}
+.btn-ghost{border-radius:10px}
+.rv-btn-green{display:inline-flex;align-items:center;gap:10px;background:#2a7a2a;color:#ffffff !important;padding:14px 30px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 6px 24px rgba(42,122,42,.32);transition:background .25s,transform .25s,box-shadow .25s}
+.rv-btn-green:hover{background:#3da83d;transform:translateY(-2px);box-shadow:0 10px 32px rgba(42,122,42,.45)}
+.rv-btn-outline-dark{display:inline-flex;align-items:center;gap:10px;border:1.5px solid rgba(255,255,255,.32);color:#ffffff !important;padding:14px 26px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:500;text-decoration:none;transition:border-color .25s,background .25s}
+.rv-btn-outline-dark:hover{border-color:rgba(255,255,255,.65);background:rgba(255,255,255,.07)}
+
+/* HERO */
+.rv-hero{width:100%;padding:130px 6% 110px;background-color:#0a1a08;background-image:linear-gradient(135deg,rgba(10,26,8,.97) 0%,rgba(18,44,12,.90) 55%,rgba(42,122,42,.22) 100%),url('https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=1800&auto=format&fit=crop&q=80');background-size:cover;background-position:center;display:grid;grid-template-columns:1fr 420px;gap:64px;align-items:center}
+.rv-hero__eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(232,200,58,.12);border:1px solid rgba(232,200,58,.3);border-radius:40px;padding:6px 18px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#e8c83a !important;margin-bottom:26px}
+.rv-hero__dot{width:7px;height:7px;border-radius:50%;background:#e8c83a;animation:rv-pulse 2s infinite}
+@keyframes rv-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.5)}}
+.rv-hero h1{font-size:54px;font-weight:700;line-height:1.1;color:#ffffff !important;margin-bottom:22px;display:block}
+.rv-hero h1 em{font-style:normal;color:#3da83d}
+.rv-hero__sub{font-size:17px;font-weight:300;color:rgba(255,255,255,.65) !important;max-width:520px;margin-bottom:36px;line-height:1.75;display:block}
+.rv-hero__ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+.rv-hero__trust{display:flex;gap:10px;flex-wrap:wrap}
+.rv-trust-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:40px;padding:7px 14px;font-size:12px;font-weight:400;color:rgba(255,255,255,.76) !important}
+.rv-hero__card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:36px 32px}
+.rv-hero__card-title{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#e8c83a !important;margin-bottom:22px;display:flex;align-items:center;gap:8px}
+.rv-info-row{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;margin-bottom:10px;transition:border-color .2s}
+.rv-info-row:hover{border-color:rgba(42,122,42,.45)}
+.rv-info-icon{font-size:1.1rem;flex-shrink:0;margin-top:2px}
+.rv-info-name{font-size:14px;font-weight:600;color:rgba(255,255,255,.88) !important;display:block;margin-bottom:2px}
+.rv-info-desc{font-size:11px;font-weight:300;color:rgba(255,255,255,.42) !important;display:block}
+.rv-info-row:last-of-type{margin-bottom:22px}
+.rv-hero__card-cta{display:block;text-align:center;background:#2a7a2a;color:#ffffff !important;padding:16px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 4px 20px rgba(42,122,42,.4);margin-bottom:12px;transition:background .2s,transform .2s}
+.rv-hero__card-cta:hover{background:#3da83d;transform:translateY(-2px)}
+.rv-hero__card-note{text-align:center;font-size:11px;color:rgba(255,255,255,.35) !important;display:block}
+
+/* STATS */
+.rv-stats{width:100%;background:#2a7a2a;padding:32px 6%;display:grid;grid-template-columns:repeat(5,1fr)}
+.rv-stat{text-align:center;padding:10px 16px;border-right:1px solid rgba(255,255,255,.2)}
+.rv-stat:last-child{border-right:none}
+.rv-stat__num{font-size:36px;font-weight:700;color:#ffffff !important;line-height:1;margin-bottom:5px;display:block}
+.rv-stat__label{font-size:10px;font-weight:400;color:rgba(255,255,255,.75) !important;text-transform:uppercase;letter-spacing:1.5px;display:block}
+
+/* LOCAL */
+.rv-local{width:100%;background:#ffffff;padding:100px 6%;display:block}
+.rv-local-head{margin-bottom:60px}
+.rv-local-wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.rv-local-img{width:100%;height:480px;object-fit:cover;object-position:center;border-radius:20px;box-shadow:0 20px 60px rgba(12,26,12,.14);display:block}
+.rv-local-points{display:flex;flex-direction:column;gap:18px;margin-top:28px;margin-bottom:32px}
+.rv-local-point{display:flex;align-items:flex-start;gap:16px;background:#f5f8f5;border:1.5px solid #e8ede8;border-radius:14px;padding:22px;transition:border-color .25s,transform .2s}
+.rv-local-point:hover{border-color:rgba(42,122,42,.3);transform:translateX(4px)}
+.rv-local-point-icon{width:46px;height:46px;border-radius:12px;background:#edf5ed;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;transition:background .25s}
+.rv-local-point:hover .rv-local-point-icon{background:#2a7a2a}
+.rv-local-point h3{font-size:15px;font-weight:700;color:#0c1a0c !important;margin-bottom:5px;display:block}
+.rv-local-point p{font-size:13px;font-weight:300;color:#4a5e4a !important;line-height:1.65;margin-bottom:0}
+
+/* PESTS */
+.rv-pests{width:100%;background:#0c1a0c;padding:100px 6%;display:block}
+.rv-pests .rv-label{color:#e8c83a !important}
+.rv-pests .rv-h2{color:#ffffff !important}
+.rv-pests .rv-sub{color:rgba(255,255,255,.52) !important;max-width:560px;margin-bottom:56px}
+.rv-pest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rv-pest-card{background:#132613;border:1px solid #1e4a1e;border-radius:18px;padding:34px 28px;transition:border-color .25s,transform .25s}
+.rv-pest-card:hover{border-color:#2a7a2a;transform:translateY(-4px)}
+.rv-pest-icon{font-size:2rem;margin-bottom:16px;display:block}
+.rv-pest-card h3{font-size:16px;font-weight:700;color:#ffffff !important;margin-bottom:10px;display:block}
+.rv-pest-card p{font-size:13px;font-weight:300;color:rgba(255,255,255,.58) !important;line-height:1.7;margin-bottom:0}
+.rv-pests-cta{margin-top:52px;text-align:center}
+
+/* SERVICES */
+.rv-services{width:100%;background:#f5f8f5;padding:100px 6%;display:block}
+.rv-services-head{margin-bottom:60px}
+.rv-svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rv-svc-card{background:#ffffff;border:1.5px solid #e8ede8;border-radius:20px;padding:36px 30px;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
+.rv-svc-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#2a7a2a,#3da83d);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.rv-svc-card:hover{transform:translateY(-5px);box-shadow:0 14px 48px rgba(12,26,12,.11);border-color:rgba(42,122,42,.2)}
+.rv-svc-card:hover::after{transform:scaleX(1)}
+.rv-svc-icon{font-size:2.4rem;margin-bottom:16px;display:block}
+.rv-svc-card h3{font-size:18px;font-weight:700;color:#0c1a0c !important;margin-bottom:10px;display:block}
+.rv-svc-card p{font-size:14px;font-weight:300;color:#4a5e4a !important;line-height:1.7;margin-bottom:18px}
+.rv-svc-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#2a7a2a !important;transition:gap .2s}
+.rv-svc-card:hover .rv-svc-link{gap:10px}
+
+/* PHOTOS */
+.rv-photos{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+.rv-photo{width:100%;height:320px;object-fit:cover;object-position:center;display:block}
+
+/* WHY */
+.rv-why{width:100%;background:#ffffff;padding:100px 6%;display:block}
+.rv-why-head{margin-bottom:60px}
+.rv-why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:52px}
+.rv-why-card{background:#f5f8f5;border:1.5px solid #e8ede8;border-radius:20px;padding:40px 34px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.rv-why-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(12,26,12,.09);border-color:rgba(42,122,42,.2)}
+.rv-why-icon{width:54px;height:54px;border-radius:14px;background:#edf5ed;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:20px;transition:background .25s}
+.rv-why-card:hover .rv-why-icon{background:#2a7a2a}
+.rv-why-card h3{font-size:17px;font-weight:700;color:#0c1a0c !important;margin-bottom:12px;display:block}
+.rv-why-card p{font-size:14px;font-weight:300;color:#4a5e4a !important;line-height:1.72;margin-bottom:0}
+.rv-testimonials{background:#0c1a0c;border-radius:20px;padding:44px 48px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.rv-test{display:flex;flex-direction:column;gap:14px}
+.rv-test-stars{font-size:16px;letter-spacing:2px;display:block}
+.rv-test-text{font-size:14px;font-weight:300;color:rgba(255,255,255,.7) !important;line-height:1.72;font-style:italic;display:block}
+.rv-test-name{font-size:13px;font-weight:600;color:#ffffff !important;display:block}
+.rv-test-city{font-size:11px;font-weight:300;color:rgba(255,255,255,.38) !important;display:block}
+
+/* NEARBY */
+.rv-nearby{width:100%;background:#f5f8f5;padding:100px 6%;display:block}
+.rv-nearby-head{margin-bottom:56px}
+.rv-nearby-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:44px}
+.rv-nearby-card{background:#ffffff;border:1.5px solid #e8ede8;border-radius:14px;padding:24px 22px;display:flex;align-items:center;gap:14px;text-decoration:none;transition:border-color .25s,transform .2s}
+.rv-nearby-card:hover{border-color:#2a7a2a;transform:translateY(-3px)}
+.rv-nearby-icon{font-size:1.5rem;flex-shrink:0}
+.rv-nearby-name{font-size:14px;font-weight:600;color:#0c1a0c !important;display:block;margin-bottom:2px}
+.rv-nearby-county{font-size:11px;font-weight:300;color:#8fa88f !important;display:block}
+
+/* ECO */
+.rv-eco{width:100%;background:#edf5ed;border-top:3px solid rgba(42,122,42,.15);border-bottom:3px solid rgba(42,122,42,.15);padding:52px 6%;display:flex;align-items:center;gap:40px;flex-wrap:wrap}
+.rv-eco-icon{font-size:3.5rem;flex-shrink:0}
+.rv-eco-body{flex:1;min-width:260px}
+.rv-eco-body h3{font-size:20px;font-weight:700;color:#0c1a0c !important;margin-bottom:10px;display:block}
+.rv-eco-body p{font-size:15px;font-weight:300;color:#4a5e4a !important;line-height:1.7;margin-bottom:0}
+.rv-eco-body a{color:#2a7a2a !important;font-weight:500}
+.rv-eco-pills{display:flex;gap:10px;flex-wrap:wrap;flex-shrink:0}
+.rv-eco-pill{background:rgba(42,122,42,.1);border:1px solid rgba(42,122,42,.22);border-radius:40px;padding:8px 18px;font-size:13px;font-weight:500;color:#2a7a2a !important}
+
+/* FAQ */
+.rv-faq{width:100%;background:#ffffff;padding:100px 6%;display:block}
+.rv-faq-head{margin-bottom:56px}
+.rv-faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.rv-faq-card{background:#f5f8f5;border:1.5px solid #e8ede8;border-radius:16px;padding:34px 30px;transition:border-color .25s,transform .25s}
+.rv-faq-card:hover{border-color:rgba(42,122,42,.25);transform:translateY(-3px)}
+.rv-faq-q{font-size:15px;font-weight:700;color:#0c1a0c !important;display:block;margin-bottom:12px}
+.rv-faq-a{font-size:14px;font-weight:300;color:#4a5e4a !important;line-height:1.72;display:block;margin-bottom:0}
+.rv-faq-a a{color:#2a7a2a !important;font-weight:500}
+
+/* CTA */
+.rv-cta{width:100%;background:#f5f8f5;padding:100px 6%;display:block}
+.rv-cta-inner{display:grid;grid-template-columns:1fr 1.05fr;gap:72px;align-items:flex-start}
+.rv-cta-left .rv-h2{margin-bottom:20px}
+.rv-cta-left .rv-sub{margin-bottom:36px}
+.rv-cta-info{display:flex;flex-direction:column;gap:16px;margin-bottom:36px}
+.rv-cta-detail{display:flex;align-items:center;gap:16px;background:#ffffff;border:1.5px solid #e8ede8;border-radius:14px;padding:18px 22px;transition:border-color .25s,transform .2s}
+.rv-cta-detail:hover{border-color:#2a7a2a;transform:translateX(4px)}
+.rv-cta-detail-icon{font-size:1.4rem;flex-shrink:0}
+.rv-cta-detail-label{font-size:10px;font-weight:600;color:#8fa88f !important;letter-spacing:1.5px;text-transform:uppercase;display:block;margin-bottom:3px}
+.rv-cta-detail-val{font-size:16px;font-weight:700;color:#2a7a2a !important;text-decoration:none;display:block}
+.rv-cta-detail-val:hover{color:#0c1a0c !important}
+.rv-review-link{display:flex;align-items:center;gap:14px;background:#0c1a0c;border-radius:14px;padding:20px 24px;text-decoration:none;transition:background .2s}
+.rv-review-link:hover{background:#132613}
+.rv-review-stars{font-size:20px;letter-spacing:2px;flex-shrink:0}
+.rv-review-text{font-size:14px;font-weight:400;color:rgba(255,255,255,.75) !important;line-height:1.4}
+.rv-review-text strong{color:#e8c83a !important;font-weight:700;display:block;font-size:16px;margin-bottom:2px}
+.rv-form-card{background:#ffffff;border:1.5px solid #e8ede8;border-radius:22px;padding:44px 40px;box-shadow:0 8px 48px rgba(12,26,12,.07);position:sticky;top:24px}
+.rv-form-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;padding-bottom:22px;border-bottom:1px solid #e8ede8}
+.rv-form-title{font-size:18px;font-weight:700;color:#0c1a0c !important;display:block}
+.rv-form-sub{font-size:12px;font-weight:300;color:#8fa88f !important;display:block;margin-top:3px}
+.rv-form-badge{background:#edf5ed;border:1px solid rgba(42,122,42,.2);border-radius:30px;padding:6px 14px;font-size:11px;font-weight:600;color:#2a7a2a !important;white-space:nowrap}
+.rv-field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rv-field-group{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+.rv-field-label{font-size:12px;font-weight:600;color:#0c1a0c !important;letter-spacing:.3px;display:block}
+.rv-field-opt{font-size:11px;font-weight:300;color:#8fa88f !important}
+.rv-field-input{font-family:'Poppins',sans-serif;font-size:14px;font-weight:400;color:#0c1a0c;background:#f8fbf8;border:1.5px solid #dde8dd;border-radius:10px;padding:14px 16px;width:100%;outline:none;transition:border-color .2s,box-shadow .2s,background .2s;-webkit-appearance:none;appearance:none;box-sizing:border-box}
+.rv-field-input:focus{border-color:#2a7a2a;background:#fff;box-shadow:0 0 0 3px rgba(42,122,42,.1)}
+.rv-field-input::placeholder{color:#b8cbb8;font-weight:300}
+.rv-field-select{cursor:pointer;background-color:#f8fbf8;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath fill='none' stroke='%232a7a2a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
+.rv-field-textarea{min-height:110px;resize:vertical;line-height:1.65}
+.rv-form-submit{width:100%;padding:18px 24px;background:#2a7a2a;color:#ffffff;border:none;border-radius:12px;font-family:'Poppins',sans-serif;font-size:16px;font-weight:700;cursor:pointer;margin-top:8px;box-shadow:0 6px 24px rgba(42,122,42,.35);transition:background .25s,transform .25s,box-shadow .25s}
+.rv-form-submit:hover{background:#3da83d;transform:translateY(-2px);box-shadow:0 10px 32px rgba(42,122,42,.45)}
+.rv-form-privacy{font-size:12px;font-weight:300;color:#8fa88f !important;text-align:center;margin-top:14px;margin-bottom:0;display:block}
+.rv-thankyou{text-align:center;padding:20px 0}
+.rv-thankyou__icon{font-size:3.5rem;display:block;margin-bottom:20px}
+.rv-thankyou__title{font-size:26px;font-weight:700;color:#0c1a0c !important;display:block;margin-bottom:12px}
+.rv-thankyou__msg{font-size:15px;font-weight:300;color:#4a5e4a !important;line-height:1.75;max-width:360px;margin:0 auto 28px}
+.rv-thankyou__msg strong{color:#2a7a2a;font-weight:600}
+
+@media(max-width:1100px){.rv-svc-grid{grid-template-columns:1fr 1fr}.rv-why-grid{grid-template-columns:1fr 1fr}.rv-nearby-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:960px){.rv-hero{grid-template-columns:1fr;gap:44px;padding:90px 6% 80px}.rv-hero__card{display:none}.rv-local-wrap{grid-template-columns:1fr;gap:44px}.rv-local-img{height:320px}.rv-cta-inner{grid-template-columns:1fr;gap:52px}.rv-form-card{position:static}.rv-testimonials{grid-template-columns:1fr;gap:28px}.rv-photos{grid-template-columns:1fr}.rv-photo{height:260px}}
+@media(max-width:768px){.rv-hero h1{font-size:36px}.rv-stats{grid-template-columns:repeat(3,1fr)}.rv-svc-grid,.rv-pest-grid,.rv-why-grid{grid-template-columns:1fr}.rv-nearby-grid{grid-template-columns:1fr 1fr}.rv-faq-grid{grid-template-columns:1fr}.rv-field-row{grid-template-columns:1fr}.rv-h2{font-size:32px}}
+@media(max-width:480px){.rv-hero h1{font-size:28px}.rv-stats{grid-template-columns:repeat(2,1fr)}.rv-stat:nth-child(5){grid-column:1/-1;border-right:none}.rv-nearby-grid{grid-template-columns:1fr}.rv-eco{flex-direction:column;text-align:center}.rv-eco-pills{justify-content:center}.rv-form-card{padding:32px 24px}.rv-h2{font-size:26px}}
+</style>
+
+<div class="rv-page">
+
+  <!-- ① HERO -->
+  <section class="rv-hero">
+    <div>
+      <div class="rv-hero__eyebrow">
+        <span class="rv-hero__dot"></span>
+        Redwood Valley, CA · Mendocino County · Russian River AVA
+      </div>
+      <h1>Pest Control in Redwood Valley —<br><em>Agricultural Community,</em><br>Rural Expertise.</h1>
+      <p class="rv-hero__sub">Redwood Valley is one of Mendocino County's most established agricultural communities — a small valley of vineyards, orchards, and rural homesteads north of Ukiah along the Russian River headwaters. Surrounded by wine grape growing land on all sides, Redwood Valley residents face some of the most direct vineyard-border rodent and pest pressure in our service area. Parker Pest Pro's Ukiah team serves all of Redwood Valley with same-day response and agricultural-environment expertise built over 23 years.</p>
+      <div class="rv-hero__ctas">
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost rv-btn-green">Get a Free Redwood Valley Inspection →</a>
+        <a href="parker-pest-pro-services.html" target="_blank" rel="noopener" class="rv-btn-outline-dark">All Services</a>
+      </div>
+      <div class="rv-hero__trust">
+        <span class="rv-trust-pill">🍇 Vineyard-Edge Specialists</span>
+        <span class="rv-trust-pill">🐀 Agricultural Rodent Experts</span>
+        <span class="rv-trust-pill">⚡ Same-Day Response</span>
+        <span class="rv-trust-pill">🔁 Satisfaction Guaranteed</span>
+      </div>
+    </div>
+
+    <div class="rv-hero__card">
+      <div class="rv-hero__card-title">📞 Reach Our Redwood Valley Team</div>
+      <div class="rv-info-row">
+        <span class="rv-info-icon">📍</span>
+        <div><span class="rv-info-name">Serving All of Redwood Valley</span><span class="rv-info-desc">East Side Rd · West Side Rd · Tomki Rd · rural homesteads</span></div>
+      </div>
+      <div class="rv-info-row">
+        <span class="rv-info-icon">📞</span>
+        <div><span class="rv-info-name">(707) 513-6283</span><span class="rv-info-desc">Ukiah office — Mendocino County's pest control team</span></div>
+      </div>
+      <div class="rv-info-row">
+        <span class="rv-info-icon">🐀</span>
+        <div><span class="rv-info-name">Vineyard Rodent Specialists</span><span class="rv-info-desc">Agricultural-border exclusion — August pre-harvest timing</span></div>
+      </div>
+      <div class="rv-info-row">
+        <span class="rv-info-icon">🌸</span>
+        <div><span class="rv-info-name">Pollinator-Safe Treatment</span><span class="rv-info-desc">Russian River AVA agriculture protected — always</span></div>
+      </div>
+      <div class="rv-info-row">
+        <span class="rv-info-icon">⭐</span>
+        <div><span class="rv-info-name">4.9★ Google Rating</span><span class="rv-info-desc">Mendocino County's most trusted pest control</span></div>
+      </div>
+      <a href="tel:7075136283" class="rv-hero__card-cta">Call Now: (707) 513-6283</a>
+      <span class="rv-hero__card-note">Same-day response · 23+ years in Mendocino County</span>
+    </div>
+  </section>
+
+  <!-- ② STATS -->
+  <div class="rv-stats">
+    <div class="rv-stat"><span class="rv-stat__num">23+</span><span class="rv-stat__label">Years in Mendocino County</span></div>
+    <div class="rv-stat"><span class="rv-stat__num">4.9 ★</span><span class="rv-stat__label">Google Rating</span></div>
+    <div class="rv-stat"><span class="rv-stat__num">5,000+</span><span class="rv-stat__label">Homes Protected</span></div>
+    <div class="rv-stat"><span class="rv-stat__num">Same-Day</span><span class="rv-stat__label">Response Available</span></div>
+    <div class="rv-stat"><span class="rv-stat__num">100%</span><span class="rv-stat__label">Satisfaction Guaranteed</span></div>
+  </div>
+
+  <!-- ③ LOCAL CONTEXT -->
+  <section class="rv-local">
+    <div class="rv-local-head">
+      <span class="rv-label">The Redwood Valley Pest Environment</span>
+      <h2 class="rv-h2">Vineyard on every side —<br>and the pest pressure <em>that comes with it.</em></h2>
+      <p class="rv-sub" style="max-width:620px;">Redwood Valley is a compact agricultural valley that runs roughly north to south along the upper Russian River, flanked by vineyard-covered hillsides on both the east and west ridges. For residential homesteads within this valley, pest pressure doesn't just come from the surrounding natural environment — it comes directly from the agricultural activity that defines Redwood Valley's character.</p>
+    </div>
+    <div class="rv-local-wrap">
+      <img
+        src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=900&auto=format&fit=crop&q=80"
+        alt="Redwood Valley CA Mendocino County vineyard agricultural pest control"
+        class="rv-local-img" loading="lazy"
+      >
+      <div>
+        <p class="rv-sub" style="margin-bottom:28px;">Redwood Valley's designation as a distinct American Viticultural Area reflects just how thoroughly wine grape growing defines this small valley. Properties along East Side Road, West Side Road, and the valley floor are surrounded by active vineyards — meaning harvest activity in September and October, irrigation throughout the growing season, and the year-round pest pressure that agricultural land sustains are not distant concerns but immediate realities for every Redwood Valley homestead.</p>
+        <div class="rv-local-points">
+          <div class="rv-local-point">
+            <div class="rv-local-point-icon">🍇</div>
+            <div>
+              <h3>Surrounded by Vineyard — Direct Agricultural Pest Pressure</h3>
+              <p>Unlike urban communities where vineyard borders affect only edge properties, Redwood Valley homesteads are embedded within the vineyard landscape — many with working vineyard directly adjacent to residential structures. This means pest pressure from agricultural activity is not seasonal or edge-specific; it is constant and pervasive throughout the valley floor. Rodents, ground squirrels, earwigs, and ants use vineyard irrigation and cover crop habitat year-round, with residential structures as the nearest warm shelter.</p>
+            </div>
+          </div>
+          <div class="rv-local-point">
+            <div class="rv-local-point-icon">🌡️</div>
+            <div>
+              <h3>Hot Inland Valley Summers Drive Ant &amp; Spider Pressure</h3>
+              <p>Redwood Valley's inland position creates hot summers — regularly exceeding 100°F — that are comparable to Ukiah's but with the added pressure of extensive agricultural irrigation maintaining nearby moisture year-round. Argentine ants in Redwood Valley are sustained by vineyard irrigation through the hottest months, then driven indoors by extreme heat. The combination of heat and agricultural moisture creates more persistent ant pressure than comparable non-agricultural inland communities.</p>
+            </div>
+          </div>
+          <div class="rv-local-point">
+            <div class="rv-local-point-icon">🌊</div>
+            <div>
+              <h3>Russian River Headwaters — Moisture &amp; Mosquito Habitat</h3>
+              <p>The Russian River flows through Redwood Valley as one of its upper tributaries — maintaining riparian vegetation, seasonal flooding zones, and the moist habitat that supports both agricultural pest populations and mosquito breeding. Properties near the river corridor, seasonal drainage channels, and irrigation return flow areas face elevated mosquito pressure throughout the April–October season that other inland communities don't experience at the same proximity.</p>
+            </div>
+          </div>
+        </div>
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost rv-btn-green">Get a Free Redwood Valley Assessment →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ PEST PRESSURE -->
+  <section class="rv-pests">
+    <span class="rv-label">Redwood Valley's Most Common Pests</span>
+    <h2 class="rv-h2">Agricultural valley, rural homestead —<br>a distinct pest calendar.</h2>
+    <p class="rv-sub">Redwood Valley's combination of active vineyard agriculture, hot inland summers, and Russian River headwaters creates a pest profile that differs meaningfully from Ukiah's urban environment. These are the six pests generating the most service calls from Redwood Valley and surrounding Mendocino County agricultural properties.</p>
+
+    <div class="rv-pest-grid">
+      <div class="rv-pest-card">
+        <span class="rv-pest-icon">🐀</span>
+        <h3>Norway Rats — Vineyard Harvest Migration</h3>
+        <p>Redwood Valley homesteads surrounded by vineyard face one of the most direct fall rodent events in Mendocino County. When September and October harvest begins, established Norway rat populations in the vineyard margins move directly toward adjacent residential structures. Properties along East Side Road and West Side Road with vineyard immediately adjacent see this migration clearly — and pre-harvest exclusion completed in August is the only effective strategy to prevent annual structural entry.</p>
+      </div>
+      <div class="rv-pest-card">
+        <span class="rv-pest-icon">🐜</span>
+        <h3>Argentine Ants — Irrigation-Sustained Colonies</h3>
+        <p>Vineyard irrigation throughout Redwood Valley's growing season maintains moisture in the soil around residential properties from April through October — sustaining Argentine ant supercolonies that would otherwise decline during summer dry periods. Redwood Valley's agricultural moisture combined with 100°F+ summer heat drives more aggressive indoor ant invasions than comparable non-agricultural communities. The ant season here begins earlier and ends later than in Ukiah's urban areas.</p>
+      </div>
+      <div class="rv-pest-card">
+        <span class="rv-pest-icon">🦟</span>
+        <h3>Mosquitoes — River &amp; Irrigation Season</h3>
+        <p>Redwood Valley's Russian River tributary, seasonal drainage channels, and vineyard irrigation infrastructure create productive mosquito breeding habitat from April through October. Properties near the river corridor and irrigation drainage areas face elevated seasonal exposure. Agricultural irrigation return flow creates standing water conditions in unexpected locations throughout the valley floor — sources that sustain mosquito populations regardless of weather conditions during the growing season.</p>
+      </div>
+      <div class="rv-pest-card">
+        <span class="rv-pest-icon">🕷️</span>
+        <h3>Black Widows &amp; Spiders</h3>
+        <p>Redwood Valley's rural character — barns, equipment storage, wood piles, and outbuildings adjacent to agricultural land — creates extensive black widow harborage throughout the valley. Agricultural structures that sit undisturbed between seasons accumulate black widow populations rapidly. The prey insect density sustained by vineyard agriculture also supports higher spider populations than purely residential environments. Annual inspection and treatment is particularly valuable for Redwood Valley agricultural properties.</p>
+      </div>
+      <div class="rv-pest-card">
+        <span class="rv-pest-icon">🐿️</span>
+        <h3>Ground Squirrels &amp; Burrowing Pests</h3>
+        <p>California ground squirrels are a persistent presence on Redwood Valley agricultural properties — burrowing in fence lines, vineyard margins, road cuts, and the edges of residential areas adjacent to agricultural land. Ground squirrel burrows create structural risk under foundations and outbuildings, and their populations sustain flea and tick exposure throughout the property. Management requires exclusion, burrow treatment, and perimeter protection appropriate to the rural agricultural context.</p>
+      </div>
+      <div class="rv-pest-card">
+        <span class="rv-pest-icon">🪲</span>
+        <h3>Earwigs &amp; Crawling Insects</h3>
+        <p>Redwood Valley's irrigated agricultural land, riparian vegetation, and dense garden areas create ideal earwig habitat throughout the growing season. Earwigs enter Redwood Valley homes through ground-level gaps in spring and fall — sometimes in significant numbers from properties with dense ground cover adjacent to the foundation. The agricultural surroundings also sustain populations of ground beetles, centipedes, and pill bugs that exploit the same moisture-rich soil conditions earwigs prefer.</p>
+      </div>
+    </div>
+
+    <div class="rv-pests-cta">
+      <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost rv-btn-green">Get a Free Redwood Valley Assessment →</a>
+    </div>
+  </section>
+
+  <!-- ⑤ SERVICES -->
+  <section class="rv-services">
+    <div class="rv-services-head">
+      <span class="rv-label">Our Redwood Valley Services</span>
+      <h2 class="rv-h2">Every pest problem in Redwood Valley.<br><em>Agricultural expertise. Russian River safe.</em></h2>
+      <p class="rv-sub" style="max-width:580px;">Our Ukiah team serves all of Redwood Valley and surrounding north Mendocino County agricultural communities — with same-day response, pre-harvest exclusion timing, and pest management built around the agricultural environment rather than applied from an urban template.</p>
+    </div>
+    <div class="rv-svc-grid">
+
+      <div class="rv-svc-card">
+        <span class="rv-svc-icon">🐀</span>
+        <h3>Rodent Control</h3>
+        <p>Pre-harvest exclusion — the most important single service for Redwood Valley vineyard-adjacent homesteads. Completed in August before harvest begins. Every foundation gap and crawl space vent sealed before September's rodent displacement. Tamper-resistant monitoring stations set throughout. Ground squirrel management available for rural properties with active burrow systems.</p>
+        <a href="general-pest-control.php" target="_blank" rel="noopener" class="rv-svc-link">Rodent Control →</a>
+      </div>
+
+      <div class="rv-svc-card">
+        <span class="rv-svc-icon">🐜</span>
+        <h3>Ant Control</h3>
+        <p>Colony-targeting non-repellent gel bait for Argentine ant supercolonies sustained by Redwood Valley vineyard irrigation. Exterior barrier renewed before peak season. Spring treatment before the irrigation-sustained colonies peak is critical — Redwood Valley's agricultural moisture means ant pressure begins earlier than in non-irrigated inland communities.</p>
+        <a href="ant-control.php" target="_blank" rel="noopener" class="rv-svc-link">Ant Control →</a>
+      </div>
+
+      <div class="rv-svc-card">
+        <span class="rv-svc-icon">🦟</span>
+        <h3>Mosquito Control</h3>
+        <p>Russian River watershed-aware mosquito management — Bti biological larvicide for property-level standing water sources including irrigation drainage and collection areas. Pollinator-safe barrier spray for outdoor living areas. All products selected for Russian River AVA agricultural and ecological compatibility.</p>
+        <a href="/mosquito-control" target="_blank" rel="noopener" class="rv-svc-link">Mosquito Control →</a>
+      </div>
+
+      <div class="rv-svc-card">
+        <span class="rv-svc-icon">🕷️</span>
+        <h3>Spider &amp; Black Widow Control</h3>
+        <p>Full web and egg sac removal from Redwood Valley barns, outbuildings, equipment storage, and residential garages. Targeted treatment in all identified harborage areas. Annual inspection strongly recommended for agricultural properties with multiple outbuildings that accumulate black widow populations between seasons.</p>
+        <a href="/spider-control" target="_blank" rel="noopener" class="rv-svc-link">Spider Control →</a>
+      </div>
+
+      <div class="rv-svc-card">
+        <span class="rv-svc-icon">🐝</span>
+        <h3>Wasp &amp; Bee Removal</h3>
+        <p>Complete nest removal for paper wasps, yellowjackets, and hornets on Redwood Valley residential and agricultural structures. Honey bees relocated to local Mendocino County beekeepers — important in Redwood Valley's wine country pollinator environment. Same-day response for nests creating immediate safety concerns during harvest season outdoor activity.</p>
+        <a href="/wasp-and-bee-removal" target="_blank" rel="noopener" class="rv-svc-link">Wasp &amp; Bee Removal →</a>
+      </div>
+
+      <div class="rv-svc-card">
+        <span class="rv-svc-icon">🐾</span>
+        <h3>Crawl Space Treatment</h3>
+        <p>Redwood Valley crawl spaces face vineyard-edge rodent entry, black widow establishment, and moisture-related pest activity from surrounding agricultural irrigation and riparian soil conditions. Full access inspection, pest treatment, exclusion, and written report. Ground squirrel burrow proximity assessment for rural properties with active burrowing near the foundation.</p>
+        <a href="/crawl-space-treatment" target="_blank" rel="noopener" class="rv-svc-link">Crawl Space →</a>
+      </div>
+
+      <div class="rv-svc-card">
+        <span class="rv-svc-icon">🦟</span>
+        <h3>Flea &amp; Tick Control</h3>
+        <p>Redwood Valley's agricultural surroundings sustain dense wildlife populations — deer, foxes, and ground squirrels — that bring flea and tick pressure onto residential properties. IGR-based treatment breaks the breeding cycle. Perimeter treatment targeting wildlife entry corridors along vineyard fence lines and agricultural borders.</p>
+        <a href="flea-tick-control.php" target="_blank" rel="noopener" class="rv-svc-link">Flea &amp; Tick Control →</a>
+      </div>
+
+      <div class="rv-svc-card">
+        <span class="rv-svc-icon">🪲</span>
+        <h3>General Pest Control</h3>
+        <p>Perimeter treatment for earwigs, ground beetles, and crawling insects from Redwood Valley's irrigated agricultural surroundings. Argentine ant colony management. Year-round programme for Redwood Valley homesteads facing continuous agricultural pest pressure that doesn't follow a standard urban seasonal pattern.</p>
+        <a href="general-pest-control.php" target="_blank" rel="noopener" class="rv-svc-link">General Pest Control →</a>
+      </div>
+
+      <div class="rv-svc-card">
+        <span class="rv-svc-icon">📅</span>
+        <h3>Year-Round Protection Plan</h3>
+        <p>Redwood Valley's agricultural environment means pest pressure is tied to the farming calendar — ants sustained by irrigation spring through fall, fall rodent migration from harvest, mosquitoes along the river corridor all season. Quarterly management timed to the agricultural calendar with unlimited between-visit callbacks is the right approach for valley homesteads.</p>
+        <a href="all-seasons-pest-control.php" target="_blank" rel="noopener" class="rv-svc-link">Seasonal Plan →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑥ PHOTOS -->
+  <div class="rv-photos">
+    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&auto=format&fit=crop&q=80"
+         alt="Parker Pest Pro technician Redwood Valley Mendocino County pest inspection"
+         class="rv-photo" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=800&auto=format&fit=crop&q=80"
+         alt="Redwood Valley CA vineyard agricultural pest management service"
+         class="rv-photo" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1416169607655-0c2b3ce2e1cc?w=800&auto=format&fit=crop&q=80"
+         alt="Professional pest control Redwood Valley north Mendocino County California"
+         class="rv-photo" loading="lazy">
+  </div>
+
+  <!-- ⑦ WHY PARKER -->
+  <section class="rv-why">
+    <div class="rv-why-head">
+      <span class="rv-label">Why Redwood Valley Chooses Parker Pest Pro</span>
+      <h2 class="rv-h2">Agricultural pest control built<br>for the <em>Redwood Valley environment.</em></h2>
+    </div>
+
+    <div class="rv-why-grid">
+      <div class="rv-why-card">
+        <div class="rv-why-icon">🍇</div>
+        <h3>Agricultural Environment Expertise</h3>
+        <p>Redwood Valley's pest profile — dominated by vineyard-border rodent migration, irrigation-sustained ant colonies, and agricultural wildlife pressure — requires a service approach built around farming rhythms rather than urban seasonal patterns. Our Ukiah team has managed the specific pest pressures of Mendocino County's agricultural communities for over 23 years. We know when harvest begins, which properties face the most direct displacement pressure, and why August exclusion work is the critical intervention for Redwood Valley homesteads.</p>
+      </div>
+      <div class="rv-why-card">
+        <div class="rv-why-icon">🌸</div>
+        <h3>Pollinator-Safe in Wine Country</h3>
+        <p>Redwood Valley's AVA designation reflects the importance of viticulture to this community — and healthy pollinator populations are essential to the agricultural ecosystem that defines the valley. We never apply barrier treatments to flowering cover crops, blooming vegetation, or areas with active bee activity. Bti only for mosquito larvicide near any water feature. All products selected for Russian River AVA agricultural compatibility. This commitment applies without exception to every Redwood Valley property we service.</p>
+      </div>
+      <div class="rv-why-card">
+        <div class="rv-why-icon">💧</div>
+        <h3>Russian River Watershed Responsible</h3>
+        <p>The Russian River flows through Redwood Valley as one of its upper tributaries — and the river's watershed supports salmon and steelhead throughout Mendocino County. Every product we use in Redwood Valley is reviewed for Russian River watershed compatibility. We follow strict buffer zones near the river, seasonal drainage channels, and agricultural irrigation infrastructure. The agricultural community of Redwood Valley depends on a healthy Russian River ecosystem, and our product choices reflect that.</p>
+      </div>
+      <div class="rv-why-card">
+        <div class="rv-why-icon">📍</div>
+        <h3>Serving All of Redwood Valley</h3>
+        <p>Our Ukiah team at 1212 Airport Park Blvd serves all of Redwood Valley — East Side Road, West Side Road, Tomki Road, Uva Drive, and surrounding rural homestead and agricultural property addresses. We also serve properties in the Calpella area between Ukiah and Redwood Valley. Call (707) 513-6283 to confirm same-day availability for your specific Redwood Valley address.</p>
+      </div>
+      <div class="rv-why-card">
+        <div class="rv-why-icon">⚡</div>
+        <h3>Same-Day Response from Ukiah</h3>
+        <p>Our Ukiah office is just minutes south of Redwood Valley — meaning our technicians are in the area regularly. Same-day response is available across Redwood Valley when you call (707) 513-6283 before noon. During harvest season, we prioritise emergency response for agricultural-border properties facing sudden rodent pressure — the timing matters as much as the treatment.</p>
+      </div>
+      <div class="rv-why-card">
+        <div class="rv-why-icon">🔁</div>
+        <h3>Guaranteed Results</h3>
+        <p>If pests return between scheduled visits, we return and treat at no additional charge. For Redwood Valley agricultural homesteads where the pest pressure is continuous rather than seasonal, our between-visit guarantee ensures that any breakthrough is addressed promptly — not left to build into an established infestation before the next scheduled quarterly visit.</p>
+      </div>
+    </div>
+
+    <div class="rv-testimonials">
+      <div class="rv-test">
+        <span class="rv-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="rv-test-text">"We have vineyard on three sides of our property on East Side Road and the fall rat migration was a serious annual problem — we'd find entry evidence every October. Parker came out in late July, sealed seven entry points around our foundation and crawl space we'd never found ourselves, and set monitoring stations. First fall in six years without rats inside. The August timing is everything."</span>
+        <span class="rv-test-name">David &amp; Karen F.</span>
+        <span class="rv-test-city">Redwood Valley, CA · East Side Rd · Google Review</span>
+      </div>
+      <div class="rv-test">
+        <span class="rv-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="rv-test-text">"The ant problem here is different from what I experienced living in Ukiah — the vineyard irrigation keeps them active all summer when they'd normally slow down. Parker's spring treatment before the irrigation season ramps up makes a noticeable difference. We haven't had an indoor ant problem in two full growing seasons. They clearly understand the agricultural pest calendar."</span>
+        <span class="rv-test-name">Michelle T.</span>
+        <span class="rv-test-city">Redwood Valley, CA · Google Review</span>
+      </div>
+      <div class="rv-test">
+        <span class="rv-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="rv-test-text">"We have a barn and multiple outbuildings and the black widow situation was genuinely bad — they'd established in places I wasn't even checking. Parker went through every structure systematically, removed egg sacs I never would have found behind equipment and in corners I couldn't reach, and treated the whole area. The most thorough inspection we've ever had on an agricultural property."</span>
+        <span class="rv-test-name">Steve &amp; Linda H.</span>
+        <span class="rv-test-city">Redwood Valley, CA · Google Review</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑧ NEARBY -->
+  <section class="rv-nearby">
+    <div class="rv-nearby-head">
+      <span class="rv-label">Also Serving Nearby Communities</span>
+      <h2 class="rv-h2">We serve Redwood Valley and<br>all of north Mendocino County.</h2>
+      <p class="rv-sub" style="max-width:560px;">Our Ukiah team covers all of Mendocino County north of Ukiah — from Redwood Valley through Willits and beyond — plus the Mendocino Coast through our Fort Bragg office.</p>
+    </div>
+    <div class="rv-nearby-grid">
+      <a href="ukiah-ca.php" target="_blank" rel="noopener" class="rv-nearby-card">
+        <span class="rv-nearby-icon">📍</span>
+        <div><span class="rv-nearby-name">Ukiah</span><span class="rv-nearby-county">Mendocino County</span></div>
+      </a>
+      <a href="willits-ca.php" target="_blank" rel="noopener" class="rv-nearby-card">
+        <span class="rv-nearby-icon">📍</span>
+        <div><span class="rv-nearby-name">Willits</span><span class="rv-nearby-county">Mendocino County</span></div>
+      </a>
+      <a href="fort-bragg-ca.php" target="_blank" rel="noopener" class="rv-nearby-card">
+        <span class="rv-nearby-icon">📍</span>
+        <div><span class="rv-nearby-name">Fort Bragg</span><span class="rv-nearby-county">Mendocino Coast</span></div>
+      </a>
+      <a href="mendocino-ca.php" target="_blank" rel="noopener" class="rv-nearby-card">
+        <span class="rv-nearby-icon">📍</span>
+        <div><span class="rv-nearby-name">Mendocino</span><span class="rv-nearby-county">Mendocino Coast</span></div>
+      </a>
+      <a href="boonville-ca.php" target="_blank" rel="noopener" class="rv-nearby-card">
+        <span class="rv-nearby-icon">📍</span>
+        <div><span class="rv-nearby-name">Boonville</span><span class="rv-nearby-county">Anderson Valley</span></div>
+      </a>
+      <a href="lakeport-ca.php" target="_blank" rel="noopener" class="rv-nearby-card">
+        <span class="rv-nearby-icon">📍</span>
+        <div><span class="rv-nearby-name">Lakeport</span><span class="rv-nearby-county">Lake County</span></div>
+      </a>
+      <a href="cloverdale-ca.php" target="_blank" rel="noopener" class="rv-nearby-card">
+        <span class="rv-nearby-icon">📍</span>
+        <div><span class="rv-nearby-name">Cloverdale</span><span class="rv-nearby-county">Sonoma County</span></div>
+      </a>
+      <a href="windsor-ca.php" target="_blank" rel="noopener" class="rv-nearby-card">
+        <span class="rv-nearby-icon">📍</span>
+        <div><span class="rv-nearby-name">Windsor</span><span class="rv-nearby-county">Sonoma County</span></div>
+      </a>
+    </div>
+    <div style="text-align:center;">
+      <a href="/service-areas" target="_blank" rel="noopener" class="btn btn-ghost rv-btn-green">View All 18 Service Areas →</a>
+    </div>
+  </section>
+
+  <!-- ⑨ ECO -->
+  <div class="rv-eco">
+    <span class="rv-eco-icon">🍇</span>
+    <div class="rv-eco-body">
+      <h3>Russian River AVA Compatible — Agricultural &amp; Watershed Responsible in Redwood Valley</h3>
+      <p>Redwood Valley is an established American Viticultural Area whose agricultural ecosystem depends on healthy pollinators and a clean Russian River watershed. Every product we use in Redwood Valley is reviewed for Russian River watershed compatibility and Russian River AVA agricultural-proximity suitability. Pollinator-safe application protocols without exception. The farming community and the river ecosystem that sustains it matter to us too. Learn more about our <a href="eco-friendly-pest-control.php" target="_blank" rel="noopener">full eco-friendly approach</a>.</p>
+    </div>
+    <div class="rv-eco-pills">
+      <span class="rv-eco-pill">🐝 Pollinator-Safe</span>
+      <span class="rv-eco-pill">💧 Russian River Safe</span>
+      <span class="rv-eco-pill">🍇 AVA Compatible</span>
+      <span class="rv-eco-pill">🎯 Targeted IPM</span>
+    </div>
+  </div>
+
+  <!-- ⑩ FAQ -->
+  <section class="rv-faq">
+    <div class="rv-faq-head">
+      <span class="rv-label">Redwood Valley Pest Control FAQ</span>
+      <h2 class="rv-h2">Questions from Redwood Valley<br>homesteads and agricultural properties.</h2>
+    </div>
+    <div class="rv-faq-grid">
+
+      <div class="rv-faq-card">
+        <span class="rv-faq-q">When should I schedule rodent exclusion for my vineyard-adjacent property?</span>
+        <p class="rv-faq-a">August — before harvest begins. Redwood Valley's vineyard harvest typically starts in September for early varieties and continues through October. Norway rat populations established in vineyard margins during the growing season begin moving toward adjacent residential structures as harvest activity disrupts their habitat and as temperatures start to cool. Exclusion work completed in August — sealing every foundation gap and crawl space vent — means your property is protected before the migration begins. Exclusion in October, after rats have already entered, is far less effective than exclusion in August before they've found the entry points.</p>
+      </div>
+
+      <div class="rv-faq-card">
+        <span class="rv-faq-q">Why do I have worse ant problems than my friends in Ukiah?</span>
+        <p class="rv-faq-a">Vineyard irrigation. Argentine ant supercolonies depend on soil moisture to sustain large populations through summer — and in Redwood Valley, vineyard irrigation maintains that moisture from April through October throughout the growing season. In Ukiah's urban environment, the soil dries significantly in summer which stresses ant colonies and limits their size. In Redwood Valley, the continuous agricultural irrigation keeps colony populations large and foraging pressure high throughout the entire growing season. The ant season in Redwood Valley starts earlier and lasts longer than in neighbouring communities without agricultural irrigation.</p>
+      </div>
+
+      <div class="rv-faq-card">
+        <span class="rv-faq-q">Do you manage ground squirrels on agricultural properties?</span>
+        <p class="rv-faq-a">Yes — California ground squirrel management is available for Redwood Valley agricultural and rural residential properties. Ground squirrel burrows along fence lines, in road cuts, and on vineyard margins adjacent to residential structures create foundation risk and sustain flea and tick populations that affect households with outdoor pets. We provide exclusion around vulnerable structures and burrow treatment appropriate to the rural agricultural context. Call (707) 513-6283 to discuss your specific Redwood Valley property and the scope of management needed.</p>
+      </div>
+
+      <div class="rv-faq-card">
+        <span class="rv-faq-q">Are your products safe near our vineyard, fruit trees, and vegetable garden?</span>
+        <p class="rv-faq-a">Yes — with appropriate placement and timing built into every Redwood Valley service. We never apply barrier treatments to flowering plants, blooming cover crops, or areas with active bee foraging. Exterior perimeter treatments are applied to foundation walls and vegetation well away from edible plants and their root zones. Bti mosquito larvicide is completely safe for irrigation water and food garden areas — the same product used by state and county mosquito abatement programmes. We advise on specific buffer distances for your property layout during the initial assessment.</p>
+      </div>
+
+      <div class="rv-faq-card">
+        <span class="rv-faq-q">How quickly can you reach Redwood Valley from Ukiah?</span>
+        <p class="rv-faq-a">Our Ukiah office at 1212 Airport Park Blvd Suite C is just minutes south of Redwood Valley — making Redwood Valley one of our most accessible service areas. Same-day response is available across Redwood Valley when you call (707) 513-6283 before noon. Properties on East Side Road, West Side Road, Tomki Road, and Uva Drive are all regular stops on our Mendocino County service route. Some more remote rural addresses may require advance scheduling — call early in the day for best same-day availability.</p>
+      </div>
+
+      <div class="rv-faq-card">
+        <span class="rv-faq-q">Do you serve Calpella and other communities between Ukiah and Redwood Valley?</span>
+        <p class="rv-faq-a">Yes — we serve Calpella, the Ukiah valley floor, and all communities between Ukiah and Redwood Valley. Our service area extends north through Redwood Valley to the Willits area, and we connect to our Fort Bragg office for Mendocino Coast coverage west of the ridge. Call (707) 513-6283 to confirm availability for your specific address — we cover this entire corridor regularly from our Ukiah base.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑪ CTA + FORM -->
+  <section class="rv-cta">
+    <div class="rv-cta-inner">
+      <div class="rv-cta-left">
+        <span class="rv-label">Your Redwood Valley Pest Control Team</span>
+        <h2 class="rv-h2">Get a free inspection for<br>your <em>Redwood Valley property</em> today.</h2>
+        <p class="rv-sub" style="margin-bottom:36px;">Same-day response available across Redwood Valley from our Ukiah office. Call direct or complete the form — our Mendocino County team will be in touch within 1 hour during business hours.</p>
+
+        <div class="rv-cta-info">
+          <div class="rv-cta-detail">
+            <span class="rv-cta-detail-icon">📞</span>
+            <div>
+              <span class="rv-cta-detail-label">Ukiah Office — Serves Redwood Valley</span>
+              <a href="tel:7075136283" class="rv-cta-detail-val">(707) 513-6283</a>
+            </div>
+          </div>
+          <div class="rv-cta-detail">
+            <span class="rv-cta-detail-icon">📍</span>
+            <div>
+              <span class="rv-cta-detail-label">Serving Redwood Valley &amp; Surrounding Area</span>
+              <span class="rv-cta-detail-val" style="font-size:14px;color:#0c1a0c !important;font-weight:500;">East Side Rd · West Side Rd · Tomki Rd · Calpella &amp; beyond</span>
+            </div>
+          </div>
+          <div class="rv-cta-detail">
+            <span class="rv-cta-detail-icon">🕐</span>
+            <div>
+              <span class="rv-cta-detail-label">Response Time</span>
+              <span class="rv-cta-detail-val" style="font-size:14px;color:#0c1a0c !important;font-weight:500;">Same-day available — just minutes from Ukiah office</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://g.page/r/CUEE3nSiHlKEEBM/review" target="_blank" rel="noopener" class="rv-review-link">
+          <span class="rv-review-stars">⭐⭐⭐⭐⭐</span>
+          <span class="rv-review-text">
+            <strong>4.9★ on Google</strong>
+            Leave us a review — Ukiah / Mendocino County
+          </span>
+        </a>
+      </div>
+
+      <div>
+        <div class="rv-form-card" id="rvFormCard">
+          <div class="rv-form-head">
+            <div>
+              <span class="rv-form-title">Free Redwood Valley Inspection</span>
+              <span class="rv-form-sub">North Mendocino County · Same-day available · 1-hour response</span>
+            </div>
+            <span class="rv-form-badge">📍 Redwood Valley</span>
+          </div>
+
+          <form id="rvContactForm" action="https://formspree.io/f/xgorbaba" method="POST">
+            <div class="rv-field-row">
+              <div class="rv-field-group">
+                <label class="rv-field-label" for="rv_fname">First Name</label>
+                <input class="rv-field-input" type="text" id="rv_fname" name="first_name" placeholder="John" required>
+              </div>
+              <div class="rv-field-group">
+                <label class="rv-field-label" for="rv_lname">Last Name</label>
+                <input class="rv-field-input" type="text" id="rv_lname" name="last_name" placeholder="Smith" required>
+              </div>
+            </div>
+            <div class="rv-field-row">
+              <div class="rv-field-group">
+                <label class="rv-field-label" for="rv_email">Email</label>
+                <input class="rv-field-input" type="email" id="rv_email" name="email" placeholder="john@email.com" required>
+              </div>
+              <div class="rv-field-group">
+                <label class="rv-field-label" for="rv_phone">Phone</label>
+                <input class="rv-field-input" type="tel" id="rv_phone" name="phone" placeholder="(707) 000-0000" required>
+              </div>
+            </div>
+            <div class="rv-field-group">
+              <label class="rv-field-label" for="rv_address">Property Address <span class="rv-field-opt">(optional)</span></label>
+              <input class="rv-field-input" type="text" id="rv_address" name="address" placeholder="123 East Side Rd, Redwood Valley, CA">
+            </div>
+            <div class="rv-field-group">
+              <label class="rv-field-label" for="rv_service">Service Needed</label>
+              <select class="rv-field-input rv-field-select" id="rv_service" name="service" required>
+                <option value="" disabled selected>What can we help with?</option>
+                <option>Rodents — vineyard border / pre-harvest exclusion</option>
+                <option>Rodents — general</option>
+                <option>Ants — irrigation-sustained / ongoing</option>
+                <option>Ground Squirrels — burrowing</option>
+                <option>Mosquitoes — river / irrigation drainage</option>
+                <option>Spiders / Black Widows — barn / outbuildings</option>
+                <option>Wasps or Bees</option>
+                <option>Earwigs / Crawling Insects</option>
+                <option>Fleas or Ticks — wildlife pressure</option>
+                <option>Crawl Space Inspection</option>
+                <option>Seasonal Protection Plan</option>
+                <option>General inspection — not sure</option>
+              </select>
+            </div>
+            <div class="rv-field-group">
+              <label class="rv-field-label" for="rv_msg">Tell Us More <span class="rv-field-opt">(optional)</span></label>
+              <textarea class="rv-field-input rv-field-textarea" id="rv_msg" name="message" placeholder="Do you have vineyard directly adjacent? Orchards? Vegetable garden or fruit trees? Multiple outbuildings or a barn? How far from the Russian River? What pests are you dealing with and where? The more agricultural context you can share, the better prepared we'll be..."></textarea>
+            </div>
+            <input type="hidden" name="location" value="Redwood Valley, CA">
+            <input type="hidden" name="office" value="Ukiah — (707) 513-6283">
+            <button type="submit" class="rv-form-submit" id="rvSubmitBtn">
+              <span id="rvBtnText">Request Free Redwood Valley Inspection →</span>
+              <span id="rvBtnLoad" style="display:none;">Sending your request...</span>
+            </button>
+            <p class="rv-form-privacy">🔒 Private &amp; never shared · No spam · No obligation</p>
+          </form>
+
+          <div class="rv-thankyou" id="rvThankYou" style="display:none;">
+            <span class="rv-thankyou__icon">✅</span>
+            <span class="rv-thankyou__title">Request Received!</span>
+            <p class="rv-thankyou__msg">Our Mendocino County team will be in touch within <strong>1 hour</strong> during business hours. Same-day inspection available across Redwood Valley.</p>
+            <div style="background:#edf5ed;border-radius:14px;padding:22px 24px;text-align:center;">
+              <p style="font-size:11px;font-weight:600;color:#8fa88f;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;">Or call us direct</p>
+              <a href="tel:7075136283" style="font-size:22px;font-weight:800;color:#2a7a2a;display:block;">(707) 513-6283</a>
+              <p style="font-size:12px;color:#4a5e4a;margin-top:4px;margin-bottom:0;">Ukiah office · Serving Redwood Valley &amp; north Mendocino County</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  var form=document.getElementById('rvContactForm'),thanks=document.getElementById('rvThankYou'),btnText=document.getElementById('rvBtnText'),btnLoad=document.getElementById('rvBtnLoad'),btn=document.getElementById('rvSubmitBtn');
+  if(!form)return;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();btnText.style.display='none';btnLoad.style.display='inline';btn.disabled=true;btn.style.opacity='.72';
+    fetch('https://formspree.io/f/xgorbaba',{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
+    .then(function(r){
+      if(r.ok){form.style.transition='opacity .3s ease';form.style.opacity='0';setTimeout(function(){form.style.display='none';thanks.style.display='block';thanks.style.opacity='0';thanks.style.transition='opacity .35s ease';setTimeout(function(){thanks.style.opacity='1'},20);thanks.scrollIntoView({behavior:'smooth',block:'center'})},300)}
+      else{btnText.textContent='Something went wrong — please try again';btnText.style.display='inline';btnLoad.style.display='none';btn.disabled=false;btn.style.opacity='1';btn.style.background='#c0392b'}
+    }).catch(function(){btnText.textContent='Connection error — please try again';btnText.style.display='inline';btnLoad.style.display='none';btn.disabled=false;btn.style.opacity='1';btn.style.background='#c0392b'});
+  });
+})();
+</script>

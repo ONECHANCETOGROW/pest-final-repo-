@@ -1,0 +1,1186 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ─── RESET ─────────────────────────────── */
+.rc-page *, .rc-page *::before, .rc-page *::after { box-sizing: border-box; }
+.rc-page {
+  font-family: 'Poppins', sans-serif;
+  color: #0c1a0c; line-height: 1.6; width: 100%; display: block;
+}
+.rc-page a   { text-decoration: none; }
+.rc-page img { display: block; max-width: 100%; }
+.rc-page h1, .rc-page h2, .rc-page h3, .rc-page h4 { margin: 0; padding: 0; }
+.rc-page ul  { list-style: none; margin: 0; padding: 0; }
+.rc-page p   { margin: 0 0 16px 0; padding: 0; }
+.rc-page p:last-child { margin-bottom: 0; }
+
+/* ─── SHARED ─────────────────────────────── */
+.rc-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 2.5px;
+  text-transform: uppercase; color: #2a7a2a !important;
+  margin-bottom: 14px; display: block;
+}
+.rc-h2 {
+  font-size: 42px; font-weight: 700; color: #0c1a0c !important;
+  line-height: 1.15; margin-bottom: 16px; display: block;
+}
+.rc-h2 em { font-style: normal; color: #2a7a2a; }
+.rc-sub {
+  font-size: 16px; font-weight: 300; color: #4a5e4a !important;
+  line-height: 1.75; display: block;
+}
+.rc-btn-green {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: #2a7a2a; color: #ffffff !important;
+  padding: 14px 30px; border-radius: 10px;
+  font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 600;
+  text-decoration: none; box-shadow: 0 6px 24px rgba(42,122,42,.32);
+  transition: background .25s, transform .25s, box-shadow .25s;
+}
+.rc-btn-green:hover { background: #3da83d; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(42,122,42,.45); }
+.rc-btn-outline-dark {
+  display: inline-flex; align-items: center; gap: 10px;
+  border: 1.5px solid rgba(255,255,255,.32); color: #ffffff !important;
+  padding: 14px 26px; border-radius: 10px;
+  font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 500;
+  text-decoration: none; transition: border-color .25s, background .25s;
+}
+.rc-btn-outline-dark:hover { border-color: rgba(255,255,255,.65); background: rgba(255,255,255,.07); }
+.rc-btn-outline-light {
+  display: inline-flex; align-items: center; gap: 10px;
+  border: 1.5px solid #dde8dd; color: #0c1a0c !important;
+  padding: 13px 26px; border-radius: 10px;
+  font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 500;
+  text-decoration: none; transition: border-color .25s, background .25s;
+}
+.rc-btn-outline-light:hover { border-color: #2a7a2a; background: #edf5ed; }
+
+/* ══════════════════════════════════════════
+   ① HERO
+══════════════════════════════════════════ */
+.rc-hero {
+  width: 100%; padding: 130px 6% 110px;
+  background-color: #0c1a0c;
+  background-image:
+    linear-gradient(135deg, rgba(12,26,12,.96) 0%, rgba(26,46,26,.88) 50%, rgba(42,122,42,.2) 100%),
+    url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1800&auto=format&fit=crop&q=80');
+  background-size: cover; background-position: center 60%;
+  display: grid; grid-template-columns: 1fr 420px; gap: 64px; align-items: center;
+}
+.rc-hero__eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(232,200,58,.12); border: 1px solid rgba(232,200,58,.3);
+  border-radius: 40px; padding: 6px 18px;
+  font-size: 11px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: #e8c83a !important; margin-bottom: 26px;
+}
+.rc-hero__dot { width: 7px; height: 7px; border-radius: 50%; background: #e8c83a; animation: rc-pulse 2s infinite; }
+@keyframes rc-pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.5)} }
+.rc-hero h1 {
+  font-size: 54px; font-weight: 700; line-height: 1.1;
+  color: #ffffff !important; margin-bottom: 22px; display: block;
+}
+.rc-hero h1 em { font-style: normal; color: #3da83d; }
+.rc-hero__sub {
+  font-size: 17px; font-weight: 300; color: rgba(255,255,255,.65) !important;
+  max-width: 520px; margin-bottom: 36px; line-height: 1.75; display: block;
+}
+.rc-hero__ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 44px; }
+.rc-hero__trust { display: flex; gap: 10px; flex-wrap: wrap; }
+.rc-trust-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+  border-radius: 40px; padding: 7px 14px;
+  font-size: 12px; font-weight: 400; color: rgba(255,255,255,.76) !important;
+}
+
+/* Hero side card */
+.rc-hero__card {
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14);
+  border-radius: 20px; padding: 36px 32px;
+}
+.rc-hero__card-title {
+  font-size: 11px; font-weight: 600; letter-spacing: 2.5px;
+  text-transform: uppercase; color: #e8c83a !important;
+  margin-bottom: 22px; display: flex; align-items: center; gap: 8px;
+}
+.rc-urgent-row {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 13px 16px; background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.08); border-radius: 10px;
+  margin-bottom: 10px; transition: border-color .2s;
+}
+.rc-urgent-row:hover { border-color: rgba(42,122,42,.45); }
+.rc-urgent-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 2px; }
+.rc-urgent-text { font-size: 13px; font-weight: 400; color: rgba(255,255,255,.78) !important; line-height: 1.45; display: block; }
+.rc-urgent-row:last-of-type { margin-bottom: 22px; }
+.rc-hero__card-cta {
+  display: block; text-align: center; background: #2a7a2a;
+  color: #ffffff !important; padding: 16px; border-radius: 10px;
+  font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 700;
+  text-decoration: none; box-shadow: 0 4px 20px rgba(42,122,42,.4);
+  margin-bottom: 12px; transition: background .2s, transform .2s;
+}
+.rc-hero__card-cta:hover { background: #3da83d; transform: translateY(-2px); }
+.rc-hero__card-note { text-align: center; font-size: 11px; color: rgba(255,255,255,.35) !important; display: block; }
+
+/* ══════════════════════════════════════════
+   ② STATS BAR
+══════════════════════════════════════════ */
+.rc-stats {
+  width: 100%; background: #2a7a2a; padding: 32px 6%;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+}
+.rc-stat { text-align: center; padding: 10px 16px; border-right: 1px solid rgba(255,255,255,.2); }
+.rc-stat:last-child { border-right: none; }
+.rc-stat__num   { font-size: 36px; font-weight: 700; color: #ffffff !important; line-height: 1; margin-bottom: 5px; display: block; }
+.rc-stat__label { font-size: 10px; font-weight: 400; color: rgba(255,255,255,.75) !important; text-transform: uppercase; letter-spacing: 1.5px; display: block; }
+
+/* ══════════════════════════════════════════
+   ③ WARNING SIGNS
+══════════════════════════════════════════ */
+.rc-signs {
+  width: 100%; background: #ffffff; padding: 100px 6%; display: block;
+}
+.rc-signs-head { margin-bottom: 60px; }
+.rc-signs-wrap {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center;
+}
+.rc-signs-img {
+  width: 100%; height: 460px; object-fit: cover;
+  border-radius: 20px; box-shadow: 0 20px 60px rgba(12,26,12,.15); display: block;
+}
+.rc-signs-list { display: flex; flex-direction: column; gap: 16px; }
+.rc-sign-item {
+  display: flex; align-items: flex-start; gap: 16px;
+  background: #f5f8f5; border: 1.5px solid #e8ede8;
+  border-radius: 14px; padding: 22px 22px;
+  transition: border-color .25s, transform .2s;
+}
+.rc-sign-item:hover { border-color: rgba(42,122,42,.3); transform: translateX(4px); }
+.rc-sign-icon {
+  width: 44px; height: 44px; border-radius: 12px; background: #edf5ed;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; flex-shrink: 0; transition: background .25s;
+}
+.rc-sign-item:hover .rc-sign-icon { background: #2a7a2a; }
+.rc-sign-title { font-size: 15px; font-weight: 700; color: #0c1a0c !important; display: block; margin-bottom: 5px; }
+.rc-sign-desc  { font-size: 13px; font-weight: 300; color: #4a5e4a !important; line-height: 1.6; display: block; margin-bottom: 0; }
+
+/* ══════════════════════════════════════════
+   ④ THE DAMAGE — WHY IT'S URGENT
+══════════════════════════════════════════ */
+.rc-damage {
+  width: 100%; background: #0c1a0c; padding: 100px 6%; display: block;
+}
+.rc-damage .rc-label { color: #e8c83a !important; }
+.rc-damage .rc-h2   { color: #ffffff !important; }
+.rc-damage .rc-sub  { color: rgba(255,255,255,.52) !important; max-width: 560px; margin-bottom: 56px; }
+.rc-damage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.rc-damage-card {
+  background: #132613; border: 1px solid #1e4a1e;
+  border-radius: 18px; padding: 36px 30px;
+  transition: border-color .25s, transform .25s;
+}
+.rc-damage-card:hover { border-color: #c0392b; transform: translateY(-4px); }
+.rc-damage-icon { font-size: 2rem; margin-bottom: 18px; display: block; }
+.rc-damage-card h3 { font-size: 17px; font-weight: 700; color: #ffffff !important; margin-bottom: 12px; display: block; }
+.rc-damage-card p  { font-size: 14px; font-weight: 300; color: rgba(255,255,255,.58) !important; line-height: 1.72; margin-bottom: 0; }
+.rc-damage-cta { margin-top: 56px; text-align: center; }
+
+/* ══════════════════════════════════════════
+   ⑤ RODENT TYPES
+══════════════════════════════════════════ */
+.rc-types {
+  width: 100%; background: #f5f8f5; padding: 100px 6%; display: block;
+}
+.rc-types-head { margin-bottom: 60px; }
+.rc-types-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.rc-type-card {
+  background: #ffffff; border: 1.5px solid #e8ede8;
+  border-radius: 20px; padding: 40px 34px;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+  position: relative; overflow: hidden;
+}
+.rc-type-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, #2a7a2a, #3da83d);
+  transform: scaleX(0); transform-origin: left; transition: transform .3s;
+}
+.rc-type-card:hover { transform: translateY(-5px); box-shadow: 0 14px 48px rgba(12,26,12,.11); border-color: rgba(42,122,42,.2); }
+.rc-type-card:hover::after { transform: scaleX(1); }
+.rc-type-icon { font-size: 2.4rem; margin-bottom: 18px; display: block; }
+.rc-type-tag {
+  display: inline-block; background: #edf5ed; border: 1px solid rgba(42,122,42,.15);
+  border-radius: 20px; padding: 3px 12px;
+  font-size: 10px; font-weight: 600; color: #2a7a2a !important;
+  letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px;
+}
+.rc-type-card h3 { font-size: 20px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 12px; display: block; }
+.rc-type-card p  { font-size: 14px; font-weight: 300; color: #4a5e4a !important; line-height: 1.72; margin-bottom: 20px; }
+.rc-type-facts { display: flex; flex-direction: column; gap: 8px; }
+.rc-type-fact  {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; font-weight: 400; color: #4a5e4a !important;
+}
+.rc-type-fact::before { content: '✓'; color: #2a7a2a; font-weight: 700; font-size: 13px; flex-shrink: 0; }
+
+/* ══════════════════════════════════════════
+   ⑥ OUR PROCESS — 5 STEPS
+══════════════════════════════════════════ */
+.rc-process {
+  width: 100%; background: #ffffff; padding: 100px 6%; display: block;
+}
+.rc-process-head { margin-bottom: 60px; }
+.rc-process-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 52px; }
+.rc-proc-step {
+  background: #f5f8f5; border: 1.5px solid #e8ede8;
+  border-radius: 18px; padding: 32px 24px;
+  display: flex; flex-direction: column; align-items: flex-start;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.rc-proc-step:hover { transform: translateY(-4px); box-shadow: 0 10px 36px rgba(12,26,12,.1); border-color: rgba(42,122,42,.2); }
+.rc-proc-num {
+  width: 44px; height: 44px; border-radius: 12px; background: #2a7a2a;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 800; color: #ffffff !important;
+  flex-shrink: 0; margin-bottom: 18px; box-shadow: 0 4px 14px rgba(42,122,42,.3);
+}
+.rc-proc-step h3 { font-size: 14px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 10px; display: block; line-height: 1.3; }
+.rc-proc-step p  { font-size: 12px; font-weight: 300; color: #4a5e4a !important; line-height: 1.65; margin-bottom: 0; }
+.rc-process-cta { text-align: center; }
+
+/* ══════════════════════════════════════════
+   ⑦ EXCLUSION — THE PARKER DIFFERENCE
+══════════════════════════════════════════ */
+.rc-exclusion {
+  width: 100%; background: #edf5ed;
+  border-top: 3px solid rgba(42,122,42,.15);
+  border-bottom: 3px solid rgba(42,122,42,.15);
+  padding: 100px 6%; display: block;
+}
+.rc-exclusion-inner {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center;
+}
+.rc-exclusion-img {
+  width: 100%; height: 500px; object-fit: cover; object-position: center top;
+  border-radius: 20px; box-shadow: 0 20px 60px rgba(12,26,12,.15); display: block;
+}
+.rc-exclusion-body {}
+.rc-exclusion-body .rc-h2 { margin-bottom: 20px; }
+.rc-exclusion-points { display: flex; flex-direction: column; gap: 20px; margin-top: 32px; }
+.rc-excl-point {
+  display: flex; gap: 16px; align-items: flex-start;
+  background: #ffffff; border: 1.5px solid #dde8dd;
+  border-radius: 14px; padding: 22px 22px;
+  transition: border-color .25s, transform .2s;
+}
+.rc-excl-point:hover { border-color: #2a7a2a; transform: translateX(4px); }
+.rc-excl-icon {
+  width: 44px; height: 44px; border-radius: 12px; background: #edf5ed;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; flex-shrink: 0; transition: background .25s;
+}
+.rc-excl-point:hover .rc-excl-icon { background: #2a7a2a; }
+.rc-excl-title { font-size: 15px; font-weight: 700; color: #0c1a0c !important; display: block; margin-bottom: 5px; }
+.rc-excl-desc  { font-size: 13px; font-weight: 300; color: #4a5e4a !important; line-height: 1.65; display: block; margin-bottom: 0; }
+
+/* ══════════════════════════════════════════
+   ⑧ SEASONAL RODENT PRESSURE
+══════════════════════════════════════════ */
+.rc-seasonal {
+  width: 100%; background: #0c1a0c; padding: 100px 6%; display: block;
+}
+.rc-seasonal .rc-label { color: #e8c83a !important; }
+.rc-seasonal .rc-h2   { color: #ffffff !important; }
+.rc-seasonal .rc-sub  { color: rgba(255,255,255,.52) !important; max-width: 560px; margin-bottom: 56px; }
+.rc-seasons-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.rc-season-card {
+  background: #132613; border: 1px solid #1e4a1e;
+  border-radius: 18px; padding: 32px 26px;
+  transition: border-color .25s, transform .25s;
+}
+.rc-season-card:hover { border-color: #2a7a2a; transform: translateY(-4px); }
+.rc-season-name   { font-size: 14px; font-weight: 700; color: #e8c83a !important; letter-spacing: 1px; text-transform: uppercase; display: block; margin-bottom: 5px; }
+.rc-season-months { font-size: 11px; font-weight: 300; color: rgba(255,255,255,.4) !important; display: block; margin-bottom: 20px; }
+.rc-season-items  { display: flex; flex-direction: column; gap: 12px; }
+.rc-season-item   { font-size: 13px; font-weight: 400; color: rgba(255,255,255,.72) !important; display: flex; align-items: flex-start; gap: 10px; line-height: 1.5; }
+.rc-season-dot    { width: 6px; height: 6px; border-radius: 50%; background: #2a7a2a; flex-shrink: 0; margin-top: 6px; }
+.rc-seasonal-cta  { margin-top: 52px; text-align: center; }
+
+/* ══════════════════════════════════════════
+   ⑨ WHY PARKER
+══════════════════════════════════════════ */
+.rc-why {
+  width: 100%; background: #f5f8f5; padding: 100px 6%; display: block;
+}
+.rc-why-head { margin-bottom: 60px; }
+.rc-why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 52px; }
+.rc-why-card {
+  background: #ffffff; border: 1.5px solid #e8ede8;
+  border-radius: 20px; padding: 40px 34px;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.rc-why-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(12,26,12,.09); border-color: rgba(42,122,42,.2); }
+.rc-why-icon {
+  width: 54px; height: 54px; border-radius: 14px; background: #edf5ed;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; margin-bottom: 20px; transition: background .25s;
+}
+.rc-why-card:hover .rc-why-icon { background: #2a7a2a; }
+.rc-why-card h3 { font-size: 17px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 12px; display: block; }
+.rc-why-card p  { font-size: 14px; font-weight: 300; color: #4a5e4a !important; line-height: 1.72; margin-bottom: 0; }
+
+/* Testimonials dark strip */
+.rc-testimonials {
+  background: #0c1a0c; border-radius: 20px; padding: 44px 48px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
+}
+.rc-testimonial { display: flex; flex-direction: column; gap: 14px; }
+.rc-test-stars   { font-size: 16px; letter-spacing: 2px; display: block; }
+.rc-test-text    { font-size: 14px; font-weight: 300; color: rgba(255,255,255,.7) !important; line-height: 1.72; font-style: italic; display: block; }
+.rc-test-name    { font-size: 13px; font-weight: 600; color: #ffffff !important; display: block; }
+.rc-test-city    { font-size: 11px; font-weight: 300; color: rgba(255,255,255,.38) !important; display: block; }
+
+/* ══════════════════════════════════════════
+   ⑩ SERVICE AREAS
+══════════════════════════════════════════ */
+.rc-areas {
+  width: 100%; background: #ffffff; padding: 100px 6%; display: block;
+}
+.rc-areas-head { margin-bottom: 60px; }
+.rc-areas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 52px; }
+.rc-area-county {
+  background: #f5f8f5; border: 1.5px solid #e8ede8;
+  border-radius: 16px; padding: 32px 28px;
+}
+.rc-area-name {
+  font-size: 13px; font-weight: 700; color: #2a7a2a !important;
+  letter-spacing: 1.5px; text-transform: uppercase; display: block;
+  margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid #e8ede8;
+}
+.rc-area-cities { display: flex; flex-direction: column; gap: 6px; }
+.rc-area-city {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14px; font-weight: 400; color: #0c1a0c !important;
+  text-decoration: none; padding: 5px 0;
+  transition: color .2s, padding-left .2s;
+}
+.rc-area-city::before { content: '→'; color: #2a7a2a; font-weight: 700; font-size: 12px; flex-shrink: 0; transition: transform .2s; }
+.rc-area-city:hover { color: #2a7a2a !important; padding-left: 4px; }
+.rc-area-city:hover::before { transform: translateX(3px); }
+.rc-areas-cta { text-align: center; }
+
+/* ══════════════════════════════════════════
+   ⑪ FAQ
+══════════════════════════════════════════ */
+.rc-faq {
+  width: 100%; background: #f5f8f5; padding: 100px 6%; display: block;
+}
+.rc-faq-head { margin-bottom: 56px; }
+.rc-faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.rc-faq-card {
+  background: #ffffff; border: 1.5px solid #e8ede8;
+  border-radius: 16px; padding: 34px 30px;
+  transition: border-color .25s, transform .25s;
+}
+.rc-faq-card:hover { border-color: rgba(42,122,42,.25); transform: translateY(-3px); }
+.rc-faq-q { font-size: 15px; font-weight: 700; color: #0c1a0c !important; display: block; margin-bottom: 12px; }
+.rc-faq-a { font-size: 14px; font-weight: 300; color: #4a5e4a !important; line-height: 1.72; display: block; margin-bottom: 0; }
+.rc-faq-a a { color: #2a7a2a !important; font-weight: 500; }
+
+/* ══════════════════════════════════════════
+   ⑫ CTA + FORM
+══════════════════════════════════════════ */
+.rc-cta {
+  width: 100%; background: #ffffff; padding: 100px 6%; display: block;
+}
+.rc-cta-inner {
+  display: grid; grid-template-columns: 1fr 1.05fr; gap: 72px; align-items: flex-start;
+}
+.rc-cta-left .rc-h2  { margin-bottom: 20px; }
+.rc-cta-left .rc-sub { margin-bottom: 36px; }
+.rc-cta-phones { display: flex; flex-direction: column; gap: 12px; margin-bottom: 36px; }
+.rc-cta-phone {
+  display: flex; align-items: center; gap: 16px;
+  background: #f5f8f5; border: 1.5px solid #e8ede8;
+  border-radius: 14px; padding: 18px 22px; transition: border-color .25s, transform .2s;
+}
+.rc-cta-phone:hover { border-color: #2a7a2a; transform: translateX(4px); }
+.rc-cta-phone-icon { font-size: 1.4rem; flex-shrink: 0; }
+.rc-cta-phone-city { font-size: 10px; font-weight: 600; color: #8fa88f !important; letter-spacing: 1.5px; text-transform: uppercase; display: block; margin-bottom: 3px; }
+.rc-cta-phone-num  { font-size: 18px; font-weight: 700; color: #2a7a2a !important; text-decoration: none; display: block; transition: color .2s; }
+.rc-cta-phone-num:hover { color: #0c1a0c !important; }
+.rc-cta-note {
+  background: #0c1a0c; border-radius: 14px; padding: 24px 28px;
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.rc-cta-note-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+.rc-cta-note-text { font-size: 14px; font-weight: 300; color: rgba(255,255,255,.65) !important; line-height: 1.7; margin-bottom: 0; }
+.rc-cta-note-text strong { color: #e8c83a !important; font-weight: 600; }
+
+/* Form */
+.rc-form-card {
+  background: #f5f8f5; border: 1.5px solid #e8ede8;
+  border-radius: 22px; padding: 44px 40px;
+  box-shadow: 0 8px 48px rgba(12,26,12,.07); position: sticky; top: 24px;
+}
+.rc-form-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 32px; padding-bottom: 22px; border-bottom: 1px solid #e8ede8;
+}
+.rc-form-title  { font-size: 18px; font-weight: 700; color: #0c1a0c !important; display: block; }
+.rc-form-sub    { font-size: 12px; font-weight: 300; color: #8fa88f !important; display: block; margin-top: 3px; }
+.rc-form-badge  {
+  background: #edf5ed; border: 1px solid rgba(42,122,42,.2);
+  border-radius: 30px; padding: 6px 14px;
+  font-size: 11px; font-weight: 600; color: #2a7a2a !important; white-space: nowrap;
+}
+.rc-field-row   { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.rc-field-group { display: flex; flex-direction: column; gap: 7px; margin-bottom: 18px; }
+.rc-field-label { font-size: 12px; font-weight: 600; color: #0c1a0c !important; letter-spacing: .3px; display: block; }
+.rc-field-opt   { font-size: 11px; font-weight: 300; color: #8fa88f !important; }
+.rc-field-input {
+  font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 400;
+  color: #0c1a0c; background: #ffffff; border: 1.5px solid #dde8dd;
+  border-radius: 10px; padding: 14px 16px; width: 100%; outline: none;
+  transition: border-color .2s, box-shadow .2s;
+  -webkit-appearance: none; appearance: none; box-sizing: border-box;
+}
+.rc-field-input:focus { border-color: #2a7a2a; box-shadow: 0 0 0 3px rgba(42,122,42,.1); }
+.rc-field-input::placeholder { color: #b8cbb8; font-weight: 300; }
+.rc-field-select {
+  cursor: pointer; background-color: #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath fill='none' stroke='%232a7a2a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center; padding-right: 42px;
+}
+.rc-field-textarea { min-height: 110px; resize: vertical; line-height: 1.65; }
+.rc-form-submit {
+  width: 100%; padding: 18px 24px; background: #2a7a2a; color: #ffffff;
+  border: none; border-radius: 12px; font-family: 'Poppins', sans-serif;
+  font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 8px;
+  box-shadow: 0 6px 24px rgba(42,122,42,.35);
+  transition: background .25s, transform .25s, box-shadow .25s;
+}
+.rc-form-submit:hover { background: #3da83d; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(42,122,42,.45); }
+.rc-form-privacy { font-size: 12px; font-weight: 300; color: #8fa88f !important; text-align: center; margin-top: 14px; margin-bottom: 0; display: block; }
+.rc-thankyou { text-align: center; padding: 20px 0; }
+.rc-thankyou__icon  { font-size: 3.5rem; display: block; margin-bottom: 20px; }
+.rc-thankyou__title { font-size: 26px; font-weight: 700; color: #0c1a0c !important; display: block; margin-bottom: 12px; }
+.rc-thankyou__msg   { font-size: 15px; font-weight: 300; color: #4a5e4a !important; line-height: 1.75; max-width: 360px; margin: 0 auto 28px; }
+.rc-thankyou__msg strong { color: #2a7a2a; font-weight: 600; }
+.rc-thankyou__phones { background: #edf5ed; border-radius: 14px; padding: 22px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.rc-thankyou__phones a { font-size: 13px; font-weight: 600; color: #2a7a2a !important; text-decoration: none; display: block; }
+.rc-thankyou__phones span { font-size: 10px; font-weight: 400; color: #8fa88f !important; display: block; margin-bottom: 2px; letter-spacing: 1px; text-transform: uppercase; }
+
+/* ─── RESPONSIVE ────────────────────────── */
+@media (max-width: 1100px) {
+  .rc-types-grid    { grid-template-columns: 1fr 1fr; }
+  .rc-why-grid      { grid-template-columns: 1fr 1fr; }
+  .rc-process-grid  { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 960px) {
+  .rc-hero          { grid-template-columns: 1fr; gap: 44px; padding: 90px 6% 80px; }
+  .rc-hero__card    { display: none; }
+  .rc-signs-wrap    { grid-template-columns: 1fr; gap: 44px; }
+  .rc-signs-img     { height: 300px; }
+  .rc-exclusion-inner { grid-template-columns: 1fr; gap: 48px; }
+  .rc-exclusion-img { height: 340px; }
+  .rc-cta-inner     { grid-template-columns: 1fr; gap: 52px; }
+  .rc-form-card     { position: static; }
+  .rc-testimonials  { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 768px) {
+  .rc-hero h1       { font-size: 36px; }
+  .rc-stats         { grid-template-columns: repeat(3, 1fr); }
+  .rc-damage-grid   { grid-template-columns: 1fr; }
+  .rc-types-grid    { grid-template-columns: 1fr; }
+  .rc-process-grid  { grid-template-columns: repeat(2, 1fr); }
+  .rc-seasons-grid  { grid-template-columns: repeat(2, 1fr); }
+  .rc-areas-grid    { grid-template-columns: 1fr; }
+  .rc-faq-grid      { grid-template-columns: 1fr; }
+  .rc-why-grid      { grid-template-columns: 1fr; }
+  .rc-field-row     { grid-template-columns: 1fr; }
+  .rc-h2            { font-size: 32px; }
+}
+@media (max-width: 480px) {
+  .rc-hero h1       { font-size: 28px; }
+  .rc-stats         { grid-template-columns: repeat(2, 1fr); }
+  .rc-stat:nth-child(5) { grid-column: 1/-1; border-right: none; }
+  .rc-process-grid  { grid-template-columns: 1fr; }
+  .rc-seasons-grid  { grid-template-columns: 1fr; }
+  .rc-form-card     { padding: 32px 24px; }
+  .rc-thankyou__phones { grid-template-columns: 1fr; }
+  .rc-h2            { font-size: 26px; }
+}
+</style>
+
+<div class="rc-page">
+
+  <!-- ① HERO -->
+  <section class="rc-hero">
+    <div>
+      <div class="rc-hero__eyebrow">
+        <span class="rc-hero__dot"></span>
+        Lakeport · Windsor · Ukiah · Fort Bragg
+      </div>
+      <h1>Rodent Control That<br><em>Actually Works.</em><br>Guaranteed.</h1>
+      <p class="rc-hero__sub">Rats and mice are not a problem that resolves itself. They breed in 3 weeks, damage wiring, contaminate food, and spread disease. Parker Pest Pro eliminates the infestation completely — then seals every entry point so they never come back. Licensed. Local. Guaranteed.</p>
+      <div class="rc-hero__ctas">
+        <a href="contact.php" class="rc-btn-green" target="_blank" rel="noopener">Get a Free Inspection →</a>
+        <a href="parker-pest-pro-services.html" class="rc-btn-outline-dark" target="_blank" rel="noopener">All Services</a>
+      </div>
+      <div class="rc-hero__trust">
+        <span class="rc-trust-pill">🔍 Full Exclusion Included</span>
+        <span class="rc-trust-pill">⚡ Same-Day Available</span>
+        <span class="rc-trust-pill">🌿 Eco-Friendly Methods</span>
+        <span class="rc-trust-pill">🔁 No-Return Guarantee</span>
+      </div>
+    </div>
+
+    <div class="rc-hero__card">
+      <div class="rc-hero__card-title">⚠️ Act Now If You Notice...</div>
+      <div class="rc-urgent-row">
+        <span class="rc-urgent-icon">💩</span>
+        <span class="rc-urgent-text">Droppings near food, under sinks, or along walls</span>
+      </div>
+      <div class="rc-urgent-row">
+        <span class="rc-urgent-icon">🔊</span>
+        <span class="rc-urgent-text">Scratching or scurrying sounds in walls or ceiling at night</span>
+      </div>
+      <div class="rc-urgent-row">
+        <span class="rc-urgent-icon">🪤</span>
+        <span class="rc-urgent-text">Gnaw marks on food packaging, wood, or wiring</span>
+      </div>
+      <div class="rc-urgent-row">
+        <span class="rc-urgent-icon">🪹</span>
+        <span class="rc-urgent-text">Nesting materials — shredded paper, insulation, fabric</span>
+      </div>
+      <div class="rc-urgent-row">
+        <span class="rc-urgent-icon">👃</span>
+        <span class="rc-urgent-text">A stale, ammonia-like odour in enclosed spaces</span>
+      </div>
+      <a href="contact.php" class="rc-hero__card-cta" target="_blank" rel="noopener">Get Free Inspection Today</a>
+      <span class="rc-hero__card-note">Same-day available · Response within 1 hour</span>
+    </div>
+  </section>
+
+  <!-- ② STATS -->
+  <div class="rc-stats">
+    <div class="rc-stat"><span class="rc-stat__num">23+</span><span class="rc-stat__label">Years Experience</span></div>
+    <div class="rc-stat"><span class="rc-stat__num">4</span><span class="rc-stat__label">Local Offices</span></div>
+    <div class="rc-stat"><span class="rc-stat__num">100%</span><span class="rc-stat__label">No-Return Guarantee</span></div>
+    <div class="rc-stat"><span class="rc-stat__num">4.9 ★</span><span class="rc-stat__label">Google Rating</span></div>
+    <div class="rc-stat"><span class="rc-stat__num">5,000+</span><span class="rc-stat__label">Homes Protected</span></div>
+  </div>
+
+  <!-- ③ WARNING SIGNS -->
+  <section class="rc-signs">
+    <div class="rc-signs-head">
+      <span class="rc-label">Know the Signs</span>
+      <h2 class="rc-h2">How to know you have<br>a rodent problem.</h2>
+      <p class="rc-sub" style="max-width:560px;">Rodents are nocturnal and deliberately avoid humans — which means most homeowners across Lakeport, Ukiah, and Windsor don't see an actual rat or mouse until the infestation is well established. These are the signs to look for.</p>
+    </div>
+    <div class="rc-signs-wrap">
+      <img
+        src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=900&auto=format&fit=crop&q=80"
+        alt="Parker Pest Pro technician conducting rodent inspection in Northern California home"
+        class="rc-signs-img" loading="lazy"
+      >
+      <div class="rc-signs-list">
+        <div class="rc-sign-item">
+          <div class="rc-sign-icon">💩</div>
+          <div>
+            <span class="rc-sign-title">Droppings</span>
+            <p class="rc-sign-desc">Small, dark droppings near food sources, along walls, in cabinets, and under sinks are the most definitive sign of rodent activity. Fresh droppings are dark and soft. A single rat can produce 40–50 droppings per day — the volume tells you the severity.</p>
+          </div>
+        </div>
+        <div class="rc-sign-item">
+          <div class="rc-sign-icon">🔊</div>
+          <div>
+            <span class="rc-sign-title">Nocturnal Sounds</span>
+            <p class="rc-sign-desc">Scratching, gnawing, and scurrying sounds in walls, ceilings, and crawl spaces — typically between dusk and dawn — are a near-certain indicator. Roof rats favour ceiling voids. Norway rats tend to stay at ground level and in crawl spaces and basements.</p>
+          </div>
+        </div>
+        <div class="rc-sign-item">
+          <div class="rc-sign-icon">🔧</div>
+          <div>
+            <span class="rc-sign-title">Gnaw Marks</span>
+            <p class="rc-sign-desc">Rodents gnaw constantly to keep their teeth from growing too long. Look for marks on wood framing, plastic pipe, food packaging, and especially electrical wiring — chewed wiring is one of the leading causes of house fires, and rodent damage is the most common culprit.</p>
+          </div>
+        </div>
+        <div class="rc-sign-item">
+          <div class="rc-sign-icon">🪹</div>
+          <div>
+            <span class="rc-sign-title">Nesting Materials</span>
+            <p class="rc-sign-desc">Mice and rats build nests from shredded paper, insulation, fabric, and plant material — typically in dark, quiet corners of attics, crawl spaces, wall voids, and behind appliances. Finding a nest means an established colony with multiple individuals, not a single stray rodent.</p>
+          </div>
+        </div>
+        <div class="rc-sign-item">
+          <div class="rc-sign-icon">🛤️</div>
+          <div>
+            <span class="rc-sign-title">Grease Trails &amp; Runways</span>
+            <p class="rc-sign-desc">Rodents travel the same routes repeatedly, leaving dark grease smears from their fur along walls, baseboards, and beams. These runways are most visible along exterior walls and in crawl spaces, and they help our technicians trace the infestation back to its source.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ THE DAMAGE -->
+  <section class="rc-damage">
+    <span class="rc-label">Why It's Urgent</span>
+    <h2 class="rc-h2">Rodents don't just annoy.<br>They destroy.</h2>
+    <p class="rc-sub">Every week a rodent infestation goes untreated, the damage grows — structurally, financially, and to your family's health. This is what's actually at stake.</p>
+
+    <div class="rc-damage-grid">
+      <div class="rc-damage-card">
+        <span class="rc-damage-icon">⚡</span>
+        <h3>Fire Risk — Chewed Wiring</h3>
+        <p>Rodents gnaw through electrical wiring to keep their teeth trimmed — a behaviour they cannot stop. Chewed wiring causes short circuits and is responsible for an estimated 20–25% of house fires of unknown origin in the United States. In older rural homes throughout Lake and Mendocino Counties, this risk is particularly acute.</p>
+      </div>
+      <div class="rc-damage-card">
+        <span class="rc-damage-icon">🦠</span>
+        <h3>Disease &amp; Contamination</h3>
+        <p>Rats and mice carry hantavirus, leptospirosis, salmonella, and over 35 other diseases — spread through droppings, urine, and direct contact. Hantavirus has been documented in rodents throughout Northern California. A single contaminated food surface is enough to cause serious illness. Droppings continue to be hazardous even after rodents are gone — professional cleanup is essential.</p>
+      </div>
+      <div class="rc-damage-card">
+        <span class="rc-damage-icon">🏗️</span>
+        <h3>Structural Damage</h3>
+        <p>Rats and mice gnaw through wood framing, insulation, plastic piping, and even concrete foundations. They nest inside walls and ceilings, compressing and soiling insulation. A roof rat colony in an attic can destroy R-30 insulation completely within two seasons — costing thousands in remediation on top of pest removal. The sooner it's addressed, the lower the total cost.</p>
+      </div>
+    </div>
+
+    <div class="rc-damage-cta">
+      <a href="contact.php" class="rc-btn-green" target="_blank" rel="noopener">Stop the Damage Now →</a>
+    </div>
+  </section>
+
+  <!-- ⑤ RODENT TYPES -->
+  <section class="rc-types">
+    <div class="rc-types-head">
+      <span class="rc-label">Species We Handle</span>
+      <h2 class="rc-h2">Three rodent species.<br>Three different strategies.</h2>
+      <p class="rc-sub" style="max-width:580px;">Different rodent species require different treatment approaches. Our technicians identify the species first — then select the right method. Using the wrong strategy on the wrong rodent wastes time and money.</p>
+    </div>
+    <div class="rc-types-grid">
+
+      <div class="rc-type-card">
+        <span class="rc-type-icon">🐀</span>
+        <span class="rc-type-tag">Most Common Call</span>
+        <h3>Norway Rat<br><em style="font-style:normal;font-weight:400;font-size:15px;color:#8fa88f;">(Rattus norvegicus)</em></h3>
+        <p>The Norway rat is the most common rodent problem we handle across Lake and Mendocino Counties. They are ground-dwellers — burrowing under foundations, in crawl spaces, and along waterways including Clear Lake and the Russian River. Heavy, aggressive, and prolific breeders.</p>
+        <div class="rc-type-facts">
+          <span class="rc-type-fact">Burrows under slabs, foundations, and decks</span>
+          <span class="rc-type-fact">Prefers crawl spaces and ground-level access</span>
+          <span class="rc-type-fact">Can gnaw through concrete, aluminium, and lead pipe</span>
+          <span class="rc-type-fact">Colony of 2 becomes 1,250 in one year without treatment</span>
+        </div>
+      </div>
+
+      <div class="rc-type-card">
+        <span class="rc-type-icon">🐁</span>
+        <span class="rc-type-tag">Highly Active</span>
+        <h3>House Mouse<br><em style="font-style:normal;font-weight:400;font-size:15px;color:#8fa88f;">(Mus musculus)</em></h3>
+        <p>House mice are the most adaptable rodent — found in rural Willits farmhouses and Windsor suburban kitchens alike. They squeeze through gaps as small as a dime, reproduce every 3 weeks, and a single pair can become 200 mice in four months. They contaminate food far more than they consume it.</p>
+        <div class="rc-type-facts">
+          <span class="rc-type-fact">Can enter through a 6mm gap (size of a pencil)</span>
+          <span class="rc-type-fact">Breeds every 19–21 days — 6–12 young per litter</span>
+          <span class="rc-type-fact">Contaminates 10x more food than it eats</span>
+          <span class="rc-type-fact">Active year-round — no hibernation period</span>
+        </div>
+      </div>
+
+      <div class="rc-type-card">
+        <span class="rc-type-icon">🐿️</span>
+        <span class="rc-type-tag">Coastal &amp; Attic</span>
+        <h3>Roof Rat<br><em style="font-style:normal;font-weight:400;font-size:15px;color:#8fa88f;">(Rattus rattus)</em></h3>
+        <p>Roof rats are agile climbers that nest in attics, ceiling voids, palm trees, and dense vegetation — common throughout Fort Bragg, Windsor, Healdsburg, and coastal Mendocino areas. They enter through rooflines, vents, and gaps where utilities penetrate walls. Their damage to attic insulation is extreme.</p>
+        <div class="rc-type-facts">
+          <span class="rc-type-fact">Nests in attics, ceilings, and roof voids</span>
+          <span class="rc-type-fact">Climbs walls, power lines, and tree branches to enter</span>
+          <span class="rc-type-fact">Destroys attic insulation completely — expensive remediation</span>
+          <span class="rc-type-fact">Most active in coastal and tree-lined urban areas</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑥ OUR PROCESS -->
+  <section class="rc-process">
+    <div class="rc-process-head">
+      <span class="rc-label">Our Complete Process</span>
+      <h2 class="rc-h2">Removal. Exclusion.<br>Prevention. Guaranteed.</h2>
+      <p class="rc-sub" style="max-width:560px;">Most pest control companies trap and bait. We go further — sealing the entry points that allowed rodents in, so the problem cannot recur. That is the Parker Pest Pro difference.</p>
+    </div>
+
+    <div class="rc-process-grid">
+      <div class="rc-proc-step">
+        <div class="rc-proc-num">1</div>
+        <h3>Complete Property Inspection</h3>
+        <p>We inspect every potential entry point, runway, burrow, and harborage area — inside, outside, crawl space, attic, and garage. We identify the species, the severity, and exactly how they're getting in before recommending anything.</p>
+      </div>
+      <div class="rc-proc-step">
+        <div class="rc-proc-num">2</div>
+        <h3>Explanation &amp; Treatment Plan</h3>
+        <p>Your technician explains what they found in plain language, identifies all entry points, and presents a clear treatment plan. You approve everything before we start. No surprises, no pressure.</p>
+      </div>
+      <div class="rc-proc-step">
+        <div class="rc-proc-num">3</div>
+        <h3>Targeted Removal</h3>
+        <p>We use species-appropriate trapping and baiting methods — placed in precise locations based on runway and harborage findings, not guesswork. Eco-safe bait stations where appropriate, tamper-resistant and pet-safe.</p>
+      </div>
+      <div class="rc-proc-step">
+        <div class="rc-proc-num">4</div>
+        <h3>Full Exclusion Work</h3>
+        <p>Every identified entry point is sealed — gaps in foundations, pipe penetrations, vent openings, roofline gaps, and utility access points. We use appropriate materials: steel wool, hardware cloth, concrete, and expanding foam based on the location.</p>
+      </div>
+      <div class="rc-proc-step">
+        <div class="rc-proc-num">5</div>
+        <h3>Follow-Up &amp; Guarantee</h3>
+        <p>We return to check trap activity, confirm removal is complete, and verify exclusion integrity. If rodents return between visits, we come back at no additional charge. Our no-return guarantee is included on every service.</p>
+      </div>
+    </div>
+
+    <div class="rc-process-cta">
+      <a href="contact.php" class="rc-btn-green" target="_blank" rel="noopener">Start the Process Today →</a>
+    </div>
+  </section>
+
+  <!-- ⑦ EXCLUSION — THE DIFFERENCE -->
+  <section class="rc-exclusion">
+    <div class="rc-exclusion-inner">
+      <img
+        src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=900&auto=format&fit=crop&q=80"
+        alt="Rodent exclusion work — sealing entry points in Northern California home"
+        class="rc-exclusion-img" loading="lazy"
+      >
+      <div class="rc-exclusion-body">
+        <span class="rc-label">What Makes Us Different</span>
+        <h2 class="rc-h2">Trapping removes<br>the rodents. Exclusion<br>stops <em>the next ones.</em></h2>
+        <p class="rc-sub">Most pest companies bait and trap — and the problem is back in 6 weeks because the entry points are still open. Our exclusion service finds and seals every gap, crack, and opening rodents use to enter your home. It's the only method that actually works long-term.</p>
+
+        <div class="rc-exclusion-points">
+          <div class="rc-excl-point">
+            <div class="rc-excl-icon">🔍</div>
+            <div>
+              <span class="rc-excl-title">Entry Point Identification</span>
+              <p class="rc-excl-desc">We systematically inspect the full perimeter — foundation, roofline, utility penetrations, vents, and garage gaps. A Norway rat only needs a 20mm opening. A mouse needs 6mm. We find them all.</p>
+            </div>
+          </div>
+          <div class="rc-excl-point">
+            <div class="rc-excl-icon">🔩</div>
+            <div>
+              <span class="rc-excl-title">Professional Sealing Materials</span>
+              <p class="rc-excl-desc">We use hardware cloth, galvanised steel mesh, concrete mortar, and professional-grade sealant — materials rodents cannot chew through. Store-bought foam sealant alone is not a rodent barrier — rats chew through it in minutes.</p>
+            </div>
+          </div>
+          <div class="rc-excl-point">
+            <div class="rc-excl-icon">✅</div>
+            <div>
+              <span class="rc-excl-title">Verified Closure — No Gaps Left</span>
+              <p class="rc-excl-desc">After sealing, we re-inspect every point to verify proper closure. We then document the work and provide you with a report showing what was sealed and where — so you have a record for future reference or sale of the property.</p>
+            </div>
+          </div>
+          <div class="rc-excl-point">
+            <div class="rc-excl-icon">🔁</div>
+            <div>
+              <span class="rc-excl-title">No-Return Guarantee Backed by Exclusion</span>
+              <p class="rc-excl-desc">Our guarantee isn't just words — it's backed by the exclusion work itself. If rodents return after our exclusion service, we find the point of re-entry and re-seal it at no charge. Every time.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑧ SEASONAL PRESSURE -->
+  <section class="rc-seasonal">
+    <span class="rc-label">Northern California Rodent Seasons</span>
+    <h2 class="rc-h2">Rodent pressure follows<br>a predictable pattern here.</h2>
+    <p class="rc-sub">Understanding when and why rodent pressure peaks in Lake, Mendocino, and Sonoma Counties helps us time your treatment and prevention plan for maximum effectiveness.</p>
+
+    <div class="rc-seasons-grid">
+      <div class="rc-season-card">
+        <span class="rc-season-name">🌸 Spring</span>
+        <span class="rc-season-months">March · April · May</span>
+        <div class="rc-season-items">
+          <div class="rc-season-item"><span class="rc-season-dot"></span>Breeding season begins — females produce first litters of the year after winter</div>
+          <div class="rc-season-item"><span class="rc-season-dot"></span>Norway rats expand burrow networks as ground warms</div>
+          <div class="rc-season-item"><span class="rc-season-dot"></span>Roof rats become active as attic temperatures rise — nesting activity increases</div>
+          <div class="rc-season-item"><span class="rc-season-dot"></span>Best time for exclusion work before peak breeding season</div>
+        </div>
+      </div>
+      <div class="rc-season-card">
+        <span class="rc-season-name">☀️ Summer</span>
+        <span class="rc-season-months">June · July · August</span>
+        <div class="rc-season-items">
+          <div class="rc-season-item"><span class="rc-season-dot"></span>Rodent populations at annual peak — multiple breeding cycles completed</div>
+          <div class="rc-season-item"><span class="rc-season-dot"></span>Food and water competition drives rodents to explore new territories</div>
+          <div class="rc-season-item"><span class="rc-season-dot"></span>Agricultural areas in Redwood Valley and Boonville push field rodents toward homes</div>
+          <div class="rc-season-item"><span class="rc-season-dot"></span>Roof rat activity very high in Sonoma County's wine country corridor</div>
+        </div>
+      </div>
+      <div class="rc-season-card">
+        <span class="rc-season-name">🍂 Fall</span>
+        <span class="rc-season-months">Sept · Oct · November</span>
+        <div class="rc-season-items">
+          <div class="rc-season-item"><span class="rc-season-dot"></span>PEAK SEASON — single most important period for rodent control across Northern California</div>
+          <div class="rc-season-item"><span class="rc-season-dot"></span>Temperature drops trigger mass movement indoors — all species begin seeking warmth</div>
+          <div class="rc-season-item"><span class="rc-season-dot"></span>Harvest activity in wine country and orchards disturbs field populations</div>
+          <div class="rc-season-item"><span class="rc-season-dot"></span>Crawl space and attic entry at its highest — call in September before they establish</div>
+        </div>
+      </div>
+      <div class="rc-season-card">
+        <span class="rc-season-name">❄️ Winter</span>
+        <span class="rc-season-months">Dec · January · Feb</span>
+        <div class="rc-season-items">
+          <div class="rc-season-item"><span class="rc-season-dot"></span>Rodents fully established indoors — nesting, breeding, and damaging wiring actively</div>
+          <div class="rc-season-item"><span class="rc-season-dot"></span>Crawl space populations under homes are at their highest density</div>
+          <div class="rc-season-item"><span class="rc-season-dot"></span>Treatment is urgent — populations will boom again in spring if not addressed now</div>
+          <div class="rc-season-item"><span class="rc-season-dot"></span>Exclusion work can still be done — we work year-round in all weather conditions</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rc-seasonal-cta">
+      <a href="contact.php" class="rc-btn-green" target="_blank" rel="noopener">Don't Wait — Book Now →</a>
+    </div>
+  </section>
+
+  <!-- ⑨ WHY PARKER -->
+  <section class="rc-why">
+    <div class="rc-why-head">
+      <span class="rc-label">Why Parker Pest Pro</span>
+      <h2 class="rc-h2">23 years eliminating rodents<br>across Northern California.</h2>
+    </div>
+
+    <div class="rc-why-grid">
+      <div class="rc-why-card">
+        <div class="rc-why-icon">🔍</div>
+        <h3>Exclusion Specialists</h3>
+        <p>We don't just trap — we seal. Our exclusion service identifies and closes every entry point rodents use, using professional-grade materials they cannot chew through. This is what separates a lasting solution from a temporary fix that fails in six weeks.</p>
+      </div>
+      <div class="rc-why-card">
+        <div class="rc-why-icon">🏠</div>
+        <h3>Locally Based — 4 Offices</h3>
+        <p>Our technicians in Lakeport, Windsor, Ukiah, and Fort Bragg know the specific rodent pressure patterns in your neighbourhood — Clear Lake's Norway rat waterway colonies, roof rats in Windsor's canopy trees, rural field mice around Willits and Boonville. Local knowledge matters.</p>
+      </div>
+      <div class="rc-why-card">
+        <div class="rc-why-icon">⚡</div>
+        <h3>Same-Day Response</h3>
+        <p>Rodent problems compound quickly — every day of delay means more breeding, more damage, and more contamination. With four offices across the region, we can have a technician at your property the same day in most cases. Call us before noon and we respond that afternoon.</p>
+      </div>
+      <div class="rc-why-card">
+        <div class="rc-why-icon">🌿</div>
+        <h3>Eco-Safe Methods</h3>
+        <p>Our rodent control methods are designed to be effective without endangering the raptors, owls, and other wildlife that are part of Northern California's ecosystem. We use tamper-resistant bait stations that prevent secondary poisoning of predator species and are safe around pets.</p>
+      </div>
+      <div class="rc-why-card">
+        <div class="rc-why-icon">🔁</div>
+        <h3>No-Return Guarantee</h3>
+        <p>If rodents return after our exclusion and removal service, we come back — at no additional charge. Our guarantee is backed by the quality of our exclusion work, not just words. Most of our rodent clients never call us for the same problem twice.</p>
+      </div>
+      <div class="rc-why-card">
+        <div class="rc-why-icon">📋</div>
+        <h3>Transparent — You Know Everything</h3>
+        <p>Before we start, we show you every entry point we've found, explain what we're doing and why, and provide a written report after completion. You know exactly what was done to your property — no vague "we sprayed some stuff" explanations.</p>
+      </div>
+    </div>
+
+    <div class="rc-testimonials">
+      <div class="rc-testimonial">
+        <span class="rc-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="rc-test-text">"Found rats in my crawl space — I could hear them every night. Parker came out the next morning, found six entry points I never would have located, sealed everything, and set traps. Three weeks later, no more sounds. Six months on — still nothing. They actually fixed the problem, not just the symptom."</span>
+        <span class="rc-test-name">Linda M.</span>
+        <span class="rc-test-city">Lakeport, CA · Google Review</span>
+      </div>
+      <div class="rc-testimonial">
+        <span class="rc-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="rc-test-text">"Roof rats had been in our attic for who knows how long. The insulation was destroyed. Parker did the removal, sealed the roofline and all the vent penetrations, and explained everything clearly. The report they gave us after was incredibly thorough. No rats since, and the attic is secure. Worth every penny."</span>
+        <span class="rc-test-name">Mark &amp; Carol D.</span>
+        <span class="rc-test-city">Windsor, CA · Google Review</span>
+      </div>
+      <div class="rc-testimonial">
+        <span class="rc-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="rc-test-text">"We had mice every winter for three years — always used hardware store traps and they'd come back in spring. Called Parker and they found the gap under the water heater closet that no one had ever noticed. Sealed it, set traps for what was inside, and last winter was the first mouse-free winter we've had. Should have called years ago."</span>
+        <span class="rc-test-name">Sandra R.</span>
+        <span class="rc-test-city">Ukiah, CA · Google Review</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑩ SERVICE AREAS -->
+  <section class="rc-areas">
+    <div class="rc-areas-head">
+      <span class="rc-label">Where We Serve</span>
+      <h2 class="rc-h2">Rodent control across<br>18 Northern California communities.</h2>
+      <p class="rc-sub" style="max-width:580px;">4 offices. 3 counties. Every city below has a locally-based Parker Pest Pro technician who knows the specific rodent species and pressure patterns in your neighbourhood.</p>
+    </div>
+
+    <div class="rc-areas-grid">
+      <div class="rc-area-county">
+        <span class="rc-area-name">📍 Lake County</span>
+        <div class="rc-area-cities">
+          <a href="lakeport-ca.php" class="rc-area-city" target="_blank" rel="noopener">Lakeport, CA</a>
+          <a href="clearlake-ca.php" class="rc-area-city" target="_blank" rel="noopener">Clearlake, CA</a>
+          <a href="nice-ca.php" class="rc-area-city" target="_blank" rel="noopener">Nice, CA</a>
+          <a href="lucerne-ca.php" class="rc-area-city" target="_blank" rel="noopener">Lucerne, CA</a>
+          <a href="kelseyville-ca.php" class="rc-area-city" target="_blank" rel="noopener">Kelseyville, CA</a>
+        </div>
+      </div>
+      <div class="rc-area-county">
+        <span class="rc-area-name">📍 Mendocino County</span>
+        <div class="rc-area-cities">
+          <a href="ukiah-ca.php" class="rc-area-city" target="_blank" rel="noopener">Ukiah, CA</a>
+          <a href="fort-bragg-ca.php" class="rc-area-city" target="_blank" rel="noopener">Fort Bragg, CA</a>
+          <a href="willits-ca.php" class="rc-area-city" target="_blank" rel="noopener">Willits, CA</a>
+          <a href="redwood-valley-ca.php" class="rc-area-city" target="_blank" rel="noopener">Redwood Valley, CA</a>
+          <a href="mendocino-ca.php" class="rc-area-city" target="_blank" rel="noopener">Mendocino, CA</a>
+          <a href="boonville-ca.php" class="rc-area-city" target="_blank" rel="noopener">Boonville, CA</a>
+          <a href="gualala-ca.php" class="rc-area-city" target="_blank" rel="noopener">Gualala, CA</a>
+        </div>
+      </div>
+      <div class="rc-area-county">
+        <span class="rc-area-name">📍 Sonoma County</span>
+        <div class="rc-area-cities">
+          <a href="windsor-ca.php" class="rc-area-city" target="_blank" rel="noopener">Windsor, CA</a>
+          <a href="healdsburg-ca.php" class="rc-area-city" target="_blank" rel="noopener">Healdsburg, CA</a>
+          <a href="cloverdale-ca.php" class="rc-area-city" target="_blank" rel="noopener">Cloverdale, CA</a>
+          <a href="santa-rosa-ca.php" class="rc-area-city" target="_blank" rel="noopener">Santa Rosa, CA</a>
+          <a href="hillsborough-ca.php" class="rc-area-city" target="_blank" rel="noopener">Hillsborough, CA</a>
+          <a href="calistoga-ca.php" class="rc-area-city" target="_blank" rel="noopener">Calistoga, CA</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="rc-areas-cta">
+      <a href="/service-areas" class="rc-btn-green" target="_blank" rel="noopener">View All Service Areas →</a>
+    </div>
+  </section>
+
+  <!-- ⑪ FAQ -->
+  <section class="rc-faq">
+    <div class="rc-faq-head">
+      <span class="rc-label">Questions &amp; Answers</span>
+      <h2 class="rc-h2">Everything you want to know<br>about rodent control.</h2>
+    </div>
+    <div class="rc-faq-grid">
+
+      <div class="rc-faq-card">
+        <span class="rc-faq-q">How do I know if I have rats or mice?</span>
+        <p class="rc-faq-a">Rat droppings are about the size of a raisin — dark, cylindrical, and tapered at one end. Mouse droppings are much smaller — roughly the size of a grain of rice. Rats also leave grease trails along walls and produce larger gnaw marks. Our technicians identify the species during the free inspection, which determines the treatment approach.</p>
+      </div>
+
+      <div class="rc-faq-card">
+        <span class="rc-faq-q">Is trapping enough, or do I need exclusion as well?</span>
+        <p class="rc-faq-a">Trapping alone is a temporary solution. Once the rodents inside are removed, new ones will enter through the same access points — sometimes within days. Exclusion seals those entry points permanently. We strongly recommend combining removal with exclusion for any lasting result. It's the only method that actually stops the cycle.</p>
+      </div>
+
+      <div class="rc-faq-card">
+        <span class="rc-faq-q">How quickly can rodents breed? Is it really that urgent?</span>
+        <p class="rc-faq-a">Yes — extremely. A house mouse reaches sexual maturity in 6 weeks and has litters of 6–12 every 19–21 days. A single pair can theoretically produce over 1,000 descendants in one year under favourable conditions. A Norway rat colony doubles roughly every 3 months. Every week of delay means a significantly larger and more costly infestation.</p>
+      </div>
+
+      <div class="rc-faq-card">
+        <span class="rc-faq-q">Are rodent bait stations safe around my pets and children?</span>
+        <p class="rc-faq-a">The tamper-resistant bait stations we use are designed to prevent access by anything other than rodents. They are locked and secured to walls or surfaces. That said, we carefully discuss placement with you during the inspection and always avoid areas with easy pet or child access. We also offer snap trap and non-bait removal options.</p>
+      </div>
+
+      <div class="rc-faq-card">
+        <span class="rc-faq-q">How long does a rodent removal take?</span>
+        <p class="rc-faq-a">The initial inspection and first treatment visit typically takes 1–2 hours depending on the size of your property and severity of the infestation. Exclusion work can take an additional 2–4 hours for a standard home. Follow-up visits to check traps and confirm clearance are typically 30–45 minutes. We provide a timeline during the inspection.</p>
+      </div>
+
+      <div class="rc-faq-card">
+        <span class="rc-faq-q">Can rodents in the crawl space damage my home's structure?</span>
+        <p class="rc-faq-a">Yes — significantly. Norway rats in crawl spaces gnaw through wood joists, plastic plumbing, and electrical conduit. They shred vapour barriers and insulation for nesting material. In older homes throughout Lake and Mendocino Counties, we regularly find crawl space damage worth tens of thousands in remediation costs — most of which could have been prevented with early treatment.</p>
+      </div>
+
+      <div class="rc-faq-card">
+        <span class="rc-faq-q">How do rodents enter homes in Northern California?</span>
+        <p class="rc-faq-a">Common entry points include: gaps around plumbing and utility penetrations through walls, damaged or missing vent screens, gaps under garage doors, cracks in foundation concrete, roofline gaps and missing fascia boards, and gaps around HVAC equipment. Roof rats commonly enter via overhanging tree branches that provide roof access. Our exclusion inspection finds every one.</p>
+      </div>
+
+      <div class="rc-faq-card">
+        <span class="rc-faq-q">Do you service rural properties and agricultural land?</span>
+        <p class="rc-faq-a">Yes. We serve rural residential properties, farm outbuildings, and agricultural land across <a href="willits-ca.php" target="_blank" rel="noopener">Willits</a>, <a href="redwood-valley-ca.php" target="_blank" rel="noopener">Redwood Valley</a>, <a href="boonville-ca.php" target="_blank" rel="noopener">Boonville</a>, <a href="kelseyville-ca.php" target="_blank" rel="noopener">Kelseyville</a>, and all rural areas within our service zones. Field rodent pressure on agricultural land requires specific approaches — our technicians have extensive experience with farm and rural property treatment.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑫ CTA + FORM -->
+  <section class="rc-cta">
+    <div class="rc-cta-inner">
+      <div class="rc-cta-left">
+        <span class="rc-label">Ready to Fix This Permanently?</span>
+        <h2 class="rc-h2">Request your free<br><em>rodent inspection</em> today.</h2>
+        <p class="rc-sub" style="margin-bottom:36px;">Same-day and next-day appointments available across all four offices. A locally-based technician will inspect your property, identify every entry point, and give you a clear plan before treating anything.</p>
+
+        <div class="rc-cta-phones">
+          <div class="rc-cta-phone">
+            <span class="rc-cta-phone-icon">📞</span>
+            <div><span class="rc-cta-phone-city">Lakeport — Lake County</span><a href="tel:7072649372" class="rc-cta-phone-num">(707) 264-9372</a></div>
+          </div>
+          <div class="rc-cta-phone">
+            <span class="rc-cta-phone-icon">📞</span>
+            <div><span class="rc-cta-phone-city">Windsor — Sonoma County</span><a href="tel:7078376317" class="rc-cta-phone-num">(707) 837-6317</a></div>
+          </div>
+          <div class="rc-cta-phone">
+            <span class="rc-cta-phone-icon">📞</span>
+            <div><span class="rc-cta-phone-city">Ukiah — Mendocino County</span><a href="tel:7075136283" class="rc-cta-phone-num">(707) 513-6283</a></div>
+          </div>
+          <div class="rc-cta-phone">
+            <span class="rc-cta-phone-icon">📞</span>
+            <div><span class="rc-cta-phone-city">Fort Bragg — Mendocino Coast</span><a href="tel:7079627015" class="rc-cta-phone-num">(707) 962-7015</a></div>
+          </div>
+        </div>
+
+        <div class="rc-cta-note">
+          <span class="rc-cta-note-icon">🔁</span>
+          <p class="rc-cta-note-text">Every rodent control service includes our <strong>no-return guarantee</strong>. If rodents come back between visits, we return at no charge — every time, across all 18 communities we serve.</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="rc-form-card" id="rcFormCard">
+          <div class="rc-form-head">
+            <div>
+              <span class="rc-form-title">Free Rodent Inspection</span>
+              <span class="rc-form-sub">We respond within 1 hour</span>
+            </div>
+            <span class="rc-form-badge">⚡ Same-Day</span>
+          </div>
+
+          <form id="rcContactForm" action="https://formspree.io/f/xgorbaba" method="POST">
+
+            <div class="rc-field-row">
+              <div class="rc-field-group">
+                <label class="rc-field-label" for="rc_fname">First Name</label>
+                <input class="rc-field-input" type="text" id="rc_fname" name="first_name" placeholder="John" required>
+              </div>
+              <div class="rc-field-group">
+                <label class="rc-field-label" for="rc_lname">Last Name</label>
+                <input class="rc-field-input" type="text" id="rc_lname" name="last_name" placeholder="Smith" required>
+              </div>
+            </div>
+
+            <div class="rc-field-row">
+              <div class="rc-field-group">
+                <label class="rc-field-label" for="rc_email">Email</label>
+                <input class="rc-field-input" type="email" id="rc_email" name="email" placeholder="john@email.com" required>
+              </div>
+              <div class="rc-field-group">
+                <label class="rc-field-label" for="rc_phone">Phone</label>
+                <input class="rc-field-input" type="tel" id="rc_phone" name="phone" placeholder="(707) 000-0000" required>
+              </div>
+            </div>
+
+            <div class="rc-field-row">
+              <div class="rc-field-group">
+                <label class="rc-field-label" for="rc_city">Your City</label>
+                <select class="rc-field-input rc-field-select" id="rc_city" name="city" required>
+                  <option value="" disabled selected>Select your city</option>
+                  <optgroup label="Lake County">
+                    <option>Lakeport, CA</option><option>Clearlake, CA</option>
+                    <option>Nice, CA</option><option>Lucerne, CA</option><option>Kelseyville, CA</option>
+                  </optgroup>
+                  <optgroup label="Mendocino County">
+                    <option>Ukiah, CA</option><option>Fort Bragg, CA</option>
+                    <option>Willits, CA</option><option>Redwood Valley, CA</option>
+                    <option>Mendocino, CA</option><option>Boonville, CA</option><option>Gualala, CA</option>
+                  </optgroup>
+                  <optgroup label="Sonoma County">
+                    <option>Windsor, CA</option><option>Healdsburg, CA</option>
+                    <option>Cloverdale, CA</option><option>Santa Rosa, CA</option>
+                    <option>Hillsborough, CA</option><option>Calistoga, CA</option>
+                  </optgroup>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="rc-field-group">
+                <label class="rc-field-label" for="rc_rodent">Rodent Type</label>
+                <select class="rc-field-input rc-field-select" id="rc_rodent" name="rodent_type" required>
+                  <option value="" disabled selected>What rodent?</option>
+                  <option>Rats — ground level / burrows</option>
+                  <option>Rats — attic / ceiling sounds</option>
+                  <option>Mice — kitchen / living areas</option>
+                  <option>Mice — crawl space / walls</option>
+                  <option>Not sure — need inspection</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="rc-field-group">
+              <label class="rc-field-label" for="rc_msg">Describe the Problem <span class="rc-field-opt">(optional)</span></label>
+              <textarea class="rc-field-input rc-field-textarea" id="rc_msg" name="message" placeholder="Where are you hearing or seeing signs? Crawl space, walls, kitchen, attic? How long has it been going on? The more detail, the better prepared we'll be..."></textarea>
+            </div>
+
+            <button type="submit" class="rc-form-submit" id="rcSubmitBtn">
+              <span id="rcBtnText">Request Free Rodent Inspection →</span>
+              <span id="rcBtnLoad" style="display:none;">Sending your request...</span>
+            </button>
+            <p class="rc-form-privacy">🔒 Private &amp; never shared · No spam · No obligation</p>
+          </form>
+
+          <div class="rc-thankyou" id="rcThankYou" style="display:none;">
+            <span class="rc-thankyou__icon">✅</span>
+            <span class="rc-thankyou__title">Request Received!</span>
+            <p class="rc-thankyou__msg">A local rodent control specialist will be in touch within <strong>1 hour</strong> during business hours. Same-day inspection available in most areas.</p>
+            <div class="rc-thankyou__phones">
+              <a href="tel:7072649372"><span>Lakeport</span>(707) 264-9372</a>
+              <a href="tel:7078376317"><span>Windsor</span>(707) 837-6317</a>
+              <a href="tel:7075136283"><span>Ukiah</span>(707) 513-6283</a>
+              <a href="tel:7079627015"><span>Fort Bragg</span>(707) 962-7015</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function() {
+  var form    = document.getElementById('rcContactForm');
+  var thanks  = document.getElementById('rcThankYou');
+  var btnText = document.getElementById('rcBtnText');
+  var btnLoad = document.getElementById('rcBtnLoad');
+  var btn     = document.getElementById('rcSubmitBtn');
+  if (!form) return;
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    btnText.style.display = 'none'; btnLoad.style.display = 'inline';
+    btn.disabled = true; btn.style.opacity = '.72';
+    fetch('https://formspree.io/f/xgorbaba', {
+      method:'POST', body: new FormData(form), headers:{'Accept':'application/json'}
+    })
+    .then(function(r) {
+      if (r.ok) {
+        form.style.transition = 'opacity .3s ease'; form.style.opacity = '0';
+        setTimeout(function() {
+          form.style.display = 'none';
+          thanks.style.display = 'block'; thanks.style.opacity = '0';
+          thanks.style.transition = 'opacity .35s ease';
+          setTimeout(function() { thanks.style.opacity = '1'; }, 20);
+          thanks.scrollIntoView({ behavior:'smooth', block:'center' });
+        }, 300);
+      } else {
+        btnText.textContent = 'Something went wrong — please try again';
+        btnText.style.display = 'inline'; btnLoad.style.display = 'none';
+        btn.disabled = false; btn.style.opacity = '1'; btn.style.background = '#c0392b';
+      }
+    })
+    .catch(function() {
+      btnText.textContent = 'Connection error — please try again';
+      btnText.style.display = 'inline'; btnLoad.style.display = 'none';
+      btn.disabled = false; btn.style.opacity = '1'; btn.style.background = '#c0392b';
+    });
+  });
+})();
+</script>

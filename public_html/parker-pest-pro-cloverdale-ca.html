@@ -1,0 +1,727 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+.cv-page*,.cv-page *::before,.cv-page *::after{box-sizing:border-box}
+.cv-page{font-family:'Poppins',sans-serif;color:#0c1a0c;line-height:1.6;width:100%;display:block}
+.cv-page a{text-decoration:none}.cv-page img{display:block;max-width:100%}
+.cv-page h1,.cv-page h2,.cv-page h3,.cv-page h4{margin:0;padding:0}
+.cv-page ul{list-style:none;margin:0;padding:0}
+.cv-page p{margin:0 0 16px 0;padding:0}.cv-page p:last-child{margin-bottom:0}
+
+.cv-label{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#2a7a2a !important;margin-bottom:14px;display:block}
+.cv-h2{font-size:42px;font-weight:700;color:#0c1a0c !important;line-height:1.15;margin-bottom:16px;display:block}
+.cv-h2 em{font-style:normal;color:#2a7a2a}
+.cv-sub{font-size:16px;font-weight:300;color:#4a5e4a !important;line-height:1.75;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:'Poppins',sans-serif;text-decoration:none;transition:background .25s,transform .25s,box-shadow .25s,border-color .25s}
+.btn-ghost{border-radius:10px}
+.cv-btn-green{display:inline-flex;align-items:center;gap:10px;background:#2a7a2a;color:#ffffff !important;padding:14px 30px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 6px 24px rgba(42,122,42,.32);transition:background .25s,transform .25s,box-shadow .25s}
+.cv-btn-green:hover{background:#3da83d;transform:translateY(-2px);box-shadow:0 10px 32px rgba(42,122,42,.45)}
+.cv-btn-outline-dark{display:inline-flex;align-items:center;gap:10px;border:1.5px solid rgba(255,255,255,.32);color:#ffffff !important;padding:14px 26px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:500;text-decoration:none;transition:border-color .25s,background .25s}
+.cv-btn-outline-dark:hover{border-color:rgba(255,255,255,.65);background:rgba(255,255,255,.07)}
+
+/* HERO */
+.cv-hero{width:100%;padding:130px 6% 110px;background-color:#0c1a08;background-image:linear-gradient(135deg,rgba(12,26,8,.97) 0%,rgba(20,44,12,.90) 55%,rgba(42,122,42,.22) 100%),url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1800&auto=format&fit=crop&q=80');background-size:cover;background-position:center;display:grid;grid-template-columns:1fr 420px;gap:64px;align-items:center}
+.cv-hero__eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(232,200,58,.12);border:1px solid rgba(232,200,58,.3);border-radius:40px;padding:6px 18px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#e8c83a !important;margin-bottom:26px}
+.cv-hero__dot{width:7px;height:7px;border-radius:50%;background:#e8c83a;animation:cv-pulse 2s infinite}
+@keyframes cv-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.5)}}
+.cv-hero h1{font-size:54px;font-weight:700;line-height:1.1;color:#ffffff !important;margin-bottom:22px;display:block}
+.cv-hero h1 em{font-style:normal;color:#3da83d}
+.cv-hero__sub{font-size:17px;font-weight:300;color:rgba(255,255,255,.65) !important;max-width:520px;margin-bottom:36px;line-height:1.75;display:block}
+.cv-hero__ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+.cv-hero__trust{display:flex;gap:10px;flex-wrap:wrap}
+.cv-trust-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:40px;padding:7px 14px;font-size:12px;font-weight:400;color:rgba(255,255,255,.76) !important}
+.cv-hero__card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:36px 32px}
+.cv-hero__card-title{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#e8c83a !important;margin-bottom:22px;display:flex;align-items:center;gap:8px}
+.cv-info-row{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;margin-bottom:10px;transition:border-color .2s}
+.cv-info-row:hover{border-color:rgba(42,122,42,.45)}
+.cv-info-icon{font-size:1.1rem;flex-shrink:0;margin-top:2px}
+.cv-info-name{font-size:14px;font-weight:600;color:rgba(255,255,255,.88) !important;display:block;margin-bottom:2px}
+.cv-info-desc{font-size:11px;font-weight:300;color:rgba(255,255,255,.42) !important;display:block}
+.cv-info-row:last-of-type{margin-bottom:22px}
+.cv-hero__card-cta{display:block;text-align:center;background:#2a7a2a;color:#ffffff !important;padding:16px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 4px 20px rgba(42,122,42,.4);margin-bottom:12px;transition:background .2s,transform .2s}
+.cv-hero__card-cta:hover{background:#3da83d;transform:translateY(-2px)}
+.cv-hero__card-note{text-align:center;font-size:11px;color:rgba(255,255,255,.35) !important;display:block}
+
+/* STATS */
+.cv-stats{width:100%;background:#2a7a2a;padding:32px 6%;display:grid;grid-template-columns:repeat(5,1fr)}
+.cv-stat{text-align:center;padding:10px 16px;border-right:1px solid rgba(255,255,255,.2)}
+.cv-stat:last-child{border-right:none}
+.cv-stat__num{font-size:36px;font-weight:700;color:#ffffff !important;line-height:1;margin-bottom:5px;display:block}
+.cv-stat__label{font-size:10px;font-weight:400;color:rgba(255,255,255,.75) !important;text-transform:uppercase;letter-spacing:1.5px;display:block}
+
+/* LOCAL */
+.cv-local{width:100%;background:#ffffff;padding:100px 6%;display:block}
+.cv-local-head{margin-bottom:60px}
+.cv-local-wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.cv-local-img{width:100%;height:480px;object-fit:cover;object-position:center;border-radius:20px;box-shadow:0 20px 60px rgba(12,26,12,.14);display:block}
+.cv-local-points{display:flex;flex-direction:column;gap:18px;margin-top:28px;margin-bottom:32px}
+.cv-local-point{display:flex;align-items:flex-start;gap:16px;background:#f5f8f5;border:1.5px solid #e8ede8;border-radius:14px;padding:22px;transition:border-color .25s,transform .2s}
+.cv-local-point:hover{border-color:rgba(42,122,42,.3);transform:translateX(4px)}
+.cv-local-point-icon{width:46px;height:46px;border-radius:12px;background:#edf5ed;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;transition:background .25s}
+.cv-local-point:hover .cv-local-point-icon{background:#2a7a2a}
+.cv-local-point h3{font-size:15px;font-weight:700;color:#0c1a0c !important;margin-bottom:5px;display:block}
+.cv-local-point p{font-size:13px;font-weight:300;color:#4a5e4a !important;line-height:1.65;margin-bottom:0}
+
+/* PESTS */
+.cv-pests{width:100%;background:#0c1a0c;padding:100px 6%;display:block}
+.cv-pests .cv-label{color:#e8c83a !important}
+.cv-pests .cv-h2{color:#ffffff !important}
+.cv-pests .cv-sub{color:rgba(255,255,255,.52) !important;max-width:560px;margin-bottom:56px}
+.cv-pest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cv-pest-card{background:#132613;border:1px solid #1e4a1e;border-radius:18px;padding:34px 28px;transition:border-color .25s,transform .25s}
+.cv-pest-card:hover{border-color:#2a7a2a;transform:translateY(-4px)}
+.cv-pest-icon{font-size:2rem;margin-bottom:16px;display:block}
+.cv-pest-card h3{font-size:16px;font-weight:700;color:#ffffff !important;margin-bottom:10px;display:block}
+.cv-pest-card p{font-size:13px;font-weight:300;color:rgba(255,255,255,.58) !important;line-height:1.7;margin-bottom:0}
+.cv-pests-cta{margin-top:52px;text-align:center}
+
+/* SERVICES */
+.cv-services{width:100%;background:#f5f8f5;padding:100px 6%;display:block}
+.cv-services-head{margin-bottom:60px}
+.cv-svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cv-svc-card{background:#ffffff;border:1.5px solid #e8ede8;border-radius:20px;padding:36px 30px;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
+.cv-svc-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#2a7a2a,#3da83d);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.cv-svc-card:hover{transform:translateY(-5px);box-shadow:0 14px 48px rgba(12,26,12,.11);border-color:rgba(42,122,42,.2)}
+.cv-svc-card:hover::after{transform:scaleX(1)}
+.cv-svc-icon{font-size:2.4rem;margin-bottom:16px;display:block}
+.cv-svc-card h3{font-size:18px;font-weight:700;color:#0c1a0c !important;margin-bottom:10px;display:block}
+.cv-svc-card p{font-size:14px;font-weight:300;color:#4a5e4a !important;line-height:1.7;margin-bottom:18px}
+.cv-svc-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#2a7a2a !important;transition:gap .2s}
+.cv-svc-card:hover .cv-svc-link{gap:10px}
+
+/* PHOTOS */
+.cv-photos{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+.cv-photo{width:100%;height:320px;object-fit:cover;object-position:center;display:block}
+
+/* WHY */
+.cv-why{width:100%;background:#ffffff;padding:100px 6%;display:block}
+.cv-why-head{margin-bottom:60px}
+.cv-why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:52px}
+.cv-why-card{background:#f5f8f5;border:1.5px solid #e8ede8;border-radius:20px;padding:40px 34px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.cv-why-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(12,26,12,.09);border-color:rgba(42,122,42,.2)}
+.cv-why-icon{width:54px;height:54px;border-radius:14px;background:#edf5ed;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:20px;transition:background .25s}
+.cv-why-card:hover .cv-why-icon{background:#2a7a2a}
+.cv-why-card h3{font-size:17px;font-weight:700;color:#0c1a0c !important;margin-bottom:12px;display:block}
+.cv-why-card p{font-size:14px;font-weight:300;color:#4a5e4a !important;line-height:1.72;margin-bottom:0}
+.cv-testimonials{background:#0c1a0c;border-radius:20px;padding:44px 48px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.cv-test{display:flex;flex-direction:column;gap:14px}
+.cv-test-stars{font-size:16px;letter-spacing:2px;display:block}
+.cv-test-text{font-size:14px;font-weight:300;color:rgba(255,255,255,.7) !important;line-height:1.72;font-style:italic;display:block}
+.cv-test-name{font-size:13px;font-weight:600;color:#ffffff !important;display:block}
+.cv-test-city{font-size:11px;font-weight:300;color:rgba(255,255,255,.38) !important;display:block}
+
+/* NEARBY */
+.cv-nearby{width:100%;background:#f5f8f5;padding:100px 6%;display:block}
+.cv-nearby-head{margin-bottom:56px}
+.cv-nearby-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:44px}
+.cv-nearby-card{background:#ffffff;border:1.5px solid #e8ede8;border-radius:14px;padding:24px 22px;display:flex;align-items:center;gap:14px;text-decoration:none;transition:border-color .25s,transform .2s}
+.cv-nearby-card:hover{border-color:#2a7a2a;transform:translateY(-3px)}
+.cv-nearby-icon{font-size:1.5rem;flex-shrink:0}
+.cv-nearby-name{font-size:14px;font-weight:600;color:#0c1a0c !important;display:block;margin-bottom:2px}
+.cv-nearby-county{font-size:11px;font-weight:300;color:#8fa88f !important;display:block}
+
+/* ECO */
+.cv-eco{width:100%;background:#edf5ed;border-top:3px solid rgba(42,122,42,.15);border-bottom:3px solid rgba(42,122,42,.15);padding:52px 6%;display:flex;align-items:center;gap:40px;flex-wrap:wrap}
+.cv-eco-icon{font-size:3.5rem;flex-shrink:0}
+.cv-eco-body{flex:1;min-width:260px}
+.cv-eco-body h3{font-size:20px;font-weight:700;color:#0c1a0c !important;margin-bottom:10px;display:block}
+.cv-eco-body p{font-size:15px;font-weight:300;color:#4a5e4a !important;line-height:1.7;margin-bottom:0}
+.cv-eco-body a{color:#2a7a2a !important;font-weight:500}
+.cv-eco-pills{display:flex;gap:10px;flex-wrap:wrap;flex-shrink:0}
+.cv-eco-pill{background:rgba(42,122,42,.1);border:1px solid rgba(42,122,42,.22);border-radius:40px;padding:8px 18px;font-size:13px;font-weight:500;color:#2a7a2a !important}
+
+/* FAQ */
+.cv-faq{width:100%;background:#ffffff;padding:100px 6%;display:block}
+.cv-faq-head{margin-bottom:56px}
+.cv-faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.cv-faq-card{background:#f5f8f5;border:1.5px solid #e8ede8;border-radius:16px;padding:34px 30px;transition:border-color .25s,transform .25s}
+.cv-faq-card:hover{border-color:rgba(42,122,42,.25);transform:translateY(-3px)}
+.cv-faq-q{font-size:15px;font-weight:700;color:#0c1a0c !important;display:block;margin-bottom:12px}
+.cv-faq-a{font-size:14px;font-weight:300;color:#4a5e4a !important;line-height:1.72;display:block;margin-bottom:0}
+.cv-faq-a a{color:#2a7a2a !important;font-weight:500}
+
+/* CTA */
+.cv-cta{width:100%;background:#f5f8f5;padding:100px 6%;display:block}
+.cv-cta-inner{display:grid;grid-template-columns:1fr 1.05fr;gap:72px;align-items:flex-start}
+.cv-cta-left .cv-h2{margin-bottom:20px}
+.cv-cta-left .cv-sub{margin-bottom:36px}
+.cv-cta-info{display:flex;flex-direction:column;gap:16px;margin-bottom:36px}
+.cv-cta-detail{display:flex;align-items:center;gap:16px;background:#ffffff;border:1.5px solid #e8ede8;border-radius:14px;padding:18px 22px;transition:border-color .25s,transform .2s}
+.cv-cta-detail:hover{border-color:#2a7a2a;transform:translateX(4px)}
+.cv-cta-detail-icon{font-size:1.4rem;flex-shrink:0}
+.cv-cta-detail-label{font-size:10px;font-weight:600;color:#8fa88f !important;letter-spacing:1.5px;text-transform:uppercase;display:block;margin-bottom:3px}
+.cv-cta-detail-val{font-size:16px;font-weight:700;color:#2a7a2a !important;text-decoration:none;display:block}
+.cv-cta-detail-val:hover{color:#0c1a0c !important}
+.cv-review-link{display:flex;align-items:center;gap:14px;background:#0c1a0c;border-radius:14px;padding:20px 24px;text-decoration:none;transition:background .2s}
+.cv-review-link:hover{background:#132613}
+.cv-review-stars{font-size:20px;letter-spacing:2px;flex-shrink:0}
+.cv-review-text{font-size:14px;font-weight:400;color:rgba(255,255,255,.75) !important;line-height:1.4}
+.cv-review-text strong{color:#e8c83a !important;font-weight:700;display:block;font-size:16px;margin-bottom:2px}
+.cv-form-card{background:#ffffff;border:1.5px solid #e8ede8;border-radius:22px;padding:44px 40px;box-shadow:0 8px 48px rgba(12,26,12,.07);position:sticky;top:24px}
+.cv-form-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;padding-bottom:22px;border-bottom:1px solid #e8ede8}
+.cv-form-title{font-size:18px;font-weight:700;color:#0c1a0c !important;display:block}
+.cv-form-sub{font-size:12px;font-weight:300;color:#8fa88f !important;display:block;margin-top:3px}
+.cv-form-badge{background:#edf5ed;border:1px solid rgba(42,122,42,.2);border-radius:30px;padding:6px 14px;font-size:11px;font-weight:600;color:#2a7a2a !important;white-space:nowrap}
+.cv-field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cv-field-group{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+.cv-field-label{font-size:12px;font-weight:600;color:#0c1a0c !important;letter-spacing:.3px;display:block}
+.cv-field-opt{font-size:11px;font-weight:300;color:#8fa88f !important}
+.cv-field-input{font-family:'Poppins',sans-serif;font-size:14px;font-weight:400;color:#0c1a0c;background:#f8fbf8;border:1.5px solid #dde8dd;border-radius:10px;padding:14px 16px;width:100%;outline:none;transition:border-color .2s,box-shadow .2s,background .2s;-webkit-appearance:none;appearance:none;box-sizing:border-box}
+.cv-field-input:focus{border-color:#2a7a2a;background:#fff;box-shadow:0 0 0 3px rgba(42,122,42,.1)}
+.cv-field-input::placeholder{color:#b8cbb8;font-weight:300}
+.cv-field-select{cursor:pointer;background-color:#f8fbf8;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath fill='none' stroke='%232a7a2a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
+.cv-field-textarea{min-height:110px;resize:vertical;line-height:1.65}
+.cv-form-submit{width:100%;padding:18px 24px;background:#2a7a2a;color:#ffffff;border:none;border-radius:12px;font-family:'Poppins',sans-serif;font-size:16px;font-weight:700;cursor:pointer;margin-top:8px;box-shadow:0 6px 24px rgba(42,122,42,.35);transition:background .25s,transform .25s,box-shadow .25s}
+.cv-form-submit:hover{background:#3da83d;transform:translateY(-2px);box-shadow:0 10px 32px rgba(42,122,42,.45)}
+.cv-form-privacy{font-size:12px;font-weight:300;color:#8fa88f !important;text-align:center;margin-top:14px;margin-bottom:0;display:block}
+.cv-thankyou{text-align:center;padding:20px 0}
+.cv-thankyou__icon{font-size:3.5rem;display:block;margin-bottom:20px}
+.cv-thankyou__title{font-size:26px;font-weight:700;color:#0c1a0c !important;display:block;margin-bottom:12px}
+.cv-thankyou__msg{font-size:15px;font-weight:300;color:#4a5e4a !important;line-height:1.75;max-width:360px;margin:0 auto 28px}
+.cv-thankyou__msg strong{color:#2a7a2a;font-weight:600}
+
+/* RESPONSIVE */
+@media(max-width:1100px){.cv-svc-grid{grid-template-columns:1fr 1fr}.cv-why-grid{grid-template-columns:1fr 1fr}.cv-nearby-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:960px){.cv-hero{grid-template-columns:1fr;gap:44px;padding:90px 6% 80px}.cv-hero__card{display:none}.cv-local-wrap{grid-template-columns:1fr;gap:44px}.cv-local-img{height:320px}.cv-cta-inner{grid-template-columns:1fr;gap:52px}.cv-form-card{position:static}.cv-testimonials{grid-template-columns:1fr;gap:28px}.cv-photos{grid-template-columns:1fr}.cv-photo{height:260px}}
+@media(max-width:768px){.cv-hero h1{font-size:36px}.cv-stats{grid-template-columns:repeat(3,1fr)}.cv-svc-grid,.cv-pest-grid,.cv-why-grid{grid-template-columns:1fr}.cv-nearby-grid{grid-template-columns:1fr 1fr}.cv-faq-grid{grid-template-columns:1fr}.cv-field-row{grid-template-columns:1fr}.cv-h2{font-size:32px}}
+@media(max-width:480px){.cv-hero h1{font-size:28px}.cv-stats{grid-template-columns:repeat(2,1fr)}.cv-stat:nth-child(5){grid-column:1/-1;border-right:none}.cv-nearby-grid{grid-template-columns:1fr}.cv-eco{flex-direction:column;text-align:center}.cv-eco-pills{justify-content:center}.cv-form-card{padding:32px 24px}.cv-h2{font-size:26px}}
+</style>
+
+<div class="cv-page">
+
+  <!-- ① HERO -->
+  <section class="cv-hero">
+    <div>
+      <div class="cv-hero__eyebrow">
+        <span class="cv-hero__dot"></span>
+        Cloverdale, CA · North Sonoma County · Alexander Valley
+      </div>
+      <h1>Pest Control in Cloverdale —<br>Where Alexander Valley<br><em>Wine Country</em> Begins.</h1>
+      <p class="cv-hero__sub">Cloverdale is the northernmost city in Sonoma County — sitting at the head of the Alexander Valley where the Russian River turns south through Geyserville and Healdsburg. Surrounded by vineyards on three sides and backed by Mayacamas mountain foothills, Cloverdale faces the hottest summers in Sonoma County and one of the region's most intense vineyard-border rodent events every fall. Parker Pest Pro's Windsor-based team serves all of Cloverdale with same-day response and wine country expertise.</p>
+      <div class="cv-hero__ctas">
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost cv-btn-green">Get a Free Cloverdale Inspection →</a>
+        <a href="parker-pest-pro-services.html" target="_blank" rel="noopener" class="cv-btn-outline-dark">All Services</a>
+      </div>
+      <div class="cv-hero__trust">
+        <span class="cv-trust-pill">🍇 Alexander Valley Specialists</span>
+        <span class="cv-trust-pill">🐀 Vineyard Rodent Experts</span>
+        <span class="cv-trust-pill">⚡ Same-Day Response</span>
+        <span class="cv-trust-pill">🔁 Satisfaction Guaranteed</span>
+      </div>
+    </div>
+
+    <div class="cv-hero__card">
+      <div class="cv-hero__card-title">📞 Reach Our Cloverdale Team</div>
+      <div class="cv-info-row">
+        <span class="cv-info-icon">📍</span>
+        <div><span class="cv-info-name">Serving All of Cloverdale</span><span class="cv-info-desc">Downtown · Alexander Valley edge · Asti · surrounding areas</span></div>
+      </div>
+      <div class="cv-info-row">
+        <span class="cv-info-icon">📞</span>
+        <div><span class="cv-info-name">(707) 837-6317</span><span class="cv-info-desc">Windsor office — serves all of north Sonoma County</span></div>
+      </div>
+      <div class="cv-info-row">
+        <span class="cv-info-icon">🐀</span>
+        <div><span class="cv-info-name">Vineyard Rodent Specialists</span><span class="cv-info-desc">Harvest displacement — exclusion before September</span></div>
+      </div>
+      <div class="cv-info-row">
+        <span class="cv-info-icon">🌸</span>
+        <div><span class="cv-info-name">Pollinator-Safe Treatment</span><span class="cv-info-desc">Alexander Valley agriculture protected — always</span></div>
+      </div>
+      <div class="cv-info-row">
+        <span class="cv-info-icon">⭐</span>
+        <div><span class="cv-info-name">4.9★ Google Rating</span><span class="cv-info-desc">Sonoma County's most trusted pest control</span></div>
+      </div>
+      <a href="tel:7078376317" class="cv-hero__card-cta">Call Now: (707) 837-6317</a>
+      <span class="cv-hero__card-note">Same-day response · 23+ years in Sonoma County</span>
+    </div>
+  </section>
+
+  <!-- ② STATS -->
+  <div class="cv-stats">
+    <div class="cv-stat"><span class="cv-stat__num">23+</span><span class="cv-stat__label">Years in Sonoma County</span></div>
+    <div class="cv-stat"><span class="cv-stat__num">4.9 ★</span><span class="cv-stat__label">Google Rating</span></div>
+    <div class="cv-stat"><span class="cv-stat__num">5,000+</span><span class="cv-stat__label">Homes Protected</span></div>
+    <div class="cv-stat"><span class="cv-stat__num">Same-Day</span><span class="cv-stat__label">Response Available</span></div>
+    <div class="cv-stat"><span class="cv-stat__num">100%</span><span class="cv-stat__label">Satisfaction Guaranteed</span></div>
+  </div>
+
+  <!-- ③ LOCAL CONTEXT -->
+  <section class="cv-local">
+    <div class="cv-local-head">
+      <span class="cv-label">The Cloverdale Pest Environment</span>
+      <h2 class="cv-h2">Hottest summers in Sonoma County.<br>Vineyards on every side. <em>Significant pest pressure.</em></h2>
+      <p class="cv-sub" style="max-width:620px;">Cloverdale's position at the northern end of the Alexander Valley — hemmed in by the Mayacamas mountains to the east and the Coastal Range foothills to the west — creates a natural funnel that traps heat. Cloverdale regularly records the highest summer temperatures in Sonoma County. That heat, combined with dense vineyard surroundings, creates the most acute vineyard-border rodent and ant pressure anywhere in our Sonoma County service area.</p>
+    </div>
+    <div class="cv-local-wrap">
+      <img
+        src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=900&auto=format&fit=crop&q=80"
+        alt="Alexander Valley wine country Cloverdale CA — Parker Pest Pro Sonoma County pest control"
+        class="cv-local-img" loading="lazy"
+      >
+      <div>
+        <p class="cv-sub" style="margin-bottom:28px;">Cloverdale's residential neighbourhoods sit directly adjacent to Alexander Valley vineyard land on the city's north, east, and south edges. When summer temperatures peak above 105°F in the Cloverdale basin, ants and rodents abandon outdoor foraging and move toward the cooler, moister conditions inside homes. When fall harvest begins in September and October, large vineyard rodent populations are displaced directly into Cloverdale's residential areas.</p>
+        <div class="cv-local-points">
+          <div class="cv-local-point">
+            <div class="cv-local-point-icon">🌡️</div>
+            <div>
+              <h3>Hottest Summers in Sonoma County — Extreme Ant Pressure</h3>
+              <p>Cloverdale's enclosed valley position means summer highs regularly exceed 105°F — substantially hotter than Windsor, Healdsburg, or Santa Rosa. That extreme heat forces Argentine ant supercolonies indoors in search of moisture and cooler conditions far more aggressively than in any other Sonoma County community. Summer ant pressure in Cloverdale is among the most intense in our entire service area.</p>
+            </div>
+          </div>
+          <div class="cv-local-point">
+            <div class="cv-local-point-icon">🍇</div>
+            <div>
+              <h3>Alexander Valley Harvest — The Most Acute Fall Rodent Event</h3>
+              <p>Cloverdale sits at the geographic centre of Alexander Valley's grape growing region — surrounded by vineyard on three sides. When harvest begins in September, the displacement of established vineyard rodent populations into adjacent Cloverdale residential areas is rapid and significant. Cloverdale properties on Old State Highway, Asti Road, and the eastern residential edges see the worst of this annual migration. Pre-harvest exclusion — completed by August — is the most effective strategy.</p>
+            </div>
+          </div>
+          <div class="cv-local-point">
+            <div class="cv-local-point-icon">🌊</div>
+            <div>
+              <h3>Russian River Headwaters — Mosquito Season</h3>
+              <p>The Russian River originates north of Cloverdale in Mendocino County and flows south through the city before entering the Alexander Valley. This river corridor creates mosquito breeding habitat throughout the Cloverdale basin from April through October. Properties near the Russian River, irrigation channels, and low-lying agricultural areas face elevated mosquito pressure that extends well beyond what the surrounding wine country towns experience.</p>
+            </div>
+          </div>
+        </div>
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost cv-btn-green">Get a Free Cloverdale Assessment →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ PEST PRESSURE -->
+  <section class="cv-pests">
+    <span class="cv-label">Cloverdale's Most Common Pests</span>
+    <h2 class="cv-h2">North Sonoma County's hottest city<br>has its own pest calendar.</h2>
+    <p class="cv-sub">Cloverdale's combination of extreme summer heat, full vineyard surroundings, and Russian River corridor creates pest pressures that differ from every other Sonoma County community. These are the six pests generating the most service calls from Cloverdale and surrounding Alexander Valley properties.</p>
+
+    <div class="cv-pest-grid">
+      <div class="cv-pest-card">
+        <span class="cv-pest-icon">🐜</span>
+        <h3>Argentine Ants — Extreme Summer Pressure</h3>
+        <p>Cloverdale's 100°F+ summer temperatures push Argentine ant supercolonies indoors more aggressively than anywhere else in Sonoma County. Kitchens, bathrooms, and any moisture source inside Cloverdale homes become heavily invaded from June through September. The extreme heat drives the urgency — colony-targeting bait treats the source while a refreshed exterior barrier prevents re-entry during the worst of summer's foraging pressure.</p>
+      </div>
+      <div class="cv-pest-card">
+        <span class="cv-pest-icon">🐀</span>
+        <h3>Norway Rats — Alexander Valley Harvest Migration</h3>
+        <p>Cloverdale's position surrounded by Alexander Valley vineyard land makes the fall rodent migration here the most acute in Sonoma County. Properties on Cloverdale's residential edges — particularly along Old State Highway, Asti Road, and streets bordering vineyard land — see significant Norway rat influx starting in late September. Pre-harvest exclusion completed in August is not just good practice here; it is essential for protecting Cloverdale homes from this predictable annual event.</p>
+      </div>
+      <div class="cv-pest-card">
+        <span class="cv-pest-icon">🦟</span>
+        <h3>Mosquitoes — Russian River Corridor</h3>
+        <p>Cloverdale's Russian River connection creates summer mosquito pressure from April through October — with the river itself, irrigation channels throughout the Alexander Valley, and property-level standing water all contributing breeding habitat. The hot Cloverdale basin accelerates mosquito development cycles, shortening the time from egg to biting adult compared to cooler nearby communities. Property-level Bti larvicide and barrier spray fills the gap between Cloverdale's hot season and outdoor comfort.</p>
+      </div>
+      <div class="cv-pest-card">
+        <span class="cv-pest-icon">🐝</span>
+        <h3>Yellowjackets — Late Summer Peak</h3>
+        <p>Yellowjacket colonies in Cloverdale reach peak size in August and September — coinciding with outdoor harvest activities, winery events, and the general outdoor lifestyle that defines Cloverdale's Alexander Valley setting. The combination of large colonies and outdoor food activity (harvest tables, outdoor dining, vineyard events) creates frequent conflict. Same-day response for yellowjacket nests is available across Cloverdale and Alexander Valley properties.</p>
+      </div>
+      <div class="cv-pest-card">
+        <span class="cv-pest-icon">🕷️</span>
+        <h3>Spiders — Black Widows &amp; Vineyard Edges</h3>
+        <p>Black widows establish throughout Cloverdale in garages, wood storage, and outbuildings — with the vineyard edge properties on Cloverdale's residential borders facing elevated pressure from the extensive harborage opportunities that vineyard infrastructure creates. Paper wasps also build actively along Cloverdale's older eaves and outbuildings during summer. Annual inspection and treatment recommended for all vineyard-adjacent Cloverdale properties.</p>
+      </div>
+      <div class="cv-pest-card">
+        <span class="cv-pest-icon">🪲</span>
+        <h3>Earwigs &amp; Crawling Insects</h3>
+        <p>Cloverdale's irrigated gardens and vineyard-adjacent agricultural land create earwig habitat throughout the growing season. Earwigs enter Cloverdale homes in large numbers in fall as outdoor conditions deteriorate. The city's agricultural surroundings also sustain ground beetles, pillbugs, and general crawling insects that enter through ground-level gaps and under-door gaps. Perimeter treatment targeting these species keeps them out of Cloverdale homes year-round.</p>
+      </div>
+    </div>
+
+    <div class="cv-pests-cta">
+      <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost cv-btn-green">Get a Free Cloverdale Assessment →</a>
+    </div>
+  </section>
+
+  <!-- ⑤ SERVICES -->
+  <section class="cv-services">
+    <div class="cv-services-head">
+      <span class="cv-label">Our Cloverdale Services</span>
+      <h2 class="cv-h2">Every pest problem in Cloverdale.<br><em>Alexander Valley expertise.</em></h2>
+      <p class="cv-sub" style="max-width:580px;">Our Windsor-based Sonoma County team serves all of Cloverdale and the Alexander Valley corridor — from Asti to Geyserville — with same-day response and wine country-specific pest expertise built over 23 years.</p>
+    </div>
+    <div class="cv-svc-grid">
+
+      <div class="cv-svc-card">
+        <span class="cv-svc-icon">🐜</span>
+        <h3>Ant Control</h3>
+        <p>Colony-targeting non-repellent bait for Cloverdale's hot-season Argentine ant invasions. Exterior barrier refreshed before summer peak — critical in Cloverdale where 100°F+ temperatures drive indoor migration harder than anywhere else in Sonoma County.</p>
+        <a href="ant-control.php" target="_blank" rel="noopener" class="cv-svc-link">Ant Control →</a>
+      </div>
+
+      <div class="cv-svc-card">
+        <span class="cv-svc-icon">🐀</span>
+        <h3>Rodent Control</h3>
+        <p>Pre-harvest exclusion — completed in August before the Alexander Valley harvest migration begins. Every foundation entry point sealed, crawl space vents inspected, and monitoring stations set before September's vineyard rodent displacement hits Cloverdale's residential areas.</p>
+        <a href="general-pest-control.php" target="_blank" rel="noopener" class="cv-svc-link">Rodent Control →</a>
+      </div>
+
+      <div class="cv-svc-card">
+        <span class="cv-svc-icon">🦟</span>
+        <h3>Mosquito Control</h3>
+        <p>Russian River watershed-aware mosquito management — Bti biological larvicide for property-level breeding sources, pollinator-safe barrier spray for Cloverdale outdoor living and winery event spaces. All products reviewed for Russian River and Alexander Valley agricultural compatibility.</p>
+        <a href="/mosquito-control" target="_blank" rel="noopener" class="cv-svc-link">Mosquito Control →</a>
+      </div>
+
+      <div class="cv-svc-card">
+        <span class="cv-svc-icon">🕷️</span>
+        <h3>Spider &amp; Black Widow Control</h3>
+        <p>Full web and egg sac removal from Cloverdale garages, sheds, and vineyard-adjacent outbuildings. Targeted harborage treatment and perimeter barrier. Annual inspection recommended for properties on Cloverdale's vineyard-bordering residential edges.</p>
+        <a href="/spider-control" target="_blank" rel="noopener" class="cv-svc-link">Spider Control →</a>
+      </div>
+
+      <div class="cv-svc-card">
+        <span class="cv-svc-icon">🐝</span>
+        <h3>Wasp &amp; Bee Removal</h3>
+        <p>Same-day response for yellowjacket nests threatening Cloverdale outdoor spaces during Alexander Valley harvest season. Complete nest removal with entry point sealing. Honey bees relocated to local Sonoma County beekeepers — important in Cloverdale's agricultural community.</p>
+        <a href="/wasp-and-bee-removal" target="_blank" rel="noopener" class="cv-svc-link">Wasp &amp; Bee Removal →</a>
+      </div>
+
+      <div class="cv-svc-card">
+        <span class="cv-svc-icon">🪲</span>
+        <h3>General Pest Control</h3>
+        <p>Perimeter treatment for earwigs, centipedes, and crawling insects from Cloverdale's irrigated gardens and agricultural surroundings. Argentine ant programme. Year-round interior and exterior management for Cloverdale homes facing ongoing vineyard-adjacent pest pressure.</p>
+        <a href="general-pest-control.php" target="_blank" rel="noopener" class="cv-svc-link">General Pest Control →</a>
+      </div>
+
+      <div class="cv-svc-card">
+        <span class="cv-svc-icon">🪳</span>
+        <h3>Cockroach Control</h3>
+        <p>Targeted gel bait and IGR for German cockroach elimination in Cloverdale homes and commercial properties. Health department documentation for Cloverdale's restaurants and food service businesses. No broadcast spray — precision harborage placement only.</p>
+        <a href="cockroach-control.php" target="_blank" rel="noopener" class="cv-svc-link">Cockroach Control →</a>
+      </div>
+
+      <div class="cv-svc-card">
+        <span class="cv-svc-icon">🐾</span>
+        <h3>Crawl Space Treatment</h3>
+        <p>Cloverdale crawl spaces face vineyard-edge rodent entry, black widow establishment, and summer heat-driven moisture stress. Full access inspection, pest treatment, exclusion, and written report. Documentation provided for property owners and rental managers.</p>
+        <a href="/crawl-space-treatment" target="_blank" rel="noopener" class="cv-svc-link">Crawl Space →</a>
+      </div>
+
+      <div class="cv-svc-card">
+        <span class="cv-svc-icon">📅</span>
+        <h3>Year-Round Protection Plan</h3>
+        <p>Cloverdale's seasonal pest calendar — extreme summer ant pressure, fall vineyard rodent migration, spring mosquito season, and winter rodent monitoring — demands quarterly management. Unlimited between-visit callbacks. The most cost-effective approach for Alexander Valley properties.</p>
+        <a href="all-seasons-pest-control.php" target="_blank" rel="noopener" class="cv-svc-link">Seasonal Plan →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑥ PHOTOS -->
+  <div class="cv-photos">
+    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&auto=format&fit=crop&q=80"
+         alt="Parker Pest Pro technician Cloverdale Sonoma County pest control service"
+         class="cv-photo" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1416169607655-0c2b3ce2e1cc?w=800&auto=format&fit=crop&q=80"
+         alt="Alexander Valley wine country Cloverdale CA pest management"
+         class="cv-photo" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=800&auto=format&fit=crop&q=80"
+         alt="Professional pest inspection service Cloverdale north Sonoma County"
+         class="cv-photo" loading="lazy">
+  </div>
+
+  <!-- ⑦ WHY PARKER -->
+  <section class="cv-why">
+    <div class="cv-why-head">
+      <span class="cv-label">Why Cloverdale Chooses Parker Pest Pro</span>
+      <h2 class="cv-h2">Alexander Valley pest control —<br><em>built around the harvest calendar.</em></h2>
+    </div>
+
+    <div class="cv-why-grid">
+      <div class="cv-why-card">
+        <div class="cv-why-icon">🍇</div>
+        <h3>Alexander Valley Harvest Expertise</h3>
+        <p>We have been managing the pre-harvest rodent exclusion work for Cloverdale properties for over two decades. We know when Alexander Valley harvest begins each year, which residential edges of Cloverdale see rodent pressure first, and why August — not October — is the time to complete exclusion work. This seasonal expertise means Cloverdale plan members are protected before the migration starts, not scrambling to treat after it's already inside.</p>
+      </div>
+      <div class="cv-why-card">
+        <div class="cv-why-icon">🌡️</div>
+        <h3>Hot Climate Pest Expertise</h3>
+        <p>Cloverdale's summer heat creates pest dynamics that cooler Sonoma County communities don't experience. We understand how 105°F temperatures accelerate ant foraging pressure, how heat affects residual treatment longevity (requiring more frequent refresh than in cooler coastal climates), and how summer heat drives pest activity timing that's specific to the Cloverdale basin. Our seasonal programme for Cloverdale is calibrated to this climate — not a standard template applied from Windsor.</p>
+      </div>
+      <div class="cv-why-card">
+        <div class="cv-why-icon">🌸</div>
+        <h3>Pollinator-Safe in Wine Country</h3>
+        <p>The Alexander Valley's agricultural ecosystem depends on healthy pollinator populations. We never apply barrier treatments to flowering plants, vineyard cover crops, or areas with active bee activity. Bti only for mosquito larvicide near any agricultural or irrigation water. Our wine country pollinator commitment applies throughout Cloverdale — on every property, every visit, without exception.</p>
+      </div>
+      <div class="cv-why-card">
+        <div class="cv-why-icon">💧</div>
+        <h3>Russian River Watershed Responsible</h3>
+        <p>The Russian River flows through and past Cloverdale — and its watershed supports salmon and steelhead runs throughout Sonoma County. Every product we use in Cloverdale is reviewed for Russian River compatibility. We follow strict buffer zones near the river channel and irrigation drainage, and select low-aquatic-toxicity formulations appropriate for Alexander Valley agricultural proximity.</p>
+      </div>
+      <div class="cv-why-card">
+        <div class="cv-why-icon">⚡</div>
+        <h3>Same-Day Response from Windsor</h3>
+        <p>Our Windsor team at 930 Shiloh Road serves all of north Sonoma County including Cloverdale. Same-day response is available across Cloverdale when you call (707) 837-6317 before noon. Geyserville, Asti, and rural Alexander Valley properties may require advance scheduling — call early for same-day availability in more remote areas.</p>
+      </div>
+      <div class="cv-why-card">
+        <div class="cv-why-icon">🔁</div>
+        <h3>Guaranteed Results</h3>
+        <p>If pests return between visits, we return and treat at no additional charge. For Cloverdale seasonal plan members — particularly around the critical fall rodent migration period — our between-visit guarantee means any breakthrough is handled immediately. 23 years of Cloverdale clients returning year after year is what our commitment actually looks like.</p>
+      </div>
+    </div>
+
+    <div class="cv-testimonials">
+      <div class="cv-test">
+        <span class="cv-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="cv-test-text">"We're on the east side of Cloverdale bordering a vineyard and the fall rat invasion was our annual nightmare. Parker came in August — before harvest — found and sealed six entry points around our foundation and crawl space vents, and set monitoring stations. This fall was the first in five years without a single rat inside. Getting ahead of the harvest is exactly right."</span>
+        <span class="cv-test-name">Tom &amp; Lisa R.</span>
+        <span class="cv-test-city">Cloverdale, CA · Google Review</span>
+      </div>
+      <div class="cv-test">
+        <span class="cv-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="cv-test-text">"The ant problem here in summer is unlike anything I'd seen living in Santa Rosa. It's the heat — they just pour in. Parker's seasonal plan treats in spring before they peak and again in summer when it's worst. Two consecutive summers now without ants in the kitchen. The proactive timing makes all the difference in Cloverdale's climate."</span>
+        <span class="cv-test-name">Maria S.</span>
+        <span class="cv-test-city">Cloverdale, CA · Google Review</span>
+      </div>
+      <div class="cv-test">
+        <span class="cv-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="cv-test-text">"We operate a small event venue in the Alexander Valley and pest control is visible to our clients. Parker handles our commercial programme with complete discretion — after-hours service, no branded vehicles, and documentation that satisfies the county. The one emergency we had during a harvest dinner was handled within two hours. That kind of reliability is what you need in the wine country."</span>
+        <span class="cv-test-name">James &amp; Claire W.</span>
+        <span class="cv-test-city">Cloverdale — Alexander Valley · Google Review</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑧ NEARBY -->
+  <section class="cv-nearby">
+    <div class="cv-nearby-head">
+      <span class="cv-label">Also Serving Nearby Communities</span>
+      <h2 class="cv-h2">We serve all of north Sonoma County<br>and the Alexander Valley corridor.</h2>
+      <p class="cv-sub" style="max-width:560px;">Our Windsor team covers the full Sonoma County wine country corridor — from Cloverdale south through Geyserville, Healdsburg, and Windsor to Santa Rosa — plus connections to Lake County and Mendocino County through our other offices.</p>
+    </div>
+    <div class="cv-nearby-grid">
+      <a href="healdsburg-ca.php" target="_blank" rel="noopener" class="cv-nearby-card">
+        <span class="cv-nearby-icon">📍</span>
+        <div><span class="cv-nearby-name">Healdsburg</span><span class="cv-nearby-county">Sonoma County</span></div>
+      </a>
+      <a href="windsor-ca.php" target="_blank" rel="noopener" class="cv-nearby-card">
+        <span class="cv-nearby-icon">📍</span>
+        <div><span class="cv-nearby-name">Windsor</span><span class="cv-nearby-county">Sonoma County</span></div>
+      </a>
+      <a href="santa-rosa-ca.php" target="_blank" rel="noopener" class="cv-nearby-card">
+        <span class="cv-nearby-icon">📍</span>
+        <div><span class="cv-nearby-name">Santa Rosa</span><span class="cv-nearby-county">Sonoma County</span></div>
+      </a>
+      <a href="hillsborough-ca.php" target="_blank" rel="noopener" class="cv-nearby-card">
+        <span class="cv-nearby-icon">📍</span>
+        <div><span class="cv-nearby-name">Hillsborough</span><span class="cv-nearby-county">Sonoma County</span></div>
+      </a>
+      <a href="calistoga-ca.php" target="_blank" rel="noopener" class="cv-nearby-card">
+        <span class="cv-nearby-icon">📍</span>
+        <div><span class="cv-nearby-name">Calistoga</span><span class="cv-nearby-county">Napa County</span></div>
+      </a>
+      <a href="ukiah-ca.php" target="_blank" rel="noopener" class="cv-nearby-card">
+        <span class="cv-nearby-icon">📍</span>
+        <div><span class="cv-nearby-name">Ukiah</span><span class="cv-nearby-county">Mendocino County</span></div>
+      </a>
+      <a href="lakeport-ca.php" target="_blank" rel="noopener" class="cv-nearby-card">
+        <span class="cv-nearby-icon">📍</span>
+        <div><span class="cv-nearby-name">Lakeport</span><span class="cv-nearby-county">Lake County</span></div>
+      </a>
+      <a href="boonville-ca.php" target="_blank" rel="noopener" class="cv-nearby-card">
+        <span class="cv-nearby-icon">📍</span>
+        <div><span class="cv-nearby-name">Boonville</span><span class="cv-nearby-county">Mendocino County</span></div>
+      </a>
+    </div>
+    <div style="text-align:center;">
+      <a href="/service-areas" target="_blank" rel="noopener" class="btn btn-ghost cv-btn-green">View All 18 Service Areas →</a>
+    </div>
+  </section>
+
+  <!-- ⑨ ECO -->
+  <div class="cv-eco">
+    <span class="cv-eco-icon">🍇</span>
+    <div class="cv-eco-body">
+      <h3>Alexander Valley &amp; Russian River Compatible — Every Treatment in Cloverdale</h3>
+      <p>Cloverdale sits at the northern gateway of the Alexander Valley — one of California's most important agricultural and viticultural regions. Our treatments are selected for Russian River watershed compatibility, applied with strict pollinator-safe protocols in this wine country agricultural environment, and reviewed for agricultural-proximity suitability. Learn more about our <a href="eco-friendly-pest-control.php" target="_blank" rel="noopener">full eco-friendly approach</a>.</p>
+    </div>
+    <div class="cv-eco-pills">
+      <span class="cv-eco-pill">🐝 Pollinator-Safe</span>
+      <span class="cv-eco-pill">💧 Russian River Safe</span>
+      <span class="cv-eco-pill">🍇 Agriculture Compatible</span>
+      <span class="cv-eco-pill">🎯 Targeted IPM</span>
+    </div>
+  </div>
+
+  <!-- ⑩ FAQ -->
+  <section class="cv-faq">
+    <div class="cv-faq-head">
+      <span class="cv-label">Cloverdale Pest Control FAQ</span>
+      <h2 class="cv-h2">Questions from Cloverdale<br>homeowners and Alexander Valley businesses.</h2>
+    </div>
+    <div class="cv-faq-grid">
+
+      <div class="cv-faq-card">
+        <span class="cv-faq-q">Why is Cloverdale's fall rodent problem worse than in other Sonoma County cities?</span>
+        <p class="cv-faq-a">Because Cloverdale is the most thoroughly vineyard-surrounded city in Sonoma County. Residential properties on Cloverdale's north, east, and south edges border Alexander Valley vineyard land directly — with no significant buffer between suburban development and active agricultural use. When September harvest begins, displaced rodent populations have nowhere to go except into adjacent Cloverdale neighbourhoods. The geographic concentration — a small city completely ringed by vineyard — means the displacement is compressed into a short period and directed specifically at Cloverdale's residential edges. Pre-harvest exclusion completed in August is the only effective response.</p>
+      </div>
+
+      <div class="cv-faq-card">
+        <span class="cv-faq-q">Why are ants so much worse in Cloverdale than in Windsor or Healdsburg?</span>
+        <p class="cv-faq-a">Temperature. Cloverdale's enclosed valley position consistently produces Sonoma County's highest summer temperatures — frequently exceeding 105°F, compared to Windsor at 95°F and coastal communities much cooler still. Argentine ant supercolonies respond to temperature-driven moisture stress more aggressively as heat increases. At 105°F+, foraging conditions outside become impossible and entire colony populations press indoors seeking moisture and cooler temperatures. The ant pressure in Cloverdale during a heat event is categorically more severe than in any other community we serve in Sonoma County.</p>
+      </div>
+
+      <div class="cv-faq-card">
+        <span class="cv-faq-q">How quickly can you respond to a Cloverdale pest emergency?</span>
+        <p class="cv-faq-a">Our Windsor team at (707) 837-6317 serves all of north Sonoma County including Cloverdale. Same-day response is available across central Cloverdale when you call before noon. Rural Alexander Valley properties and Asti area addresses may require advance scheduling — call early in the day for best same-day availability. For commercial clients including event venues and wineries, we offer priority emergency response during business hours.</p>
+      </div>
+
+      <div class="cv-faq-card">
+        <span class="cv-faq-q">Do you treat vineyards and agricultural properties in the Alexander Valley?</span>
+        <p class="cv-faq-a">We treat residential and commercial properties in Cloverdale and the Alexander Valley corridor — not the vineyard blocks themselves, which are managed under separate agricultural pest management programmes. We do treat the residential structures, outbuildings, and immediate property areas of vineyard estates, winery facilities, and event venues throughout the Alexander Valley with products appropriate for agricultural-adjacent application. Our pollinator-safe approach and Russian River compatible product selection make us a good fit for wine country property management.</p>
+      </div>
+
+      <div class="cv-faq-card">
+        <span class="cv-faq-q">Are your products safe near the Russian River in Cloverdale?</span>
+        <p class="cv-faq-a">Yes — Russian River compatibility is mandatory in our product selection for every Cloverdale service. The river flows through and past Cloverdale, and its watershed supports salmon and steelhead populations throughout Sonoma County. We follow strict buffer zones near the river channel and agricultural irrigation drainage, avoid products with high aquatic toxicity, and select low-leaching formulations throughout Alexander Valley service calls. Bti is our only mosquito larvicide near any water feature.</p>
+      </div>
+
+      <div class="cv-faq-card">
+        <span class="cv-faq-q">Do you serve Geyserville, Asti, and rural Alexander Valley addresses?</span>
+        <p class="cv-faq-a">Yes — our Windsor team serves the full Alexander Valley corridor including Geyserville, Asti, Lytton Springs, and surrounding rural addresses. Some remote rural properties may require advance scheduling rather than same-day response. Call (707) 837-6317 to confirm availability for your specific address — we cover the corridor from Cloverdale south to Windsor regularly and can advise on scheduling for your location.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑪ CTA + FORM -->
+  <section class="cv-cta">
+    <div class="cv-cta-inner">
+      <div class="cv-cta-left">
+        <span class="cv-label">Your Cloverdale Pest Control Team</span>
+        <h2 class="cv-h2">Get a free inspection for<br>your <em>Cloverdale property</em> today.</h2>
+        <p class="cv-sub" style="margin-bottom:36px;">Same-day response available across Cloverdale and the Alexander Valley corridor. Call our Windsor office or complete the form — our Sonoma County team will be in touch within 1 hour during business hours.</p>
+
+        <div class="cv-cta-info">
+          <div class="cv-cta-detail">
+            <span class="cv-cta-detail-icon">📞</span>
+            <div>
+              <span class="cv-cta-detail-label">Windsor Office — Serves Cloverdale</span>
+              <a href="tel:7078376317" class="cv-cta-detail-val">(707) 837-6317</a>
+            </div>
+          </div>
+          <div class="cv-cta-detail">
+            <span class="cv-cta-detail-icon">📍</span>
+            <div>
+              <span class="cv-cta-detail-label">Serving Cloverdale &amp; Alexander Valley</span>
+              <span class="cv-cta-detail-val" style="font-size:14px;color:#0c1a0c !important;font-weight:500;">Cloverdale · Geyserville · Asti · Lytton Springs &amp; beyond</span>
+            </div>
+          </div>
+          <div class="cv-cta-detail">
+            <span class="cv-cta-detail-icon">🕐</span>
+            <div>
+              <span class="cv-cta-detail-label">Response Time</span>
+              <span class="cv-cta-detail-val" style="font-size:14px;color:#0c1a0c !important;font-weight:500;">Same-day across Cloverdale — call before noon</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://maps.app.goo.gl/KAt5o1xdVr59zo5i6" target="_blank" rel="noopener" class="cv-review-link">
+          <span class="cv-review-stars">⭐⭐⭐⭐⭐</span>
+          <span class="cv-review-text">
+            <strong>4.9★ on Google</strong>
+            Leave us a review — Windsor / Sonoma County
+          </span>
+        </a>
+      </div>
+
+      <div>
+        <div class="cv-form-card" id="cvFormCard">
+          <div class="cv-form-head">
+            <div>
+              <span class="cv-form-title">Free Cloverdale Inspection</span>
+              <span class="cv-form-sub">North Sonoma County · Same-day available · 1-hour response</span>
+            </div>
+            <span class="cv-form-badge">📍 Cloverdale</span>
+          </div>
+
+          <form id="cvContactForm" action="https://formspree.io/f/xgorbaba" method="POST">
+            <div class="cv-field-row">
+              <div class="cv-field-group">
+                <label class="cv-field-label" for="cv_fname">First Name</label>
+                <input class="cv-field-input" type="text" id="cv_fname" name="first_name" placeholder="John" required>
+              </div>
+              <div class="cv-field-group">
+                <label class="cv-field-label" for="cv_lname">Last Name</label>
+                <input class="cv-field-input" type="text" id="cv_lname" name="last_name" placeholder="Smith" required>
+              </div>
+            </div>
+            <div class="cv-field-row">
+              <div class="cv-field-group">
+                <label class="cv-field-label" for="cv_email">Email</label>
+                <input class="cv-field-input" type="email" id="cv_email" name="email" placeholder="john@email.com" required>
+              </div>
+              <div class="cv-field-group">
+                <label class="cv-field-label" for="cv_phone">Phone</label>
+                <input class="cv-field-input" type="tel" id="cv_phone" name="phone" placeholder="(707) 000-0000" required>
+              </div>
+            </div>
+            <div class="cv-field-group">
+              <label class="cv-field-label" for="cv_address">Property Address <span class="cv-field-opt">(optional)</span></label>
+              <input class="cv-field-input" type="text" id="cv_address" name="address" placeholder="123 Old State Hwy, Cloverdale, CA">
+            </div>
+            <div class="cv-field-group">
+              <label class="cv-field-label" for="cv_service">Service Needed</label>
+              <select class="cv-field-input cv-field-select" id="cv_service" name="service" required>
+                <option value="" disabled selected>What can we help with?</option>
+                <option>Ants — summer heat invasion</option>
+                <option>Rodents — vineyard border property</option>
+                <option>Rodents — general</option>
+                <option>Mosquitoes</option>
+                <option>Wasps or Bees</option>
+                <option>Spiders / Black Widows</option>
+                <option>Cockroaches</option>
+                <option>Earwigs / Crawling Insects</option>
+                <option>Crawl Space Inspection</option>
+                <option>Seasonal Protection Plan</option>
+                <option>Commercial / Event Venue</option>
+                <option>General inspection — not sure</option>
+              </select>
+            </div>
+            <div class="cv-field-group">
+              <label class="cv-field-label" for="cv_msg">Tell Us More <span class="cv-field-opt">(optional)</span></label>
+              <textarea class="cv-field-input cv-field-textarea" id="cv_msg" name="message" placeholder="Do you border a vineyard? Do you have a vegetable garden, fruit trees, or event space? What pests are you dealing with and where? The more detail, the better prepared we'll be for your Cloverdale inspection..."></textarea>
+            </div>
+            <input type="hidden" name="location" value="Cloverdale, CA">
+            <input type="hidden" name="office" value="Windsor — (707) 837-6317">
+            <button type="submit" class="cv-form-submit" id="cvSubmitBtn">
+              <span id="cvBtnText">Request Free Cloverdale Inspection →</span>
+              <span id="cvBtnLoad" style="display:none;">Sending your request...</span>
+            </button>
+            <p class="cv-form-privacy">🔒 Private &amp; never shared · No spam · No obligation</p>
+          </form>
+
+          <div class="cv-thankyou" id="cvThankYou" style="display:none;">
+            <span class="cv-thankyou__icon">✅</span>
+            <span class="cv-thankyou__title">Request Received!</span>
+            <p class="cv-thankyou__msg">Our Sonoma County team will be in touch within <strong>1 hour</strong> during business hours. Same-day inspection available across Cloverdale.</p>
+            <div style="background:#edf5ed;border-radius:14px;padding:22px 24px;text-align:center;">
+              <p style="font-size:11px;font-weight:600;color:#8fa88f;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;">Or call us direct</p>
+              <a href="tel:7078376317" style="font-size:22px;font-weight:800;color:#2a7a2a;display:block;">(707) 837-6317</a>
+              <p style="font-size:12px;color:#4a5e4a;margin-top:4px;margin-bottom:0;">Windsor office · Serving Cloverdale &amp; Alexander Valley</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  var form=document.getElementById('cvContactForm'),thanks=document.getElementById('cvThankYou'),btnText=document.getElementById('cvBtnText'),btnLoad=document.getElementById('cvBtnLoad'),btn=document.getElementById('cvSubmitBtn');
+  if(!form)return;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();btnText.style.display='none';btnLoad.style.display='inline';btn.disabled=true;btn.style.opacity='.72';
+    fetch('https://formspree.io/f/xgorbaba',{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
+    .then(function(r){
+      if(r.ok){form.style.transition='opacity .3s ease';form.style.opacity='0';setTimeout(function(){form.style.display='none';thanks.style.display='block';thanks.style.opacity='0';thanks.style.transition='opacity .35s ease';setTimeout(function(){thanks.style.opacity='1'},20);thanks.scrollIntoView({behavior:'smooth',block:'center'})},300)}
+      else{btnText.textContent='Something went wrong — please try again';btnText.style.display='inline';btnLoad.style.display='none';btn.disabled=false;btn.style.opacity='1';btn.style.background='#c0392b'}
+    }).catch(function(){btnText.textContent='Connection error — please try again';btnText.style.display='inline';btnLoad.style.display='none';btn.disabled=false;btn.style.opacity='1';btn.style.background='#c0392b'});
+  });
+})();
+</script>

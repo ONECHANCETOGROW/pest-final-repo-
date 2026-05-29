@@ -1,0 +1,760 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+.wl-page *, .wl-page *::before, .wl-page *::after { box-sizing: border-box; }
+.wl-page { font-family: 'Poppins', sans-serif; color: #0c1a0c; line-height: 1.6; width: 100%; display: block; }
+.wl-page a { text-decoration: none; }
+.wl-page img { display: block; max-width: 100%; }
+.wl-page h1, .wl-page h2, .wl-page h3, .wl-page h4 { margin: 0; padding: 0; }
+.wl-page ul { list-style: none; margin: 0; padding: 0; }
+.wl-page p { margin: 0 0 16px 0; padding: 0; }
+.wl-page p:last-child { margin-bottom: 0; }
+
+.wl-label { font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: #2a7a2a !important; margin-bottom: 14px; display: block; }
+.wl-h2 { font-size: 42px; font-weight: 700; color: #0c1a0c !important; line-height: 1.15; margin-bottom: 16px; display: block; }
+.wl-h2 em { font-style: normal; color: #2a7a2a; }
+.wl-sub { font-size: 16px; font-weight: 300; color: #4a5e4a !important; line-height: 1.75; display: block; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-family: 'Poppins', sans-serif; text-decoration: none; transition: background .25s, transform .25s, box-shadow .25s, border-color .25s; }
+.btn-ghost { border-radius: 10px; }
+.wl-btn-green { display: inline-flex; align-items: center; gap: 10px; background: #2a7a2a; color: #ffffff !important; padding: 14px 30px; border-radius: 10px; font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: 0 6px 24px rgba(42,122,42,.32); transition: background .25s, transform .25s, box-shadow .25s; }
+.wl-btn-green:hover { background: #3da83d; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(42,122,42,.45); }
+.wl-btn-outline-dark { display: inline-flex; align-items: center; gap: 10px; border: 1.5px solid rgba(255,255,255,.32); color: #ffffff !important; padding: 14px 26px; border-radius: 10px; font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 500; text-decoration: none; transition: border-color .25s, background .25s; }
+.wl-btn-outline-dark:hover { border-color: rgba(255,255,255,.65); background: rgba(255,255,255,.07); }
+
+/* ① HERO */
+.wl-hero { width: 100%; padding: 130px 6% 110px; background-color: #0a1a0e; background-image: linear-gradient(135deg, rgba(10,26,14,.97) 0%, rgba(16,44,22,.90) 55%, rgba(42,122,42,.22) 100%), url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=1800&auto=format&fit=crop&q=80'); background-size: cover; background-position: center; display: grid; grid-template-columns: 1fr 420px; gap: 64px; align-items: center; }
+.wl-hero__eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(232,200,58,.12); border: 1px solid rgba(232,200,58,.3); border-radius: 40px; padding: 6px 18px; font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #e8c83a !important; margin-bottom: 26px; }
+.wl-hero__dot { width: 7px; height: 7px; border-radius: 50%; background: #e8c83a; animation: wl-pulse 2s infinite; }
+@keyframes wl-pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.5)} }
+.wl-hero h1 { font-size: 54px; font-weight: 700; line-height: 1.1; color: #ffffff !important; margin-bottom: 22px; display: block; }
+.wl-hero h1 em { font-style: normal; color: #3da83d; }
+.wl-hero__sub { font-size: 17px; font-weight: 300; color: rgba(255,255,255,.65) !important; max-width: 520px; margin-bottom: 36px; line-height: 1.75; display: block; }
+.wl-hero__ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 44px; }
+.wl-hero__trust { display: flex; gap: 10px; flex-wrap: wrap; }
+.wl-trust-pill { display: inline-flex; align-items: center; gap: 7px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 40px; padding: 7px 14px; font-size: 12px; font-weight: 400; color: rgba(255,255,255,.76) !important; }
+.wl-hero__card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 20px; padding: 36px 32px; }
+.wl-hero__card-title { font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: #e8c83a !important; margin-bottom: 22px; display: flex; align-items: center; gap: 8px; }
+.wl-info-row { display: flex; align-items: flex-start; gap: 12px; padding: 13px 16px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: 10px; margin-bottom: 10px; transition: border-color .2s; }
+.wl-info-row:hover { border-color: rgba(42,122,42,.45); }
+.wl-info-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 2px; }
+.wl-info-name { font-size: 14px; font-weight: 600; color: rgba(255,255,255,.88) !important; display: block; margin-bottom: 2px; }
+.wl-info-desc { font-size: 11px; font-weight: 300; color: rgba(255,255,255,.42) !important; display: block; }
+.wl-info-row:last-of-type { margin-bottom: 22px; }
+.wl-hero__card-cta { display: block; text-align: center; background: #2a7a2a; color: #ffffff !important; padding: 16px; border-radius: 10px; font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 700; text-decoration: none; box-shadow: 0 4px 20px rgba(42,122,42,.4); margin-bottom: 12px; transition: background .2s, transform .2s; }
+.wl-hero__card-cta:hover { background: #3da83d; transform: translateY(-2px); }
+.wl-hero__card-note { text-align: center; font-size: 11px; color: rgba(255,255,255,.35) !important; display: block; }
+
+/* ② STATS */
+.wl-stats { width: 100%; background: #2a7a2a; padding: 32px 6%; display: grid; grid-template-columns: repeat(5, 1fr); }
+.wl-stat { text-align: center; padding: 10px 16px; border-right: 1px solid rgba(255,255,255,.2); }
+.wl-stat:last-child { border-right: none; }
+.wl-stat__num   { font-size: 36px; font-weight: 700; color: #ffffff !important; line-height: 1; margin-bottom: 5px; display: block; }
+.wl-stat__label { font-size: 10px; font-weight: 400; color: rgba(255,255,255,.75) !important; text-transform: uppercase; letter-spacing: 1.5px; display: block; }
+
+/* ③ LOCAL */
+.wl-local { width: 100%; background: #ffffff; padding: 100px 6%; display: block; }
+.wl-local-head { margin-bottom: 60px; }
+.wl-local-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.wl-local-img { width: 100%; height: 480px; object-fit: cover; object-position: center; border-radius: 20px; box-shadow: 0 20px 60px rgba(12,26,12,.14); display: block; }
+.wl-local-points { display: flex; flex-direction: column; gap: 18px; margin-top: 28px; margin-bottom: 32px; }
+.wl-local-point { display: flex; align-items: flex-start; gap: 16px; background: #f5f8f5; border: 1.5px solid #e8ede8; border-radius: 14px; padding: 22px; transition: border-color .25s, transform .2s; }
+.wl-local-point:hover { border-color: rgba(42,122,42,.3); transform: translateX(4px); }
+.wl-local-point-icon { width: 46px; height: 46px; border-radius: 12px; background: #edf5ed; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; transition: background .25s; }
+.wl-local-point:hover .wl-local-point-icon { background: #2a7a2a; }
+.wl-local-point h3 { font-size: 15px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 5px; display: block; }
+.wl-local-point p  { font-size: 13px; font-weight: 300; color: #4a5e4a !important; line-height: 1.65; margin-bottom: 0; }
+
+/* ④ PESTS */
+.wl-pests { width: 100%; background: #0c1a0c; padding: 100px 6%; display: block; }
+.wl-pests .wl-label { color: #e8c83a !important; }
+.wl-pests .wl-h2   { color: #ffffff !important; }
+.wl-pests .wl-sub  { color: rgba(255,255,255,.52) !important; max-width: 560px; margin-bottom: 56px; }
+.wl-pest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.wl-pest-card { background: #132613; border: 1px solid #1e4a1e; border-radius: 18px; padding: 34px 28px; transition: border-color .25s, transform .25s; }
+.wl-pest-card:hover { border-color: #2a7a2a; transform: translateY(-4px); }
+.wl-pest-icon { font-size: 2rem; margin-bottom: 16px; display: block; }
+.wl-pest-card h3 { font-size: 16px; font-weight: 700; color: #ffffff !important; margin-bottom: 10px; display: block; }
+.wl-pest-card p  { font-size: 13px; font-weight: 300; color: rgba(255,255,255,.58) !important; line-height: 1.7; margin-bottom: 0; }
+.wl-pests-cta { margin-top: 52px; text-align: center; }
+
+/* ⑤ SERVICES */
+.wl-services { width: 100%; background: #f5f8f5; padding: 100px 6%; display: block; }
+.wl-services-head { margin-bottom: 60px; }
+.wl-svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.wl-svc-card { background: #ffffff; border: 1.5px solid #e8ede8; border-radius: 20px; padding: 36px 30px; transition: transform .25s, box-shadow .25s, border-color .25s; position: relative; overflow: hidden; }
+.wl-svc-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #2a7a2a, #3da83d); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+.wl-svc-card:hover { transform: translateY(-5px); box-shadow: 0 14px 48px rgba(12,26,12,.11); border-color: rgba(42,122,42,.2); }
+.wl-svc-card:hover::after { transform: scaleX(1); }
+.wl-svc-icon { font-size: 2.4rem; margin-bottom: 16px; display: block; }
+.wl-svc-card h3 { font-size: 18px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 10px; display: block; }
+.wl-svc-card p  { font-size: 14px; font-weight: 300; color: #4a5e4a !important; line-height: 1.7; margin-bottom: 18px; }
+.wl-svc-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #2a7a2a !important; transition: gap .2s; }
+.wl-svc-card:hover .wl-svc-link { gap: 10px; }
+
+/* ⑥ PHOTOS */
+.wl-photos { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
+.wl-photo { width: 100%; height: 320px; object-fit: cover; object-position: center; display: block; }
+
+/* ⑦ WHY */
+.wl-why { width: 100%; background: #ffffff; padding: 100px 6%; display: block; }
+.wl-why-head { margin-bottom: 60px; }
+.wl-why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 52px; }
+.wl-why-card { background: #f5f8f5; border: 1.5px solid #e8ede8; border-radius: 20px; padding: 40px 34px; transition: transform .25s, box-shadow .25s, border-color .25s; }
+.wl-why-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(12,26,12,.09); border-color: rgba(42,122,42,.2); }
+.wl-why-icon { width: 54px; height: 54px; border-radius: 14px; background: #edf5ed; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 20px; transition: background .25s; }
+.wl-why-card:hover .wl-why-icon { background: #2a7a2a; }
+.wl-why-card h3 { font-size: 17px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 12px; display: block; }
+.wl-why-card p  { font-size: 14px; font-weight: 300; color: #4a5e4a !important; line-height: 1.72; margin-bottom: 0; }
+.wl-testimonials { background: #0c1a0c; border-radius: 20px; padding: 44px 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.wl-test { display: flex; flex-direction: column; gap: 14px; }
+.wl-test-stars { font-size: 16px; letter-spacing: 2px; display: block; }
+.wl-test-text  { font-size: 14px; font-weight: 300; color: rgba(255,255,255,.7) !important; line-height: 1.72; font-style: italic; display: block; }
+.wl-test-name  { font-size: 13px; font-weight: 600; color: #ffffff !important; display: block; }
+.wl-test-city  { font-size: 11px; font-weight: 300; color: rgba(255,255,255,.38) !important; display: block; }
+
+/* ⑧ NEARBY */
+.wl-nearby { width: 100%; background: #f5f8f5; padding: 100px 6%; display: block; }
+.wl-nearby-head { margin-bottom: 56px; }
+.wl-nearby-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 44px; }
+.wl-nearby-card { background: #ffffff; border: 1.5px solid #e8ede8; border-radius: 14px; padding: 24px 22px; display: flex; align-items: center; gap: 14px; text-decoration: none; transition: border-color .25s, transform .2s; }
+.wl-nearby-card:hover { border-color: #2a7a2a; transform: translateY(-3px); }
+.wl-nearby-icon   { font-size: 1.5rem; flex-shrink: 0; }
+.wl-nearby-name   { font-size: 14px; font-weight: 600; color: #0c1a0c !important; display: block; margin-bottom: 2px; }
+.wl-nearby-county { font-size: 11px; font-weight: 300; color: #8fa88f !important; display: block; }
+
+/* ⑨ ECO */
+.wl-eco { width: 100%; background: #edf5ed; border-top: 3px solid rgba(42,122,42,.15); border-bottom: 3px solid rgba(42,122,42,.15); padding: 52px 6%; display: flex; align-items: center; gap: 40px; flex-wrap: wrap; }
+.wl-eco-icon { font-size: 3.5rem; flex-shrink: 0; }
+.wl-eco-body { flex: 1; min-width: 260px; }
+.wl-eco-body h3 { font-size: 20px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 10px; display: block; }
+.wl-eco-body p  { font-size: 15px; font-weight: 300; color: #4a5e4a !important; line-height: 1.7; margin-bottom: 0; }
+.wl-eco-body a  { color: #2a7a2a !important; font-weight: 500; }
+.wl-eco-pills   { display: flex; gap: 10px; flex-wrap: wrap; flex-shrink: 0; }
+.wl-eco-pill    { background: rgba(42,122,42,.1); border: 1px solid rgba(42,122,42,.22); border-radius: 40px; padding: 8px 18px; font-size: 13px; font-weight: 500; color: #2a7a2a !important; }
+
+/* ⑩ FAQ */
+.wl-faq { width: 100%; background: #ffffff; padding: 100px 6%; display: block; }
+.wl-faq-head { margin-bottom: 56px; }
+.wl-faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.wl-faq-card { background: #f5f8f5; border: 1.5px solid #e8ede8; border-radius: 16px; padding: 34px 30px; transition: border-color .25s, transform .25s; }
+.wl-faq-card:hover { border-color: rgba(42,122,42,.25); transform: translateY(-3px); }
+.wl-faq-q { font-size: 15px; font-weight: 700; color: #0c1a0c !important; display: block; margin-bottom: 12px; }
+.wl-faq-a { font-size: 14px; font-weight: 300; color: #4a5e4a !important; line-height: 1.72; display: block; margin-bottom: 0; }
+.wl-faq-a a { color: #2a7a2a !important; font-weight: 500; }
+
+/* ⑪ CTA */
+.wl-cta { width: 100%; background: #f5f8f5; padding: 100px 6%; display: block; }
+.wl-cta-inner { display: grid; grid-template-columns: 1fr 1.05fr; gap: 72px; align-items: flex-start; }
+.wl-cta-left .wl-h2  { margin-bottom: 20px; }
+.wl-cta-left .wl-sub { margin-bottom: 36px; }
+.wl-cta-info { display: flex; flex-direction: column; gap: 16px; margin-bottom: 36px; }
+.wl-cta-detail { display: flex; align-items: center; gap: 16px; background: #ffffff; border: 1.5px solid #e8ede8; border-radius: 14px; padding: 18px 22px; transition: border-color .25s, transform .2s; }
+.wl-cta-detail:hover { border-color: #2a7a2a; transform: translateX(4px); }
+.wl-cta-detail-icon  { font-size: 1.4rem; flex-shrink: 0; }
+.wl-cta-detail-label { font-size: 10px; font-weight: 600; color: #8fa88f !important; letter-spacing: 1.5px; text-transform: uppercase; display: block; margin-bottom: 3px; }
+.wl-cta-detail-val   { font-size: 16px; font-weight: 700; color: #2a7a2a !important; text-decoration: none; display: block; }
+.wl-cta-detail-val:hover { color: #0c1a0c !important; }
+.wl-review-link { display: flex; align-items: center; gap: 14px; background: #0c1a0c; border-radius: 14px; padding: 20px 24px; text-decoration: none; transition: background .2s; }
+.wl-review-link:hover { background: #132613; }
+.wl-review-stars { font-size: 20px; letter-spacing: 2px; flex-shrink: 0; }
+.wl-review-text  { font-size: 14px; font-weight: 400; color: rgba(255,255,255,.75) !important; line-height: 1.4; }
+.wl-review-text strong { color: #e8c83a !important; font-weight: 700; display: block; font-size: 16px; margin-bottom: 2px; }
+.wl-form-card { background: #ffffff; border: 1.5px solid #e8ede8; border-radius: 22px; padding: 44px 40px; box-shadow: 0 8px 48px rgba(12,26,12,.07); position: sticky; top: 24px; }
+.wl-form-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; padding-bottom: 22px; border-bottom: 1px solid #e8ede8; }
+.wl-form-title  { font-size: 18px; font-weight: 700; color: #0c1a0c !important; display: block; }
+.wl-form-sub    { font-size: 12px; font-weight: 300; color: #8fa88f !important; display: block; margin-top: 3px; }
+.wl-form-badge  { background: #edf5ed; border: 1px solid rgba(42,122,42,.2); border-radius: 30px; padding: 6px 14px; font-size: 11px; font-weight: 600; color: #2a7a2a !important; white-space: nowrap; }
+.wl-field-row   { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.wl-field-group { display: flex; flex-direction: column; gap: 7px; margin-bottom: 18px; }
+.wl-field-label { font-size: 12px; font-weight: 600; color: #0c1a0c !important; letter-spacing: .3px; display: block; }
+.wl-field-opt   { font-size: 11px; font-weight: 300; color: #8fa88f !important; }
+.wl-field-input { font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 400; color: #0c1a0c; background: #f8fbf8; border: 1.5px solid #dde8dd; border-radius: 10px; padding: 14px 16px; width: 100%; outline: none; transition: border-color .2s, box-shadow .2s, background .2s; -webkit-appearance: none; appearance: none; box-sizing: border-box; }
+.wl-field-input:focus { border-color: #2a7a2a; background: #fff; box-shadow: 0 0 0 3px rgba(42,122,42,.1); }
+.wl-field-input::placeholder { color: #b8cbb8; font-weight: 300; }
+.wl-field-select { cursor: pointer; background-color: #f8fbf8; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath fill='none' stroke='%232a7a2a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 42px; }
+.wl-field-textarea { min-height: 110px; resize: vertical; line-height: 1.65; }
+.wl-form-submit { width: 100%; padding: 18px 24px; background: #2a7a2a; color: #ffffff; border: none; border-radius: 12px; font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 8px; box-shadow: 0 6px 24px rgba(42,122,42,.35); transition: background .25s, transform .25s, box-shadow .25s; }
+.wl-form-submit:hover { background: #3da83d; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(42,122,42,.45); }
+.wl-form-privacy { font-size: 12px; font-weight: 300; color: #8fa88f !important; text-align: center; margin-top: 14px; margin-bottom: 0; display: block; }
+.wl-thankyou { text-align: center; padding: 20px 0; }
+.wl-thankyou__icon  { font-size: 3.5rem; display: block; margin-bottom: 20px; }
+.wl-thankyou__title { font-size: 26px; font-weight: 700; color: #0c1a0c !important; display: block; margin-bottom: 12px; }
+.wl-thankyou__msg   { font-size: 15px; font-weight: 300; color: #4a5e4a !important; line-height: 1.75; max-width: 360px; margin: 0 auto 28px; }
+.wl-thankyou__msg strong { color: #2a7a2a; font-weight: 600; }
+
+/* RESPONSIVE */
+@media (max-width: 1100px) { .wl-svc-grid { grid-template-columns: 1fr 1fr; } .wl-why-grid { grid-template-columns: 1fr 1fr; } .wl-nearby-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 960px)  { .wl-hero { grid-template-columns: 1fr; gap: 44px; padding: 90px 6% 80px; } .wl-hero__card { display: none; } .wl-local-wrap { grid-template-columns: 1fr; gap: 44px; } .wl-local-img { height: 320px; } .wl-cta-inner { grid-template-columns: 1fr; gap: 52px; } .wl-form-card { position: static; } .wl-testimonials { grid-template-columns: 1fr; gap: 28px; } .wl-photos { grid-template-columns: 1fr; } .wl-photo { height: 260px; } }
+@media (max-width: 768px)  { .wl-hero h1 { font-size: 36px; } .wl-stats { grid-template-columns: repeat(3, 1fr); } .wl-svc-grid { grid-template-columns: 1fr; } .wl-pest-grid { grid-template-columns: 1fr; } .wl-why-grid { grid-template-columns: 1fr; } .wl-nearby-grid { grid-template-columns: 1fr 1fr; } .wl-faq-grid { grid-template-columns: 1fr; } .wl-field-row { grid-template-columns: 1fr; } .wl-h2 { font-size: 32px; } }
+@media (max-width: 480px)  { .wl-hero h1 { font-size: 28px; } .wl-stats { grid-template-columns: repeat(2, 1fr); } .wl-stat:nth-child(5) { grid-column: 1/-1; border-right: none; } .wl-nearby-grid { grid-template-columns: 1fr; } .wl-eco { flex-direction: column; text-align: center; } .wl-eco-pills { justify-content: center; } .wl-form-card { padding: 32px 24px; } .wl-h2 { font-size: 26px; } }
+</style>
+
+<div class="wl-page">
+
+  <!-- ① HERO -->
+  <section class="wl-hero">
+    <div>
+      <div class="wl-hero__eyebrow">
+        <span class="wl-hero__dot"></span>
+        Willits, CA · Mendocino County · Gateway to the Redwoods
+      </div>
+      <h1>Pest Control in Willits —<br>Built for the <em>Redwood</em><br>Forest Environment.</h1>
+      <p class="wl-hero__sub">Willits sits at the gateway to California's coastal redwoods — surrounded by dense forest, oak woodland, and Eel River watershed tributaries that drive a distinct pest environment. Carpenter ants in damp timber, deer ticks from forest edges, and rodents from surrounding woodland make professional pest management essential here. Parker Pest Pro's Mendocino County team serves all of Willits with same-day response and forest-aware IPM.</p>
+      <div class="wl-hero__ctas">
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost wl-btn-green">Get a Free Willits Inspection →</a>
+        <a href="parker-pest-pro-services.html" target="_blank" rel="noopener" class="wl-btn-outline-dark">All Services</a>
+      </div>
+      <div class="wl-hero__trust">
+        <span class="wl-trust-pill">🌲 Forest-Aware Pest Control</span>
+        <span class="wl-trust-pill">🦟 Tick &amp; Flea Specialists</span>
+        <span class="wl-trust-pill">⚡ Same-Day Response</span>
+        <span class="wl-trust-pill">🔁 Satisfaction Guaranteed</span>
+      </div>
+    </div>
+
+    <div class="wl-hero__card">
+      <div class="wl-hero__card-title">📞 Reach Our Willits Team</div>
+      <div class="wl-info-row">
+        <span class="wl-info-icon">📍</span>
+        <div><span class="wl-info-name">Serving All of Willits</span><span class="wl-info-desc">Downtown · East &amp; West Willits · Brooktrails · Surrounding areas</span></div>
+      </div>
+      <div class="wl-info-row">
+        <span class="wl-info-icon">📞</span>
+        <div><span class="wl-info-name">(707) 513-6283</span><span class="wl-info-desc">Mendocino County line — Ukiah office serves Willits</span></div>
+      </div>
+      <div class="wl-info-row">
+        <span class="wl-info-icon">🐜</span>
+        <div><span class="wl-info-name">Carpenter Ant Specialists</span><span class="wl-info-desc">Damp redwood-adjacent timber — colony elimination</span></div>
+      </div>
+      <div class="wl-info-row">
+        <span class="wl-info-icon">🦟</span>
+        <div><span class="wl-info-name">Tick &amp; Flea Control</span><span class="wl-info-desc">Forest edge wildlife corridors — year-round exposure</span></div>
+      </div>
+      <div class="wl-info-row">
+        <span class="wl-info-icon">⭐</span>
+        <div><span class="wl-info-name">4.9★ Google Rating</span><span class="wl-info-desc">Mendocino County's most trusted pest control</span></div>
+      </div>
+      <a href="tel:7075136283" class="wl-hero__card-cta">Call Now: (707) 513-6283</a>
+      <span class="wl-hero__card-note">Same-day response · 23+ years in Mendocino County</span>
+    </div>
+  </section>
+
+  <!-- ② STATS -->
+  <div class="wl-stats">
+    <div class="wl-stat"><span class="wl-stat__num">23+</span><span class="wl-stat__label">Years in Mendocino County</span></div>
+    <div class="wl-stat"><span class="wl-stat__num">4.9 ★</span><span class="wl-stat__label">Google Rating</span></div>
+    <div class="wl-stat"><span class="wl-stat__num">5,000+</span><span class="wl-stat__label">Homes Protected</span></div>
+    <div class="wl-stat"><span class="wl-stat__num">Same-Day</span><span class="wl-stat__label">Response Available</span></div>
+    <div class="wl-stat"><span class="wl-stat__num">100%</span><span class="wl-stat__label">Satisfaction Guaranteed</span></div>
+  </div>
+
+  <!-- ③ LOCAL CONTEXT -->
+  <section class="wl-local">
+    <div class="wl-local-head">
+      <span class="wl-label">The Willits Pest Environment</span>
+      <h2 class="wl-h2">Redwood forest, oak woodland, and<br>Eel River watershed — <em>a unique pest picture.</em></h2>
+      <p class="wl-sub" style="max-width:620px;">Willits occupies a distinct ecological position in Mendocino County — sitting at the junction of inland valley agriculture and the coastal redwood forest corridor that runs from Highway 20 west to Fort Bragg. That transitional position creates a pest environment unlike any other community in our service area.</p>
+    </div>
+    <div class="wl-local-wrap">
+      <img
+        src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=900&auto=format&fit=crop&q=80"
+        alt="Redwood forest Mendocino County — Willits CA pest control environment"
+        class="wl-local-img" loading="lazy"
+      >
+      <div>
+        <p class="wl-sub" style="margin-bottom:28px;">Willits is the northernmost community in our Mendocino County service area — sitting at around 1,350 feet elevation in a valley surrounded by redwood forest to the west and oak-covered hills to the east. The Eel River's headwaters run near the city, keeping the surrounding landscape moist and the pest populations that depend on that moisture persistently active throughout the year.</p>
+        <div class="wl-local-points">
+          <div class="wl-local-point">
+            <div class="wl-local-point-icon">🌲</div>
+            <div>
+              <h3>Redwood Forest Edge — Carpenter Ants &amp; Wood Pests</h3>
+              <p>Willits' proximity to the coastal redwood belt means carpenter ant pressure here is among the highest in Mendocino County. Redwood forests sustain the moist conditions that make wood susceptible to carpenter ant excavation — and Willits homes with wood decking, older sill plates, and timber outbuildings adjacent to forested hillsides face this pressure year-round. Carpenter ants here are not a seasonal nuisance; they're a structural risk.</p>
+            </div>
+          </div>
+          <div class="wl-local-point">
+            <div class="wl-local-point-icon">🦌</div>
+            <div>
+              <h3>Forest Edge Wildlife Brings Tick &amp; Flea Pressure</h3>
+              <p>Willits' surrounding forest and open land supports dense populations of deer, wild turkey, foxes, raccoons, and squirrels — all of which carry ticks and fleas into residential areas when they move through gardens and yards. Willits residents with properties backing onto forested hillside or open pasture land face substantially elevated tick exposure compared to urban Mendocino County communities. Western black-legged tick (deer tick) populations are present in this area.</p>
+            </div>
+          </div>
+          <div class="wl-local-point">
+            <div class="wl-local-point-icon">🐿️</div>
+            <div>
+              <h3>Surrounded Woodland Sustains Year-Round Rodent Pressure</h3>
+              <p>Willits' valley position surrounded by forested hills means residential properties on the town's edges face continuous rodent pressure from surrounding woodland — not just the seasonal harvest-displacement event that drives rodent issues in Ukiah. Norway rats, deer mice, and wood rats are all active in Willits, with deer mice particularly common in properties bordering open land and posing hantavirus risk when their droppings accumulate in crawl spaces.</p>
+            </div>
+          </div>
+        </div>
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost wl-btn-green">Get a Free Willits Assessment →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ PEST PRESSURE -->
+  <section class="wl-pests">
+    <span class="wl-label">Willits' Most Common Pests</span>
+    <h2 class="wl-h2">Forest, woodland, and valley —<br>Willits has its own pest calendar.</h2>
+    <p class="wl-sub">Willits' blend of redwood forest edge, agricultural land, and inland valley creates a pest profile that differs meaningfully from coastal Fort Bragg and warmer Ukiah. Here are the six pests driving the most service calls from Willits and surrounding north Mendocino County.</p>
+
+    <div class="wl-pest-grid">
+      <div class="wl-pest-card">
+        <span class="wl-pest-icon">🐜</span>
+        <h3>Carpenter Ants — Structural Risk</h3>
+        <p>Willits' most damaging pest — and the forest setting is why. Carpenter ants excavate galleries in moist, softening wood — exactly what Willits' redwood-adjacent climate produces in older sill plates, deck joists, and timber outbuildings. Unlike Argentine ants that forage for food, carpenter ants are destroying your structure. Professional treatment reaches satellite colonies inside the wood — not just surface foragers — and addresses the moisture drivers behind the infestation.</p>
+      </div>
+      <div class="wl-pest-card">
+        <span class="wl-pest-icon">🦟</span>
+        <h3>Ticks — Western Black-Legged Tick</h3>
+        <p>Western black-legged ticks (deer ticks) are present in Willits' surrounding woodland and open land — carried by deer, foxes, and wild turkeys that move through residential gardens and yards. Lyme disease is endemic to Mendocino County's tick population. Properties bordering forested hillside or open pasture — particularly in Brooktrails and east Willits — face the highest residential tick exposure. Pet protection and yard perimeter treatment significantly reduce risk.</p>
+      </div>
+      <div class="wl-pest-card">
+        <span class="wl-pest-icon">🐀</span>
+        <h3>Rodents — Norway Rat &amp; Deer Mouse</h3>
+        <p>Willits' surrounding woodland sustains year-round rodent pressure on residential properties — both Norway rats (common in older buildings and near food sources) and deer mice (common in properties bordering open land, and primary carriers of hantavirus). Crawl space entry is the most common access route in Willits. Exclusion work combined with monitoring is the most effective long-term rodent strategy for Willits properties on forested or open land edges.</p>
+      </div>
+      <div class="wl-pest-card">
+        <span class="wl-pest-icon">🐜</span>
+        <h3>Argentine Ants — Spring &amp; Summer</h3>
+        <p>Argentine ant supercolonies are active throughout Willits from March through October — invading kitchens and bathrooms as temperatures rise. While Willits' cooler elevation means Argentine ant pressure is less severe than in warmer Ukiah, the species still forms massive supercolonies in Willits' residential areas. Colony-targeting bait rather than surface spray is the only approach that provides lasting relief.</p>
+      </div>
+      <div class="wl-pest-card">
+        <span class="wl-pest-icon">🪲</span>
+        <h3>Earwigs &amp; Crawling Insects</h3>
+        <p>Willits' moist valley floor and irrigated residential gardens create ideal earwig conditions throughout the growing season. Earwigs enter homes in large numbers through ground-level gaps in spring and fall. The surrounding forest also sustains populations of centipedes, ground beetles, and pillbugs that enter structures during wet weather. A comprehensive exterior perimeter treatment addresses all of these moisture-associated crawling species.</p>
+      </div>
+      <div class="wl-pest-card">
+        <span class="wl-pest-icon">🐝</span>
+        <h3>Wasps — Paper Wasps &amp; Yellowjackets</h3>
+        <p>Paper wasps build under Willits eaves and in outbuildings throughout summer. Yellowjackets nest in Willits' residential lawns and particularly in the open areas of surrounding agricultural and forest land adjacent to town — creating hazard zones for anyone working or walking near those edges. Willits' more rural setting means yellowjacket nests are often larger and less visible than in urban communities, making professional assessment important before any disturbance.</p>
+      </div>
+    </div>
+
+    <div class="wl-pests-cta">
+      <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost wl-btn-green">Get a Free Willits Pest Assessment →</a>
+    </div>
+  </section>
+
+  <!-- ⑤ SERVICES -->
+  <section class="wl-services">
+    <div class="wl-services-head">
+      <span class="wl-label">Our Willits Services</span>
+      <h2 class="wl-h2">Every pest problem in Willits.<br><em>Forest-aware. Eel River safe.</em></h2>
+      <p class="wl-sub" style="max-width:580px;">Our Mendocino County team serves all of Willits and surrounding north Mendocino communities — from Brooktrails to Laytonville — with same-day response and pest management built around the specific pressures of the redwood-adjacent environment.</p>
+    </div>
+    <div class="wl-svc-grid">
+
+      <div class="wl-svc-card">
+        <span class="wl-svc-icon">🐜</span>
+        <h3>Carpenter Ant Control</h3>
+        <p>Non-repellent professional treatment that workers carry back to satellite colonies inside damp wood — eliminating the colony, not just surface foragers. Moisture assessment included. The most important service for Willits' redwood-adjacent properties.</p>
+        <a href="ant-control.php" target="_blank" rel="noopener" class="wl-svc-link">Ant Control →</a>
+      </div>
+
+      <div class="wl-svc-card">
+        <span class="wl-svc-icon">🦟</span>
+        <h3>Flea &amp; Tick Control</h3>
+        <p>Yard perimeter treatment targeting the wildlife corridors and garden edges where deer, foxes, and raccoons introduce ticks. IGR products break the flea breeding cycle. The highest-priority service for Willits households with pets or children playing in yards that border open land or forested areas.</p>
+        <a href="flea-tick-control.php" target="_blank" rel="noopener" class="wl-svc-link">Flea &amp; Tick Control →</a>
+      </div>
+
+      <div class="wl-svc-card">
+        <span class="wl-svc-icon">🐀</span>
+        <h3>Rodent Control</h3>
+        <p>Exclusion-first rodent control addressing Norway rats and deer mice. Special attention to crawl space vents and foundation gaps on properties bordering open land — where deer mouse populations are highest and hantavirus risk is most relevant. Monitoring stations and full written report included.</p>
+        <a href="general-pest-control.php" target="_blank" rel="noopener" class="wl-svc-link">Rodent Control →</a>
+      </div>
+
+      <div class="wl-svc-card">
+        <span class="wl-svc-icon">🕷️</span>
+        <h3>Spider Control</h3>
+        <p>Black widow inspection and full egg sac removal in Willits garages, sheds, and wood storage. Web removal from all harborage areas. Exterior perimeter barrier. Willits' woodland setting creates persistent spider pressure in outbuildings and wood storage throughout the year.</p>
+        <a href="/spider-control" target="_blank" rel="noopener" class="wl-svc-link">Spider Control →</a>
+      </div>
+
+      <div class="wl-svc-card">
+        <span class="wl-svc-icon">🐝</span>
+        <h3>Wasp &amp; Bee Removal</h3>
+        <p>Complete nest removal for paper wasps, yellowjackets, and hornets. Honey bees relocated to local Mendocino County beekeepers. Same-day response for Willits nests in high-traffic areas. Rural Willits properties assessed for large ground nest yellowjacket activity in surrounding open land.</p>
+        <a href="/wasp-and-bee-removal" target="_blank" rel="noopener" class="wl-svc-link">Wasp &amp; Bee Removal →</a>
+      </div>
+
+      <div class="wl-svc-card">
+        <span class="wl-svc-icon">🪲</span>
+        <h3>General Pest Control</h3>
+        <p>Perimeter treatment for earwigs, silverfish, centipedes, and crawling insects. Argentine ant colony-targeting bait. Year-round interior and exterior management for Willits homes facing ongoing woodland pest pressure from surrounding natural areas.</p>
+        <a href="general-pest-control.php" target="_blank" rel="noopener" class="wl-svc-link">General Pest Control →</a>
+      </div>
+
+      <div class="wl-svc-card">
+        <span class="wl-svc-icon">🐾</span>
+        <h3>Crawl Space Treatment</h3>
+        <p>Critical for Willits properties bordering open land. Full access inspection for deer mouse activity (hantavirus risk advisory included), rodent exclusion, spider treatment, and moisture assessment. Written report provided. Same visit covers animal removal and pest treatment.</p>
+        <a href="/crawl-space-treatment" target="_blank" rel="noopener" class="wl-svc-link">Crawl Space →</a>
+      </div>
+
+      <div class="wl-svc-card">
+        <span class="wl-svc-icon">🪳</span>
+        <h3>Cockroach Control</h3>
+        <p>Targeted gel bait and IGR for German cockroach elimination in Willits homes, restaurants, and commercial properties. Health department documentation for Willits food service businesses. No broadcast spraying — products placed in harborage zones for complete colony elimination.</p>
+        <a href="cockroach-control.php" target="_blank" rel="noopener" class="wl-svc-link">Cockroach Control →</a>
+      </div>
+
+      <div class="wl-svc-card">
+        <span class="wl-svc-icon">📅</span>
+        <h3>Year-Round Protection Plan</h3>
+        <p>Willits' woodland surroundings mean pest pressure continues all year — carpenter ants and rodents year-round, ticks and fleas throughout the warm months, Argentine ants in spring and summer. Quarterly management with unlimited between-visit callbacks is the right approach for north Mendocino County properties.</p>
+        <a href="all-seasons-pest-control.php" target="_blank" rel="noopener" class="wl-svc-link">Seasonal Plan →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑥ PHOTOS -->
+  <div class="wl-photos">
+    <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=800&auto=format&fit=crop&q=80"
+         alt="Redwood forest Mendocino County — Willits pest control environment"
+         class="wl-photo" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=800&auto=format&fit=crop&q=80"
+         alt="Parker Pest Pro technician inspection service Willits Mendocino County"
+         class="wl-photo" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&auto=format&fit=crop&q=80"
+         alt="Professional pest control service Willits CA north Mendocino County"
+         class="wl-photo" loading="lazy">
+  </div>
+
+  <!-- ⑦ WHY PARKER -->
+  <section class="wl-why">
+    <div class="wl-why-head">
+      <span class="wl-label">Why Willits Chooses Parker Pest Pro</span>
+      <h2 class="wl-h2">Mendocino County expertise<br>built for <em>the forest environment.</em></h2>
+    </div>
+
+    <div class="wl-why-grid">
+      <div class="wl-why-card">
+        <div class="wl-why-icon">🌲</div>
+        <h3>Forest-Environment Expertise</h3>
+        <p>Willits' pest profile — dominated by carpenter ants, deer mice, and ticks rather than Argentine ants and cockroaches — requires a service approach built around the woodland environment. Our Mendocino County team has 23 years of experience managing the specific pest pressures of the redwood-adjacent inland valley. Forest pest control is not a variation of urban pest control — it requires different species knowledge, different treatment priorities, and different product choices.</p>
+      </div>
+      <div class="wl-why-card">
+        <div class="wl-why-icon">🦌</div>
+        <h3>Tick &amp; Deer Mouse Risk Awareness</h3>
+        <p>Lyme disease from western black-legged ticks and hantavirus from deer mice are genuine public health risks in Willits' surrounding environment — not theoretical concerns. Our technicians understand the specific tick species present in Mendocino County's woodland, how deer mouse populations peak in the fall when they seek warm indoor shelter, and what crawl space conditions create hantavirus risk. We address these risks directly, including providing hantavirus protocol advisory for crawl space work.</p>
+      </div>
+      <div class="wl-why-card">
+        <div class="wl-why-icon">💧</div>
+        <h3>Eel River Watershed Responsible</h3>
+        <p>Willits sits at the headwaters of the Eel River system — a watershed that supports critical salmon and steelhead habitat throughout Mendocino County. Every product we use in Willits is reviewed for Eel River watershed compatibility. We follow strict application guidelines near drainage channels and seasonal waterways, and select formulations with low aquatic toxicity throughout the north Mendocino County service area.</p>
+      </div>
+      <div class="wl-why-card">
+        <div class="wl-why-icon">📍</div>
+        <h3>Serving All of Willits</h3>
+        <p>Our Mendocino County team serves all of Willits — downtown, East Willits, West Willits, and the Brooktrails community — as well as surrounding communities including Laytonville, Covelo, and north Mendocino County properties. Call our Mendocino County line at (707) 513-6283 to confirm same-day availability for your specific Willits address.</p>
+      </div>
+      <div class="wl-why-card">
+        <div class="wl-why-icon">⚡</div>
+        <h3>Same-Day Response</h3>
+        <p>Our Mendocino County team is in the field across Willits and surrounding communities regularly. Same-day response is available across Willits when you call before noon. Because Willits is a smaller community north of Ukiah, we recommend calling early to secure same-day scheduling — afternoon appointments fill quickly across our north Mendocino County service area.</p>
+      </div>
+      <div class="wl-why-card">
+        <div class="wl-why-icon">🔁</div>
+        <h3>Guaranteed Results</h3>
+        <p>If pests return between scheduled visits, we return and treat at no additional charge. Our guarantee applies across all Willits service types — one-time treatments with 30-day callback protection, and seasonal plan clients with unlimited between-visit response. The woodland setting around Willits means ongoing vigilance is more important than anywhere — and we stand behind that commitment.</p>
+      </div>
+    </div>
+
+    <div class="wl-testimonials">
+      <div class="wl-test">
+        <span class="wl-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="wl-test-text">"Carpenter ants had gotten into our deck framing and garage sill plate — we're on the edge of the forest and everything stays damp. Parker found the satellite colonies inside the wood, treated properly, and gave us real advice about the moisture issues driving the problem. Two years clean. The only company that actually understood the forest ant problem we were dealing with."</span>
+        <span class="wl-test-name">Robert &amp; Jan K.</span>
+        <span class="wl-test-city">Willits, CA · Google Review</span>
+      </div>
+      <div class="wl-test">
+        <span class="wl-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="wl-test-text">"We back onto the hillside in Brooktrails and the tick issue with our dogs was constant — they were picking up ticks in the yard every week. Parker treated the yard perimeter and the garden edges where the deer come through. Significant reduction in tick finds on the dogs within two weeks. Finally a company that understood the wildlife-corridor tick problem we have up here."</span>
+        <span class="wl-test-name">Sarah M.</span>
+        <span class="wl-test-city">Willits — Brooktrails · Google Review</span>
+      </div>
+      <div class="wl-test">
+        <span class="wl-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="wl-test-text">"Had deer mice in the crawl space — found out during a routine inspection. Parker handled the exclusion, sealed several entry points we'd never have found, and gave us the hantavirus safety information for our own peace of mind. The written report was thorough and really useful. Really appreciated the professionalism and the fact that they take the deer mouse risk seriously in this area."</span>
+        <span class="wl-test-name">Linda C.</span>
+        <span class="wl-test-city">Willits, CA · Google Review</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑧ NEARBY -->
+  <section class="wl-nearby">
+    <div class="wl-nearby-head">
+      <span class="wl-label">Also Serving Nearby Communities</span>
+      <h2 class="wl-h2">We serve north Mendocino County<br>and the surrounding region.</h2>
+      <p class="wl-sub" style="max-width:560px;">Our Mendocino County team covers all of north Mendocino County from Willits — plus connections south to Ukiah and the broader Mendocino Coast through our Fort Bragg office.</p>
+    </div>
+    <div class="wl-nearby-grid">
+      <a href="ukiah-ca.php" target="_blank" rel="noopener" class="wl-nearby-card">
+        <span class="wl-nearby-icon">📍</span>
+        <div><span class="wl-nearby-name">Ukiah</span><span class="wl-nearby-county">Mendocino County</span></div>
+      </a>
+      <a href="fort-bragg-ca.php" target="_blank" rel="noopener" class="wl-nearby-card">
+        <span class="wl-nearby-icon">📍</span>
+        <div><span class="wl-nearby-name">Fort Bragg</span><span class="wl-nearby-county">Mendocino Coast</span></div>
+      </a>
+      <a href="redwood-valley-ca.php" target="_blank" rel="noopener" class="wl-nearby-card">
+        <span class="wl-nearby-icon">📍</span>
+        <div><span class="wl-nearby-name">Redwood Valley</span><span class="wl-nearby-county">Mendocino County</span></div>
+      </a>
+      <a href="mendocino-ca.php" target="_blank" rel="noopener" class="wl-nearby-card">
+        <span class="wl-nearby-icon">📍</span>
+        <div><span class="wl-nearby-name">Mendocino</span><span class="wl-nearby-county">Mendocino Coast</span></div>
+      </a>
+      <a href="boonville-ca.php" target="_blank" rel="noopener" class="wl-nearby-card">
+        <span class="wl-nearby-icon">📍</span>
+        <div><span class="wl-nearby-name">Boonville</span><span class="wl-nearby-county">Anderson Valley</span></div>
+      </a>
+      <a href="lakeport-ca.php" target="_blank" rel="noopener" class="wl-nearby-card">
+        <span class="wl-nearby-icon">📍</span>
+        <div><span class="wl-nearby-name">Lakeport</span><span class="wl-nearby-county">Lake County</span></div>
+      </a>
+      <a href="cloverdale-ca.php" target="_blank" rel="noopener" class="wl-nearby-card">
+        <span class="wl-nearby-icon">📍</span>
+        <div><span class="wl-nearby-name">Cloverdale</span><span class="wl-nearby-county">Sonoma County</span></div>
+      </a>
+      <a href="windsor-ca.php" target="_blank" rel="noopener" class="wl-nearby-card">
+        <span class="wl-nearby-icon">📍</span>
+        <div><span class="wl-nearby-name">Windsor</span><span class="wl-nearby-county">Sonoma County</span></div>
+      </a>
+    </div>
+    <div style="text-align:center;">
+      <a href="/service-areas" target="_blank" rel="noopener" class="btn btn-ghost wl-btn-green">View All 18 Service Areas →</a>
+    </div>
+  </section>
+
+  <!-- ⑨ ECO -->
+  <div class="wl-eco">
+    <span class="wl-eco-icon">🌲</span>
+    <div class="wl-eco-body">
+      <h3>Eel River Watershed Compatible — Forest-Responsible Pest Control in Willits</h3>
+      <p>Willits sits at the headwaters of the Eel River — a watershed that supports active salmon and steelhead runs throughout Mendocino County. Every product we use in Willits is reviewed for Eel River watershed compatibility. We follow strict buffer zones near drainage channels and seasonal waterways, and select low-aquatic-toxicity formulations throughout north Mendocino County. The forest around Willits is part of why people live here — and our pest control approach protects it. Learn more about our <a href="eco-friendly-pest-control.php" target="_blank" rel="noopener">eco-friendly approach</a>.</p>
+    </div>
+    <div class="wl-eco-pills">
+      <span class="wl-eco-pill">🐟 Eel River Safe</span>
+      <span class="wl-eco-pill">🌲 Forest Responsible</span>
+      <span class="wl-eco-pill">🐾 Pet &amp; Child Safe</span>
+      <span class="wl-eco-pill">🎯 Targeted IPM</span>
+    </div>
+  </div>
+
+  <!-- ⑩ FAQ -->
+  <section class="wl-faq">
+    <div class="wl-faq-head">
+      <span class="wl-label">Willits Pest Control FAQ</span>
+      <h2 class="wl-h2">Questions from Willits<br>homeowners and rural property owners.</h2>
+    </div>
+    <div class="wl-faq-grid">
+
+      <div class="wl-faq-card">
+        <span class="wl-faq-q">Why are carpenter ants such a bigger problem in Willits than in Ukiah?</span>
+        <p class="wl-faq-a">Elevation and forest proximity. Willits sits at around 1,350 feet surrounded by redwood and mixed conifer forest — an environment that stays significantly moister than Ukiah's warmer inland valley. Carpenter ants specifically target wood that has been softened by persistent moisture. Willits' forest-adjacent homes have sill plates, deck framing, and outbuilding timber that stays damp in ways that Ukiah properties simply don't. This creates ideal carpenter ant habitat that requires colony-level elimination — not just surface treatment — to address effectively.</p>
+      </div>
+
+      <div class="wl-faq-card">
+        <span class="wl-faq-q">Is Lyme disease a real risk in Willits?</span>
+        <p class="wl-faq-a">Yes — Mendocino County, including the Willits area, has documented western black-legged tick populations that carry Lyme disease. Properties bordering forested hillside, open grassland, and deer travel corridors — particularly in Brooktrails and east Willits — face the highest residential exposure. Tick population management through yard perimeter treatment, combined with personal protection practices and regular tick checks on pets and people, provides the most effective risk reduction. Call us about our Willits flea and tick control service if you have concerns.</p>
+      </div>
+
+      <div class="wl-faq-card">
+        <span class="wl-faq-q">Are deer mice in my crawl space a hantavirus risk?</span>
+        <p class="wl-faq-a">Potentially yes — deer mice (Peromyscus maniculatus) are the primary hantavirus reservoir in California, and they are present in Willits' surrounding open land and forest edge. The risk comes from breathing airborne particles from disturbed droppings, not from touching mice directly. We strongly advise against homeowner DIY access to crawl spaces with suspected deer mouse activity. Our technicians use appropriate PPE for crawl space work in north Mendocino County and provide hantavirus advisory as part of every crawl space inspection report in this area.</p>
+      </div>
+
+      <div class="wl-faq-card">
+        <span class="wl-faq-q">How quickly can you respond to a Willits pest emergency?</span>
+        <p class="wl-faq-a">Our Mendocino County team is in the field across Willits and surrounding communities regularly. Same-day response is available across Willits when you call before noon at (707) 513-6283. Because Willits is a smaller community and our technicians cover a wide north Mendocino County area, we recommend calling early in the day to secure same-day scheduling. Next-day response is always available when same-day slots are full.</p>
+      </div>
+
+      <div class="wl-faq-card">
+        <span class="wl-faq-q">Do you serve Brooktrails and other surrounding Willits communities?</span>
+        <p class="wl-faq-a">Yes — we serve all of Willits including Brooktrails, East Willits, West Willits, and surrounding north Mendocino County communities. Brooktrails properties in particular face elevated tick and carpenter ant pressure due to their direct forest edge position, and we serve this community regularly. Call (707) 513-6283 to confirm availability for your specific address.</p>
+      </div>
+
+      <div class="wl-faq-card">
+        <span class="wl-faq-q">Are your products safe near Willits' creeks and the Eel River watershed?</span>
+        <p class="wl-faq-a">Yes — Eel River watershed compatibility is mandatory in our product selection for every Willits service. We avoid products with high aquatic toxicity near drainage channels and seasonal waterways, follow strict buffer zone guidelines, and select low-leaching formulations throughout north Mendocino County. Willits' position at the Eel River headwaters makes this consideration particularly important — and it shapes our product choices on every service call in the area.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑪ CTA + FORM -->
+  <section class="wl-cta">
+    <div class="wl-cta-inner">
+      <div class="wl-cta-left">
+        <span class="wl-label">Your Willits Pest Control Team</span>
+        <h2 class="wl-h2">Get a free inspection for<br>your <em>Willits property</em> today.</h2>
+        <p class="wl-sub" style="margin-bottom:36px;">Same-day response available across Willits and north Mendocino County. Call our Mendocino County line or complete the form and our team will be in touch within 1 hour during business hours.</p>
+
+        <div class="wl-cta-info">
+          <div class="wl-cta-detail">
+            <span class="wl-cta-detail-icon">📞</span>
+            <div>
+              <span class="wl-cta-detail-label">Mendocino County Line</span>
+              <a href="tel:7075136283" class="wl-cta-detail-val">(707) 513-6283</a>
+            </div>
+          </div>
+          <div class="wl-cta-detail">
+            <span class="wl-cta-detail-icon">📍</span>
+            <div>
+              <span class="wl-cta-detail-label">Serving Willits &amp; North Mendocino</span>
+              <span class="wl-cta-detail-val" style="font-size:14px;color:#0c1a0c !important;font-weight:500;">Willits · Brooktrails · Laytonville · Covelo &amp; beyond</span>
+            </div>
+          </div>
+          <div class="wl-cta-detail">
+            <span class="wl-cta-detail-icon">🕐</span>
+            <div>
+              <span class="wl-cta-detail-label">Response Time</span>
+              <span class="wl-cta-detail-val" style="font-size:14px;color:#0c1a0c !important;font-weight:500;">Same-day available — call early to secure</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://g.page/r/CUEE3nSiHlKEEBM/review" target="_blank" rel="noopener" class="wl-review-link">
+          <span class="wl-review-stars">⭐⭐⭐⭐⭐</span>
+          <span class="wl-review-text">
+            <strong>4.9★ on Google</strong>
+            Leave us a review — Mendocino County
+          </span>
+        </a>
+      </div>
+
+      <div>
+        <div class="wl-form-card" id="wlFormCard">
+          <div class="wl-form-head">
+            <div>
+              <span class="wl-form-title">Free Willits Inspection</span>
+              <span class="wl-form-sub">North Mendocino County · Same-day available · 1-hour response</span>
+            </div>
+            <span class="wl-form-badge">📍 Willits</span>
+          </div>
+
+          <form id="wlContactForm" action="https://formspree.io/f/xgorbaba" method="POST">
+
+            <div class="wl-field-row">
+              <div class="wl-field-group">
+                <label class="wl-field-label" for="wl_fname">First Name</label>
+                <input class="wl-field-input" type="text" id="wl_fname" name="first_name" placeholder="John" required>
+              </div>
+              <div class="wl-field-group">
+                <label class="wl-field-label" for="wl_lname">Last Name</label>
+                <input class="wl-field-input" type="text" id="wl_lname" name="last_name" placeholder="Smith" required>
+              </div>
+            </div>
+
+            <div class="wl-field-row">
+              <div class="wl-field-group">
+                <label class="wl-field-label" for="wl_email">Email</label>
+                <input class="wl-field-input" type="email" id="wl_email" name="email" placeholder="john@email.com" required>
+              </div>
+              <div class="wl-field-group">
+                <label class="wl-field-label" for="wl_phone">Phone</label>
+                <input class="wl-field-input" type="tel" id="wl_phone" name="phone" placeholder="(707) 000-0000" required>
+              </div>
+            </div>
+
+            <div class="wl-field-group">
+              <label class="wl-field-label" for="wl_address">Property Address <span class="wl-field-opt">(optional)</span></label>
+              <input class="wl-field-input" type="text" id="wl_address" name="address" placeholder="123 Main St, Willits, CA">
+            </div>
+
+            <div class="wl-field-group">
+              <label class="wl-field-label" for="wl_service">Service Needed</label>
+              <select class="wl-field-input wl-field-select" id="wl_service" name="service" required>
+                <option value="" disabled selected>What can we help with?</option>
+                <option>Carpenter Ants — wood damage</option>
+                <option>Ticks — yard / pets</option>
+                <option>Rodents — rats or deer mice</option>
+                <option>Fleas — indoor / outdoor</option>
+                <option>Spiders / Black Widows</option>
+                <option>Wasps or Bees</option>
+                <option>General Ants — indoor</option>
+                <option>Earwigs / Crawling Insects</option>
+                <option>Crawl Space Inspection</option>
+                <option>Seasonal Protection Plan</option>
+                <option>General inspection — not sure</option>
+              </select>
+            </div>
+
+            <div class="wl-field-group">
+              <label class="wl-field-label" for="wl_msg">Tell Us More <span class="wl-field-opt">(optional)</span></label>
+              <textarea class="wl-field-input wl-field-textarea" id="wl_msg" name="message" placeholder="Do you border forested hillside or open land? Are you in Brooktrails or a rural area? Any concerns about deer mice or ticks specifically? What pests are you dealing with and where in the property? The more detail, the better prepared we'll be..."></textarea>
+            </div>
+
+            <input type="hidden" name="location" value="Willits, CA">
+            <input type="hidden" name="office" value="Mendocino County — (707) 513-6283">
+
+            <button type="submit" class="wl-form-submit" id="wlSubmitBtn">
+              <span id="wlBtnText">Request Free Willits Inspection →</span>
+              <span id="wlBtnLoad" style="display:none;">Sending your request...</span>
+            </button>
+            <p class="wl-form-privacy">🔒 Private &amp; never shared · No spam · No obligation</p>
+          </form>
+
+          <div class="wl-thankyou" id="wlThankYou" style="display:none;">
+            <span class="wl-thankyou__icon">✅</span>
+            <span class="wl-thankyou__title">Request Received!</span>
+            <p class="wl-thankyou__msg">Our Mendocino County team will be in touch within <strong>1 hour</strong> during business hours. Same-day inspection available across Willits.</p>
+            <div style="background:#edf5ed;border-radius:14px;padding:22px 24px;text-align:center;">
+              <p style="font-size:11px;font-weight:600;color:#8fa88f;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;">Or call us direct</p>
+              <a href="tel:7075136283" style="font-size:22px;font-weight:800;color:#2a7a2a;display:block;">(707) 513-6283</a>
+              <p style="font-size:12px;color:#4a5e4a;margin-top:4px;margin-bottom:0;">Mendocino County · Serving Willits &amp; north Mendocino</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function() {
+  var form    = document.getElementById('wlContactForm');
+  var thanks  = document.getElementById('wlThankYou');
+  var btnText = document.getElementById('wlBtnText');
+  var btnLoad = document.getElementById('wlBtnLoad');
+  var btn     = document.getElementById('wlSubmitBtn');
+  if (!form) return;
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    btnText.style.display = 'none'; btnLoad.style.display = 'inline';
+    btn.disabled = true; btn.style.opacity = '.72';
+    fetch('https://formspree.io/f/xgorbaba', {
+      method:'POST', body: new FormData(form), headers:{'Accept':'application/json'}
+    })
+    .then(function(r) {
+      if (r.ok) {
+        form.style.transition = 'opacity .3s ease'; form.style.opacity = '0';
+        setTimeout(function() {
+          form.style.display = 'none';
+          thanks.style.display = 'block'; thanks.style.opacity = '0';
+          thanks.style.transition = 'opacity .35s ease';
+          setTimeout(function() { thanks.style.opacity = '1'; }, 20);
+          thanks.scrollIntoView({ behavior:'smooth', block:'center' });
+        }, 300);
+      } else {
+        btnText.textContent = 'Something went wrong — please try again';
+        btnText.style.display = 'inline'; btnLoad.style.display = 'none';
+        btn.disabled = false; btn.style.opacity = '1'; btn.style.background = '#c0392b';
+      }
+    })
+    .catch(function() {
+      btnText.textContent = 'Connection error — please try again';
+      btnText.style.display = 'inline'; btnLoad.style.display = 'none';
+      btn.disabled = false; btn.style.opacity = '1'; btn.style.background = '#c0392b';
+    });
+  });
+})();
+</script>

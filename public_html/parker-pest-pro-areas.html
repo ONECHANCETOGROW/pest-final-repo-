@@ -1,0 +1,1317 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ─── RESET ─────────────────────────────── */
+.ar-page *, .ar-page *::before, .ar-page *::after { box-sizing: border-box; }
+.ar-page {
+  font-family: 'Poppins', sans-serif;
+  color: #0c1a0c; line-height: 1.6; width: 100%; display: block;
+}
+.ar-page a   { text-decoration: none; }
+.ar-page img { display: block; max-width: 100%; }
+.ar-page h1, .ar-page h2, .ar-page h3, .ar-page h4 { margin: 0; padding: 0; }
+.ar-page ul  { list-style: none; margin: 0; padding: 0; }
+.ar-page p   { margin: 0 0 16px 0; padding: 0; }
+.ar-page p:last-child { margin-bottom: 0; }
+
+/* ─── SHARED ─────────────────────────────── */
+.ar-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 2.5px;
+  text-transform: uppercase; color: #2a7a2a !important;
+  margin-bottom: 14px; display: block;
+}
+.ar-h2 {
+  font-size: 42px; font-weight: 700; color: #0c1a0c !important;
+  line-height: 1.15; margin-bottom: 16px; display: block;
+}
+.ar-h2 em { font-style: normal; color: #2a7a2a; }
+.ar-sub {
+  font-size: 16px; font-weight: 300; color: #4a5e4a !important;
+  line-height: 1.75; display: block;
+}
+.ar-btn-green {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: #2a7a2a; color: #ffffff !important;
+  padding: 14px 30px; border-radius: 10px;
+  font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 600;
+  text-decoration: none; box-shadow: 0 6px 24px rgba(42,122,42,.32);
+  transition: background .25s, transform .25s, box-shadow .25s;
+}
+.ar-btn-green:hover { background: #3da83d; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(42,122,42,.45); }
+.ar-btn-outline {
+  display: inline-flex; align-items: center; gap: 10px;
+  border: 1.5px solid rgba(255,255,255,.32); color: #ffffff !important;
+  padding: 14px 26px; border-radius: 10px;
+  font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 500;
+  text-decoration: none; transition: border-color .25s, background .25s;
+}
+.ar-btn-outline:hover { border-color: rgba(255,255,255,.65); background: rgba(255,255,255,.07); }
+
+/* ══════════════════════════════════════════
+   ① HERO
+══════════════════════════════════════════ */
+.ar-hero {
+  width: 100%; padding: 130px 6% 110px;
+  background-color: #0c1a0c;
+  background-image:
+    linear-gradient(135deg, rgba(12,26,12,.96) 0%, rgba(26,46,26,.88) 50%, rgba(42,122,42,.22) 100%),
+    url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1800&auto=format&fit=crop&q=80');
+  background-size: cover; background-position: center;
+  display: block; text-align: center;
+}
+.ar-hero__eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(232,200,58,.12); border: 1px solid rgba(232,200,58,.3);
+  border-radius: 40px; padding: 6px 18px;
+  font-size: 11px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: #e8c83a !important; margin-bottom: 28px;
+}
+.ar-hero__dot {
+  width: 7px; height: 7px; border-radius: 50%; background: #e8c83a;
+  animation: ar-pulse 2s infinite;
+}
+@keyframes ar-pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.5)} }
+.ar-hero h1 {
+  font-size: 58px; font-weight: 700; line-height: 1.1;
+  color: #ffffff !important; margin-bottom: 22px; display: block;
+}
+.ar-hero h1 em { font-style: normal; color: #3da83d; }
+.ar-hero__sub {
+  font-size: 18px; font-weight: 300; color: rgba(255,255,255,.65) !important;
+  max-width: 640px; margin: 0 auto 44px; line-height: 1.75; display: block;
+}
+.ar-hero__ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 52px; }
+.ar-hero__trust { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.ar-trust-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+  border-radius: 40px; padding: 8px 16px;
+  font-size: 13px; font-weight: 400; color: rgba(255,255,255,.78) !important;
+}
+
+/* ══════════════════════════════════════════
+   ② STATS BAR
+══════════════════════════════════════════ */
+.ar-stats {
+  width: 100%; background: #2a7a2a; padding: 32px 6%;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+}
+.ar-stat {
+  text-align: center; padding: 10px 16px;
+  border-right: 1px solid rgba(255,255,255,.2);
+}
+.ar-stat:last-child { border-right: none; }
+.ar-stat__num   { font-size: 36px; font-weight: 700; color: #ffffff !important; line-height: 1; margin-bottom: 5px; display: block; }
+.ar-stat__label { font-size: 10px; font-weight: 400; color: rgba(255,255,255,.75) !important; text-transform: uppercase; letter-spacing: 1.5px; display: block; }
+
+/* ══════════════════════════════════════════
+   ③ COUNTY OVERVIEW
+══════════════════════════════════════════ */
+.ar-overview {
+  width: 100%; background: #f5f8f5; padding: 100px 6%; display: block;
+}
+.ar-overview-head { margin-bottom: 60px; }
+.ar-counties-overview {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+.ar-county-card {
+  background: #ffffff; border: 1.5px solid #e8ede8;
+  border-radius: 20px; padding: 40px 34px;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.ar-county-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(12,26,12,.1); border-color: rgba(42,122,42,.2); }
+.ar-county-flag {
+  font-size: 2.2rem; margin-bottom: 16px; display: block;
+}
+.ar-county-name {
+  font-size: 20px; font-weight: 700; color: #0c1a0c !important;
+  display: block; margin-bottom: 8px;
+}
+.ar-county-office {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #edf5ed; border: 1px solid rgba(42,122,42,.15);
+  border-radius: 20px; padding: 4px 12px;
+  font-size: 11px; font-weight: 600; color: #2a7a2a !important;
+  margin-bottom: 16px;
+}
+.ar-county-desc {
+  font-size: 14px; font-weight: 300; color: #4a5e4a !important;
+  line-height: 1.7; margin-bottom: 20px;
+}
+.ar-county-cities-list {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px;
+}
+.ar-county-city-tag {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: #f5f8f5; border: 1px solid #e8ede8;
+  border-radius: 20px; padding: 5px 12px;
+  font-size: 12px; font-weight: 500; color: #0c1a0c !important;
+  text-decoration: none; transition: background .2s, border-color .2s, color .2s;
+}
+.ar-county-city-tag:hover { background: #edf5ed; border-color: #2a7a2a; color: #2a7a2a !important; }
+.ar-county-phone {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 16px; background: #0c1a0c; border-radius: 10px;
+}
+.ar-county-phone-label { font-size: 10px; font-weight: 600; color: rgba(255,255,255,.4) !important; letter-spacing: 1.5px; text-transform: uppercase; display: block; margin-bottom: 3px; }
+.ar-county-phone-num   { font-size: 16px; font-weight: 700; color: #e8c83a !important; text-decoration: none; display: block; transition: color .2s; }
+.ar-county-phone-num:hover { color: #ffffff !important; }
+.ar-county-phone-icon  { font-size: 1.2rem; flex-shrink: 0; }
+
+/* ══════════════════════════════════════════
+   ④ ALL CITY CARDS
+══════════════════════════════════════════ */
+.ar-cities {
+  width: 100%; background: #ffffff; padding: 100px 6%; display: block;
+}
+.ar-cities-head { margin-bottom: 60px; }
+.ar-cities-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+.ar-city-card {
+  background: #f5f8f5; border: 1.5px solid #e8ede8;
+  border-radius: 20px; padding: 40px 34px;
+  display: flex; flex-direction: column;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+  position: relative; overflow: hidden;
+}
+.ar-city-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, #2a7a2a, #3da83d);
+  transform: scaleX(0); transform-origin: left; transition: transform .3s;
+}
+.ar-city-card:hover { transform: translateY(-5px); box-shadow: 0 14px 48px rgba(12,26,12,.11); border-color: rgba(42,122,42,.2); }
+.ar-city-card:hover::before { transform: scaleX(1); }
+.ar-city-card__top {
+  display: flex; align-items: flex-start;
+  justify-content: space-between; gap: 12px; margin-bottom: 16px;
+}
+.ar-city-card__name {
+  font-size: 22px; font-weight: 700; color: #0c1a0c !important; display: block; margin-bottom: 3px;
+}
+.ar-city-card__county {
+  font-size: 11px; font-weight: 500; color: #8fa88f !important;
+  letter-spacing: 1px; text-transform: uppercase; display: block;
+}
+.ar-city-card__badge {
+  background: #edf5ed; border: 1px solid rgba(42,122,42,.2);
+  border-radius: 20px; padding: 4px 12px;
+  font-size: 10px; font-weight: 600; color: #2a7a2a !important;
+  letter-spacing: .5px; text-transform: uppercase; white-space: nowrap; flex-shrink: 0;
+}
+.ar-city-divider { height: 1px; background: #e8ede8; margin-bottom: 20px; }
+.ar-city-card__desc {
+  font-size: 14px; font-weight: 300; color: #4a5e4a !important;
+  line-height: 1.72; margin-bottom: 20px;
+}
+.ar-city-card__pests {
+  display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px;
+}
+.ar-city-pest {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; font-weight: 400; color: #4a5e4a !important;
+}
+.ar-city-pest-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: #2a7a2a; flex-shrink: 0;
+}
+.ar-city-card__actions {
+  display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto;
+}
+.ar-city-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 11px 18px; border-radius: 9px;
+  font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 600;
+  text-decoration: none; transition: background .2s, transform .2s, box-shadow .2s;
+}
+.ar-city-btn--green { background: #2a7a2a; color: #ffffff !important; box-shadow: 0 4px 14px rgba(42,122,42,.28); }
+.ar-city-btn--green:hover { background: #3da83d; transform: translateY(-1px); }
+.ar-city-btn--ghost { background: #ffffff; border: 1.5px solid #dde8dd; color: #0c1a0c !important; }
+.ar-city-btn--ghost:hover { border-color: #2a7a2a; color: #2a7a2a !important; }
+
+/* ══════════════════════════════════════════
+   ⑤ WHY LOCAL MATTERS
+══════════════════════════════════════════ */
+.ar-why {
+  width: 100%; background: #0c1a0c; padding: 100px 6%; display: block;
+}
+.ar-why .ar-label { color: #e8c83a !important; }
+.ar-why .ar-h2   { color: #ffffff !important; }
+.ar-why .ar-sub  { color: rgba(255,255,255,.52) !important; max-width: 560px; margin-bottom: 60px; }
+.ar-why-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 52px;
+}
+.ar-why-card {
+  background: #132613; border: 1px solid #1e4a1e;
+  border-radius: 18px; padding: 36px 30px;
+  transition: border-color .25s, transform .25s;
+}
+.ar-why-card:hover { border-color: #2a7a2a; transform: translateY(-4px); }
+.ar-why-icon {
+  width: 52px; height: 52px; border-radius: 14px; background: #1e4a1e;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; margin-bottom: 20px; transition: background .25s;
+}
+.ar-why-card:hover .ar-why-icon { background: #2a7a2a; }
+.ar-why-card h3 { font-size: 17px; font-weight: 700; color: #ffffff !important; margin-bottom: 12px; display: block; }
+.ar-why-card p  { font-size: 14px; font-weight: 300; color: rgba(255,255,255,.58) !important; line-height: 1.72; margin-bottom: 0; }
+
+/* Office cards in dark section */
+.ar-offices-dark {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+}
+.ar-office-dark {
+  background: #132613; border: 1px solid #1e4a1e;
+  border-radius: 16px; padding: 26px 24px;
+  transition: border-color .25s, transform .25s;
+}
+.ar-office-dark:hover { border-color: #2a7a2a; transform: translateY(-3px); }
+.ar-office-dark-name  { font-size: 16px; font-weight: 700; color: #ffffff !important; display: block; margin-bottom: 4px; }
+.ar-office-dark-addr  { font-size: 12px; font-weight: 300; color: rgba(255,255,255,.38) !important; display: block; margin-bottom: 14px; line-height: 1.4; }
+.ar-office-dark-num   { font-size: 17px; font-weight: 700; color: #e8c83a !important; text-decoration: none; display: block; margin-bottom: 12px; transition: color .2s; }
+.ar-office-dark-num:hover { color: #ffffff !important; }
+.ar-office-dark-links { display: flex; gap: 8px; flex-wrap: wrap; }
+.ar-office-dark-link  {
+  font-size: 11px; font-weight: 500;
+  color: rgba(255,255,255,.45) !important; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 4px; transition: color .2s;
+}
+.ar-office-dark-link:hover { color: #e8c83a !important; }
+
+/* ══════════════════════════════════════════
+   ⑥ ECO STRIP
+══════════════════════════════════════════ */
+.ar-eco {
+  width: 100%; background: #edf5ed;
+  border-top: 3px solid rgba(42,122,42,.15);
+  border-bottom: 3px solid rgba(42,122,42,.15);
+  padding: 52px 6%; display: flex; align-items: center; gap: 40px; flex-wrap: wrap;
+}
+.ar-eco-icon { font-size: 3.5rem; flex-shrink: 0; }
+.ar-eco-body { flex: 1; min-width: 260px; }
+.ar-eco-body h3 { font-size: 20px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 10px; display: block; }
+.ar-eco-body p  { font-size: 15px; font-weight: 300; color: #4a5e4a !important; line-height: 1.7; margin-bottom: 0; }
+.ar-eco-body a  { color: #2a7a2a !important; font-weight: 500; }
+.ar-eco-pills   { display: flex; gap: 10px; flex-wrap: wrap; flex-shrink: 0; }
+.ar-eco-pill {
+  background: rgba(42,122,42,.1); border: 1px solid rgba(42,122,42,.22);
+  border-radius: 40px; padding: 8px 18px;
+  font-size: 13px; font-weight: 500; color: #2a7a2a !important;
+}
+
+/* ══════════════════════════════════════════
+   ⑦ FAQ
+══════════════════════════════════════════ */
+.ar-faq {
+  width: 100%; background: #f5f8f5; padding: 100px 6%; display: block;
+}
+.ar-faq-head { margin-bottom: 56px; }
+.ar-faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.ar-faq-card {
+  background: #ffffff; border: 1.5px solid #e8ede8;
+  border-radius: 16px; padding: 34px 30px;
+  transition: border-color .25s, transform .25s;
+}
+.ar-faq-card:hover { border-color: rgba(42,122,42,.25); transform: translateY(-3px); }
+.ar-faq-q { font-size: 15px; font-weight: 700; color: #0c1a0c !important; display: block; margin-bottom: 12px; }
+.ar-faq-a { font-size: 14px; font-weight: 300; color: #4a5e4a !important; line-height: 1.72; display: block; margin-bottom: 0; }
+.ar-faq-a a { color: #2a7a2a !important; font-weight: 500; }
+
+/* ══════════════════════════════════════════
+   ⑧ CTA + FORM
+══════════════════════════════════════════ */
+.ar-cta-form {
+  width: 100%; background: #ffffff; padding: 100px 6%; display: block;
+}
+.ar-cta-form-inner {
+  display: grid; grid-template-columns: 1fr 1.05fr; gap: 72px; align-items: flex-start;
+}
+.ar-cta-left .ar-h2   { margin-bottom: 20px; }
+.ar-cta-left .ar-sub  { margin-bottom: 36px; }
+.ar-cta-phones { display: flex; flex-direction: column; gap: 12px; margin-bottom: 36px; }
+.ar-cta-phone {
+  display: flex; align-items: center; gap: 16px;
+  background: #f5f8f5; border: 1.5px solid #e8ede8;
+  border-radius: 14px; padding: 18px 22px;
+  transition: border-color .25s, transform .2s;
+}
+.ar-cta-phone:hover { border-color: #2a7a2a; transform: translateX(4px); }
+.ar-cta-phone-icon  { font-size: 1.4rem; flex-shrink: 0; }
+.ar-cta-phone-city  { font-size: 10px; font-weight: 600; color: #8fa88f !important; letter-spacing: 1.5px; text-transform: uppercase; display: block; margin-bottom: 3px; }
+.ar-cta-phone-num   { font-size: 18px; font-weight: 700; color: #2a7a2a !important; text-decoration: none; display: block; transition: color .2s; }
+.ar-cta-phone-num:hover { color: #0c1a0c !important; }
+.ar-cta-note {
+  background: #0c1a0c; border-radius: 14px; padding: 24px 28px;
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.ar-cta-note-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+.ar-cta-note-text { font-size: 14px; font-weight: 300; color: rgba(255,255,255,.65) !important; line-height: 1.7; margin-bottom: 0; }
+.ar-cta-note-text strong { color: #e8c83a !important; font-weight: 600; }
+
+/* Form */
+.ar-form-card {
+  background: #f5f8f5; border: 1.5px solid #e8ede8;
+  border-radius: 22px; padding: 44px 40px;
+  box-shadow: 0 8px 48px rgba(12,26,12,.06); position: sticky; top: 24px;
+}
+.ar-form-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 32px; padding-bottom: 22px; border-bottom: 1px solid #e8ede8;
+}
+.ar-form-title  { font-size: 18px; font-weight: 700; color: #0c1a0c !important; display: block; }
+.ar-form-sub    { font-size: 12px; font-weight: 300; color: #8fa88f !important; display: block; margin-top: 3px; }
+.ar-form-badge  {
+  background: #edf5ed; border: 1px solid rgba(42,122,42,.2);
+  border-radius: 30px; padding: 6px 14px;
+  font-size: 11px; font-weight: 600; color: #2a7a2a !important; white-space: nowrap;
+}
+.ar-field-row   { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ar-field-group { display: flex; flex-direction: column; gap: 7px; margin-bottom: 18px; }
+.ar-field-label { font-size: 12px; font-weight: 600; color: #0c1a0c !important; letter-spacing: .3px; display: block; }
+.ar-field-opt   { font-size: 11px; font-weight: 300; color: #8fa88f !important; }
+.ar-field-input {
+  font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 400;
+  color: #0c1a0c; background: #ffffff; border: 1.5px solid #dde8dd;
+  border-radius: 10px; padding: 14px 16px; width: 100%; outline: none;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+  -webkit-appearance: none; appearance: none; box-sizing: border-box;
+}
+.ar-field-input:focus { border-color: #2a7a2a; background: #ffffff; box-shadow: 0 0 0 3px rgba(42,122,42,.1); }
+.ar-field-input::placeholder { color: #b8cbb8; font-weight: 300; }
+.ar-field-select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath fill='none' stroke='%232a7a2a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center; padding-right: 42px;
+  background-color: #ffffff;
+}
+.ar-field-textarea { min-height: 110px; resize: vertical; line-height: 1.65; }
+.ar-form-submit {
+  width: 100%; padding: 18px 24px; background: #2a7a2a; color: #ffffff;
+  border: none; border-radius: 12px; font-family: 'Poppins', sans-serif;
+  font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 8px;
+  box-shadow: 0 6px 24px rgba(42,122,42,.35);
+  transition: background .25s, transform .25s, box-shadow .25s; letter-spacing: .2px;
+}
+.ar-form-submit:hover { background: #3da83d; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(42,122,42,.45); }
+.ar-form-privacy { font-size: 12px; font-weight: 300; color: #8fa88f !important; text-align: center; margin-top: 14px; margin-bottom: 0; display: block; }
+.ar-thankyou { text-align: center; padding: 20px 0; }
+.ar-thankyou__icon  { font-size: 3.5rem; display: block; margin-bottom: 20px; }
+.ar-thankyou__title { font-size: 26px; font-weight: 700; color: #0c1a0c !important; display: block; margin-bottom: 12px; }
+.ar-thankyou__msg   { font-size: 15px; font-weight: 300; color: #4a5e4a !important; line-height: 1.75; max-width: 360px; margin: 0 auto 28px; }
+.ar-thankyou__msg strong { color: #2a7a2a; font-weight: 600; }
+.ar-thankyou__phones { background: #f5f8f5; border-radius: 14px; padding: 22px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ar-thankyou__phones a { font-size: 13px; font-weight: 600; color: #2a7a2a !important; text-decoration: none; display: block; }
+.ar-thankyou__phones span { font-size: 10px; font-weight: 400; color: #8fa88f !important; display: block; margin-bottom: 2px; letter-spacing: 1px; text-transform: uppercase; }
+
+/* ─── RESPONSIVE ────────────────────────── */
+@media (max-width: 1100px) {
+  .ar-cities-grid   { grid-template-columns: repeat(2, 1fr); }
+  .ar-why-grid      { grid-template-columns: repeat(2, 1fr); }
+  .ar-offices-dark  { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 960px) {
+  .ar-cta-form-inner { grid-template-columns: 1fr; gap: 52px; }
+  .ar-form-card      { position: static; }
+  .ar-counties-overview { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .ar-hero          { padding: 90px 6% 80px; }
+  .ar-hero h1       { font-size: 38px; }
+  .ar-stats         { grid-template-columns: repeat(3, 1fr); }
+  .ar-cities-grid   { grid-template-columns: 1fr; }
+  .ar-why-grid      { grid-template-columns: 1fr; }
+  .ar-offices-dark  { grid-template-columns: repeat(2, 1fr); }
+  .ar-faq-grid      { grid-template-columns: 1fr; }
+  .ar-field-row     { grid-template-columns: 1fr; }
+  .ar-h2            { font-size: 32px; }
+}
+@media (max-width: 480px) {
+  .ar-hero h1       { font-size: 28px; }
+  .ar-stats         { grid-template-columns: repeat(2, 1fr); }
+  .ar-stat:nth-child(5) { grid-column: 1 / -1; border-right: none; }
+  .ar-offices-dark  { grid-template-columns: 1fr; }
+  .ar-form-card     { padding: 32px 24px; }
+  .ar-eco           { flex-direction: column; text-align: center; }
+  .ar-eco-pills     { justify-content: center; }
+  .ar-thankyou__phones { grid-template-columns: 1fr; }
+  .ar-h2            { font-size: 26px; }
+}
+
+/* ─── HOSTINGER BTN HELPERS ─────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: 'Poppins', sans-serif;
+  text-decoration: none;
+  transition: background .25s, transform .25s, box-shadow .25s, border-color .25s;
+}
+.btn-ghost {
+  border-radius: 10px;
+}
+
+</style>
+
+<div class="ar-page">
+
+  <!-- ① HERO -->
+  <section class="ar-hero">
+    <div class="ar-hero__eyebrow">
+      <span class="ar-hero__dot"></span>
+      Lake · Mendocino · Sonoma Counties
+    </div>
+    <h1>Pest Control Across<br><em>Northern California</em><br>— We're Already Near You</h1>
+    <p class="ar-hero__sub">4 local offices. 18 communities served. 23+ years protecting homes and businesses from Lakeport to Santa Rosa, Ukiah to Fort Bragg, and every city in between. Eco-friendly, licensed, and guaranteed.</p>
+    <div class="ar-hero__ctas">
+      <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost ar-btn-green">Get a Free Inspection →</a>
+      <a href="#ar-all-cities" class="ar-btn-outline">Find Your City ↓</a>
+    </div>
+    <div class="ar-hero__trust">
+      <span class="ar-trust-pill">⚡ Same-Day Available</span>
+      <span class="ar-trust-pill">🌿 Eco-Friendly Treatments</span>
+      <span class="ar-trust-pill">✅ Licensed &amp; Insured</span>
+      <span class="ar-trust-pill">🔁 Satisfaction Guaranteed</span>
+      <span class="ar-trust-pill">🏠 Residential &amp; Commercial</span>
+    </div>
+  </section>
+
+  <!-- ② STATS -->
+  <div class="ar-stats">
+    <div class="ar-stat"><span class="ar-stat__num">4</span><span class="ar-stat__label">Local Offices</span></div>
+    <div class="ar-stat"><span class="ar-stat__num">18+</span><span class="ar-stat__label">Cities Served</span></div>
+    <div class="ar-stat"><span class="ar-stat__num">3</span><span class="ar-stat__label">Counties Covered</span></div>
+    <div class="ar-stat"><span class="ar-stat__num">23+</span><span class="ar-stat__label">Years Experience</span></div>
+    <div class="ar-stat"><span class="ar-stat__num">4.9 ★</span><span class="ar-stat__label">Google Rating</span></div>
+  </div>
+
+  <!-- ③ COUNTY OVERVIEW -->
+  <section class="ar-overview">
+    <div class="ar-overview-head">
+      <span class="ar-label">Coverage by County</span>
+      <h2 class="ar-h2">Three counties.<br>One trusted company.</h2>
+      <p class="ar-sub" style="max-width:600px;">Parker Pest Pro has a local office and a dedicated team in each county we serve. You're never getting a technician dispatched from the next region — you're getting your actual neighbor.</p>
+    </div>
+    <div class="ar-counties-overview">
+
+      <div class="ar-county-card">
+        <span class="ar-county-flag">🏔️</span>
+        <span class="ar-county-name">Lake County</span>
+        <span class="ar-county-office">📍 Lakeport Office</span>
+        <p class="ar-county-desc">Home to Clear Lake — one of California's oldest natural lakes — Lake County's environment demands eco-conscious pest control. Rodents, spiders (including black widows), ants, and mosquitoes near the water are the most common calls we handle here.</p>
+        <div class="ar-county-cities-list">
+          <a href="lakeport-ca.php" class="ar-county-city-tag" target="_blank" rel="noopener">Lakeport</a>
+          <a href="clearlake-ca.php" class="ar-county-city-tag" target="_blank" rel="noopener">Clearlake</a>
+          <a href="nice-ca.php" class="ar-county-city-tag" target="_blank" rel="noopener">Nice</a>
+          <a href="lucerne-ca.php" class="ar-county-city-tag" target="_blank" rel="noopener">Lucerne</a>
+          <a href="kelseyville-ca.php" class="ar-county-city-tag" target="_blank" rel="noopener">Kelseyville</a>
+        </div>
+        <div class="ar-county-phone">
+          <span class="ar-county-phone-icon">📞</span>
+          <div>
+            <span class="ar-county-phone-label">Lakeport Office</span>
+            <a href="tel:7072649372" class="ar-county-phone-num">(707) 264-9372</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ar-county-card">
+        <span class="ar-county-flag">🌊</span>
+        <span class="ar-county-name">Mendocino County</span>
+        <span class="ar-county-office">📍 Ukiah + Fort Bragg Offices</span>
+        <p class="ar-county-desc">From the redwood coast at Fort Bragg to the inland valleys of Ukiah, Mendocino County's diverse terrain creates unique pest pressures. We operate two offices here — ensuring fast response from the coast to the interior.</p>
+        <div class="ar-county-cities-list">
+          <a href="ukiah-ca.php" class="ar-county-city-tag" target="_blank" rel="noopener">Ukiah</a>
+          <a href="fort-bragg-ca.php" class="ar-county-city-tag" target="_blank" rel="noopener">Fort Bragg</a>
+          <a href="willits-ca.php" class="ar-county-city-tag" target="_blank" rel="noopener">Willits</a>
+          <a href="redwood-valley-ca.php" class="ar-county-city-tag" target="_blank" rel="noopener">Redwood Valley</a>
+          <a href="mendocino-ca.php" class="ar-county-city-tag" target="_blank" rel="noopener">Mendocino</a>
+          <a href="boonville-ca.php" class="ar-county-city-tag" target="_blank" rel="noopener">Boonville</a>
+          <a href="gualala-ca.php" class="ar-county-city-tag" target="_blank" rel="noopener">Gualala</a>
+        </div>
+        <div class="ar-county-phone">
+          <span class="ar-county-phone-icon">📞</span>
+          <div>
+            <span class="ar-county-phone-label">Ukiah Office</span>
+            <a href="tel:7075136283" class="ar-county-phone-num">(707) 513-6283</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ar-county-card">
+        <span class="ar-county-flag">🍷</span>
+        <span class="ar-county-name">Sonoma County</span>
+        <span class="ar-county-office">📍 Windsor Office</span>
+        <p class="ar-county-desc">The Russian River, the wine country corridor, and fast-growing communities like Windsor and Healdsburg make Sonoma County one of our most active service areas. Pest pressures from rodents, ants, and mosquitoes are high across the region.</p>
+        <div class="ar-county-cities-list">
+          <a href="windsor-ca.php" class="ar-county-city-tag" target="_blank" rel="noopener">Windsor</a>
+          <a href="healdsburg-ca.php" class="ar-county-city-tag" target="_blank" rel="noopener">Healdsburg</a>
+          <a href="cloverdale-ca.php" class="ar-county-city-tag" target="_blank" rel="noopener">Cloverdale</a>
+          <a href="santa-rosa-ca.php" class="ar-county-city-tag" target="_blank" rel="noopener">Santa Rosa</a>
+          <a href="calistoga-ca.php" class="ar-county-city-tag" target="_blank" rel="noopener">Calistoga</a>
+        </div>
+        <div class="ar-county-phone">
+          <span class="ar-county-phone-icon">📞</span>
+          <div>
+            <span class="ar-county-phone-label">Windsor Office</span>
+            <a href="tel:7078376317" class="ar-county-phone-num">(707) 837-6317</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ④ ALL 18 CITY CARDS -->
+  <section class="ar-cities" id="ar-all-cities">
+    <div class="ar-cities-head">
+      <span class="ar-label">All Service Areas</span>
+      <h2 class="ar-h2">Find your city.<br>Meet your local team.</h2>
+      <p class="ar-sub" style="max-width:580px;">Every community listed below has a locally-based Parker Pest Pro technician who knows the specific pest pressures, seasonal patterns, and environmental conditions of your neighbourhood.</p>
+    </div>
+
+    <div class="ar-cities-grid">
+
+      <!-- LAKEPORT -->
+      <div class="ar-city-card">
+        <div class="ar-city-card__top">
+          <div>
+            <span class="ar-city-card__name">Lakeport</span>
+            <span class="ar-city-card__county">Lake County · Office Location</span>
+          </div>
+          <span class="ar-city-card__badge">HQ Office</span>
+        </div>
+        <div class="ar-city-divider"></div>
+        <p class="ar-city-card__desc">Lakeport sits on the western shore of Clear Lake — California's largest natural lake. Proximity to the water creates significant mosquito, ant, and rodent pressure. Black widows are extremely common throughout residential areas and garages.</p>
+        <div class="ar-city-card__pests">
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Rodents — especially in fall &amp; winter</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Black widow spiders in garages &amp; sheds</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Mosquitoes — heavy near Clear Lake</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Argentine ants — pervasive spring/summer</div>
+        </div>
+        <div class="ar-city-card__actions">
+          <a href="lakeport-ca.php" class="ar-city-btn ar-city-btn--green" target="_blank" rel="noopener">View Lakeport Page →</a>
+          <a href="tel:7072649372" class="ar-city-btn ar-city-btn--ghost">📞 (707) 264-9372</a>
+        </div>
+      </div>
+
+      <!-- UKIAH -->
+      <div class="ar-city-card">
+        <div class="ar-city-card__top">
+          <div>
+            <span class="ar-city-card__name">Ukiah</span>
+            <span class="ar-city-card__county">Mendocino County · Office Location</span>
+          </div>
+          <span class="ar-city-card__badge">HQ Office</span>
+        </div>
+        <div class="ar-city-divider"></div>
+        <p class="ar-city-card__desc">Ukiah is the county seat of Mendocino County and one of our busiest service areas. The mix of residential neighbourhoods, commercial properties, restaurants, and agricultural surroundings creates diverse and persistent pest pressures year-round.</p>
+        <div class="ar-city-card__pests">
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Cockroaches — common in restaurants</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Rodents — year-round in commercial areas</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Ants — active spring through fall</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Wasps &amp; yellow jackets — summer peak</div>
+        </div>
+        <div class="ar-city-card__actions">
+          <a href="ukiah-ca.php" class="ar-city-btn ar-city-btn--green" target="_blank" rel="noopener">View Ukiah Page →</a>
+          <a href="tel:7075136283" class="ar-city-btn ar-city-btn--ghost">📞 (707) 513-6283</a>
+        </div>
+      </div>
+
+      <!-- WINDSOR -->
+      <div class="ar-city-card">
+        <div class="ar-city-card__top">
+          <div>
+            <span class="ar-city-card__name">Windsor</span>
+            <span class="ar-city-card__county">Sonoma County · Office Location</span>
+          </div>
+          <span class="ar-city-card__badge">HQ Office</span>
+        </div>
+        <div class="ar-city-divider"></div>
+        <p class="ar-city-card__desc">Windsor is one of Sonoma County's fastest-growing towns. New construction brings new pest pressure — particularly ants, rodents, and spiders. The Russian River nearby drives mosquito activity. Our Windsor office covers the entire northern Sonoma corridor.</p>
+        <div class="ar-city-card__pests">
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Ants — Argentine ants dominate new builds</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Mosquitoes — Russian River corridor</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Rodents — active in cooler months</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Spiders — common in newer construction</div>
+        </div>
+        <div class="ar-city-card__actions">
+          <a href="windsor-ca.php" class="ar-city-btn ar-city-btn--green" target="_blank" rel="noopener">View Windsor Page →</a>
+          <a href="tel:7078376317" class="ar-city-btn ar-city-btn--ghost">📞 (707) 837-6317</a>
+        </div>
+      </div>
+
+      <!-- FORT BRAGG -->
+      <div class="ar-city-card">
+        <div class="ar-city-card__top">
+          <div>
+            <span class="ar-city-card__name">Fort Bragg</span>
+            <span class="ar-city-card__county">Mendocino County · Office Location</span>
+          </div>
+          <span class="ar-city-card__badge">HQ Office</span>
+        </div>
+        <div class="ar-city-divider"></div>
+        <p class="ar-city-card__desc">Fort Bragg sits on the rugged Mendocino coast. The marine climate creates persistent moisture conditions that attract specific pests — silverfish, earwigs, and rodents seeking warmth from the coastal fog. Our Fort Bragg office covers the entire coastal strip.</p>
+        <div class="ar-city-card__pests">
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Earwigs &amp; silverfish — moisture-driven</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Rodents — coastal fog brings them indoors</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Spiders — common in coastal structures</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Ants — active in summer dry season</div>
+        </div>
+        <div class="ar-city-card__actions">
+          <a href="fort-bragg-ca.php" class="ar-city-btn ar-city-btn--green" target="_blank" rel="noopener">View Fort Bragg Page →</a>
+          <a href="tel:7079627015" class="ar-city-btn ar-city-btn--ghost">📞 (707) 962-7015</a>
+        </div>
+      </div>
+
+      <!-- CLEARLAKE -->
+      <div class="ar-city-card">
+        <div class="ar-city-card__top">
+          <div>
+            <span class="ar-city-card__name">Clearlake</span>
+            <span class="ar-city-card__county">Lake County</span>
+          </div>
+          <span class="ar-city-card__badge">Lake County</span>
+        </div>
+        <div class="ar-city-divider"></div>
+        <p class="ar-city-card__desc">Clearlake sits directly on the shores of Clear Lake and is one of our most active service areas in Lake County. Lakeside properties face intense mosquito pressure in summer, while rodents and spiders are common concerns throughout the year.</p>
+        <div class="ar-city-card__pests">
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Mosquitoes — severe near lakefront properties</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Rodents — throughout residential areas</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Black widows — garages &amp; outdoor structures</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Ants — persistent spring through fall</div>
+        </div>
+        <div class="ar-city-card__actions">
+          <a href="clearlake-ca.php" class="ar-city-btn ar-city-btn--green" target="_blank" rel="noopener">View Clearlake Page →</a>
+          <a href="tel:7072649372" class="ar-city-btn ar-city-btn--ghost">📞 Lakeport Office</a>
+        </div>
+      </div>
+
+      <!-- HEALDSBURG -->
+      <div class="ar-city-card">
+        <div class="ar-city-card__top">
+          <div>
+            <span class="ar-city-card__name">Healdsburg</span>
+            <span class="ar-city-card__county">Sonoma County</span>
+          </div>
+          <span class="ar-city-card__badge">Sonoma County</span>
+        </div>
+        <div class="ar-city-divider"></div>
+        <p class="ar-city-card__desc">Healdsburg sits at the intersection of three wine appellations — Alexander, Dry Creek, and Russian River valleys. Agricultural surroundings create persistent pest pressure from rodents, ants, and earwigs. The town's historic downtown also faces active cockroach pressure.</p>
+        <div class="ar-city-card__pests">
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Rodents — agricultural surroundings</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Ants — wine country corridor</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Cockroaches — downtown commercial areas</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Mosquitoes — Russian River nearby</div>
+        </div>
+        <div class="ar-city-card__actions">
+          <a href="healdsburg-ca.php" class="ar-city-btn ar-city-btn--green" target="_blank" rel="noopener">View Healdsburg Page →</a>
+          <a href="tel:7078376317" class="ar-city-btn ar-city-btn--ghost">📞 Windsor Office</a>
+        </div>
+      </div>
+
+      <!-- WILLITS -->
+      <div class="ar-city-card">
+        <div class="ar-city-card__top">
+          <div>
+            <span class="ar-city-card__name">Willits</span>
+            <span class="ar-city-card__county">Mendocino County</span>
+          </div>
+          <span class="ar-city-card__badge">Mendocino County</span>
+        </div>
+        <div class="ar-city-divider"></div>
+        <p class="ar-city-card__desc">Willits sits in the heart of Mendocino County, surrounded by forest and agricultural land. The rural setting means significant rodent pressure from field mice and rats — particularly in fall as temperatures drop. Spiders and ants are also very common.</p>
+        <div class="ar-city-card__pests">
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Rodents — high pressure from rural surrounds</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Spiders — common in rural structures</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Ants — active in warmer months</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Earwigs &amp; beetles — agricultural area</div>
+        </div>
+        <div class="ar-city-card__actions">
+          <a href="willits-ca.php" class="ar-city-btn ar-city-btn--green" target="_blank" rel="noopener">View Willits Page →</a>
+          <a href="tel:7075136283" class="ar-city-btn ar-city-btn--ghost">📞 Ukiah Office</a>
+        </div>
+      </div>
+
+      <!-- CLOVERDALE -->
+      <div class="ar-city-card">
+        <div class="ar-city-card__top">
+          <div>
+            <span class="ar-city-card__name">Cloverdale</span>
+            <span class="ar-city-card__county">Sonoma County</span>
+          </div>
+          <span class="ar-city-card__badge">Sonoma County</span>
+        </div>
+        <div class="ar-city-divider"></div>
+        <p class="ar-city-card__desc">Cloverdale is Sonoma County's northernmost city, sitting where the Russian River emerges from the Alexander Valley. The warm inland climate and agricultural surroundings create strong ant, rodent, and wasp pressure throughout the year.</p>
+        <div class="ar-city-card__pests">
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Ants — intense in summer heat</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Wasps — peak mid-summer</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Rodents — field-to-home migration in fall</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Mosquitoes — Russian River corridor</div>
+        </div>
+        <div class="ar-city-card__actions">
+          <a href="cloverdale-ca.php" class="ar-city-btn ar-city-btn--green" target="_blank" rel="noopener">View Cloverdale Page →</a>
+          <a href="tel:7078376317" class="ar-city-btn ar-city-btn--ghost">📞 Windsor Office</a>
+        </div>
+      </div>
+
+      <!-- KELSEYVILLE -->
+      <div class="ar-city-card">
+        <div class="ar-city-card__top">
+          <div>
+            <span class="ar-city-card__name">Kelseyville</span>
+            <span class="ar-city-card__county">Lake County</span>
+          </div>
+          <span class="ar-city-card__badge">Lake County</span>
+        </div>
+        <div class="ar-city-divider"></div>
+        <p class="ar-city-card__desc">Kelseyville is known for its pear orchards and proximity to Clear Lake's southern shores. The agricultural setting creates significant rodent and ant pressure. Mosquito season is long and intense given the lake access throughout the community.</p>
+        <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Rodents — orchard and agricultural pressure</div>
+        <div class="ar-city-pest" style="margin-top:8px;"><span class="ar-city-pest-dot"></span>Mosquitoes — lakeside &amp; irrigated farmland</div>
+        <div class="ar-city-pest" style="margin-top:8px;"><span class="ar-city-pest-dot"></span>Ants — persistent in residential areas</div>
+        <div class="ar-city-pest" style="margin-top:8px;margin-bottom:20px;"><span class="ar-city-pest-dot"></span>Wasps — active in orchard country</div>
+        <div class="ar-city-card__actions">
+          <a href="kelseyville-ca.php" class="ar-city-btn ar-city-btn--green" target="_blank" rel="noopener">View Kelseyville Page →</a>
+          <a href="tel:7072649372" class="ar-city-btn ar-city-btn--ghost">📞 Lakeport Office</a>
+        </div>
+      </div>
+
+      <!-- NICE -->
+      <div class="ar-city-card">
+        <div class="ar-city-card__top">
+          <div>
+            <span class="ar-city-card__name">Nice</span>
+            <span class="ar-city-card__county">Lake County</span>
+          </div>
+          <span class="ar-city-card__badge">Lake County</span>
+        </div>
+        <div class="ar-city-divider"></div>
+        <p class="ar-city-card__desc">Nice is a small lakeside community on the northern shore of Clear Lake. Waterfront properties face significant mosquito and ant pressure in summer. Rodents move into homes in fall and winter, making exclusion services especially important here.</p>
+        <div class="ar-city-card__pests">
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Mosquitoes — intense lakefront pressure</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Rodents — seasonal indoor migration</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Ants — active spring through fall</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Spiders — outdoor structures &amp; docks</div>
+        </div>
+        <div class="ar-city-card__actions">
+          <a href="nice-ca.php" class="ar-city-btn ar-city-btn--green" target="_blank" rel="noopener">View Nice Page →</a>
+          <a href="tel:7072649372" class="ar-city-btn ar-city-btn--ghost">📞 Lakeport Office</a>
+        </div>
+      </div>
+
+      <!-- LUCERNE -->
+      <div class="ar-city-card">
+        <div class="ar-city-card__top">
+          <div>
+            <span class="ar-city-card__name">Lucerne</span>
+            <span class="ar-city-card__county">Lake County</span>
+          </div>
+          <span class="ar-city-card__badge">Lake County</span>
+        </div>
+        <div class="ar-city-divider"></div>
+        <p class="ar-city-card__desc">Lucerne sits between Nice and Clearlake Oaks on the northern shore of Clear Lake. The waterfront setting creates some of the highest mosquito pressure in the region. Rodent control and spider treatment are also frequently requested by local homeowners.</p>
+        <div class="ar-city-card__pests">
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Mosquitoes — peak summer pressure</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Rodents — lakeside homes year-round</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Ants — persistent through warm months</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Spiders — black widows in structures</div>
+        </div>
+        <div class="ar-city-card__actions">
+          <a href="lucerne-ca.php" class="ar-city-btn ar-city-btn--green" target="_blank" rel="noopener">View Lucerne Page →</a>
+          <a href="tel:7072649372" class="ar-city-btn ar-city-btn--ghost">📞 Lakeport Office</a>
+        </div>
+      </div>
+
+      <!-- REDWOOD VALLEY -->
+      <div class="ar-city-card">
+        <div class="ar-city-card__top">
+          <div>
+            <span class="ar-city-card__name">Redwood Valley</span>
+            <span class="ar-city-card__county">Mendocino County</span>
+          </div>
+          <span class="ar-city-card__badge">Mendocino County</span>
+        </div>
+        <div class="ar-city-divider"></div>
+        <p class="ar-city-card__desc">Redwood Valley is a small agricultural community north of Ukiah in the upper Russian River Valley. Vineyards, orchards, and rural residential properties create strong field rodent pressure — particularly in fall when harvest activity disturbs habitats.</p>
+        <div class="ar-city-card__pests">
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Rodents — high agricultural field pressure</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Ants — vineyard-area pressure</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Gophers &amp; ground squirrels — rural</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Spiders — rural outbuildings</div>
+        </div>
+        <div class="ar-city-card__actions">
+          <a href="redwood-valley-ca.php" class="ar-city-btn ar-city-btn--green" target="_blank" rel="noopener">View Redwood Valley Page →</a>
+          <a href="tel:7075136283" class="ar-city-btn ar-city-btn--ghost">📞 Ukiah Office</a>
+        </div>
+      </div>
+
+      <!-- MENDOCINO -->
+      <div class="ar-city-card">
+        <div class="ar-city-card__top">
+          <div>
+            <span class="ar-city-card__name">Mendocino</span>
+            <span class="ar-city-card__county">Mendocino County</span>
+          </div>
+          <span class="ar-city-card__badge">Mendocino County</span>
+        </div>
+        <div class="ar-city-divider"></div>
+        <p class="ar-city-card__desc">The historic village of Mendocino sits on a dramatic headland above the Pacific. Coastal moisture, fog, and the proximity to forested bluffs create specific pest pressures — particularly earwigs, silverfish, spiders, and rodents seeking warmth from the damp climate.</p>
+        <div class="ar-city-card__pests">
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Earwigs &amp; silverfish — fog-driven moisture</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Rodents — forest-edge pressure</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Spiders — historic structures &amp; wood siding</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Ants — active in dry summer months</div>
+        </div>
+        <div class="ar-city-card__actions">
+          <a href="mendocino-ca.php" class="ar-city-btn ar-city-btn--green" target="_blank" rel="noopener">View Mendocino Page →</a>
+          <a href="tel:7079627015" class="ar-city-btn ar-city-btn--ghost">📞 Fort Bragg Office</a>
+        </div>
+      </div>
+
+      <!-- BOONVILLE -->
+      <div class="ar-city-card">
+        <div class="ar-city-card__top">
+          <div>
+            <span class="ar-city-card__name">Boonville</span>
+            <span class="ar-city-card__county">Mendocino County</span>
+          </div>
+          <span class="ar-city-card__badge">Mendocino County</span>
+        </div>
+        <div class="ar-city-divider"></div>
+        <p class="ar-city-card__desc">Boonville is the heart of the Anderson Valley wine appellation. The agricultural setting and warm, dry summers create significant ant, rodent, and wasp pressure. Many local homes and winery properties use our ongoing management plans for consistent protection.</p>
+        <div class="ar-city-card__pests">
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Ants — vineyard-corridor pressure</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Wasps — summer peak in wine country</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Rodents — agricultural field migration</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Spiders — rural outbuildings &amp; barns</div>
+        </div>
+        <div class="ar-city-card__actions">
+          <a href="boonville-ca.php" class="ar-city-btn ar-city-btn--green" target="_blank" rel="noopener">View Boonville Page →</a>
+          <a href="tel:7075136283" class="ar-city-btn ar-city-btn--ghost">📞 Ukiah Office</a>
+        </div>
+      </div>
+
+      <!-- GUALALA -->
+      <div class="ar-city-card">
+        <div class="ar-city-card__top">
+          <div>
+            <span class="ar-city-card__name">Gualala</span>
+            <span class="ar-city-card__county">Mendocino County</span>
+          </div>
+          <span class="ar-city-card__badge">Mendocino County</span>
+        </div>
+        <div class="ar-city-divider"></div>
+        <p class="ar-city-card__desc">Gualala sits at the mouth of the Gualala River on the Sonoma-Mendocino county border. The coastal redwood setting creates persistent moisture that drives earwigs, silverfish, and spiders indoors. Rodents are also a constant presence near the forested areas.</p>
+        <div class="ar-city-card__pests">
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Earwigs — coastal moisture all year</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Spiders — redwood-edge structures</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Rodents — forest-to-home pressure</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Silverfish — high moisture environments</div>
+        </div>
+        <div class="ar-city-card__actions">
+          <a href="gualala-ca.php" class="ar-city-btn ar-city-btn--green" target="_blank" rel="noopener">View Gualala Page →</a>
+          <a href="tel:7079627015" class="ar-city-btn ar-city-btn--ghost">📞 Fort Bragg Office</a>
+        </div>
+      </div>
+
+      <!-- SANTA ROSA -->
+      <div class="ar-city-card">
+        <div class="ar-city-card__top">
+          <div>
+            <span class="ar-city-card__name">Santa Rosa</span>
+            <span class="ar-city-card__county">Sonoma County</span>
+          </div>
+          <span class="ar-city-card__badge">Sonoma County</span>
+        </div>
+        <div class="ar-city-divider"></div>
+        <p class="ar-city-card__desc">Santa Rosa is Sonoma County's largest city and one of our growing service areas. Dense residential and commercial density creates active pressure from cockroaches, rodents, bed bugs, and ants. Our Windsor office provides fast coverage across the Santa Rosa metro area.</p>
+        <div class="ar-city-card__pests">
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Cockroaches — commercial kitchens</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Rodents — urban density year-round</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Bed bugs — hotels &amp; multi-unit housing</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Ants — highly active spring through fall</div>
+        </div>
+        <div class="ar-city-card__actions">
+          <a href="santa-rosa-ca.php" class="ar-city-btn ar-city-btn--green" target="_blank" rel="noopener">View Santa Rosa Page →</a>
+          <a href="tel:7078376317" class="ar-city-btn ar-city-btn--ghost">📞 Windsor Office</a>
+        </div>
+      </div>
+
+      <!-- HILLSBOROUGH -->
+      <div class="ar-city-card">
+        <div class="ar-city-card__top">
+          <div>
+            <span class="ar-city-card__name">Hillsborough</span>
+            <span class="ar-city-card__county">Sonoma County</span>
+          </div>
+          <span class="ar-city-card__badge">Sonoma County</span>
+        </div>
+        <div class="ar-city-divider"></div>
+        <p class="ar-city-card__desc">Hillsborough benefits from our Windsor office coverage, with fast response for residential and commercial pest control needs. The area's mix of residential properties and agricultural surroundings creates steady ant, rodent, and spider pressure throughout the year.</p>
+        <div class="ar-city-card__pests">
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Ants — persistent residential pressure</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Rodents — seasonal migration</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Spiders — common in structures</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>General pests — year-round management</div>
+        </div>
+        <div class="ar-city-card__actions">
+          <a href="hillsborough-ca.php" class="ar-city-btn ar-city-btn--green" target="_blank" rel="noopener">View Hillsborough Page →</a>
+          <a href="tel:7078376317" class="ar-city-btn ar-city-btn--ghost">📞 Windsor Office</a>
+        </div>
+      </div>
+
+      <!-- CALISTOGA -->
+      <div class="ar-city-card">
+        <div class="ar-city-card__top">
+          <div>
+            <span class="ar-city-card__name">Calistoga</span>
+            <span class="ar-city-card__county">Sonoma County</span>
+          </div>
+          <span class="ar-city-card__badge">Sonoma County</span>
+        </div>
+        <div class="ar-city-divider"></div>
+        <p class="ar-city-card__desc">Calistoga sits at the northern tip of the Napa Valley but falls within our Sonoma County coverage area. The resort town's hospitality and wine tourism infrastructure requires particularly discreet, compliance-ready commercial pest control alongside standard residential services.</p>
+        <div class="ar-city-card__pests">
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Cockroaches — hotel &amp; restaurant pressure</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Ants — hot valley climate drives activity</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Rodents — vineyard-corridor migration</div>
+          <div class="ar-city-pest"><span class="ar-city-pest-dot"></span>Wasps — outdoor dining area pressure</div>
+        </div>
+        <div class="ar-city-card__actions">
+          <a href="calistoga-ca.php" class="ar-city-btn ar-city-btn--green" target="_blank" rel="noopener">View Calistoga Page →</a>
+          <a href="tel:7078376317" class="ar-city-btn ar-city-btn--ghost">📞 Windsor Office</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑤ WHY LOCAL MATTERS -->
+  <section class="ar-why">
+    <span class="ar-label">Why Local Matters</span>
+    <h2 class="ar-h2">Your city. Your pests.<br>Your local expert.</h2>
+    <p class="ar-sub">Every community in Northern California has different pest pressures, different seasonal cycles, and different environmental conditions. A national franchise doesn't know this. We do — because we live here.</p>
+
+    <div class="ar-why-grid">
+      <div class="ar-why-card">
+        <div class="ar-why-icon">🗺️</div>
+        <h3>We Know Every Neighbourhood</h3>
+        <p>Clear Lake's mosquito patterns are different from Fort Bragg's coastal earwig pressure. Ukiah's commercial cockroach challenges differ from Windsor's new-construction ant problems. Our technicians know your specific area — not just your county.</p>
+      </div>
+      <div class="ar-why-card">
+        <div class="ar-why-icon">⚡</div>
+        <h3>Same-Day Response — Actually Local</h3>
+        <p>With 4 offices spread across 3 counties, we are genuinely close by. Calling us means a technician from your area — not someone driving from Sonoma or Sacramento. Most calls result in same-day or next-morning service.</p>
+      </div>
+      <div class="ar-why-card">
+        <div class="ar-why-icon">🌿</div>
+        <h3>Eco-Safe for Northern California</h3>
+        <p>Our treatments are specifically chosen to be safe for Clear Lake, the Russian River, and the Mendocino coast's sensitive ecosystems. We are stewards of the same environment you live in — and we treat it that way.</p>
+      </div>
+      <div class="ar-why-card">
+        <div class="ar-why-icon">📅</div>
+        <h3>We Know the Seasonal Patterns</h3>
+        <p>Pest activity in Lake County peaks differently than in coastal Mendocino. Our local knowledge means your treatment plan is timed to the actual pest cycles in your specific area — not a generic national calendar.</p>
+      </div>
+      <div class="ar-why-card">
+        <div class="ar-why-icon">🤝</div>
+        <h3>Long-Term Community Relationships</h3>
+        <p>Many of our clients have been with us for a decade or more. We show up, we do what we say, and we stand behind our work. That's how you build a business that lasts 23+ years in small, close-knit Northern California communities.</p>
+      </div>
+      <div class="ar-why-card">
+        <div class="ar-why-icon">🔁</div>
+        <h3>Guaranteed — No Exceptions</h3>
+        <p>If the problem returns between visits, we come back at no charge. Every service we provide across all 18 communities carries the same full satisfaction guarantee — regardless of city, service type, or how complex the infestation is.</p>
+      </div>
+    </div>
+
+    <!-- 4 office cards in dark section -->
+    <div class="ar-offices-dark">
+      <div class="ar-office-dark">
+        <span class="ar-office-dark-name">Lakeport Office</span>
+        <span class="ar-office-dark-addr">923 Parallel Dr, Suite 4<br>Lakeport, CA 95453</span>
+        <a href="tel:7072649372" class="ar-office-dark-num">(707) 264-9372</a>
+        <div class="ar-office-dark-links">
+          <a href="https://maps.app.goo.gl/nGKVkZkGJSnEaapR8" target="_blank" rel="noopener" class="ar-office-dark-link">🗺 Directions</a>
+          <a href="https://g.page/r/CZKt4xKKv3ceEBM/review" target="_blank" rel="noopener" class="ar-office-dark-link">⭐ Review</a>
+        </div>
+      </div>
+      <div class="ar-office-dark">
+        <span class="ar-office-dark-name">Windsor Office</span>
+        <span class="ar-office-dark-addr">930 Shiloh Road, Suite 5<br>Windsor, CA 95492</span>
+        <a href="tel:7078376317" class="ar-office-dark-num">(707) 837-6317</a>
+        <div class="ar-office-dark-links">
+          <a href="https://maps.app.goo.gl/fki31wchWzq55uLbA" target="_blank" rel="noopener" class="ar-office-dark-link">🗺 Directions</a>
+          <a href="https://maps.app.goo.gl/KAt5o1xdVr59zo5i6" target="_blank" rel="noopener" class="ar-office-dark-link">⭐ Review</a>
+        </div>
+      </div>
+      <div class="ar-office-dark">
+        <span class="ar-office-dark-name">Ukiah Office</span>
+        <span class="ar-office-dark-addr">1212 Airport Park Blvd, Suite C<br>Ukiah, CA 95482</span>
+        <a href="tel:7075136283" class="ar-office-dark-num">(707) 513-6283</a>
+        <div class="ar-office-dark-links">
+          <a href="https://maps.app.goo.gl/brGQ3CQK4RphGd7y5" target="_blank" rel="noopener" class="ar-office-dark-link">🗺 Directions</a>
+          <a href="https://g.page/r/CUEE3nSiHlKEEBM/review" target="_blank" rel="noopener" class="ar-office-dark-link">⭐ Review</a>
+        </div>
+      </div>
+      <div class="ar-office-dark">
+        <span class="ar-office-dark-name">Fort Bragg Office</span>
+        <span class="ar-office-dark-addr">684 S Main St<br>Fort Bragg, CA 95437</span>
+        <a href="tel:7079627015" class="ar-office-dark-num">(707) 962-7015</a>
+        <div class="ar-office-dark-links">
+          <a href="https://maps.app.goo.gl/QkH29EH1HegFXGNM8" target="_blank" rel="noopener" class="ar-office-dark-link">🗺 Directions</a>
+          <a href="https://maps.app.goo.gl/QkH29EH1HegFXGNM8" target="_blank" rel="noopener" class="ar-office-dark-link">⭐ Review</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑥ ECO STRIP -->
+  <div class="ar-eco">
+    <span class="ar-eco-icon">🌿</span>
+    <div class="ar-eco-body">
+      <h3>Eco-Friendly Across Every Community We Serve</h3>
+      <p>Clear Lake, the Mendocino coast, the Russian River, and the Sonoma wine country are some of California's most precious ecosystems. Our <a href="eco-friendly-pest-control.php" target="_blank" rel="noopener">eco-friendly pest control</a> uses IPM principles — effective treatments that protect your home without threatening the natural environment your community depends on.</p>
+    </div>
+    <div class="ar-eco-pills">
+      <span class="ar-eco-pill">🐾 Pet Safe</span>
+      <span class="ar-eco-pill">👶 Family Safe</span>
+      <span class="ar-eco-pill">💧 Watershed Safe</span>
+      <span class="ar-eco-pill">🌸 Pollinator Friendly</span>
+    </div>
+  </div>
+
+  <!-- ⑦ FAQ -->
+  <section class="ar-faq">
+    <div class="ar-faq-head">
+      <span class="ar-label">Common Questions</span>
+      <h2 class="ar-h2">Everything you want to know<br>about our service coverage.</h2>
+    </div>
+    <div class="ar-faq-grid">
+
+      <div class="ar-faq-card">
+        <span class="ar-faq-q">Do you really serve all 18 cities listed?</span>
+        <p class="ar-faq-a">Yes — every city on this page is actively served by a Parker Pest Pro technician. We have 4 offices across 3 counties specifically to ensure fast, local response to every community listed. If you are unsure whether we cover your exact address, call your nearest office and we'll confirm.</p>
+      </div>
+
+      <div class="ar-faq-card">
+        <span class="ar-faq-q">How quickly can you respond in more rural areas like Willits or Gualala?</span>
+        <p class="ar-faq-a">Our Ukiah and Fort Bragg offices are positioned specifically to cover the more rural Mendocino County communities. Same-day service may not always be available in the most remote areas, but we typically offer next-day response across all our service zones.</p>
+      </div>
+
+      <div class="ar-faq-card">
+        <span class="ar-faq-q">Are your treatments safe for the environment near Clear Lake and the Russian River?</span>
+        <p class="ar-faq-a">Yes — protecting these waterways is something we take seriously. We use eco-friendly, low-toxicity IPM-based products on every service call. Our treatment selections are specifically reviewed for watershed safety, making us one of the most environmentally responsible pest control companies in the region.</p>
+      </div>
+
+      <div class="ar-faq-card">
+        <span class="ar-faq-q">Which office should I call for my city?</span>
+        <p class="ar-faq-a">Each city card on this page shows the recommended office and phone number. In general: Lake County cities → Lakeport office. Inland Mendocino → Ukiah office. Coastal Mendocino → Fort Bragg office. Sonoma County → Windsor office. But you can call any office and we'll route you correctly.</p>
+      </div>
+
+      <div class="ar-faq-card">
+        <span class="ar-faq-q">Do you offer commercial pest control in smaller towns like Boonville or Calistoga?</span>
+        <p class="ar-faq-a">Absolutely. We provide <a href="commercial-pest-control.php" target="_blank" rel="noopener">commercial pest control</a> for restaurants, wineries, hotels, and businesses across all 18 communities. Our compliance-ready programs include health department documentation and discreet scheduling that works around your business hours.</p>
+      </div>
+
+      <div class="ar-faq-card">
+        <span class="ar-faq-q">Do you cover communities not listed on this page?</span>
+        <p class="ar-faq-a">We may be able to extend service to communities adjacent to our listed areas. If your city or town isn't on this list, call your nearest office and we will let you know if we can help. We're always expanding our coverage as demand grows across Northern California.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑧ CTA + FORM -->
+  <section class="ar-cta-form">
+    <div class="ar-cta-form-inner">
+
+      <div class="ar-cta-left">
+        <span class="ar-label">Ready to Book?</span>
+        <h2 class="ar-h2">Request your free<br><em>local inspection</em> today.</h2>
+        <p class="ar-sub" style="margin-bottom:36px;">Tell us your city, your pest, and your schedule. A locally-based technician who knows your neighbourhood will be in touch within 1 hour.</p>
+
+        <div class="ar-cta-phones">
+          <div class="ar-cta-phone">
+            <span class="ar-cta-phone-icon">📞</span>
+            <div><span class="ar-cta-phone-city">Lakeport — Lake County</span><a href="tel:7072649372" class="ar-cta-phone-num">(707) 264-9372</a></div>
+          </div>
+          <div class="ar-cta-phone">
+            <span class="ar-cta-phone-icon">📞</span>
+            <div><span class="ar-cta-phone-city">Windsor — Sonoma County</span><a href="tel:7078376317" class="ar-cta-phone-num">(707) 837-6317</a></div>
+          </div>
+          <div class="ar-cta-phone">
+            <span class="ar-cta-phone-icon">📞</span>
+            <div><span class="ar-cta-phone-city">Ukiah — Mendocino County</span><a href="tel:7075136283" class="ar-cta-phone-num">(707) 513-6283</a></div>
+          </div>
+          <div class="ar-cta-phone">
+            <span class="ar-cta-phone-icon">📞</span>
+            <div><span class="ar-cta-phone-city">Fort Bragg — Mendocino Coast</span><a href="tel:7079627015" class="ar-cta-phone-num">(707) 962-7015</a></div>
+          </div>
+        </div>
+
+        <div class="ar-cta-note">
+          <span class="ar-cta-note-icon">🌿</span>
+          <p class="ar-cta-note-text">All services across every location use our <strong>eco-friendly, IPM-based treatments</strong> — safe for kids, pets, and Northern California's waterways and wildlife. No compromise.</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="ar-form-card" id="arFormCard">
+          <div class="ar-form-head">
+            <div>
+              <span class="ar-form-title">Request Free Inspection</span>
+              <span class="ar-form-sub">We respond within 1 hour</span>
+            </div>
+            <span class="ar-form-badge">⚡ Same-Day</span>
+          </div>
+
+          <form id="arContactForm" action="https://formspree.io/f/xgorbaba" method="POST">
+
+            <div class="ar-field-row">
+              <div class="ar-field-group">
+                <label class="ar-field-label" for="ar_fname">First Name</label>
+                <input class="ar-field-input" type="text" id="ar_fname" name="first_name" placeholder="John" required>
+              </div>
+              <div class="ar-field-group">
+                <label class="ar-field-label" for="ar_lname">Last Name</label>
+                <input class="ar-field-input" type="text" id="ar_lname" name="last_name" placeholder="Smith" required>
+              </div>
+            </div>
+
+            <div class="ar-field-row">
+              <div class="ar-field-group">
+                <label class="ar-field-label" for="ar_email">Email</label>
+                <input class="ar-field-input" type="email" id="ar_email" name="email" placeholder="john@email.com" required>
+              </div>
+              <div class="ar-field-group">
+                <label class="ar-field-label" for="ar_phone">Phone</label>
+                <input class="ar-field-input" type="tel" id="ar_phone" name="phone" placeholder="(707) 000-0000" required>
+              </div>
+            </div>
+
+            <div class="ar-field-row">
+              <div class="ar-field-group">
+                <label class="ar-field-label" for="ar_city">Your City</label>
+                <select class="ar-field-input ar-field-select" id="ar_city" name="city" required>
+                  <option value="" disabled selected>Select your city</option>
+                  <optgroup label="Lake County">
+                    <option>Lakeport, CA</option>
+                    <option>Clearlake, CA</option>
+                    <option>Nice, CA</option>
+                    <option>Lucerne, CA</option>
+                    <option>Kelseyville, CA</option>
+                  </optgroup>
+                  <optgroup label="Mendocino County">
+                    <option>Ukiah, CA</option>
+                    <option>Fort Bragg, CA</option>
+                    <option>Willits, CA</option>
+                    <option>Redwood Valley, CA</option>
+                    <option>Mendocino, CA</option>
+                    <option>Boonville, CA</option>
+                    <option>Gualala, CA</option>
+                  </optgroup>
+                  <optgroup label="Sonoma County">
+                    <option>Windsor, CA</option>
+                    <option>Healdsburg, CA</option>
+                    <option>Cloverdale, CA</option>
+                    <option>Santa Rosa, CA</option>
+                    <option>Hillsborough, CA</option>
+                    <option>Calistoga, CA</option>
+                  </optgroup>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="ar-field-group">
+                <label class="ar-field-label" for="ar_pest">Pest Type</label>
+                <select class="ar-field-input ar-field-select" id="ar_pest" name="pest_type" required>
+                  <option value="" disabled selected>What pest?</option>
+                  <option>Rodents / Mice / Rats</option>
+                  <option>Ants</option>
+                  <option>Cockroaches</option>
+                  <option>Bed Bugs</option>
+                  <option>Spiders</option>
+                  <option>Mosquitoes</option>
+                  <option>Wasps / Bees</option>
+                  <option>Fleas / Ticks</option>
+                  <option>Earwigs / Silverfish</option>
+                  <option>Commercial Pest Control</option>
+                  <option>General Pest Control</option>
+                  <option>Not Sure — Need Inspection</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="ar-field-group">
+              <label class="ar-field-label" for="ar_msg">Message <span class="ar-field-opt">(optional)</span></label>
+              <textarea class="ar-field-input ar-field-textarea" id="ar_msg" name="message" placeholder="Tell us what you're seeing and where — the more detail, the better prepared we'll be..."></textarea>
+            </div>
+
+            <button type="submit" class="ar-form-submit" id="arSubmitBtn">
+              <span id="arBtnText">Request Free Inspection →</span>
+              <span id="arBtnLoad" style="display:none;">Sending...</span>
+            </button>
+            <p class="ar-form-privacy">🔒 Private &amp; never shared · No spam · No obligation</p>
+          </form>
+
+          <div class="ar-thankyou" id="arThankYou" style="display:none;">
+            <span class="ar-thankyou__icon">✅</span>
+            <span class="ar-thankyou__title">You're All Set!</span>
+            <p class="ar-thankyou__msg">Thanks for contacting Parker Pest Pro. A local technician will be in touch within <strong>1 hour</strong> during business hours.</p>
+            <div class="ar-thankyou__phones">
+              <a href="tel:7072649372"><span>Lakeport</span>(707) 264-9372</a>
+              <a href="tel:7078376317"><span>Windsor</span>(707) 837-6317</a>
+              <a href="tel:7075136283"><span>Ukiah</span>(707) 513-6283</a>
+              <a href="tel:7079627015"><span>Fort Bragg</span>(707) 962-7015</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function() {
+  var form    = document.getElementById('arContactForm');
+  var thanks  = document.getElementById('arThankYou');
+  var btnText = document.getElementById('arBtnText');
+  var btnLoad = document.getElementById('arBtnLoad');
+  var btn     = document.getElementById('arSubmitBtn');
+  if (!form) return;
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    btnText.style.display = 'none'; btnLoad.style.display = 'inline';
+    btn.disabled = true; btn.style.opacity = '.72';
+    fetch('https://formspree.io/f/xgorbaba', {
+      method:'POST', body: new FormData(form),
+      headers:{'Accept':'application/json'}
+    })
+    .then(function(r) {
+      if (r.ok) {
+        form.style.transition = 'opacity .3s ease'; form.style.opacity = '0';
+        setTimeout(function() {
+          form.style.display = 'none';
+          thanks.style.display = 'block'; thanks.style.opacity = '0';
+          thanks.style.transition = 'opacity .35s ease';
+          setTimeout(function() { thanks.style.opacity = '1'; }, 20);
+          thanks.scrollIntoView({ behavior:'smooth', block:'center' });
+        }, 300);
+      } else {
+        btnText.textContent = 'Something went wrong — please try again';
+        btnText.style.display = 'inline'; btnLoad.style.display = 'none';
+        btn.disabled = false; btn.style.opacity = '1'; btn.style.background = '#c0392b';
+      }
+    })
+    .catch(function() {
+      btnText.textContent = 'Connection error — please try again';
+      btnText.style.display = 'inline'; btnLoad.style.display = 'none';
+      btn.disabled = false; btn.style.opacity = '1'; btn.style.background = '#c0392b';
+    });
+  });
+})();
+</script>

@@ -1,0 +1,726 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+.sr-page*,.sr-page *::before,.sr-page *::after{box-sizing:border-box}
+.sr-page{font-family:'Poppins',sans-serif;color:#0c1a0c;line-height:1.6;width:100%;display:block}
+.sr-page a{text-decoration:none}.sr-page img{display:block;max-width:100%}
+.sr-page h1,.sr-page h2,.sr-page h3,.sr-page h4{margin:0;padding:0}
+.sr-page ul{list-style:none;margin:0;padding:0}
+.sr-page p{margin:0 0 16px 0;padding:0}.sr-page p:last-child{margin-bottom:0}
+.sr-label{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#2a7a2a !important;margin-bottom:14px;display:block}
+.sr-h2{font-size:42px;font-weight:700;color:#0c1a0c !important;line-height:1.15;margin-bottom:16px;display:block}
+.sr-h2 em{font-style:normal;color:#2a7a2a}
+.sr-sub{font-size:16px;font-weight:300;color:#4a5e4a !important;line-height:1.75;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:'Poppins',sans-serif;text-decoration:none;transition:background .25s,transform .25s,box-shadow .25s,border-color .25s}
+.btn-ghost{border-radius:10px}
+.sr-btn-green{display:inline-flex;align-items:center;gap:10px;background:#2a7a2a;color:#ffffff !important;padding:14px 30px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 6px 24px rgba(42,122,42,.32);transition:background .25s,transform .25s,box-shadow .25s}
+.sr-btn-green:hover{background:#3da83d;transform:translateY(-2px);box-shadow:0 10px 32px rgba(42,122,42,.45)}
+.sr-btn-outline-dark{display:inline-flex;align-items:center;gap:10px;border:1.5px solid rgba(255,255,255,.32);color:#ffffff !important;padding:14px 26px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:500;text-decoration:none;transition:border-color .25s,background .25s}
+.sr-btn-outline-dark:hover{border-color:rgba(255,255,255,.65);background:rgba(255,255,255,.07)}
+
+/* HERO */
+.sr-hero{width:100%;padding:130px 6% 110px;background-color:#080f1a;background-image:linear-gradient(135deg,rgba(8,15,26,.97) 0%,rgba(12,24,40,.90) 55%,rgba(42,122,42,.20) 100%),url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1800&auto=format&fit=crop&q=80');background-size:cover;background-position:center 40%;display:grid;grid-template-columns:1fr 420px;gap:64px;align-items:center}
+.sr-hero__eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(232,200,58,.12);border:1px solid rgba(232,200,58,.3);border-radius:40px;padding:6px 18px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#e8c83a !important;margin-bottom:26px}
+.sr-hero__dot{width:7px;height:7px;border-radius:50%;background:#e8c83a;animation:sr-pulse 2s infinite}
+@keyframes sr-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.5)}}
+.sr-hero h1{font-size:54px;font-weight:700;line-height:1.1;color:#ffffff !important;margin-bottom:22px;display:block}
+.sr-hero h1 em{font-style:normal;color:#3da83d}
+.sr-hero__sub{font-size:17px;font-weight:300;color:rgba(255,255,255,.65) !important;max-width:520px;margin-bottom:36px;line-height:1.75;display:block}
+.sr-hero__ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+.sr-hero__trust{display:flex;gap:10px;flex-wrap:wrap}
+.sr-trust-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:40px;padding:7px 14px;font-size:12px;font-weight:400;color:rgba(255,255,255,.76) !important}
+.sr-hero__card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:36px 32px}
+.sr-hero__card-title{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#e8c83a !important;margin-bottom:22px;display:flex;align-items:center;gap:8px}
+.sr-info-row{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;margin-bottom:10px;transition:border-color .2s}
+.sr-info-row:hover{border-color:rgba(42,122,42,.45)}
+.sr-info-icon{font-size:1.1rem;flex-shrink:0;margin-top:2px}
+.sr-info-name{font-size:14px;font-weight:600;color:rgba(255,255,255,.88) !important;display:block;margin-bottom:2px}
+.sr-info-desc{font-size:11px;font-weight:300;color:rgba(255,255,255,.42) !important;display:block}
+.sr-info-row:last-of-type{margin-bottom:22px}
+.sr-hero__card-cta{display:block;text-align:center;background:#2a7a2a;color:#ffffff !important;padding:16px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 4px 20px rgba(42,122,42,.4);margin-bottom:12px;transition:background .2s,transform .2s}
+.sr-hero__card-cta:hover{background:#3da83d;transform:translateY(-2px)}
+.sr-hero__card-note{text-align:center;font-size:11px;color:rgba(255,255,255,.35) !important;display:block}
+
+/* STATS */
+.sr-stats{width:100%;background:#2a7a2a;padding:32px 6%;display:grid;grid-template-columns:repeat(5,1fr)}
+.sr-stat{text-align:center;padding:10px 16px;border-right:1px solid rgba(255,255,255,.2)}
+.sr-stat:last-child{border-right:none}
+.sr-stat__num{font-size:36px;font-weight:700;color:#ffffff !important;line-height:1;margin-bottom:5px;display:block}
+.sr-stat__label{font-size:10px;font-weight:400;color:rgba(255,255,255,.75) !important;text-transform:uppercase;letter-spacing:1.5px;display:block}
+
+/* LOCAL */
+.sr-local{width:100%;background:#ffffff;padding:100px 6%;display:block}
+.sr-local-head{margin-bottom:60px}
+.sr-local-wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.sr-local-img{width:100%;height:480px;object-fit:cover;object-position:center;border-radius:20px;box-shadow:0 20px 60px rgba(12,26,12,.14);display:block}
+.sr-local-points{display:flex;flex-direction:column;gap:18px;margin-top:28px;margin-bottom:32px}
+.sr-local-point{display:flex;align-items:flex-start;gap:16px;background:#f5f8f5;border:1.5px solid #e8ede8;border-radius:14px;padding:22px;transition:border-color .25s,transform .2s}
+.sr-local-point:hover{border-color:rgba(42,122,42,.3);transform:translateX(4px)}
+.sr-local-point-icon{width:46px;height:46px;border-radius:12px;background:#edf5ed;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;transition:background .25s}
+.sr-local-point:hover .sr-local-point-icon{background:#2a7a2a}
+.sr-local-point h3{font-size:15px;font-weight:700;color:#0c1a0c !important;margin-bottom:5px;display:block}
+.sr-local-point p{font-size:13px;font-weight:300;color:#4a5e4a !important;line-height:1.65;margin-bottom:0}
+
+/* PESTS */
+.sr-pests{width:100%;background:#0c1a0c;padding:100px 6%;display:block}
+.sr-pests .sr-label{color:#e8c83a !important}
+.sr-pests .sr-h2{color:#ffffff !important}
+.sr-pests .sr-sub{color:rgba(255,255,255,.52) !important;max-width:560px;margin-bottom:56px}
+.sr-pest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sr-pest-card{background:#132613;border:1px solid #1e4a1e;border-radius:18px;padding:34px 28px;transition:border-color .25s,transform .25s}
+.sr-pest-card:hover{border-color:#2a7a2a;transform:translateY(-4px)}
+.sr-pest-icon{font-size:2rem;margin-bottom:16px;display:block}
+.sr-pest-card h3{font-size:16px;font-weight:700;color:#ffffff !important;margin-bottom:10px;display:block}
+.sr-pest-card p{font-size:13px;font-weight:300;color:rgba(255,255,255,.58) !important;line-height:1.7;margin-bottom:0}
+.sr-pests-cta{margin-top:52px;text-align:center}
+
+/* SERVICES */
+.sr-services{width:100%;background:#f5f8f5;padding:100px 6%;display:block}
+.sr-services-head{margin-bottom:60px}
+.sr-svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.sr-svc-card{background:#ffffff;border:1.5px solid #e8ede8;border-radius:20px;padding:36px 30px;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
+.sr-svc-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#2a7a2a,#3da83d);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.sr-svc-card:hover{transform:translateY(-5px);box-shadow:0 14px 48px rgba(12,26,12,.11);border-color:rgba(42,122,42,.2)}
+.sr-svc-card:hover::after{transform:scaleX(1)}
+.sr-svc-icon{font-size:2.4rem;margin-bottom:16px;display:block}
+.sr-svc-card h3{font-size:18px;font-weight:700;color:#0c1a0c !important;margin-bottom:10px;display:block}
+.sr-svc-card p{font-size:14px;font-weight:300;color:#4a5e4a !important;line-height:1.7;margin-bottom:18px}
+.sr-svc-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#2a7a2a !important;transition:gap .2s}
+.sr-svc-card:hover .sr-svc-link{gap:10px}
+
+/* PHOTOS */
+.sr-photos{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+.sr-photo{width:100%;height:320px;object-fit:cover;object-position:center;display:block}
+
+/* WHY */
+.sr-why{width:100%;background:#ffffff;padding:100px 6%;display:block}
+.sr-why-head{margin-bottom:60px}
+.sr-why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:52px}
+.sr-why-card{background:#f5f8f5;border:1.5px solid #e8ede8;border-radius:20px;padding:40px 34px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.sr-why-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(12,26,12,.09);border-color:rgba(42,122,42,.2)}
+.sr-why-icon{width:54px;height:54px;border-radius:14px;background:#edf5ed;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:20px;transition:background .25s}
+.sr-why-card:hover .sr-why-icon{background:#2a7a2a}
+.sr-why-card h3{font-size:17px;font-weight:700;color:#0c1a0c !important;margin-bottom:12px;display:block}
+.sr-why-card p{font-size:14px;font-weight:300;color:#4a5e4a !important;line-height:1.72;margin-bottom:0}
+.sr-testimonials{background:#0c1a0c;border-radius:20px;padding:44px 48px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.sr-test{display:flex;flex-direction:column;gap:14px}
+.sr-test-stars{font-size:16px;letter-spacing:2px;display:block}
+.sr-test-text{font-size:14px;font-weight:300;color:rgba(255,255,255,.7) !important;line-height:1.72;font-style:italic;display:block}
+.sr-test-name{font-size:13px;font-weight:600;color:#ffffff !important;display:block}
+.sr-test-city{font-size:11px;font-weight:300;color:rgba(255,255,255,.38) !important;display:block}
+
+/* NEARBY */
+.sr-nearby{width:100%;background:#f5f8f5;padding:100px 6%;display:block}
+.sr-nearby-head{margin-bottom:56px}
+.sr-nearby-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:44px}
+.sr-nearby-card{background:#ffffff;border:1.5px solid #e8ede8;border-radius:14px;padding:24px 22px;display:flex;align-items:center;gap:14px;text-decoration:none;transition:border-color .25s,transform .2s}
+.sr-nearby-card:hover{border-color:#2a7a2a;transform:translateY(-3px)}
+.sr-nearby-icon{font-size:1.5rem;flex-shrink:0}
+.sr-nearby-name{font-size:14px;font-weight:600;color:#0c1a0c !important;display:block;margin-bottom:2px}
+.sr-nearby-county{font-size:11px;font-weight:300;color:#8fa88f !important;display:block}
+
+/* ECO */
+.sr-eco{width:100%;background:#edf5ed;border-top:3px solid rgba(42,122,42,.15);border-bottom:3px solid rgba(42,122,42,.15);padding:52px 6%;display:flex;align-items:center;gap:40px;flex-wrap:wrap}
+.sr-eco-icon{font-size:3.5rem;flex-shrink:0}
+.sr-eco-body{flex:1;min-width:260px}
+.sr-eco-body h3{font-size:20px;font-weight:700;color:#0c1a0c !important;margin-bottom:10px;display:block}
+.sr-eco-body p{font-size:15px;font-weight:300;color:#4a5e4a !important;line-height:1.7;margin-bottom:0}
+.sr-eco-body a{color:#2a7a2a !important;font-weight:500}
+.sr-eco-pills{display:flex;gap:10px;flex-wrap:wrap;flex-shrink:0}
+.sr-eco-pill{background:rgba(42,122,42,.1);border:1px solid rgba(42,122,42,.22);border-radius:40px;padding:8px 18px;font-size:13px;font-weight:500;color:#2a7a2a !important}
+
+/* FAQ */
+.sr-faq{width:100%;background:#ffffff;padding:100px 6%;display:block}
+.sr-faq-head{margin-bottom:56px}
+.sr-faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.sr-faq-card{background:#f5f8f5;border:1.5px solid #e8ede8;border-radius:16px;padding:34px 30px;transition:border-color .25s,transform .25s}
+.sr-faq-card:hover{border-color:rgba(42,122,42,.25);transform:translateY(-3px)}
+.sr-faq-q{font-size:15px;font-weight:700;color:#0c1a0c !important;display:block;margin-bottom:12px}
+.sr-faq-a{font-size:14px;font-weight:300;color:#4a5e4a !important;line-height:1.72;display:block;margin-bottom:0}
+.sr-faq-a a{color:#2a7a2a !important;font-weight:500}
+
+/* CTA */
+.sr-cta{width:100%;background:#f5f8f5;padding:100px 6%;display:block}
+.sr-cta-inner{display:grid;grid-template-columns:1fr 1.05fr;gap:72px;align-items:flex-start}
+.sr-cta-left .sr-h2{margin-bottom:20px}
+.sr-cta-left .sr-sub{margin-bottom:36px}
+.sr-cta-info{display:flex;flex-direction:column;gap:16px;margin-bottom:36px}
+.sr-cta-detail{display:flex;align-items:center;gap:16px;background:#ffffff;border:1.5px solid #e8ede8;border-radius:14px;padding:18px 22px;transition:border-color .25s,transform .2s}
+.sr-cta-detail:hover{border-color:#2a7a2a;transform:translateX(4px)}
+.sr-cta-detail-icon{font-size:1.4rem;flex-shrink:0}
+.sr-cta-detail-label{font-size:10px;font-weight:600;color:#8fa88f !important;letter-spacing:1.5px;text-transform:uppercase;display:block;margin-bottom:3px}
+.sr-cta-detail-val{font-size:16px;font-weight:700;color:#2a7a2a !important;text-decoration:none;display:block}
+.sr-cta-detail-val:hover{color:#0c1a0c !important}
+.sr-review-link{display:flex;align-items:center;gap:14px;background:#0c1a0c;border-radius:14px;padding:20px 24px;text-decoration:none;transition:background .2s}
+.sr-review-link:hover{background:#132613}
+.sr-review-stars{font-size:20px;letter-spacing:2px;flex-shrink:0}
+.sr-review-text{font-size:14px;font-weight:400;color:rgba(255,255,255,.75) !important;line-height:1.4}
+.sr-review-text strong{color:#e8c83a !important;font-weight:700;display:block;font-size:16px;margin-bottom:2px}
+.sr-form-card{background:#ffffff;border:1.5px solid #e8ede8;border-radius:22px;padding:44px 40px;box-shadow:0 8px 48px rgba(12,26,12,.07);position:sticky;top:24px}
+.sr-form-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;padding-bottom:22px;border-bottom:1px solid #e8ede8}
+.sr-form-title{font-size:18px;font-weight:700;color:#0c1a0c !important;display:block}
+.sr-form-sub{font-size:12px;font-weight:300;color:#8fa88f !important;display:block;margin-top:3px}
+.sr-form-badge{background:#edf5ed;border:1px solid rgba(42,122,42,.2);border-radius:30px;padding:6px 14px;font-size:11px;font-weight:600;color:#2a7a2a !important;white-space:nowrap}
+.sr-field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sr-field-group{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+.sr-field-label{font-size:12px;font-weight:600;color:#0c1a0c !important;letter-spacing:.3px;display:block}
+.sr-field-opt{font-size:11px;font-weight:300;color:#8fa88f !important}
+.sr-field-input{font-family:'Poppins',sans-serif;font-size:14px;font-weight:400;color:#0c1a0c;background:#f8fbf8;border:1.5px solid #dde8dd;border-radius:10px;padding:14px 16px;width:100%;outline:none;transition:border-color .2s,box-shadow .2s,background .2s;-webkit-appearance:none;appearance:none;box-sizing:border-box}
+.sr-field-input:focus{border-color:#2a7a2a;background:#fff;box-shadow:0 0 0 3px rgba(42,122,42,.1)}
+.sr-field-input::placeholder{color:#b8cbb8;font-weight:300}
+.sr-field-select{cursor:pointer;background-color:#f8fbf8;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath fill='none' stroke='%232a7a2a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
+.sr-field-textarea{min-height:110px;resize:vertical;line-height:1.65}
+.sr-form-submit{width:100%;padding:18px 24px;background:#2a7a2a;color:#ffffff;border:none;border-radius:12px;font-family:'Poppins',sans-serif;font-size:16px;font-weight:700;cursor:pointer;margin-top:8px;box-shadow:0 6px 24px rgba(42,122,42,.35);transition:background .25s,transform .25s,box-shadow .25s}
+.sr-form-submit:hover{background:#3da83d;transform:translateY(-2px);box-shadow:0 10px 32px rgba(42,122,42,.45)}
+.sr-form-privacy{font-size:12px;font-weight:300;color:#8fa88f !important;text-align:center;margin-top:14px;margin-bottom:0;display:block}
+.sr-thankyou{text-align:center;padding:20px 0}
+.sr-thankyou__icon{font-size:3.5rem;display:block;margin-bottom:20px}
+.sr-thankyou__title{font-size:26px;font-weight:700;color:#0c1a0c !important;display:block;margin-bottom:12px}
+.sr-thankyou__msg{font-size:15px;font-weight:300;color:#4a5e4a !important;line-height:1.75;max-width:360px;margin:0 auto 28px}
+.sr-thankyou__msg strong{color:#2a7a2a;font-weight:600}
+
+@media(max-width:1100px){.sr-svc-grid{grid-template-columns:1fr 1fr}.sr-why-grid{grid-template-columns:1fr 1fr}.sr-nearby-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:960px){.sr-hero{grid-template-columns:1fr;gap:44px;padding:90px 6% 80px}.sr-hero__card{display:none}.sr-local-wrap{grid-template-columns:1fr;gap:44px}.sr-local-img{height:320px}.sr-cta-inner{grid-template-columns:1fr;gap:52px}.sr-form-card{position:static}.sr-testimonials{grid-template-columns:1fr;gap:28px}.sr-photos{grid-template-columns:1fr}.sr-photo{height:260px}}
+@media(max-width:768px){.sr-hero h1{font-size:36px}.sr-stats{grid-template-columns:repeat(3,1fr)}.sr-svc-grid,.sr-pest-grid,.sr-why-grid{grid-template-columns:1fr}.sr-nearby-grid{grid-template-columns:1fr 1fr}.sr-faq-grid{grid-template-columns:1fr}.sr-field-row{grid-template-columns:1fr}.sr-h2{font-size:32px}}
+@media(max-width:480px){.sr-hero h1{font-size:28px}.sr-stats{grid-template-columns:repeat(2,1fr)}.sr-stat:nth-child(5){grid-column:1/-1;border-right:none}.sr-nearby-grid{grid-template-columns:1fr}.sr-eco{flex-direction:column;text-align:center}.sr-eco-pills{justify-content:center}.sr-form-card{padding:32px 24px}.sr-h2{font-size:26px}}
+</style>
+
+<div class="sr-page">
+
+  <!-- ① HERO -->
+  <section class="sr-hero">
+    <div>
+      <div class="sr-hero__eyebrow">
+        <span class="sr-hero__dot"></span>
+        Santa Rosa, CA · Sonoma County Seat · Russian River Watershed
+      </div>
+      <h1>Pest Control in Santa Rosa —<br>Sonoma County's <em>Largest City.</em></h1>
+      <p class="sr-hero__sub">Santa Rosa is Sonoma County's largest city and its civic hub — a diverse community of 175,000 residents across dozens of distinct neighbourhoods, from Bennett Valley and Rincon Valley in the east to Roseland and Southwest Santa Rosa in the west, from the Fountaingrove hillside communities rebuilt after the 2017 Tubbs Fire to the established residential corridors of the Westside and Northeast. Santa Rosa's scale, neighbourhood diversity, and position at the heart of Sonoma County wine country create a pest profile as varied as the city itself. Parker Pest Pro's Windsor team delivers same-day response across all of Santa Rosa.</p>
+      <div class="sr-hero__ctas">
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost sr-btn-green">Get a Free Santa Rosa Inspection →</a>
+        <a href="parker-pest-pro-services.html" target="_blank" rel="noopener" class="sr-btn-outline-dark">All Services</a>
+      </div>
+      <div class="sr-hero__trust">
+        <span class="sr-trust-pill">🏙️ All Santa Rosa Neighbourhoods</span>
+        <span class="sr-trust-pill">🏗️ Post-Fire Rebuild Expertise</span>
+        <span class="sr-trust-pill">⚡ Same-Day Response</span>
+        <span class="sr-trust-pill">🔁 Satisfaction Guaranteed</span>
+      </div>
+    </div>
+
+    <div class="sr-hero__card">
+      <div class="sr-hero__card-title">📞 Reach Our Santa Rosa Team</div>
+      <div class="sr-info-row">
+        <span class="sr-info-icon">📍</span>
+        <div><span class="sr-info-name">Serving All of Santa Rosa</span><span class="sr-info-desc">Bennett Valley · Fountaingrove · Rincon Valley · Southwest · Westside · NE &amp; more</span></div>
+      </div>
+      <div class="sr-info-row">
+        <span class="sr-info-icon">📞</span>
+        <div><span class="sr-info-name">(707) 837-6317</span><span class="sr-info-desc">Windsor office — Sonoma County pest control</span></div>
+      </div>
+      <div class="sr-info-row">
+        <span class="sr-info-icon">🏗️</span>
+        <div><span class="sr-info-name">Post-Fire Rebuild Expertise</span><span class="sr-info-desc">Coffey Park · Fountaingrove · new construction pest assessment</span></div>
+      </div>
+      <div class="sr-info-row">
+        <span class="sr-info-icon">🏢</span>
+        <div><span class="sr-info-name">Commercial Pest Control</span><span class="sr-info-desc">Restaurants · retail · multi-unit · health dept documentation</span></div>
+      </div>
+      <div class="sr-info-row">
+        <span class="sr-info-icon">⭐</span>
+        <div><span class="sr-info-name">4.9★ Google Rating</span><span class="sr-info-desc">Sonoma County's most trusted pest control</span></div>
+      </div>
+      <a href="tel:7078376317" class="sr-hero__card-cta">Call Now: (707) 837-6317</a>
+      <span class="sr-hero__card-note">Same-day response across all of Santa Rosa</span>
+    </div>
+  </section>
+
+  <!-- ② STATS -->
+  <div class="sr-stats">
+    <div class="sr-stat"><span class="sr-stat__num">23+</span><span class="sr-stat__label">Years in Sonoma County</span></div>
+    <div class="sr-stat"><span class="sr-stat__num">4.9 ★</span><span class="sr-stat__label">Google Rating</span></div>
+    <div class="sr-stat"><span class="sr-stat__num">5,000+</span><span class="sr-stat__label">Homes Protected</span></div>
+    <div class="sr-stat"><span class="sr-stat__num">Same-Day</span><span class="sr-stat__label">Response Available</span></div>
+    <div class="sr-stat"><span class="sr-stat__num">100%</span><span class="sr-stat__label">Satisfaction Guaranteed</span></div>
+  </div>
+
+  <!-- ③ LOCAL CONTEXT -->
+  <section class="sr-local">
+    <div class="sr-local-head">
+      <span class="sr-label">The Santa Rosa Pest Environment</span>
+      <h2 class="sr-h2">A city of distinct neighbourhoods —<br>each with its <em>own pest pressures.</em></h2>
+      <p class="sr-sub" style="max-width:620px;">Santa Rosa's size and diversity mean that no single pest pressure profile describes the whole city. Hillside communities like Fountaingrove face different challenges than the creek-corridor properties of Southwest Santa Rosa. Post-fire rebuild neighbourhoods face a distinct set of new-construction and disturbed-landscape conditions. Urban core properties face cockroach and rodent pressure at a density that rural wine country communities don't. We understand Santa Rosa's neighbourhood-by-neighbourhood variation.</p>
+    </div>
+    <div class="sr-local-wrap">
+      <img
+        src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=900&auto=format&fit=crop&q=80"
+        alt="Santa Rosa Sonoma County California residential pest control — Parker Pest Pro"
+        class="sr-local-img" loading="lazy"
+      >
+      <div>
+        <p class="sr-sub" style="margin-bottom:28px;">Santa Rosa is the largest and most diverse community in our 18-city service area — and that scale means pest management here requires genuine neighbourhood awareness, not a one-size approach. The city's position at the centre of Sonoma County wine country means the Argentine ant, rodent, and yellowjacket pressures of wine country are Santa Rosa's baseline. But Santa Rosa's urban density, post-fire rebuild history, and the Laguna de Santa Rosa wetland that drains the western city add layers of pest pressure that smaller wine country towns simply don't face.</p>
+        <div class="sr-local-points">
+          <div class="sr-local-point">
+            <div class="sr-local-point-icon">🏗️</div>
+            <div>
+              <h3>Post-Fire Rebuild Neighbourhoods — New Construction Pest Considerations</h3>
+              <p>The 2017 Tubbs Fire destroyed over 5,600 structures in Santa Rosa — primarily in the Coffey Park and Fountaingrove neighbourhoods — and the large-scale rebuild that followed created specific pest management considerations. Disturbed soil from construction sustains elevated rodent and gopher activity for years after major grading work. New construction in former residential land brings structures into contact with wildlife that had colonised fire-cleared terrain during the rebuild period. Post-fire properties benefit from a new-construction pest assessment before move-in and a proactive first-year management programme.</p>
+            </div>
+          </div>
+          <div class="sr-local-point">
+            <div class="sr-local-point-icon">🌿</div>
+            <div>
+              <h3>Laguna de Santa Rosa — Wetland Corridor Pest Pressure</h3>
+              <p>The Laguna de Santa Rosa — one of California's largest freshwater wetlands — runs along Santa Rosa's western edge, draining through the city's creek corridors. The Laguna sustains significant wildlife populations — raccoons, skunks, opossums, and rodents that move freely into adjacent residential neighbourhoods. Southwest Santa Rosa, Sebastopol Road corridor, and West Santa Rosa properties closest to the Laguna drainage face the most direct wildlife-driven pest pressure from this exceptional wetland habitat on the city's western boundary.</p>
+            </div>
+          </div>
+          <div class="sr-local-point">
+            <div class="sr-local-point-icon">🏙️</div>
+            <div>
+              <h3>Urban Density — Commercial &amp; Multi-Unit Pest Pressure</h3>
+              <p>As Sonoma County's largest city and commercial centre, Santa Rosa has a substantial commercial pest control need that the smaller wine country towns to the north and east don't face at the same scale. Restaurants, grocery stores, multi-unit residential buildings, and commercial food service operations in Santa Rosa's downtown, Mendocino Avenue corridor, and commercial districts face cockroach, rodent, and stored product pest pressure at urban densities that require dedicated commercial pest management programmes with health department documentation.</p>
+            </div>
+          </div>
+        </div>
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost sr-btn-green">Get a Free Santa Rosa Assessment →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ PEST PRESSURE -->
+  <section class="sr-pests">
+    <span class="sr-label">Santa Rosa's Most Common Pests</span>
+    <h2 class="sr-h2">Sonoma County's largest city —<br>wine country, wetlands, and urban density<br>in one pest profile.</h2>
+    <p class="sr-sub">Santa Rosa's combination of wine country setting, post-fire rebuild neighbourhoods, Laguna de Santa Rosa wildlife corridors, and urban commercial density creates a broader pest profile than any single community in our service area. These are the six pests generating the most service calls across Santa Rosa's diverse neighbourhoods.</p>
+
+    <div class="sr-pest-grid">
+      <div class="sr-pest-card">
+        <span class="sr-pest-icon">🐜</span>
+        <h3>Argentine Ants — Spring Through Fall</h3>
+        <p>Argentine ant supercolonies are Santa Rosa's most widespread residential pest complaint — invading kitchens, bathrooms, and food storage areas from March through October across every neighbourhood in the city. Santa Rosa's warm Mediterranean summers eliminate outdoor moisture sources from June through September, driving large ant colonies indoors with consistent urgency. Colony-targeting non-repellent bait treatment rather than surface spray is the only approach that provides lasting relief throughout Sonoma County's warm season.</p>
+      </div>
+      <div class="sr-pest-card">
+        <span class="sr-pest-icon">🐀</span>
+        <h3>Rodents — Year-Round Urban Pressure</h3>
+        <p>Santa Rosa's urban density and Laguna de Santa Rosa wildlife corridor sustain rodent pressure year-round — not just the seasonal fall migration that wine country communities further north experience. Norway rats established in the creek corridors and storm drain systems of Santa Rosa's urban core, roof rats accessing older homes through gap-ridden roof structures, and the post-fire neighbourhood disturbance that elevated ground-level rodent activity in Coffey Park and Fountaingrove — Santa Rosa's rodent profile is the most complex in our service area.</p>
+      </div>
+      <div class="sr-pest-card">
+        <span class="sr-pest-icon">🪳</span>
+        <h3>Cockroaches — Urban &amp; Commercial</h3>
+        <p>German cockroaches are a significant pest in Santa Rosa's restaurants, multi-unit residential buildings, and commercial food service operations — thriving in the warmth and food resources that urban density provides. For residential Santa Rosa properties, American cockroaches entering from Santa Rosa's aging sewer and drain infrastructure are an additional concern in the city's older residential core. Targeted gel bait and IGR treatment eliminates cockroach populations without broadcast spray — essential for health department compliance.</p>
+      </div>
+      <div class="sr-pest-card">
+        <span class="sr-pest-icon">🐝</span>
+        <h3>Yellowjackets — Late Summer</h3>
+        <p>Yellowjacket colonies peak in August and September throughout Santa Rosa — the period that coincides with outdoor dining, garden use, and late-summer entertaining across the city. Underground nests in Santa Rosa lawns and garden beds create hazards during peak outdoor season. Aerial nests under eaves and in wall voids of Santa Rosa's older housing stock are a regular source of same-day service calls throughout late summer. Same-day response available across all Santa Rosa neighbourhoods.</p>
+      </div>
+      <div class="sr-pest-card">
+        <span class="sr-pest-icon">🛏️</span>
+        <h3>Bed Bugs — Urban Density Exposure</h3>
+        <p>Santa Rosa's size and urban density — with multi-unit apartment buildings, hotels, and high-turnover accommodation throughout the city — creates bed bug exposure risk at a scale that smaller Sonoma County communities don't face. Multi-unit residential buildings in particular face the risk of bed bug spread between adjacent units once an infestation is established in one. Early detection and complete elimination before spread occurs is the critical management priority for Santa Rosa residential and commercial property managers.</p>
+      </div>
+      <div class="sr-pest-card">
+        <span class="sr-pest-icon">🕷️</span>
+        <h3>Black Widows &amp; Spiders</h3>
+        <p>Black widows establish consistently in Santa Rosa garages, storage areas, and outbuildings across all neighbourhoods — with higher density in the hillside properties of Fountaingrove and Bennett Valley where natural rock and wood debris harborage is more prevalent. Annual professional inspection prevents black widow populations from building to levels that pose genuine safety concerns, particularly in garages and outdoor storage structures that accumulate undisturbed harborage over time.</p>
+      </div>
+    </div>
+
+    <div class="sr-pests-cta">
+      <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost sr-btn-green">Get a Free Santa Rosa Assessment →</a>
+    </div>
+  </section>
+
+  <!-- ⑤ SERVICES -->
+  <section class="sr-services">
+    <div class="sr-services-head">
+      <span class="sr-label">Our Santa Rosa Services</span>
+      <h2 class="sr-h2">Every pest problem across<br><em>all of Santa Rosa.</em></h2>
+      <p class="sr-sub" style="max-width:580px;">Our Windsor team serves all of Santa Rosa — from Coffey Park and Fountaingrove in the north to Bennett Valley and Rincon Valley in the east, Southwest Santa Rosa and Roseland in the west. Same-day response, neighbourhood-aware treatment, and Russian River watershed-compatible products throughout.</p>
+    </div>
+    <div class="sr-svc-grid">
+
+      <div class="sr-svc-card">
+        <span class="sr-svc-icon">🐜</span>
+        <h3>Ant Control</h3>
+        <p>Colony-targeting non-repellent gel bait for Argentine ant supercolonies across Santa Rosa's residential neighbourhoods. Spring treatment in March or April before the warm season begins is the most cost-effective approach — preventing invasions rather than reacting to established indoor populations through the hottest months. Exterior barrier renewed at each quarterly visit.</p>
+        <a href="ant-control.php" target="_blank" rel="noopener" class="sr-svc-link">Ant Control →</a>
+      </div>
+
+      <div class="sr-svc-card">
+        <span class="sr-svc-icon">🐀</span>
+        <h3>Rodent Control</h3>
+        <p>Exclusion-first rodent management for Santa Rosa residential and commercial properties — foundation inspection, crawl space vent and roof soffit assessment, sewer access point review for urban core properties. Post-fire rebuild neighbourhood assessment for Coffey Park and Fountaingrove properties with disturbed-soil rodent pressure. Written inspection report documenting all entry points identified.</p>
+        <a href="general-pest-control.php" target="_blank" rel="noopener" class="sr-svc-link">Rodent Control →</a>
+      </div>
+
+      <div class="sr-svc-card">
+        <span class="sr-svc-icon">🪳</span>
+        <h3>Cockroach Control</h3>
+        <p>Targeted gel bait and IGR for German cockroach elimination in Santa Rosa homes and commercial properties. No broadcast spray — precision placement in harborage zones for complete colony elimination. Full health department documentation for Santa Rosa restaurants, grocery operations, and food service licensees. Ongoing commercial programme available for multi-unit residential buildings.</p>
+        <a href="cockroach-control.php" target="_blank" rel="noopener" class="sr-svc-link">Cockroach Control →</a>
+      </div>
+
+      <div class="sr-svc-card">
+        <span class="sr-svc-icon">🛏️</span>
+        <h3>Bed Bug Removal</h3>
+        <p>Complete bed bug elimination for Santa Rosa residential properties and multi-unit buildings. Heat treatment and targeted chemical treatment options. Multi-unit coordination for apartment buildings where adjacent unit spread is a risk — preventing a single-unit problem from becoming a building-wide infestation. Written treatment protocol provided. Property manager liaison available for Santa Rosa landlords and property management companies.</p>
+        <a href="bed-bug-removal.php" target="_blank" rel="noopener" class="sr-svc-link">Bed Bug Removal →</a>
+      </div>
+
+      <div class="sr-svc-card">
+        <span class="sr-svc-icon">🐝</span>
+        <h3>Wasp &amp; Bee Removal</h3>
+        <p>Same-day response for yellowjacket nests in Santa Rosa lawns, garden beds, and wall voids during peak late-summer season. Complete nest removal — underground colonies and aerial nests in eaves and structures. Honey bees relocated to Sonoma County beekeepers wherever possible. Pollinator-safe approach throughout the Russian River watershed service area.</p>
+        <a href="/wasp-and-bee-removal" target="_blank" rel="noopener" class="sr-svc-link">Wasp &amp; Bee Removal →</a>
+      </div>
+
+      <div class="sr-svc-card">
+        <span class="sr-svc-icon">🏢</span>
+        <h3>Commercial Pest Control</h3>
+        <p>Ongoing commercial pest management for Santa Rosa restaurants, retail operations, multi-unit residential buildings, and commercial food service — with full health department documentation, discreet scheduling, and the compliance records that Santa Rosa's commercial operators require. The most comprehensive commercial pest programme in Sonoma County's largest city.</p>
+        <a href="commercial-pest-control.php" target="_blank" rel="noopener" class="sr-svc-link">Commercial Pest Control →</a>
+      </div>
+
+      <div class="sr-svc-card">
+        <span class="sr-svc-icon">⚫</span>
+        <h3>Spider &amp; Black Widow Control</h3>
+        <p>Full web and egg sac removal from Santa Rosa garages and storage structures across all neighbourhoods. Extra attention to Fountaingrove and Bennett Valley hillside properties with natural rock and wood debris harborage. Annual inspection recommended for all Santa Rosa properties with significant garage or outbuilding storage that accumulates black widow populations between seasons.</p>
+        <a href="/spider-control" target="_blank" rel="noopener" class="sr-svc-link">Spider Control →</a>
+      </div>
+
+      <div class="sr-svc-card">
+        <span class="sr-svc-icon">🐾</span>
+        <h3>Crawl Space Treatment</h3>
+        <p>Full crawl space inspection, pest treatment, and rodent exclusion for Santa Rosa residential properties. Sewer and drain access assessment for urban core properties with drain-entry rodent concerns. Written report documenting all pest activity and entry points. Post-fire rebuild neighbourhood assessment for Coffey Park and Fountaingrove properties moving into previously cleared terrain.</p>
+        <a href="/crawl-space-treatment" target="_blank" rel="noopener" class="sr-svc-link">Crawl Space →</a>
+      </div>
+
+      <div class="sr-svc-card">
+        <span class="sr-svc-icon">📅</span>
+        <h3>Year-Round Protection Plan</h3>
+        <p>Santa Rosa's year-round pest calendar — spring ant season, summer yellowjackets, fall rodent migration, and year-round urban rodent and cockroach pressure — benefits from quarterly management with unlimited between-visit callbacks. The most cost-effective approach for Santa Rosa residential and commercial properties facing multi-pest pressure throughout the full Sonoma County seasonal calendar.</p>
+        <a href="all-seasons-pest-control.php" target="_blank" rel="noopener" class="sr-svc-link">Seasonal Plan →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑥ PHOTOS -->
+  <div class="sr-photos">
+    <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&auto=format&fit=crop&q=80"
+         alt="Santa Rosa Sonoma County California professional pest control Parker Pest Pro"
+         class="sr-photo" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=800&auto=format&fit=crop&q=80"
+         alt="Parker Pest Pro technician residential inspection Santa Rosa CA"
+         class="sr-photo" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&auto=format&fit=crop&q=80"
+         alt="Professional pest management Santa Rosa Sonoma County wine country"
+         class="sr-photo" loading="lazy">
+  </div>
+
+  <!-- ⑦ WHY PARKER -->
+  <section class="sr-why">
+    <div class="sr-why-head">
+      <span class="sr-label">Why Santa Rosa Chooses Parker Pest Pro</span>
+      <h2 class="sr-h2">Sonoma County expertise —<br><em>across every Santa Rosa neighbourhood.</em></h2>
+    </div>
+
+    <div class="sr-why-grid">
+      <div class="sr-why-card">
+        <div class="sr-why-icon">🏙️</div>
+        <h3>Neighbourhood-by-Neighbourhood Expertise</h3>
+        <p>Santa Rosa's 175,000 residents across dozens of distinct neighbourhoods means that effective pest management here requires knowing the difference between a Fountaingrove hillside property and a Roseland flat, between a post-fire rebuild in Coffey Park and an established 1960s home in the Northeast district. We serve all of Santa Rosa — not just the easily accessible parts closest to our Windsor office. Our team travels across the city routinely and understands the pest pressures that differ between the hillside east, the creek-corridor west, and the urban core.</p>
+      </div>
+      <div class="sr-why-card">
+        <div class="sr-why-icon">🏗️</div>
+        <h3>Post-Fire Rebuild Assessment</h3>
+        <p>The Tubbs Fire rebuild created a specific set of pest management considerations in Coffey Park and Fountaingrove that standard residential pest control programmes don't account for: disturbed-soil rodent pressure from years of construction grading, wildlife that colonised fire-cleared terrain during the rebuild period moving into newly occupied structures, and new homes constructed in areas where the mature vegetation that previously provided natural wildlife barriers was destroyed. Our post-fire rebuild assessment for Santa Rosa properties addresses these specific conditions directly.</p>
+      </div>
+      <div class="sr-why-card">
+        <div class="sr-why-icon">🏢</div>
+        <h3>Full Commercial Capability</h3>
+        <p>As Sonoma County's largest city, Santa Rosa has the most substantial commercial pest control need in our service area. We serve Santa Rosa restaurants, grocery stores, multi-unit residential buildings, healthcare facilities, and commercial food operations with ongoing programmes, health department documentation, and the compliance records that Sonoma County's commercial operators require. Property managers overseeing multi-unit buildings in Santa Rosa can rely on our multi-unit coordination capability for bed bug and cockroach situations that require adjacent-unit management.</p>
+      </div>
+      <div class="sr-why-card">
+        <div class="sr-why-icon">💧</div>
+        <h3>Russian River &amp; Laguna de Santa Rosa Safe</h3>
+        <p>Santa Rosa drains to both the Russian River and the Laguna de Santa Rosa — one of the most ecologically significant freshwater wetlands in California. Every product we use in Santa Rosa is reviewed for both watershed and wetland compatibility. Low-aquatic-toxicity formulations, buffer zones near Santa Rosa Creek, Matanzas Creek, and Laguna drainage corridors, and Bti as our exclusive mosquito larvicide near any water feature. Protecting the Laguna is not just a regulatory obligation — it is genuinely part of why Sonoma County's natural character matters to us.</p>
+      </div>
+      <div class="sr-why-card">
+        <div class="sr-why-icon">⚡</div>
+        <h3>Same-Day Response Across All of Santa Rosa</h3>
+        <p>Our Windsor office at 930 Shiloh Road puts us just minutes from Santa Rosa's northern neighbourhoods and a short drive from the city's southern and eastern districts. Same-day response is available across all of Santa Rosa when you call (707) 837-6317 before noon — from Rincon Valley and Bennett Valley in the east to Roseland and Southwest Santa Rosa in the west. For Santa Rosa's commercial operators with urgent health department compliance situations, we prioritise same-day response as a standard.</p>
+      </div>
+      <div class="sr-why-card">
+        <div class="sr-why-icon">🔁</div>
+        <h3>Guaranteed Results</h3>
+        <p>If pests return between scheduled visits, we return and treat at no additional charge. For Santa Rosa seasonal plan members, any ant resurgence, rodent activity, or pest breakthrough between quarterly visits is addressed promptly — not left until the next scheduled date. 23 years of Sonoma County clients returning year after year is the evidence behind that guarantee. Our commitment to results doesn't change based on which part of Santa Rosa you're in.</p>
+      </div>
+    </div>
+
+    <div class="sr-testimonials">
+      <div class="sr-test">
+        <span class="sr-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="sr-test-text">"We moved into our rebuilt Coffey Park home in 2020 and the rodent situation the first year was intense — the construction activity had clearly stirred everything up. Parker came out, did a full assessment specifically for our rebuild situation, found six entry points, sealed them all, and set up a first-year monitoring programme. Year two was completely clean. They understood the post-fire rebuild context immediately — no other company we called had any awareness of it."</span>
+        <span class="sr-test-name">David &amp; Michelle R.</span>
+        <span class="sr-test-city">Coffey Park, Santa Rosa · Google Review</span>
+      </div>
+      <div class="sr-test">
+        <span class="sr-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="sr-test-text">"We manage a 24-unit apartment building in Santa Rosa and had a bed bug situation in two adjacent units that was escalating. Parker coordinated a treatment programme across three units simultaneously, communicated directly with each tenant, provided the documentation our property management company required, and resolved the entire situation in two visits. Their multi-unit experience and the way they handled tenant communication was the difference between a contained problem and a building-wide outbreak."</span>
+        <span class="sr-test-name">Jennifer T.</span>
+        <span class="sr-test-city">Santa Rosa Property Manager · Google Review</span>
+      </div>
+      <div class="sr-test">
+        <span class="sr-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="sr-test-text">"We've been on the quarterly plan for three years and the difference from before we started is dramatic. The ant situation every summer used to be a constant battle — now it just doesn't happen. They show up on schedule, know our property, and when we called between visits about a wasp nest that appeared under the deck, they were out the same afternoon with no extra charge. That kind of service in a city the size of Santa Rosa is genuinely impressive."</span>
+        <span class="sr-test-name">Carol &amp; Tom W.</span>
+        <span class="sr-test-city">Bennett Valley, Santa Rosa · Google Review</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑧ NEARBY -->
+  <section class="sr-nearby">
+    <div class="sr-nearby-head">
+      <span class="sr-label">Also Serving Nearby Communities</span>
+      <h2 class="sr-h2">We serve Santa Rosa and all of<br>Sonoma County wine country.</h2>
+      <p class="sr-sub" style="max-width:560px;">Our Windsor team connects Santa Rosa to the full Sonoma County and North Bay service area — north to Windsor, Healdsburg, and Cloverdale, east to Calistoga in Napa Valley, and west toward Mendocino County.</p>
+    </div>
+    <div class="sr-nearby-grid">
+      <a href="windsor-ca.php" target="_blank" rel="noopener" class="sr-nearby-card">
+        <span class="sr-nearby-icon">📍</span>
+        <div><span class="sr-nearby-name">Windsor</span><span class="sr-nearby-county">Sonoma County</span></div>
+      </a>
+      <a href="healdsburg-ca.php" target="_blank" rel="noopener" class="sr-nearby-card">
+        <span class="sr-nearby-icon">📍</span>
+        <div><span class="sr-nearby-name">Healdsburg</span><span class="sr-nearby-county">Sonoma County</span></div>
+      </a>
+      <a href="cloverdale-ca.php" target="_blank" rel="noopener" class="sr-nearby-card">
+        <span class="sr-nearby-icon">📍</span>
+        <div><span class="sr-nearby-name">Cloverdale</span><span class="sr-nearby-county">Sonoma County</span></div>
+      </a>
+      <a href="calistoga-ca.php" target="_blank" rel="noopener" class="sr-nearby-card">
+        <span class="sr-nearby-icon">📍</span>
+        <div><span class="sr-nearby-name">Calistoga</span><span class="sr-nearby-county">Napa County</span></div>
+      </a>
+      <a href="hillsborough-ca.php" target="_blank" rel="noopener" class="sr-nearby-card">
+        <span class="sr-nearby-icon">📍</span>
+        <div><span class="sr-nearby-name">Hillsborough</span><span class="sr-nearby-county">Sonoma County</span></div>
+      </a>
+      <a href="ukiah-ca.php" target="_blank" rel="noopener" class="sr-nearby-card">
+        <span class="sr-nearby-icon">📍</span>
+        <div><span class="sr-nearby-name">Ukiah</span><span class="sr-nearby-county">Mendocino County</span></div>
+      </a>
+      <a href="boonville-ca.php" target="_blank" rel="noopener" class="sr-nearby-card">
+        <span class="sr-nearby-icon">📍</span>
+        <div><span class="sr-nearby-name">Boonville</span><span class="sr-nearby-county">Anderson Valley</span></div>
+      </a>
+      <a href="lakeport-ca.php" target="_blank" rel="noopener" class="sr-nearby-card">
+        <span class="sr-nearby-icon">📍</span>
+        <div><span class="sr-nearby-name">Lakeport</span><span class="sr-nearby-county">Lake County</span></div>
+      </a>
+    </div>
+    <div style="text-align:center;">
+      <a href="/service-areas" target="_blank" rel="noopener" class="btn btn-ghost sr-btn-green">View All 18 Service Areas →</a>
+    </div>
+  </section>
+
+  <!-- ⑨ ECO -->
+  <div class="sr-eco">
+    <span class="sr-eco-icon">🌿</span>
+    <div class="sr-eco-body">
+      <h3>Russian River &amp; Laguna de Santa Rosa Compatible — Every Treatment in Santa Rosa</h3>
+      <p>Santa Rosa's waterways drain to both the Russian River and the Laguna de Santa Rosa — one of California's most significant freshwater wetlands and a critical habitat for migratory birds and native fish. Every product we use in Santa Rosa is reviewed for compatibility with both watersheds. Low-aquatic-toxicity formulations, buffer zones near Santa Rosa Creek, Matanzas Creek, and all Laguna drainage corridors. Bti exclusively for any mosquito larvicide application near water. The Laguna's ecological importance to Sonoma County is reflected in every service call we make in Santa Rosa. Learn more about our <a href="eco-friendly-pest-control.php" target="_blank" rel="noopener">full eco-friendly approach</a>.</p>
+    </div>
+    <div class="sr-eco-pills">
+      <span class="sr-eco-pill">🐦 Laguna de Santa Rosa Safe</span>
+      <span class="sr-eco-pill">💧 Russian River Safe</span>
+      <span class="sr-eco-pill">🐝 Pollinator-Safe</span>
+      <span class="sr-eco-pill">🎯 Targeted IPM</span>
+    </div>
+  </div>
+
+  <!-- ⑩ FAQ -->
+  <section class="sr-faq">
+    <div class="sr-faq-head">
+      <span class="sr-label">Santa Rosa Pest Control FAQ</span>
+      <h2 class="sr-h2">Questions from Santa Rosa homeowners,<br>landlords, and commercial operators.</h2>
+    </div>
+    <div class="sr-faq-grid">
+
+      <div class="sr-faq-card">
+        <span class="sr-faq-q">Do you serve all Santa Rosa neighbourhoods, including Coffey Park and Southwest Santa Rosa?</span>
+        <p class="sr-faq-a">Yes — we serve all of Santa Rosa from our Windsor office. Coffey Park, Fountaingrove, Rincon Valley, Bennett Valley, Northeast Santa Rosa, the Westside, Southwest Santa Rosa, Roseland, and the city's downtown and commercial corridors are all within our regular service route. Same-day response is available across Santa Rosa when you call (707) 837-6317 before noon. If you're not sure whether your specific address is covered, call us directly and we'll confirm immediately.</p>
+      </div>
+
+      <div class="sr-faq-card">
+        <span class="sr-faq-q">We bought a house in the Coffey Park rebuild area. Do we need a specific pest assessment?</span>
+        <p class="sr-faq-a">We recommend it. Post-fire rebuild properties in Coffey Park and Fountaingrove face specific pest considerations that standard pre-purchase inspections don't always capture: disturbed-soil rodent pressure from years of construction grading, wildlife that colonised fire-cleared terrain during the rebuild period and is now encountering newly occupied structures, and new construction slab and foundation conditions that are different from the established homes surrounding them. Our post-rebuild pest assessment covers foundation entry points, crawl space conditions, and the wildlife transition zones where fire-cleared land meets rebuilt residential areas — providing a clear pest status picture for your specific property.</p>
+      </div>
+
+      <div class="sr-faq-card">
+        <span class="sr-faq-q">Can you handle bed bugs in a multi-unit apartment building in Santa Rosa?</span>
+        <p class="sr-faq-a">Yes — multi-unit bed bug management is one of our commercial capabilities specifically relevant to Santa Rosa's apartment building inventory. Effective bed bug management in multi-unit buildings requires coordinated treatment across adjacent units simultaneously — not just the reported unit — to prevent spread before it becomes a building-wide problem. We work directly with property managers and tenants, coordinate access across multiple units, provide written treatment protocols, and deliver the documentation that Santa Rosa property management companies require. Call (707) 837-6317 to discuss your specific building situation and we can outline the appropriate treatment scope.</p>
+      </div>
+
+      <div class="sr-faq-card">
+        <span class="sr-faq-q">Do you provide pest control for Santa Rosa restaurants and commercial food operations?</span>
+        <p class="sr-faq-a">Yes — commercial pest control with full health department documentation is available for Santa Rosa restaurants, grocery stores, food manufacturing operations, and commercial food service businesses. We provide the service records, product application documentation with EPA registration numbers, and inspection reports that Sonoma County Environmental Health requires. Scheduling is built around your operational hours — early morning, late evening, or any window that minimises disruption to your business. For new commercial food service operators in Santa Rosa needing to establish an ongoing pest management programme for health department compliance, call (707) 837-6317 to discuss your specific requirements.</p>
+      </div>
+
+      <div class="sr-faq-card">
+        <span class="sr-faq-q">Why are rats a year-round problem in Santa Rosa when they're more seasonal in smaller Sonoma County towns?</span>
+        <p class="sr-faq-a">Urban density and the Laguna de Santa Rosa. In smaller wine country communities like Windsor or Healdsburg, rodent pressure is primarily a fall migration from surrounding agricultural land. In Santa Rosa, Norway rats established in the city's creek corridors, storm drain systems, and sewer infrastructure provide a year-round urban population that doesn't follow the same seasonal cycle. The Laguna de Santa Rosa wildlife corridor also sustains rodent populations that move continuously into the city's western residential neighbourhoods throughout the year. Exclusion — sealing every structural entry point — rather than seasonal baiting alone is the foundation of effective rodent management in Santa Rosa's urban environment.</p>
+      </div>
+
+      <div class="sr-faq-card">
+        <span class="sr-faq-q">Are your products safe near Santa Rosa Creek and the Laguna de Santa Rosa?</span>
+        <p class="sr-faq-a">Yes — Laguna de Santa Rosa and Russian River watershed compatibility is mandatory for every product we select for Santa Rosa service. We maintain strict buffer zones near Santa Rosa Creek, Matanzas Creek, Colgan Creek, and all drainage channels that flow to the Laguna or the Russian River. Bti is our exclusive mosquito larvicide near any water feature — completely safe for the Laguna's native fish, amphibians, and waterfowl. Properties near the Laguna drainage corridors in Southwest Santa Rosa are assessed for specific buffer requirements during the initial property visit, and that assessment is revisited at each service call seasonally.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑪ CTA + FORM -->
+  <section class="sr-cta">
+    <div class="sr-cta-inner">
+      <div class="sr-cta-left">
+        <span class="sr-label">Your Santa Rosa Pest Control Team</span>
+        <h2 class="sr-h2">Get a free inspection anywhere<br>in <em>Santa Rosa</em> today.</h2>
+        <p class="sr-sub" style="margin-bottom:36px;">Same-day response available across all Santa Rosa neighbourhoods from our Windsor office. Residential, commercial, and multi-unit property service. Call direct or complete the form — our team will be in touch within 1 hour during business hours.</p>
+
+        <div class="sr-cta-info">
+          <div class="sr-cta-detail">
+            <span class="sr-cta-detail-icon">📞</span>
+            <div>
+              <span class="sr-cta-detail-label">Windsor Office — Serves All of Santa Rosa</span>
+              <a href="tel:7078376317" class="sr-cta-detail-val">(707) 837-6317</a>
+            </div>
+          </div>
+          <div class="sr-cta-detail">
+            <span class="sr-cta-detail-icon">📍</span>
+            <div>
+              <span class="sr-cta-detail-label">Serving All Santa Rosa Neighbourhoods</span>
+              <span class="sr-cta-detail-val" style="font-size:14px;color:#0c1a0c !important;font-weight:500;">Coffey Park · Fountaingrove · Bennett Valley · Rincon Valley · SW Santa Rosa &amp; more</span>
+            </div>
+          </div>
+          <div class="sr-cta-detail">
+            <span class="sr-cta-detail-icon">🕐</span>
+            <div>
+              <span class="sr-cta-detail-label">Response Time</span>
+              <span class="sr-cta-detail-val" style="font-size:14px;color:#0c1a0c !important;font-weight:500;">Same-day available across all of Santa Rosa</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://maps.app.goo.gl/KAt5o1xdVr59zo5i6" target="_blank" rel="noopener" class="sr-review-link">
+          <span class="sr-review-stars">⭐⭐⭐⭐⭐</span>
+          <span class="sr-review-text">
+            <strong>4.9★ on Google</strong>
+            Leave us a review — Windsor / Sonoma County
+          </span>
+        </a>
+      </div>
+
+      <div>
+        <div class="sr-form-card" id="srFormCard">
+          <div class="sr-form-head">
+            <div>
+              <span class="sr-form-title">Free Santa Rosa Inspection</span>
+              <span class="sr-form-sub">Sonoma County · All neighbourhoods · 1-hour response</span>
+            </div>
+            <span class="sr-form-badge">📍 Santa Rosa</span>
+          </div>
+
+          <form id="srContactForm" action="https://formspree.io/f/xgorbaba" method="POST">
+            <div class="sr-field-row">
+              <div class="sr-field-group">
+                <label class="sr-field-label" for="sr_fname">First Name</label>
+                <input class="sr-field-input" type="text" id="sr_fname" name="first_name" placeholder="John" required>
+              </div>
+              <div class="sr-field-group">
+                <label class="sr-field-label" for="sr_lname">Last Name</label>
+                <input class="sr-field-input" type="text" id="sr_lname" name="last_name" placeholder="Smith" required>
+              </div>
+            </div>
+            <div class="sr-field-row">
+              <div class="sr-field-group">
+                <label class="sr-field-label" for="sr_email">Email</label>
+                <input class="sr-field-input" type="email" id="sr_email" name="email" placeholder="john@email.com" required>
+              </div>
+              <div class="sr-field-group">
+                <label class="sr-field-label" for="sr_phone">Phone</label>
+                <input class="sr-field-input" type="tel" id="sr_phone" name="phone" placeholder="(707) 000-0000" required>
+              </div>
+            </div>
+            <div class="sr-field-group">
+              <label class="sr-field-label" for="sr_address">Property Address <span class="sr-field-opt">(optional)</span></label>
+              <input class="sr-field-input" type="text" id="sr_address" name="address" placeholder="Your Santa Rosa address + neighbourhood">
+            </div>
+            <div class="sr-field-group">
+              <label class="sr-field-label" for="sr_service">Service Needed</label>
+              <select class="sr-field-input sr-field-select" id="sr_service" name="service" required>
+                <option value="" disabled selected>What can we help with?</option>
+                <option>Ants — kitchen / seasonal invasion</option>
+                <option>Rodents — residential</option>
+                <option>Rodents — post-fire rebuild property</option>
+                <option>Cockroaches — residential</option>
+                <option>Cockroaches — commercial / restaurant</option>
+                <option>Bed Bugs — residential</option>
+                <option>Bed Bugs — multi-unit building</option>
+                <option>Wasps or Bees</option>
+                <option>Spiders / Black Widows</option>
+                <option>Commercial pest control programme</option>
+                <option>Crawl Space Inspection</option>
+                <option>Seasonal Protection Plan</option>
+                <option>General inspection — not sure</option>
+              </select>
+            </div>
+            <div class="sr-field-group">
+              <label class="sr-field-label" for="sr_msg">Tell Us More <span class="sr-field-opt">(optional)</span></label>
+              <textarea class="sr-field-input sr-field-textarea" id="sr_msg" name="message" placeholder="Which Santa Rosa neighbourhood? Residential or commercial? Post-fire rebuild property? Multi-unit building? Near a creek or the Laguna? What pests are you dealing with and where? The more neighbourhood context, the better prepared we'll be..."></textarea>
+            </div>
+            <input type="hidden" name="location" value="Santa Rosa, CA">
+            <input type="hidden" name="office" value="Windsor — (707) 837-6317">
+            <button type="submit" class="sr-form-submit" id="srSubmitBtn">
+              <span id="srBtnText">Request Free Santa Rosa Inspection →</span>
+              <span id="srBtnLoad" style="display:none;">Sending your request...</span>
+            </button>
+            <p class="sr-form-privacy">🔒 Private &amp; never shared · No spam · No obligation</p>
+          </form>
+
+          <div class="sr-thankyou" id="srThankYou" style="display:none;">
+            <span class="sr-thankyou__icon">✅</span>
+            <span class="sr-thankyou__title">Request Received!</span>
+            <p class="sr-thankyou__msg">Our Sonoma County team will be in touch within <strong>1 hour</strong> during business hours. Same-day inspection available across all of Santa Rosa.</p>
+            <div style="background:#edf5ed;border-radius:14px;padding:22px 24px;text-align:center;">
+              <p style="font-size:11px;font-weight:600;color:#8fa88f;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;">Or call us direct</p>
+              <a href="tel:7078376317" style="font-size:22px;font-weight:800;color:#2a7a2a;display:block;">(707) 837-6317</a>
+              <p style="font-size:12px;color:#4a5e4a;margin-top:4px;margin-bottom:0;">Windsor office · Serving all of Santa Rosa &amp; Sonoma County</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  var form=document.getElementById('srContactForm'),thanks=document.getElementById('srThankYou'),btnText=document.getElementById('srBtnText'),btnLoad=document.getElementById('srBtnLoad'),btn=document.getElementById('srSubmitBtn');
+  if(!form)return;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();btnText.style.display='none';btnLoad.style.display='inline';btn.disabled=true;btn.style.opacity='.72';
+    fetch('https://formspree.io/f/xgorbaba',{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
+    .then(function(r){
+      if(r.ok){form.style.transition='opacity .3s ease';form.style.opacity='0';setTimeout(function(){form.style.display='none';thanks.style.display='block';thanks.style.opacity='0';thanks.style.transition='opacity .35s ease';setTimeout(function(){thanks.style.opacity='1'},20);thanks.scrollIntoView({behavior:'smooth',block:'center'})},300)}
+      else{btnText.textContent='Something went wrong — please try again';btnText.style.display='inline';btnLoad.style.display='none';btn.disabled=false;btn.style.opacity='1';btn.style.background='#c0392b'}
+    }).catch(function(){btnText.textContent='Connection error — please try again';btnText.style.display='inline';btnLoad.style.display='none';btn.disabled=false;btn.style.opacity='1';btn.style.background='#c0392b'});
+  });
+})();
+</script>

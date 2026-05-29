@@ -1,0 +1,1260 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ─── RESET ─────────────────────────────── */
+.mq-page *, .mq-page *::before, .mq-page *::after { box-sizing: border-box; }
+.mq-page {
+  font-family: 'Poppins', sans-serif;
+  color: #0c1a0c; line-height: 1.6; width: 100%; display: block;
+}
+.mq-page a   { text-decoration: none; }
+.mq-page img { display: block; max-width: 100%; }
+.mq-page h1, .mq-page h2, .mq-page h3, .mq-page h4 { margin: 0; padding: 0; }
+.mq-page ul  { list-style: none; margin: 0; padding: 0; }
+.mq-page p   { margin: 0 0 16px 0; padding: 0; }
+.mq-page p:last-child { margin-bottom: 0; }
+
+/* ─── SHARED ─────────────────────────────── */
+.mq-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 2.5px;
+  text-transform: uppercase; color: #2a7a2a !important;
+  margin-bottom: 14px; display: block;
+}
+.mq-h2 {
+  font-size: 42px; font-weight: 700; color: #0c1a0c !important;
+  line-height: 1.15; margin-bottom: 16px; display: block;
+}
+.mq-h2 em { font-style: normal; color: #2a7a2a; }
+.mq-sub {
+  font-size: 16px; font-weight: 300; color: #4a5e4a !important;
+  line-height: 1.75; display: block;
+}
+.mq-btn-green {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: #2a7a2a; color: #ffffff !important;
+  padding: 14px 30px; border-radius: 10px;
+  font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 600;
+  text-decoration: none; box-shadow: 0 6px 24px rgba(42,122,42,.32);
+  transition: background .25s, transform .25s, box-shadow .25s;
+}
+.mq-btn-green:hover { background: #3da83d; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(42,122,42,.45); }
+.mq-btn-outline-dark {
+  display: inline-flex; align-items: center; gap: 10px;
+  border: 1.5px solid rgba(255,255,255,.32); color: #ffffff !important;
+  padding: 14px 26px; border-radius: 10px;
+  font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 500;
+  text-decoration: none; transition: border-color .25s, background .25s;
+}
+.mq-btn-outline-dark:hover { border-color: rgba(255,255,255,.65); background: rgba(255,255,255,.07); }
+
+/* ══════════════════════════════════════════
+   ① HERO
+══════════════════════════════════════════ */
+.mq-hero {
+  width: 100%; padding: 130px 6% 110px;
+  background-color: #0c1a0c;
+  background-image:
+    linear-gradient(135deg, rgba(12,26,12,.96) 0%, rgba(26,46,26,.88) 50%, rgba(42,122,42,.22) 100%),
+    url('https://images.unsplash.com/photo-1416169607655-0c2b3ce2e1cc?w=1800&auto=format&fit=crop&q=80');
+  background-size: cover; background-position: center;
+  display: grid; grid-template-columns: 1fr 420px; gap: 64px; align-items: center;
+}
+.mq-hero__eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(232,200,58,.12); border: 1px solid rgba(232,200,58,.3);
+  border-radius: 40px; padding: 6px 18px;
+  font-size: 11px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: #e8c83a !important; margin-bottom: 26px;
+}
+.mq-hero__dot { width: 7px; height: 7px; border-radius: 50%; background: #e8c83a; animation: mq-pulse 2s infinite; }
+@keyframes mq-pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.5)} }
+.mq-hero h1 {
+  font-size: 54px; font-weight: 700; line-height: 1.1;
+  color: #ffffff !important; margin-bottom: 22px; display: block;
+}
+.mq-hero h1 em { font-style: normal; color: #3da83d; }
+.mq-hero__sub {
+  font-size: 17px; font-weight: 300; color: rgba(255,255,255,.65) !important;
+  max-width: 520px; margin-bottom: 36px; line-height: 1.75; display: block;
+}
+.mq-hero__ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 44px; }
+.mq-hero__trust { display: flex; gap: 10px; flex-wrap: wrap; }
+.mq-trust-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+  border-radius: 40px; padding: 7px 14px;
+  font-size: 12px; font-weight: 400; color: rgba(255,255,255,.76) !important;
+}
+.mq-hero__card {
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14);
+  border-radius: 20px; padding: 36px 32px;
+}
+.mq-hero__card-title {
+  font-size: 11px; font-weight: 600; letter-spacing: 2.5px;
+  text-transform: uppercase; color: #e8c83a !important;
+  margin-bottom: 22px; display: flex; align-items: center; gap: 8px;
+}
+.mq-zone-row {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px 16px; background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.08); border-radius: 10px;
+  margin-bottom: 10px; transition: border-color .2s;
+}
+.mq-zone-row:hover { border-color: rgba(42,122,42,.45); }
+.mq-zone-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 2px; }
+.mq-zone-text { font-size: 13px; font-weight: 400; color: rgba(255,255,255,.8) !important; line-height: 1.45; display: block; }
+.mq-zone-row:last-of-type { margin-bottom: 22px; }
+.mq-hero__card-cta {
+  display: block; text-align: center; background: #2a7a2a;
+  color: #ffffff !important; padding: 16px; border-radius: 10px;
+  font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 700;
+  text-decoration: none; box-shadow: 0 4px 20px rgba(42,122,42,.4);
+  margin-bottom: 12px; transition: background .2s, transform .2s;
+}
+.mq-hero__card-cta:hover { background: #3da83d; transform: translateY(-2px); }
+.mq-hero__card-note { text-align: center; font-size: 11px; color: rgba(255,255,255,.35) !important; display: block; }
+
+/* ══════════════════════════════════════════
+   ② STATS
+══════════════════════════════════════════ */
+.mq-stats {
+  width: 100%; background: #2a7a2a; padding: 32px 6%;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+}
+.mq-stat { text-align: center; padding: 10px 16px; border-right: 1px solid rgba(255,255,255,.2); }
+.mq-stat:last-child { border-right: none; }
+.mq-stat__num   { font-size: 36px; font-weight: 700; color: #ffffff !important; line-height: 1; margin-bottom: 5px; display: block; }
+.mq-stat__label { font-size: 10px; font-weight: 400; color: rgba(255,255,255,.75) !important; text-transform: uppercase; letter-spacing: 1.5px; display: block; }
+
+/* ══════════════════════════════════════════
+   ③ LOCAL PROBLEM — WHY NORTHERN CA IS HIGH RISK
+══════════════════════════════════════════ */
+.mq-local {
+  width: 100%; background: #ffffff; padding: 100px 6%; display: block;
+}
+.mq-local-head { margin-bottom: 60px; }
+.mq-local-wrap {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center;
+}
+.mq-local-img {
+  width: 100%; height: 480px; object-fit: cover; object-position: center;
+  border-radius: 20px; box-shadow: 0 20px 60px rgba(12,26,12,.14); display: block;
+}
+.mq-local-body {}
+.mq-local-areas { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; margin-bottom: 32px; }
+.mq-local-area {
+  display: flex; align-items: flex-start; gap: 14px;
+  background: #f5f8f5; border: 1.5px solid #e8ede8;
+  border-radius: 14px; padding: 20px 20px;
+  transition: border-color .25s, transform .2s;
+}
+.mq-local-area:hover { border-color: rgba(42,122,42,.3); transform: translateX(4px); }
+.mq-local-area-icon {
+  width: 42px; height: 42px; border-radius: 10px; background: #edf5ed;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; flex-shrink: 0; transition: background .25s;
+}
+.mq-local-area:hover .mq-local-area-icon { background: #2a7a2a; }
+.mq-local-area-title { font-size: 15px; font-weight: 700; color: #0c1a0c !important; display: block; margin-bottom: 4px; }
+.mq-local-area-desc  { font-size: 13px; font-weight: 300; color: #4a5e4a !important; line-height: 1.6; display: block; margin-bottom: 0; }
+
+/* ══════════════════════════════════════════
+   ④ HEALTH RISK
+══════════════════════════════════════════ */
+.mq-health {
+  width: 100%; background: #0c1a0c; padding: 100px 6%; display: block;
+}
+.mq-health .mq-label { color: #e8c83a !important; }
+.mq-health .mq-h2   { color: #ffffff !important; }
+.mq-health .mq-sub  { color: rgba(255,255,255,.52) !important; max-width: 560px; margin-bottom: 56px; }
+.mq-health-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.mq-health-card {
+  background: #132613; border: 1px solid #1e4a1e;
+  border-radius: 18px; padding: 36px 30px;
+  transition: border-color .25s, transform .25s;
+}
+.mq-health-card:hover { border-color: #2a7a2a; transform: translateY(-4px); }
+.mq-health-icon { font-size: 2rem; margin-bottom: 18px; display: block; }
+.mq-health-card h3 { font-size: 17px; font-weight: 700; color: #ffffff !important; margin-bottom: 12px; display: block; }
+.mq-health-card p  { font-size: 14px; font-weight: 300; color: rgba(255,255,255,.58) !important; line-height: 1.72; margin-bottom: 0; }
+.mq-health-cta { margin-top: 56px; text-align: center; }
+
+/* ══════════════════════════════════════════
+   ⑤ BREEDING SOURCES — WHERE THEY COME FROM
+══════════════════════════════════════════ */
+.mq-breeding {
+  width: 100%; background: #f5f8f5; padding: 100px 6%; display: block;
+}
+.mq-breeding-head { margin-bottom: 60px; }
+.mq-breeding-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 52px; }
+.mq-breed-card {
+  background: #ffffff; border: 1.5px solid #e8ede8;
+  border-radius: 18px; padding: 34px 28px;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+  position: relative; overflow: hidden;
+}
+.mq-breed-card::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, #2a7a2a, #3da83d);
+  transform: scaleX(0); transform-origin: left; transition: transform .3s;
+}
+.mq-breed-card:hover { transform: translateY(-4px); box-shadow: 0 10px 36px rgba(12,26,12,.1); border-color: rgba(42,122,42,.2); }
+.mq-breed-card:hover::after { transform: scaleX(1); }
+.mq-breed-icon { font-size: 2rem; margin-bottom: 16px; display: block; }
+.mq-breed-card h3 { font-size: 16px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 10px; display: block; }
+.mq-breed-card p  { font-size: 13px; font-weight: 300; color: #4a5e4a !important; line-height: 1.7; margin-bottom: 0; }
+.mq-breeding-insight {
+  background: #0c1a0c; border-radius: 16px; padding: 28px 32px;
+  display: flex; gap: 16px; align-items: flex-start;
+}
+.mq-breeding-insight-icon { font-size: 1.6rem; flex-shrink: 0; margin-top: 2px; }
+.mq-breeding-insight-text { font-size: 15px; font-weight: 300; color: rgba(255,255,255,.72) !important; line-height: 1.7; margin-bottom: 0; }
+.mq-breeding-insight-text strong { color: #e8c83a !important; font-weight: 600; }
+
+/* ══════════════════════════════════════════
+   ⑥ OUR TREATMENT PROGRAM
+══════════════════════════════════════════ */
+.mq-program {
+  width: 100%; background: #ffffff; padding: 100px 6%; display: block;
+}
+.mq-program-head { margin-bottom: 60px; }
+.mq-program-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 52px; }
+.mq-prog-card {
+  background: #f5f8f5; border: 1.5px solid #e8ede8;
+  border-radius: 20px; padding: 40px 34px;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.mq-prog-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(12,26,12,.09); border-color: rgba(42,122,42,.2); }
+.mq-prog-icon { font-size: 2.2rem; margin-bottom: 18px; display: block; }
+.mq-prog-tag {
+  display: inline-block; background: #edf5ed; border: 1px solid rgba(42,122,42,.15);
+  border-radius: 20px; padding: 3px 12px;
+  font-size: 10px; font-weight: 600; color: #2a7a2a !important;
+  letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px;
+}
+.mq-prog-card h3 { font-size: 20px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 12px; display: block; }
+.mq-prog-card p  { font-size: 14px; font-weight: 300; color: #4a5e4a !important; line-height: 1.75; margin-bottom: 20px; }
+.mq-prog-points  { display: flex; flex-direction: column; gap: 9px; }
+.mq-prog-point   {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 13px; font-weight: 400; color: #4a5e4a !important; line-height: 1.45;
+}
+.mq-prog-point::before { content: '✓'; color: #2a7a2a; font-weight: 700; font-size: 13px; flex-shrink: 0; }
+.mq-program-cta { text-align: center; }
+
+/* ══════════════════════════════════════════
+   ⑦ OUR PROCESS
+══════════════════════════════════════════ */
+.mq-process {
+  width: 100%; background: #f5f8f5; padding: 100px 6%; display: block;
+}
+.mq-process-head { margin-bottom: 60px; }
+.mq-process-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 52px; }
+.mq-proc-card {
+  background: #ffffff; border: 1.5px solid #e8ede8;
+  border-radius: 18px; padding: 34px 30px;
+  display: flex; gap: 20px; align-items: flex-start;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.mq-proc-card:hover { transform: translateY(-3px); box-shadow: 0 10px 36px rgba(12,26,12,.09); border-color: rgba(42,122,42,.2); }
+.mq-proc-num {
+  width: 46px; height: 46px; border-radius: 12px; background: #2a7a2a;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 19px; font-weight: 800; color: #ffffff !important;
+  flex-shrink: 0; box-shadow: 0 4px 14px rgba(42,122,42,.3);
+}
+.mq-proc-title { font-size: 15px; font-weight: 700; color: #0c1a0c !important; display: block; margin-bottom: 8px; }
+.mq-proc-desc  { font-size: 14px; font-weight: 300; color: #4a5e4a !important; line-height: 1.7; display: block; margin-bottom: 0; }
+.mq-process-cta { text-align: center; }
+
+/* ══════════════════════════════════════════
+   ⑧ SEASONAL — PEAK PRESSURE CALENDAR
+══════════════════════════════════════════ */
+.mq-seasonal {
+  width: 100%; background: #0c1a0c; padding: 100px 6%; display: block;
+}
+.mq-seasonal .mq-label { color: #e8c83a !important; }
+.mq-seasonal .mq-h2   { color: #ffffff !important; }
+.mq-seasonal .mq-sub  { color: rgba(255,255,255,.52) !important; max-width: 560px; margin-bottom: 56px; }
+.mq-seasons-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.mq-season-card {
+  background: #132613; border: 1px solid #1e4a1e;
+  border-radius: 18px; padding: 32px 26px;
+  transition: border-color .25s, transform .25s;
+}
+.mq-season-card:hover { border-color: #2a7a2a; transform: translateY(-4px); }
+.mq-season-name   { font-size: 14px; font-weight: 700; color: #e8c83a !important; letter-spacing: 1px; text-transform: uppercase; display: block; margin-bottom: 5px; }
+.mq-season-months { font-size: 11px; font-weight: 300; color: rgba(255,255,255,.4) !important; display: block; margin-bottom: 20px; }
+.mq-season-items  { display: flex; flex-direction: column; gap: 12px; }
+.mq-season-item   { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; font-weight: 400; color: rgba(255,255,255,.72) !important; line-height: 1.5; }
+.mq-season-dot    { width: 6px; height: 6px; border-radius: 50%; background: #2a7a2a; flex-shrink: 0; margin-top: 6px; }
+.mq-seasonal-cta  { margin-top: 52px; text-align: center; }
+
+/* ══════════════════════════════════════════
+   ⑨ ECO — POLLINATOR SAFE
+══════════════════════════════════════════ */
+.mq-eco {
+  width: 100%; background: #edf5ed;
+  border-top: 3px solid rgba(42,122,42,.15);
+  border-bottom: 3px solid rgba(42,122,42,.15);
+  padding: 100px 6%; display: block;
+}
+.mq-eco-inner {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center;
+}
+.mq-eco-head { margin-bottom: 32px; }
+.mq-eco-pillars { display: flex; flex-direction: column; gap: 22px; margin-bottom: 36px; }
+.mq-eco-pillar { display: flex; gap: 16px; align-items: flex-start; }
+.mq-eco-pillar-icon {
+  width: 46px; height: 46px; border-radius: 12px; background: rgba(42,122,42,.12);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; flex-shrink: 0; transition: background .25s;
+}
+.mq-eco-pillar:hover .mq-eco-pillar-icon { background: #2a7a2a; }
+.mq-eco-pillar h3 { font-size: 15px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 6px; display: block; }
+.mq-eco-pillar p  { font-size: 14px; font-weight: 300; color: #4a5e4a !important; line-height: 1.65; margin-bottom: 0; }
+.mq-eco-facts {
+  background: #0c1a0c; border-radius: 18px; padding: 36px 32px;
+  display: flex; flex-direction: column; gap: 22px;
+}
+.mq-eco-fact-title { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #e8c83a !important; display: block; margin-bottom: 4px; }
+.mq-eco-fact-val   { font-size: 14px; font-weight: 300; color: rgba(255,255,255,.7) !important; line-height: 1.65; display: block; margin-bottom: 0; }
+.mq-eco-fact-val strong { color: #ffffff !important; font-weight: 600; }
+.mq-eco-divider { height: 1px; background: rgba(255,255,255,.08); }
+
+/* ══════════════════════════════════════════
+   ⑩ WHY PARKER
+══════════════════════════════════════════ */
+.mq-why {
+  width: 100%; background: #ffffff; padding: 100px 6%; display: block;
+}
+.mq-why-head { margin-bottom: 60px; }
+.mq-why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 52px; }
+.mq-why-card {
+  background: #f5f8f5; border: 1.5px solid #e8ede8;
+  border-radius: 20px; padding: 40px 34px;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.mq-why-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(12,26,12,.09); border-color: rgba(42,122,42,.2); }
+.mq-why-icon {
+  width: 54px; height: 54px; border-radius: 14px; background: #edf5ed;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; margin-bottom: 20px; transition: background .25s;
+}
+.mq-why-card:hover .mq-why-icon { background: #2a7a2a; }
+.mq-why-card h3 { font-size: 17px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 12px; display: block; }
+.mq-why-card p  { font-size: 14px; font-weight: 300; color: #4a5e4a !important; line-height: 1.72; margin-bottom: 0; }
+.mq-testimonials {
+  background: #0c1a0c; border-radius: 20px; padding: 44px 48px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
+}
+.mq-test { display: flex; flex-direction: column; gap: 14px; }
+.mq-test-stars { font-size: 16px; letter-spacing: 2px; display: block; }
+.mq-test-text  { font-size: 14px; font-weight: 300; color: rgba(255,255,255,.7) !important; line-height: 1.72; font-style: italic; display: block; }
+.mq-test-name  { font-size: 13px; font-weight: 600; color: #ffffff !important; display: block; }
+.mq-test-city  { font-size: 11px; font-weight: 300; color: rgba(255,255,255,.38) !important; display: block; }
+
+/* ══════════════════════════════════════════
+   ⑪ SERVICE AREAS
+══════════════════════════════════════════ */
+.mq-areas {
+  width: 100%; background: #f5f8f5; padding: 100px 6%; display: block;
+}
+.mq-areas-head { margin-bottom: 60px; }
+.mq-areas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 52px; }
+.mq-area-county {
+  background: #ffffff; border: 1.5px solid #e8ede8;
+  border-radius: 16px; padding: 32px 28px;
+}
+.mq-area-name {
+  font-size: 13px; font-weight: 700; color: #2a7a2a !important;
+  letter-spacing: 1.5px; text-transform: uppercase; display: block;
+  margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid #e8ede8;
+}
+.mq-area-cities { display: flex; flex-direction: column; gap: 6px; }
+.mq-area-city {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14px; font-weight: 400; color: #0c1a0c !important;
+  text-decoration: none; padding: 5px 0;
+  transition: color .2s, padding-left .2s;
+}
+.mq-area-city::before { content: '→'; color: #2a7a2a; font-weight: 700; font-size: 12px; flex-shrink: 0; transition: transform .2s; }
+.mq-area-city:hover { color: #2a7a2a !important; padding-left: 4px; }
+.mq-area-city:hover::before { transform: translateX(3px); }
+.mq-areas-cta { text-align: center; }
+
+/* ══════════════════════════════════════════
+   ⑫ FAQ
+══════════════════════════════════════════ */
+.mq-faq {
+  width: 100%; background: #ffffff; padding: 100px 6%; display: block;
+}
+.mq-faq-head { margin-bottom: 56px; }
+.mq-faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.mq-faq-card {
+  background: #f5f8f5; border: 1.5px solid #e8ede8;
+  border-radius: 16px; padding: 34px 30px;
+  transition: border-color .25s, transform .25s;
+}
+.mq-faq-card:hover { border-color: rgba(42,122,42,.25); transform: translateY(-3px); }
+.mq-faq-q { font-size: 15px; font-weight: 700; color: #0c1a0c !important; display: block; margin-bottom: 12px; }
+.mq-faq-a { font-size: 14px; font-weight: 300; color: #4a5e4a !important; line-height: 1.72; display: block; margin-bottom: 0; }
+.mq-faq-a a { color: #2a7a2a !important; font-weight: 500; }
+
+/* ══════════════════════════════════════════
+   ⑬ CTA + FORM
+══════════════════════════════════════════ */
+.mq-cta {
+  width: 100%; background: #f5f8f5; padding: 100px 6%; display: block;
+}
+.mq-cta-inner {
+  display: grid; grid-template-columns: 1fr 1.05fr; gap: 72px; align-items: flex-start;
+}
+.mq-cta-left .mq-h2  { margin-bottom: 20px; }
+.mq-cta-left .mq-sub { margin-bottom: 36px; }
+.mq-cta-phones { display: flex; flex-direction: column; gap: 12px; margin-bottom: 36px; }
+.mq-cta-phone {
+  display: flex; align-items: center; gap: 16px;
+  background: #ffffff; border: 1.5px solid #e8ede8;
+  border-radius: 14px; padding: 18px 22px; transition: border-color .25s, transform .2s;
+}
+.mq-cta-phone:hover { border-color: #2a7a2a; transform: translateX(4px); }
+.mq-cta-phone-icon { font-size: 1.4rem; flex-shrink: 0; }
+.mq-cta-phone-city { font-size: 10px; font-weight: 600; color: #8fa88f !important; letter-spacing: 1.5px; text-transform: uppercase; display: block; margin-bottom: 3px; }
+.mq-cta-phone-num  { font-size: 18px; font-weight: 700; color: #2a7a2a !important; text-decoration: none; display: block; transition: color .2s; }
+.mq-cta-phone-num:hover { color: #0c1a0c !important; }
+.mq-cta-note {
+  background: #0c1a0c; border-radius: 14px; padding: 24px 28px;
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.mq-cta-note-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+.mq-cta-note-text { font-size: 14px; font-weight: 300; color: rgba(255,255,255,.65) !important; line-height: 1.7; margin-bottom: 0; }
+.mq-cta-note-text strong { color: #e8c83a !important; font-weight: 600; }
+.mq-form-card {
+  background: #ffffff; border: 1.5px solid #e8ede8;
+  border-radius: 22px; padding: 44px 40px;
+  box-shadow: 0 8px 48px rgba(12,26,12,.07); position: sticky; top: 24px;
+}
+.mq-form-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 32px; padding-bottom: 22px; border-bottom: 1px solid #e8ede8;
+}
+.mq-form-title  { font-size: 18px; font-weight: 700; color: #0c1a0c !important; display: block; }
+.mq-form-sub    { font-size: 12px; font-weight: 300; color: #8fa88f !important; display: block; margin-top: 3px; }
+.mq-form-badge  {
+  background: #edf5ed; border: 1px solid rgba(42,122,42,.2);
+  border-radius: 30px; padding: 6px 14px;
+  font-size: 11px; font-weight: 600; color: #2a7a2a !important; white-space: nowrap;
+}
+.mq-field-row   { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.mq-field-group { display: flex; flex-direction: column; gap: 7px; margin-bottom: 18px; }
+.mq-field-label { font-size: 12px; font-weight: 600; color: #0c1a0c !important; letter-spacing: .3px; display: block; }
+.mq-field-opt   { font-size: 11px; font-weight: 300; color: #8fa88f !important; }
+.mq-field-input {
+  font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 400;
+  color: #0c1a0c; background: #f8fbf8; border: 1.5px solid #dde8dd;
+  border-radius: 10px; padding: 14px 16px; width: 100%; outline: none;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+  -webkit-appearance: none; appearance: none; box-sizing: border-box;
+}
+.mq-field-input:focus { border-color: #2a7a2a; background: #fff; box-shadow: 0 0 0 3px rgba(42,122,42,.1); }
+.mq-field-input::placeholder { color: #b8cbb8; font-weight: 300; }
+.mq-field-select {
+  cursor: pointer; background-color: #f8fbf8;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath fill='none' stroke='%232a7a2a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center; padding-right: 42px;
+}
+.mq-field-textarea { min-height: 110px; resize: vertical; line-height: 1.65; }
+.mq-form-submit {
+  width: 100%; padding: 18px 24px; background: #2a7a2a; color: #ffffff;
+  border: none; border-radius: 12px; font-family: 'Poppins', sans-serif;
+  font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 8px;
+  box-shadow: 0 6px 24px rgba(42,122,42,.35);
+  transition: background .25s, transform .25s, box-shadow .25s;
+}
+.mq-form-submit:hover { background: #3da83d; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(42,122,42,.45); }
+.mq-form-privacy { font-size: 12px; font-weight: 300; color: #8fa88f !important; text-align: center; margin-top: 14px; margin-bottom: 0; display: block; }
+.mq-thankyou { text-align: center; padding: 20px 0; }
+.mq-thankyou__icon  { font-size: 3.5rem; display: block; margin-bottom: 20px; }
+.mq-thankyou__title { font-size: 26px; font-weight: 700; color: #0c1a0c !important; display: block; margin-bottom: 12px; }
+.mq-thankyou__msg   { font-size: 15px; font-weight: 300; color: #4a5e4a !important; line-height: 1.75; max-width: 360px; margin: 0 auto 28px; }
+.mq-thankyou__msg strong { color: #2a7a2a; font-weight: 600; }
+.mq-thankyou__phones { background: #edf5ed; border-radius: 14px; padding: 22px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mq-thankyou__phones a { font-size: 13px; font-weight: 600; color: #2a7a2a !important; text-decoration: none; display: block; }
+.mq-thankyou__phones span { font-size: 10px; font-weight: 400; color: #8fa88f !important; display: block; margin-bottom: 2px; letter-spacing: 1px; text-transform: uppercase; }
+
+/* ─── RESPONSIVE ────────────────────────── */
+@media (max-width: 1100px) {
+  .mq-breeding-grid { grid-template-columns: repeat(2, 1fr); }
+  .mq-why-grid      { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 960px) {
+  .mq-hero          { grid-template-columns: 1fr; gap: 44px; padding: 90px 6% 80px; }
+  .mq-hero__card    { display: none; }
+  .mq-local-wrap    { grid-template-columns: 1fr; gap: 44px; }
+  .mq-local-img     { height: 320px; }
+  .mq-eco-inner     { grid-template-columns: 1fr; gap: 52px; }
+  .mq-program-grid  { grid-template-columns: 1fr; }
+  .mq-cta-inner     { grid-template-columns: 1fr; gap: 52px; }
+  .mq-form-card     { position: static; }
+  .mq-testimonials  { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 768px) {
+  .mq-hero h1       { font-size: 36px; }
+  .mq-stats         { grid-template-columns: repeat(3, 1fr); }
+  .mq-health-grid   { grid-template-columns: 1fr; }
+  .mq-breeding-grid { grid-template-columns: 1fr; }
+  .mq-process-grid  { grid-template-columns: 1fr; }
+  .mq-seasons-grid  { grid-template-columns: repeat(2, 1fr); }
+  .mq-why-grid      { grid-template-columns: 1fr; }
+  .mq-areas-grid    { grid-template-columns: 1fr; }
+  .mq-faq-grid      { grid-template-columns: 1fr; }
+  .mq-field-row     { grid-template-columns: 1fr; }
+  .mq-h2            { font-size: 32px; }
+}
+@media (max-width: 480px) {
+  .mq-hero h1       { font-size: 28px; }
+  .mq-stats         { grid-template-columns: repeat(2, 1fr); }
+  .mq-stat:nth-child(5) { grid-column: 1/-1; border-right: none; }
+  .mq-seasons-grid  { grid-template-columns: 1fr; }
+  .mq-form-card     { padding: 32px 24px; }
+  .mq-thankyou__phones { grid-template-columns: 1fr; }
+  .mq-h2            { font-size: 26px; }
+}
+
+/* ─── HOSTINGER BTN HELPERS ─────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: 'Poppins', sans-serif;
+  text-decoration: none;
+  transition: background .25s, transform .25s, box-shadow .25s, border-color .25s;
+}
+.btn-ghost {
+  border-radius: 10px;
+}
+
+</style>
+
+<div class="mq-page">
+
+  <!-- ① HERO -->
+  <section class="mq-hero">
+    <div>
+      <div class="mq-hero__eyebrow">
+        <span class="mq-hero__dot"></span>
+        Clear Lake · Russian River · Mendocino Coast
+      </div>
+      <h1>Reclaim Your Outdoor<br>Space From <em>Mosquitoes.</em></h1>
+      <p class="mq-hero__sub">Northern California's lakes, rivers, and coastal climate create some of the highest seasonal mosquito pressure in the state. Parker Pest Pro's targeted treatment program eliminates breeding sources and creates a protected perimeter — so your family can enjoy the outdoors again. Eco-friendly. Pollinator-safe. Guaranteed.</p>
+      <div class="mq-hero__ctas">
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost mq-btn-green">Get a Free Assessment →</a>
+        <a href="parker-pest-pro-services.html" target="_blank" rel="noopener" class="btn btn-ghost mq-btn-outline-dark">All Services</a>
+      </div>
+      <div class="mq-hero__trust">
+        <span class="mq-trust-pill">🌸 Pollinator-Safe Products</span>
+        <span class="mq-trust-pill">🎯 Breeding Source Elimination</span>
+        <span class="mq-trust-pill">⚡ Same-Day Available</span>
+        <span class="mq-trust-pill">🔁 Seasonal Programs Available</span>
+      </div>
+    </div>
+
+    <div class="mq-hero__card">
+      <div class="mq-hero__card-title">🦟 High-Risk Areas We Target</div>
+      <div class="mq-zone-row">
+        <span class="mq-zone-icon">💧</span>
+        <span class="mq-zone-text">Standing water in planters, gutters, birdbaths, and containers</span>
+      </div>
+      <div class="mq-zone-row">
+        <span class="mq-zone-icon">🌿</span>
+        <span class="mq-zone-text">Dense vegetation and shaded garden areas with moisture</span>
+      </div>
+      <div class="mq-zone-row">
+        <span class="mq-zone-icon">🏡</span>
+        <span class="mq-zone-text">Yard perimeter, tree canopy, and under-deck resting areas</span>
+      </div>
+      <div class="mq-zone-row">
+        <span class="mq-zone-icon">🏊</span>
+        <span class="mq-zone-text">Ornamental ponds, water features, and low-lying drainage areas</span>
+      </div>
+      <div class="mq-zone-row">
+        <span class="mq-zone-icon">🚗</span>
+        <span class="mq-zone-text">Clogged gutters, tarps, and pooled water on property</span>
+      </div>
+      <a href="contact.php" class="mq-hero__card-cta" target="_blank" rel="noopener">Request Free Assessment</a>
+      <span class="mq-hero__card-note">Pollinator-safe · Same-day available · 1-hour response</span>
+    </div>
+  </section>
+
+  <!-- ② STATS -->
+  <div class="mq-stats">
+    <div class="mq-stat"><span class="mq-stat__num">23+</span><span class="mq-stat__label">Years Experience</span></div>
+    <div class="mq-stat"><span class="mq-stat__num">10</span><span class="mq-stat__label">Days Egg to Adult</span></div>
+    <div class="mq-stat"><span class="mq-stat__num">4</span><span class="mq-stat__label">Local Offices</span></div>
+    <div class="mq-stat"><span class="mq-stat__num">4.9 ★</span><span class="mq-stat__label">Google Rating</span></div>
+    <div class="mq-stat"><span class="mq-stat__num">100%</span><span class="mq-stat__label">Satisfaction Guaranteed</span></div>
+  </div>
+
+  <!-- ③ LOCAL PROBLEM -->
+  <section class="mq-local">
+    <div class="mq-local-head">
+      <span class="mq-label">The Northern California Mosquito Problem</span>
+      <h2 class="mq-h2">Why Lake, Mendocino &amp; Sonoma<br>Counties have <em>serious</em> mosquito pressure.</h2>
+      <p class="mq-sub" style="max-width:600px;">Northern California's geography — a large inland lake, major river systems, a humid coastline, and warm summers — creates conditions that rank among the most mosquito-favourable in the state. This is not a minor seasonal nuisance. It is a persistent pressure that affects outdoor living from April through October.</p>
+    </div>
+    <div class="mq-local-wrap">
+      <img
+        src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&auto=format&fit=crop&q=80"
+        alt="Clear Lake Northern California — high mosquito pressure area served by Parker Pest Pro"
+        class="mq-local-img" loading="lazy"
+      >
+      <div class="mq-local-body">
+        <p class="mq-sub" style="margin-bottom:28px;">Four distinct geographic environments in our service area each create different mosquito breeding pressures — requiring locally-informed treatment approaches that a national franchise simply does not have.</p>
+        <div class="mq-local-areas">
+          <div class="mq-local-area">
+            <div class="mq-local-area-icon">🏔️</div>
+            <div>
+              <span class="mq-local-area-title">Clear Lake &amp; Lake County</span>
+              <p class="mq-local-area-desc">California's largest natural lake creates massive shoreline mosquito breeding habitat. Lakeport, Clearlake, Nice, and Lucerne experience some of the highest mosquito pressure in the entire state — particularly from species that breed in shallow, marshy water along the lake margins. The Lake County Mosquito Abatement District actively treats the lake itself, but property-level breeding sources on residential lots remain a persistent problem our team addresses directly.</p>
+            </div>
+          </div>
+          <div class="mq-local-area">
+            <div class="mq-local-area-icon">🌊</div>
+            <div>
+              <span class="mq-local-area-title">Russian River &amp; Sonoma County</span>
+              <p class="mq-local-area-desc">The Russian River corridor through Cloverdale, Healdsburg, and Windsor creates significant summer mosquito pressure — particularly following winter flooding when standing water persists in low-lying areas of the wine country. Summer irrigation of vineyards and gardens creates additional breeding habitat. Properties near the river or its tributaries face substantially elevated mosquito pressure from late spring through September.</p>
+            </div>
+          </div>
+          <div class="mq-local-area">
+            <div class="mq-local-area-icon">🌲</div>
+            <div>
+              <span class="mq-local-area-title">Mendocino County — Inland &amp; Coast</span>
+              <p class="mq-local-area-desc">Ukiah's warm inland valley creates strong summer mosquito pressure around irrigation, drainage channels, and ornamental water features. Fort Bragg and the Mendocino coast experience mosquito pressure tied to the Noyo River watershed and moist coastal conditions. Willits and Redwood Valley face additional pressure from agricultural irrigation and water retention areas.</p>
+            </div>
+          </div>
+        </div>
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost mq-btn-green">Get Your Property Assessed →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ HEALTH RISK -->
+  <section class="mq-health">
+    <span class="mq-label">More Than a Nuisance</span>
+    <h2 class="mq-h2">Mosquitoes are a public<br>health concern in<br>Northern California.</h2>
+    <p class="mq-sub">Mosquitoes in Lake, Mendocino, and Sonoma Counties carry documented diseases that affect humans and animals. This is not theoretical — these pathogens are confirmed in the mosquito populations we treat.</p>
+
+    <div class="mq-health-grid">
+      <div class="mq-health-card">
+        <span class="mq-health-icon">🦠</span>
+        <h3>West Nile Virus</h3>
+        <p>West Nile virus is present in mosquito populations throughout Northern California — confirmed annually by the California Department of Public Health in Lake, Mendocino, and Sonoma Counties. The Culex mosquito species that breed in stagnant water (birdbaths, clogged gutters, neglected ponds) are the primary vector. Most infected people have no symptoms, but 1 in 150 develop severe neurological disease. Elderly individuals and those with compromised immune systems are at highest risk.</p>
+      </div>
+      <div class="mq-health-card">
+        <span class="mq-health-icon">🐴</span>
+        <h3>Western Equine Encephalitis</h3>
+        <p>Western equine encephalitis (WEE) is a mosquito-borne virus that affects both horses and humans — particularly relevant in the agricultural areas of Lake and Mendocino Counties where equine properties are common. WEE can cause inflammation of the brain and is fatal in a small percentage of cases. Horses in Lake County are routinely vaccinated, but human exposure risk remains where mosquito populations are not actively managed.</p>
+      </div>
+      <div class="mq-health-card">
+        <span class="mq-health-icon">🐕</span>
+        <h3>Dog Heartworm</h3>
+        <p>Mosquitoes are the exclusive vector for heartworm disease in dogs and cats — a potentially fatal condition caused by parasitic worms that develop in the heart and pulmonary arteries. Northern California's year-round mild temperatures allow mosquito activity throughout most of the year, creating extended exposure windows for pets. Properties near Clear Lake and the Russian River face particularly elevated heartworm transmission risk for unprotected animals.</p>
+      </div>
+    </div>
+
+    <div class="mq-health-cta">
+      <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost mq-btn-green">Protect Your Family &amp; Pets →</a>
+    </div>
+  </section>
+
+  <!-- ⑤ BREEDING SOURCES -->
+  <section class="mq-breeding">
+    <div class="mq-breeding-head">
+      <span class="mq-label">Where Mosquitoes Breed</span>
+      <h2 class="mq-h2">Every mosquito in your yard<br>came from standing water<br>within 300 metres.</h2>
+      <p class="mq-sub" style="max-width:580px;">Mosquitoes breed exclusively in standing water — and need as little as one teaspoon to lay eggs. Identifying and eliminating breeding sources on and around your property is the single most effective mosquito control measure available.</p>
+    </div>
+
+    <div class="mq-breeding-grid">
+      <div class="mq-breed-card">
+        <span class="mq-breed-icon">🪣</span>
+        <h3>Containers &amp; Receptacles</h3>
+        <p>Any container that holds water breeds mosquitoes — flowerpot saucers, buckets, wheelbarrows, old tyres, children's toys, and uncovered recycling bins. A bottle cap holding a few teaspoons of water is enough. We identify every container-breeding source on your property during assessment.</p>
+      </div>
+      <div class="mq-breed-card">
+        <span class="mq-breed-icon">🏠</span>
+        <h3>Clogged Gutters</h3>
+        <p>Blocked gutters fill with decomposing leaf matter and standing water — one of the most overlooked and productive mosquito breeding sites on residential properties. A single clogged gutter can produce thousands of mosquitoes per week during peak season. Gutter maintenance and treatment is part of our property assessment.</p>
+      </div>
+      <div class="mq-breed-card">
+        <span class="mq-breed-icon">🐟</span>
+        <h3>Ornamental Ponds &amp; Water Features</h3>
+        <p>Garden ponds, water bowls, bird baths, and decorative water features are productive breeding sites — particularly when water is still and not regularly changed. We treat ornamental water features with Bti (Bacillus thuringiensis israelensis) — a biological larvicide that kills mosquito larvae without harming fish, birds, frogs, or beneficial insects.</p>
+      </div>
+      <div class="mq-breed-card">
+        <span class="mq-breed-icon">🌿</span>
+        <h3>Dense Vegetation &amp; Leaf Litter</h3>
+        <p>Adult mosquitoes rest in cool, shaded vegetation during the day — dense shrubs, tall grass, ivy groundcover, and leafy borders are daytime resting sites. Evening activity begins when mosquitoes leave these resting areas to feed. Our barrier treatment targets these resting zones, dramatically reducing the active adult population on your property.</p>
+      </div>
+      <div class="mq-breed-card">
+        <span class="mq-breed-icon">💧</span>
+        <h3>Low-Lying Drainage Areas</h3>
+        <p>Areas where water pools after rain — low-lying lawn sections, compacted soil near downspouts, and drainage channels — breed mosquitoes even without containers. These areas are addressed through drainage advice, larvicide treatment where practical, and habitat modification recommendations during our property assessment.</p>
+      </div>
+      <div class="mq-breed-card">
+        <span class="mq-breed-icon">🌲</span>
+        <h3>Tree Hollows &amp; Wood</h3>
+        <p>Tree hollows, split stumps, and holes in wood accumulate water and breed a specific group of container-breeding mosquito species. Common throughout the wooded properties of Mendocino County and Clear Lake area homes. We identify and treat these natural water-holding features as part of the property survey.</p>
+      </div>
+    </div>
+
+    <div class="mq-breeding-insight">
+      <span class="mq-breeding-insight-icon">💡</span>
+      <p class="mq-breeding-insight-text"><strong>The key insight:</strong> Mosquitoes develop from egg to biting adult in as little as <strong>7–10 days</strong>. A container of water that seems trivial on Monday has produced hundreds of adult mosquitoes by the following weekend. Breeding source elimination — not just adult killing — is the foundation of effective long-term mosquito control.</p>
+    </div>
+  </section>
+
+  <!-- ⑥ OUR TREATMENT PROGRAM -->
+  <section class="mq-program">
+    <div class="mq-program-head">
+      <span class="mq-label">Our Treatment Approach</span>
+      <h2 class="mq-h2">Two-part approach:<br>eliminate breeding. <em>Create a barrier.</em></h2>
+      <p class="mq-sub" style="max-width:600px;">Effective mosquito control requires addressing both the breeding population (larvae in water) and the adult population (resting in vegetation). Our program combines larviciding and adult barrier treatment for comprehensive, lasting results.</p>
+    </div>
+    <div class="mq-program-grid">
+
+      <div class="mq-prog-card">
+        <span class="mq-prog-icon">🧬</span>
+        <span class="mq-prog-tag">Source Control</span>
+        <h3>Larvicide Treatment</h3>
+        <p>We treat identified breeding sources with Bti (Bacillus thuringiensis israelensis) — a naturally occurring soil bacterium that is lethal to mosquito larvae and completely safe for fish, birds, frogs, bees, and all non-target organisms. Bti is approved for organic use and is the same product used by public mosquito abatement districts across Northern California. Applied to ornamental ponds, standing water, and drainage areas where breeding cannot be eliminated by source removal.</p>
+        <div class="mq-prog-points">
+          <span class="mq-prog-point">Bti biological larvicide — kills larvae, safe for all other organisms</span>
+          <span class="mq-prog-point">Applied to ponds, water features, drainage areas, gutters</span>
+          <span class="mq-prog-point">Approved for organic use — same product as public abatement districts</span>
+          <span class="mq-prog-point">Safe for fish, frogs, birds, bees, and all wildlife</span>
+          <span class="mq-prog-point">Breaks the development cycle before adults can emerge</span>
+        </div>
+      </div>
+
+      <div class="mq-prog-card">
+        <span class="mq-prog-icon">🛡️</span>
+        <span class="mq-prog-tag">Adult Control</span>
+        <h3>Barrier Spray Treatment</h3>
+        <p>A targeted residual treatment applied to the underside of leaves, dense vegetation, shaded shrubs, and the yard perimeter — the resting zones where adult mosquitoes shelter during the day. The treatment remains effective for 21–30 days and kills mosquitoes that land in treated areas. Applied with precision to avoid flowering plants and minimise impact on pollinators.</p>
+        <div class="mq-prog-points">
+          <span class="mq-prog-point">Targets resting vegetation — where mosquitoes shelter during daylight</span>
+          <span class="mq-prog-point">Applied to undersides of leaves and shaded shrubs — not flowers</span>
+          <span class="mq-prog-point">21–30 day residual effectiveness per application</span>
+          <span class="mq-prog-point">Pollinator-aware placement — avoids flowering plants actively</span>
+          <span class="mq-prog-point">Natural botanical options available on request</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="mq-program-cta">
+      <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost mq-btn-green">Start Your Mosquito Program →</a>
+    </div>
+  </section>
+
+  <!-- ⑦ PROCESS -->
+  <section class="mq-process">
+    <div class="mq-process-head">
+      <span class="mq-label">How It Works</span>
+      <h2 class="mq-h2">Property assessment to<br>protected outdoor space — <em>step by step.</em></h2>
+    </div>
+    <div class="mq-process-grid">
+      <div class="mq-proc-card">
+        <div class="mq-proc-num">1</div>
+        <div>
+          <span class="mq-proc-title">Free Property Mosquito Assessment</span>
+          <p class="mq-proc-desc">A licensed technician surveys your entire property — identifying all standing water sources, breeding habitats, resting zones, and entry corridors. We map the infestation pressure and present a tailored treatment plan specific to your property's layout and mosquito sources.</p>
+        </div>
+      </div>
+      <div class="mq-proc-card">
+        <div class="mq-proc-num">2</div>
+        <div>
+          <span class="mq-proc-title">Source Elimination Recommendations</span>
+          <p class="mq-proc-desc">We identify every breeding source that can be eliminated — containers to empty, gutters to clear, drainage patterns to modify — and advise on simple changes that dramatically reduce your property's mosquito production. This step is free advice included with every assessment.</p>
+        </div>
+      </div>
+      <div class="mq-proc-card">
+        <div class="mq-proc-num">3</div>
+        <div>
+          <span class="mq-proc-title">Larvicide Treatment</span>
+          <p class="mq-proc-desc">Bti larvicide applied to water features, ponds, drainage areas, and any standing water that cannot be eliminated. Kills larvae before they mature into biting adults — the most effective and targeted form of mosquito control available.</p>
+        </div>
+      </div>
+      <div class="mq-proc-card">
+        <div class="mq-proc-num">4</div>
+        <div>
+          <span class="mq-proc-title">Barrier Spray Application</span>
+          <p class="mq-proc-desc">Residual treatment applied to resting vegetation, yard perimeter, under-deck areas, and shade structures. Targets the adult mosquito population in their daytime resting locations — creating a 21–30 day protection window around your outdoor living areas.</p>
+        </div>
+      </div>
+      <div class="mq-proc-card">
+        <div class="mq-proc-num">5</div>
+        <div>
+          <span class="mq-proc-title">Seasonal Program &amp; Guarantee</span>
+          <p class="mq-proc-desc">For maximum effectiveness, we recommend a seasonal program with treatments every 3–4 weeks during peak mosquito season (April–October). Single-treatment services also available. Full satisfaction guarantee — if mosquito activity remains unacceptable after treatment, we return at no charge.</p>
+        </div>
+      </div>
+      <div class="mq-proc-card">
+        <div class="mq-proc-num">6</div>
+        <div>
+          <span class="mq-proc-title">Prevention Advice</span>
+          <p class="mq-proc-desc">We provide ongoing guidance on habitat reduction — what to change on your property between visits to minimise re-infestation from neighbouring sources. Simple steps like replacing birdbath water weekly, installing mosquito dunks in ornamental ponds, and maintaining gutters have a significant cumulative impact.</p>
+        </div>
+      </div>
+    </div>
+    <div class="mq-process-cta">
+      <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost mq-btn-green">Book Your Assessment →</a>
+    </div>
+  </section>
+
+  <!-- ⑧ SEASONAL -->
+  <section class="mq-seasonal">
+    <span class="mq-label">Mosquito Season in Northern California</span>
+    <h2 class="mq-h2">Six months of peak pressure.<br>Year-round risk near water.</h2>
+    <p class="mq-sub">Northern California's mild climate means mosquito season is significantly longer than most parts of the US — and properties near Clear Lake, the Russian River, and coastal waterways face activity even outside peak periods.</p>
+
+    <div class="mq-seasons-grid">
+      <div class="mq-season-card">
+        <span class="mq-season-name">🌸 Spring</span>
+        <span class="mq-season-months">March · April · May</span>
+        <div class="mq-season-items">
+          <div class="mq-season-item"><span class="mq-season-dot"></span>Season begins as temperatures reach 50°F — breeding starts immediately in standing water</div>
+          <div class="mq-season-item"><span class="mq-season-dot"></span>Winter rainfall leaves abundant standing water — peak breeding opportunity</div>
+          <div class="mq-season-item"><span class="mq-season-dot"></span>Clear Lake shoreline activity begins March — first emergence of lakeside species</div>
+          <div class="mq-season-item"><span class="mq-season-dot"></span>Best time to begin preventive treatment before populations peak</div>
+        </div>
+      </div>
+      <div class="mq-season-card">
+        <span class="mq-season-name">☀️ Summer</span>
+        <span class="mq-season-months">June · July · August</span>
+        <div class="mq-season-items">
+          <div class="mq-season-item"><span class="mq-season-dot"></span>PEAK SEASON — highest mosquito activity across all Northern California service areas</div>
+          <div class="mq-season-item"><span class="mq-season-dot"></span>Clear Lake and Russian River reach annual maximum mosquito pressure</div>
+          <div class="mq-season-item"><span class="mq-season-dot"></span>West Nile virus season at its peak — outdoor activity carries highest exposure risk</div>
+          <div class="mq-season-item"><span class="mq-season-dot"></span>Vineyard and agricultural irrigation creates secondary breeding habitat throughout Sonoma and Mendocino</div>
+        </div>
+      </div>
+      <div class="mq-season-card">
+        <span class="mq-season-name">🍂 Fall</span>
+        <span class="mq-season-months">Sept · Oct · November</span>
+        <div class="mq-season-items">
+          <div class="mq-season-item"><span class="mq-season-dot"></span>Activity remains high through September and October near water</div>
+          <div class="mq-season-item"><span class="mq-season-dot"></span>Wine country harvest brings outdoor workers into high-pressure environments</div>
+          <div class="mq-season-item"><span class="mq-season-dot"></span>Early rains reactivate dormant breeding sites — new generation emerges</div>
+          <div class="mq-season-item"><span class="mq-season-dot"></span>Season ends naturally with first consistent nights below 50°F — typically November in most areas</div>
+        </div>
+      </div>
+      <div class="mq-season-card">
+        <span class="mq-season-name">❄️ Winter</span>
+        <span class="mq-season-months">Dec · January · Feb</span>
+        <div class="mq-season-items">
+          <div class="mq-season-item"><span class="mq-season-dot"></span>Minimal adult activity — mosquitoes overwinter as eggs in dry soil and debris</div>
+          <div class="mq-season-item"><span class="mq-season-dot"></span>Low-lying areas near Clear Lake and rivers may have sporadic activity on warm days</div>
+          <div class="mq-season-item"><span class="mq-season-dot"></span>Ideal time for property assessment and habitat modification before spring</div>
+          <div class="mq-season-item"><span class="mq-season-dot"></span>Pre-season larvicide of permanent water features recommended in February</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mq-seasonal-cta">
+      <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost mq-btn-green">Book Before Peak Season →</a>
+    </div>
+  </section>
+
+  <!-- ⑨ ECO — POLLINATOR SAFE -->
+  <section class="mq-eco">
+    <div class="mq-eco-inner">
+      <div>
+        <div class="mq-eco-head">
+          <span class="mq-label">Our Environmental Commitment</span>
+          <h2 class="mq-h2">Mosquito control that<br>protects what you love<br><em>about Northern California.</em></h2>
+        </div>
+        <div class="mq-eco-pillars">
+          <div class="mq-eco-pillar">
+            <div class="mq-eco-pillar-icon">🌸</div>
+            <div>
+              <h3>Pollinator-Safe Application</h3>
+              <p>We apply barrier spray treatments to the undersides of leaves and shaded vegetation — avoiding flowering plants where bees and pollinators are active. We never treat flower gardens, blooming shrubs, or areas with active pollinator foraging. Timing applications for early morning or evening minimises pollinator exposure further.</p>
+            </div>
+          </div>
+          <div class="mq-eco-pillar">
+            <div class="mq-eco-pillar-icon">🐟</div>
+            <div>
+              <h3>Fish &amp; Wildlife Safe Larvicide</h3>
+              <p>Our Bti larvicide is completely safe for fish, frogs, birds, dogs, cats, and all non-mosquito organisms. It targets only the specific digestive system of mosquito and blackfly larvae — no impact on beneficial aquatic insects, fish, amphibians, or any vertebrate. Safe for use in koi ponds, wildlife ponds, and irrigation water.</p>
+            </div>
+          </div>
+          <div class="mq-eco-pillar">
+            <div class="mq-eco-pillar-icon">💧</div>
+            <div>
+              <h3>Watershed Responsibility</h3>
+              <p>Clear Lake, the Russian River, and the Mendocino coastline are ecosystems we take seriously. Our product selection and application methods are reviewed for watershed compatibility. We use the minimum effective application rate and always advise on non-chemical habitat modification as the first line of control.</p>
+            </div>
+          </div>
+        </div>
+        <a href="eco-friendly-pest-control.php" target="_blank" rel="noopener" class="btn btn-ghost mq-btn-green">Learn Our Eco Approach →</a>
+      </div>
+      <div class="mq-eco-facts">
+        <div>
+          <span class="mq-eco-fact-title">🧬 What is Bti?</span>
+          <p class="mq-eco-fact-val">Bti (Bacillus thuringiensis israelensis) is a <strong>naturally occurring soil bacterium</strong> approved for organic use by the USDA. It produces proteins toxic only to the larval gut of mosquitoes and blackflies — completely harmless to fish, frogs, birds, bees, dragonflies, and humans.</p>
+        </div>
+        <div class="mq-eco-divider"></div>
+        <div>
+          <span class="mq-eco-fact-title">🌸 Pollinator Protection</span>
+          <p class="mq-eco-fact-val">We <strong>never spray flowers, blooming plants, or active pollinator foraging areas</strong>. Barrier spray is applied to resting vegetation — the undersides of leaves and shaded shrubs — where mosquitoes hide, not where bees feed.</p>
+        </div>
+        <div class="mq-eco-divider"></div>
+        <div>
+          <span class="mq-eco-fact-title">🌿 Natural Alternatives</span>
+          <p class="mq-eco-fact-val">We offer <strong>botanical oil-based barrier treatments</strong> (rosemary, peppermint, and cedar oil formulations) for clients who prefer a fully natural approach. Effective for 14–21 days — shorter residual than synthetic products but with essentially zero environmental footprint.</p>
+        </div>
+        <div class="mq-eco-divider"></div>
+        <div>
+          <span class="mq-eco-fact-title">💧 Clear Lake Compatible</span>
+          <p class="mq-eco-fact-val">All products we use in Lake County properties are <strong>reviewed for Clear Lake compatibility</strong> — California's most ecologically sensitive inland body of water. We coordinate with Lake County Mosquito Abatement District on treatment timing and product selection where applicable.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑩ WHY PARKER -->
+  <section class="mq-why">
+    <div class="mq-why-head">
+      <span class="mq-label">Why Parker Pest Pro</span>
+      <h2 class="mq-h2">Northern California mosquito<br>control — done right.</h2>
+    </div>
+    <div class="mq-why-grid">
+      <div class="mq-why-card">
+        <div class="mq-why-icon">🗺️</div>
+        <h3>Local Geographic Expertise</h3>
+        <p>We know the specific mosquito species active around Clear Lake, the Russian River, and the Mendocino coast — and how they differ from each other. Clear Lake shoreline species require different control approaches than container-breeding Culex mosquitoes in urban Windsor or Ukiah. Local knowledge drives more effective treatment.</p>
+      </div>
+      <div class="mq-why-card">
+        <div class="mq-why-icon">🌸</div>
+        <h3>Pollinator-Safe — Always</h3>
+        <p>We are acutely aware of Northern California's importance to agriculture, viticulture, and native pollinator populations. Our treatments are applied specifically to avoid impact on bees and beneficial insects. This is not a marketing claim — it is how we design every treatment placement on every property we serve.</p>
+      </div>
+      <div class="mq-why-card">
+        <div class="mq-why-icon">🎯</div>
+        <h3>Source Elimination First</h3>
+        <p>We prioritise source elimination — removing breeding habitat — over spray programs alone. This approach provides more durable results, uses fewer products, and treats the cause of your mosquito problem rather than its symptoms. Most clients see a meaningful reduction in mosquito populations before we apply any spray.</p>
+      </div>
+      <div class="mq-why-card">
+        <div class="mq-why-icon">📅</div>
+        <h3>Seasonal Programs — Maximum Effectiveness</h3>
+        <p>A single treatment provides 21–30 days of protection. For sustained control through Northern California's April–October mosquito season, our seasonal program schedules treatments every 3–4 weeks — maintaining the barrier continuously through peak pressure periods. Single-event treatments also available for specific occasions.</p>
+      </div>
+      <div class="mq-why-card">
+        <div class="mq-why-icon">🔁</div>
+        <h3>Full Satisfaction Guarantee</h3>
+        <p>If mosquito activity remains unacceptable within 30 days of treatment, we return and re-treat at no additional charge. Our guarantee is backed by the quality of our treatment protocol — breeding source elimination combined with targeted barrier application provides genuinely lasting results.</p>
+      </div>
+      <div class="mq-why-card">
+        <div class="mq-why-icon">🏠</div>
+        <h3>4 Local Offices</h3>
+        <p>Lakeport, Windsor, Ukiah, and Fort Bragg. Our locally-based technicians know which specific species are active this week in your area — not regional averages from a national database. Same-day assessment available in most service areas when you call before noon.</p>
+      </div>
+    </div>
+
+    <div class="mq-testimonials">
+      <div class="mq-test">
+        <span class="mq-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="mq-test-text">"We have a property right on Clear Lake and every summer was unbearable — we couldn't use the deck at all in the evening. Parker treated the property, identified several breeding sources I'd completely missed, and the difference was immediate. We've had our deck back for two full summers now."</span>
+        <span class="mq-test-name">Brian L.</span>
+        <span class="mq-test-city">Lakeport, CA · Google Review</span>
+      </div>
+      <div class="mq-test">
+        <span class="mq-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="mq-test-text">"We were really concerned about the impact on pollinators — we have fruit trees and a vegetable garden. The Parker technician was incredibly knowledgeable about where to and not to spray. The mosquito reduction was dramatic and our bees are completely unaffected. Exactly what we needed."</span>
+        <span class="mq-test-name">Rebecca &amp; James W.</span>
+        <span class="mq-test-city">Healdsburg, CA · Google Review</span>
+      </div>
+      <div class="mq-test">
+        <span class="mq-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="mq-test-text">"The seasonal program has been a game changer for us. We entertain outdoors a lot and used to deal with mosquitoes constantly. Parker comes every four weeks and our yard is consistently mosquito-free from April through October. Worth every penny for the quality of outdoor life it gives back."</span>
+        <span class="mq-test-name">Lisa T.</span>
+        <span class="mq-test-city">Windsor, CA · Google Review</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑪ SERVICE AREAS -->
+  <section class="mq-areas">
+    <div class="mq-areas-head">
+      <span class="mq-label">Where We Serve</span>
+      <h2 class="mq-h2">Mosquito control across<br>18 Northern California communities.</h2>
+      <p class="mq-sub" style="max-width:580px;">From the shores of Clear Lake to the Russian River wine country to the Mendocino coast — our locally-based technicians know the specific mosquito pressures in your community.</p>
+    </div>
+    <div class="mq-areas-grid">
+      <div class="mq-area-county">
+        <span class="mq-area-name">📍 Lake County</span>
+        <div class="mq-area-cities">
+          <a href="lakeport-ca.php" class="mq-area-city" target="_blank" rel="noopener">Lakeport, CA</a>
+          <a href="clearlake-ca.php" class="mq-area-city" target="_blank" rel="noopener">Clearlake, CA</a>
+          <a href="nice-ca.php" class="mq-area-city" target="_blank" rel="noopener">Nice, CA</a>
+          <a href="lucerne-ca.php" class="mq-area-city" target="_blank" rel="noopener">Lucerne, CA</a>
+          <a href="kelseyville-ca.php" class="mq-area-city" target="_blank" rel="noopener">Kelseyville, CA</a>
+        </div>
+      </div>
+      <div class="mq-area-county">
+        <span class="mq-area-name">📍 Mendocino County</span>
+        <div class="mq-area-cities">
+          <a href="ukiah-ca.php" class="mq-area-city" target="_blank" rel="noopener">Ukiah, CA</a>
+          <a href="fort-bragg-ca.php" class="mq-area-city" target="_blank" rel="noopener">Fort Bragg, CA</a>
+          <a href="willits-ca.php" class="mq-area-city" target="_blank" rel="noopener">Willits, CA</a>
+          <a href="redwood-valley-ca.php" class="mq-area-city" target="_blank" rel="noopener">Redwood Valley, CA</a>
+          <a href="mendocino-ca.php" class="mq-area-city" target="_blank" rel="noopener">Mendocino, CA</a>
+          <a href="boonville-ca.php" class="mq-area-city" target="_blank" rel="noopener">Boonville, CA</a>
+          <a href="gualala-ca.php" class="mq-area-city" target="_blank" rel="noopener">Gualala, CA</a>
+        </div>
+      </div>
+      <div class="mq-area-county">
+        <span class="mq-area-name">📍 Sonoma County</span>
+        <div class="mq-area-cities">
+          <a href="windsor-ca.php" class="mq-area-city" target="_blank" rel="noopener">Windsor, CA</a>
+          <a href="healdsburg-ca.php" class="mq-area-city" target="_blank" rel="noopener">Healdsburg, CA</a>
+          <a href="cloverdale-ca.php" class="mq-area-city" target="_blank" rel="noopener">Cloverdale, CA</a>
+          <a href="santa-rosa-ca.php" class="mq-area-city" target="_blank" rel="noopener">Santa Rosa, CA</a>
+          <a href="hillsborough-ca.php" class="mq-area-city" target="_blank" rel="noopener">Hillsborough, CA</a>
+          <a href="calistoga-ca.php" class="mq-area-city" target="_blank" rel="noopener">Calistoga, CA</a>
+        </div>
+      </div>
+    </div>
+    <div class="mq-areas-cta">
+      <a href="/service-areas" target="_blank" rel="noopener" class="btn btn-ghost mq-btn-green">View All Service Areas →</a>
+    </div>
+  </section>
+
+  <!-- ⑫ FAQ -->
+  <section class="mq-faq">
+    <div class="mq-faq-head">
+      <span class="mq-label">Questions &amp; Answers</span>
+      <h2 class="mq-h2">Everything you want to know<br>about mosquito control.</h2>
+    </div>
+    <div class="mq-faq-grid">
+
+      <div class="mq-faq-card">
+        <span class="mq-faq-q">Is West Nile virus really a risk near Clear Lake?</span>
+        <p class="mq-faq-a">Yes — West Nile virus is documented in mosquito populations throughout Lake County annually by the California Department of Public Health. The Culex species that breed in stagnant residential water are the primary WNV vector. The Lake County Mosquito Abatement District actively monitors and treats public water bodies, but property-level mosquito populations on residential lots remain a real exposure risk that professional property treatment addresses.</p>
+      </div>
+
+      <div class="mq-faq-card">
+        <span class="mq-faq-q">Will your treatments harm my bees, garden, or fish pond?</span>
+        <p class="mq-faq-a">No — our mosquito treatments are specifically designed to avoid impact on pollinators, fish, and beneficial insects. Larvicide treatment uses Bti, a naturally occurring bacterium that is toxic only to mosquito larvae — completely harmless to fish, frogs, bees, dragonflies, and all other organisms. Barrier spray is applied to the undersides of leaves and shaded vegetation — never to flowering plants where bees forage. We can also use botanical oil-based treatments on request.</p>
+      </div>
+
+      <div class="mq-faq-card">
+        <span class="mq-faq-q">How long does a mosquito treatment last?</span>
+        <p class="mq-faq-a">A single barrier spray treatment provides 21–30 days of protection depending on rainfall and temperature. Larvicide treatment of standing water lasts 30 days per application. For continuous protection through Northern California's 6-month mosquito season (April–October), our seasonal program applies treatments every 3–4 weeks — maintaining the barrier and larvicide continuously. Single-service treatments are also available for events or one-time needs.</p>
+      </div>
+
+      <div class="mq-faq-card">
+        <span class="mq-faq-q">Can I do anything myself to reduce mosquitoes?</span>
+        <p class="mq-faq-a">Yes — and we advise on this during every assessment. The most impactful DIY steps are: empty or tip any container holding water weekly, clean and refill birdbaths every 3–4 days, clean gutters before spring, install Bti mosquito dunks in ornamental ponds (available at garden stores), keep grass trimmed short, and remove leaf litter from shaded areas. These steps combined with our professional treatment provide significantly better results than professional treatment alone.</p>
+      </div>
+
+      <div class="mq-faq-card">
+        <span class="mq-faq-q">Is a one-time treatment worth it, or do I need a seasonal program?</span>
+        <p class="mq-faq-a">A single treatment provides meaningful relief for 21–30 days — ideal for a specific event (wedding, party, outdoor gathering) or to address a seasonal peak. For sustained protection through the season, our monthly or bi-monthly program maintains the treatment barrier and is significantly more cost-effective per treatment than individual one-time visits. Most clients who try a single treatment return for a seasonal program after experiencing the difference.</p>
+      </div>
+
+      <div class="mq-faq-card">
+        <span class="mq-faq-q">Why do we have so many mosquitoes near Clear Lake?</span>
+        <p class="mq-faq-a">Clear Lake is California's largest natural lake — and its extensive shallow margins, seasonal fluctuations, and warm summer temperatures create ideal breeding habitat for several mosquito species. The Lake County Mosquito Abatement District treats the lake itself, but property-level sources — containers, gutters, ornamental ponds, standing water on lots — continuously produce mosquitoes regardless of lake treatment. Professional property-level control combined with source elimination addresses this local pressure directly.</p>
+      </div>
+
+      <div class="mq-faq-card">
+        <span class="mq-faq-q">When is the best time to start mosquito treatment?</span>
+        <p class="mq-faq-a">The ideal time to begin is early spring — March or April — before mosquito populations peak. Starting treatment early means the protective barrier is in place before peak biting season, and source elimination in spring removes the winter-accumulated breeding sites before the first generation emerges. Waiting until summer to start treatment means fighting an already-established population, which takes longer and requires more treatments to bring under control.</p>
+      </div>
+
+      <div class="mq-faq-card">
+        <span class="mq-faq-q">Does treating my property affect mosquitoes coming from neighbouring properties?</span>
+        <p class="mq-faq-a">Mosquitoes can fly 300 metres or more from their breeding source — so neighbours, nearby drainage channels, and public green spaces can contribute to your property's mosquito pressure. Our barrier treatment creates a protection zone around your outdoor living areas that kills mosquitoes entering from outside sources when they land in treated vegetation. Source elimination on your own property simultaneously reduces your contribution to neighbourhood mosquito pressure and improves outcomes for everyone nearby.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑬ CTA + FORM -->
+  <section class="mq-cta">
+    <div class="mq-cta-inner">
+      <div class="mq-cta-left">
+        <span class="mq-label">Reclaim Your Outdoor Space</span>
+        <h2 class="mq-h2">Request your free<br><em>mosquito assessment</em> today.</h2>
+        <p class="mq-sub" style="margin-bottom:36px;">Same-day and next-day appointments available across all four offices. A locally-based technician will survey your property, identify all breeding sources, and present a tailored treatment program — before treating anything.</p>
+
+        <div class="mq-cta-phones">
+          <div class="mq-cta-phone">
+            <span class="mq-cta-phone-icon">📞</span>
+            <div><span class="mq-cta-phone-city">Lakeport — Lake County</span><a href="tel:7072649372" class="mq-cta-phone-num">(707) 264-9372</a></div>
+          </div>
+          <div class="mq-cta-phone">
+            <span class="mq-cta-phone-icon">📞</span>
+            <div><span class="mq-cta-phone-city">Windsor — Sonoma County</span><a href="tel:7078376317" class="mq-cta-phone-num">(707) 837-6317</a></div>
+          </div>
+          <div class="mq-cta-phone">
+            <span class="mq-cta-phone-icon">📞</span>
+            <div><span class="mq-cta-phone-city">Ukiah — Mendocino County</span><a href="tel:7075136283" class="mq-cta-phone-num">(707) 513-6283</a></div>
+          </div>
+          <div class="mq-cta-phone">
+            <span class="mq-cta-phone-icon">📞</span>
+            <div><span class="mq-cta-phone-city">Fort Bragg — Mendocino Coast</span><a href="tel:7079627015" class="mq-cta-phone-num">(707) 962-7015</a></div>
+          </div>
+        </div>
+
+        <div class="mq-cta-note">
+          <span class="mq-cta-note-icon">🌸</span>
+          <p class="mq-cta-note-text">All our mosquito treatments are <strong>pollinator-safe and watershed-responsible</strong>. We use Bti biological larvicide and precision-placed barrier spray — protecting Northern California's bees, fish, and waterways while eliminating the mosquitoes that threaten your outdoor living.</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="mq-form-card" id="mqFormCard">
+          <div class="mq-form-head">
+            <div>
+              <span class="mq-form-title">Free Mosquito Assessment</span>
+              <span class="mq-form-sub">Pollinator-safe · Breeding source focus · 1-hour response</span>
+            </div>
+            <span class="mq-form-badge">🌸 Eco-Safe</span>
+          </div>
+
+          <form id="mqContactForm" action="https://formspree.io/f/xgorbaba" method="POST">
+
+            <div class="mq-field-row">
+              <div class="mq-field-group">
+                <label class="mq-field-label" for="mq_fname">First Name</label>
+                <input class="mq-field-input" type="text" id="mq_fname" name="first_name" placeholder="John" required>
+              </div>
+              <div class="mq-field-group">
+                <label class="mq-field-label" for="mq_lname">Last Name</label>
+                <input class="mq-field-input" type="text" id="mq_lname" name="last_name" placeholder="Smith" required>
+              </div>
+            </div>
+
+            <div class="mq-field-row">
+              <div class="mq-field-group">
+                <label class="mq-field-label" for="mq_email">Email</label>
+                <input class="mq-field-input" type="email" id="mq_email" name="email" placeholder="john@email.com" required>
+              </div>
+              <div class="mq-field-group">
+                <label class="mq-field-label" for="mq_phone">Phone</label>
+                <input class="mq-field-input" type="tel" id="mq_phone" name="phone" placeholder="(707) 000-0000" required>
+              </div>
+            </div>
+
+            <div class="mq-field-row">
+              <div class="mq-field-group">
+                <label class="mq-field-label" for="mq_city">Your City</label>
+                <select class="mq-field-input mq-field-select" id="mq_city" name="city" required>
+                  <option value="" disabled selected>Select your city</option>
+                  <optgroup label="Lake County">
+                    <option>Lakeport, CA</option><option>Clearlake, CA</option>
+                    <option>Nice, CA</option><option>Lucerne, CA</option><option>Kelseyville, CA</option>
+                  </optgroup>
+                  <optgroup label="Mendocino County">
+                    <option>Ukiah, CA</option><option>Fort Bragg, CA</option>
+                    <option>Willits, CA</option><option>Redwood Valley, CA</option>
+                    <option>Mendocino, CA</option><option>Boonville, CA</option><option>Gualala, CA</option>
+                  </optgroup>
+                  <optgroup label="Sonoma County">
+                    <option>Windsor, CA</option><option>Healdsburg, CA</option>
+                    <option>Cloverdale, CA</option><option>Santa Rosa, CA</option>
+                    <option>Hillsborough, CA</option><option>Calistoga, CA</option>
+                  </optgroup>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="mq-field-group">
+                <label class="mq-field-label" for="mq_service">Service Type</label>
+                <select class="mq-field-input mq-field-select" id="mq_service" name="service_type" required>
+                  <option value="" disabled selected>What do you need?</option>
+                  <option>One-time treatment</option>
+                  <option>Seasonal program (monthly)</option>
+                  <option>Event / occasion treatment</option>
+                  <option>Assessment &amp; consultation only</option>
+                  <option>Not sure — need advice</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mq-field-group">
+              <label class="mq-field-label" for="mq_msg">Tell Us About Your Property <span class="mq-field-opt">(optional)</span></label>
+              <textarea class="mq-field-input mq-field-textarea" id="mq_msg" name="message" placeholder="Do you have a pond, water features, or known standing water? Near Clear Lake or a river? How large is your yard? Any specific outdoor areas you want to protect — deck, patio, garden? The more detail, the better tailored our assessment will be..."></textarea>
+            </div>
+
+            <button type="submit" class="mq-form-submit" id="mqSubmitBtn">
+              <span id="mqBtnText">Request Free Mosquito Assessment →</span>
+              <span id="mqBtnLoad" style="display:none;">Sending your request...</span>
+            </button>
+            <p class="mq-form-privacy">🔒 Private &amp; never shared · No spam · No obligation</p>
+          </form>
+
+          <div class="mq-thankyou" id="mqThankYou" style="display:none;">
+            <span class="mq-thankyou__icon">✅</span>
+            <span class="mq-thankyou__title">Assessment Requested!</span>
+            <p class="mq-thankyou__msg">A local mosquito control specialist will be in touch within <strong>1 hour</strong> during business hours. Same-day assessment available in most areas.</p>
+            <div class="mq-thankyou__phones">
+              <a href="tel:7072649372"><span>Lakeport</span>(707) 264-9372</a>
+              <a href="tel:7078376317"><span>Windsor</span>(707) 837-6317</a>
+              <a href="tel:7075136283"><span>Ukiah</span>(707) 513-6283</a>
+              <a href="tel:7079627015"><span>Fort Bragg</span>(707) 962-7015</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function() {
+  var form    = document.getElementById('mqContactForm');
+  var thanks  = document.getElementById('mqThankYou');
+  var btnText = document.getElementById('mqBtnText');
+  var btnLoad = document.getElementById('mqBtnLoad');
+  var btn     = document.getElementById('mqSubmitBtn');
+  if (!form) return;
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    btnText.style.display = 'none'; btnLoad.style.display = 'inline';
+    btn.disabled = true; btn.style.opacity = '.72';
+    fetch('https://formspree.io/f/xgorbaba', {
+      method:'POST', body: new FormData(form), headers:{'Accept':'application/json'}
+    })
+    .then(function(r) {
+      if (r.ok) {
+        form.style.transition = 'opacity .3s ease'; form.style.opacity = '0';
+        setTimeout(function() {
+          form.style.display = 'none';
+          thanks.style.display = 'block'; thanks.style.opacity = '0';
+          thanks.style.transition = 'opacity .35s ease';
+          setTimeout(function() { thanks.style.opacity = '1'; }, 20);
+          thanks.scrollIntoView({ behavior:'smooth', block:'center' });
+        }, 300);
+      } else {
+        btnText.textContent = 'Something went wrong — please try again';
+        btnText.style.display = 'inline'; btnLoad.style.display = 'none';
+        btn.disabled = false; btn.style.opacity = '1'; btn.style.background = '#c0392b';
+      }
+    })
+    .catch(function() {
+      btnText.textContent = 'Connection error — please try again';
+      btnText.style.display = 'inline'; btnLoad.style.display = 'none';
+      btn.disabled = false; btn.style.opacity = '1'; btn.style.background = '#c0392b';
+    });
+  });
+})();
+</script>

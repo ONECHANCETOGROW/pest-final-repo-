@@ -1,0 +1,725 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+.hb-page*,.hb-page *::before,.hb-page *::after{box-sizing:border-box}
+.hb-page{font-family:'Poppins',sans-serif;color:#0c1a0c;line-height:1.6;width:100%;display:block}
+.hb-page a{text-decoration:none}.hb-page img{display:block;max-width:100%}
+.hb-page h1,.hb-page h2,.hb-page h3,.hb-page h4{margin:0;padding:0}
+.hb-page ul{list-style:none;margin:0;padding:0}
+.hb-page p{margin:0 0 16px 0;padding:0}.hb-page p:last-child{margin-bottom:0}
+
+.hb-label{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#2a7a2a !important;margin-bottom:14px;display:block}
+.hb-h2{font-size:42px;font-weight:700;color:#0c1a0c !important;line-height:1.15;margin-bottom:16px;display:block}
+.hb-h2 em{font-style:normal;color:#2a7a2a}
+.hb-sub{font-size:16px;font-weight:300;color:#4a5e4a !important;line-height:1.75;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:'Poppins',sans-serif;text-decoration:none;transition:background .25s,transform .25s,box-shadow .25s,border-color .25s}
+.btn-ghost{border-radius:10px}
+.hb-btn-green{display:inline-flex;align-items:center;gap:10px;background:#2a7a2a;color:#ffffff !important;padding:14px 30px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 6px 24px rgba(42,122,42,.32);transition:background .25s,transform .25s,box-shadow .25s}
+.hb-btn-green:hover{background:#3da83d;transform:translateY(-2px);box-shadow:0 10px 32px rgba(42,122,42,.45)}
+.hb-btn-outline-dark{display:inline-flex;align-items:center;gap:10px;border:1.5px solid rgba(255,255,255,.32);color:#ffffff !important;padding:14px 26px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:500;text-decoration:none;transition:border-color .25s,background .25s}
+.hb-btn-outline-dark:hover{border-color:rgba(255,255,255,.65);background:rgba(255,255,255,.07)}
+
+/* HERO */
+.hb-hero{width:100%;padding:130px 6% 110px;background-color:#0c1a08;background-image:linear-gradient(135deg,rgba(12,26,8,.97) 0%,rgba(18,40,12,.90) 55%,rgba(42,122,42,.22) 100%),url('https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=1800&auto=format&fit=crop&q=80');background-size:cover;background-position:center;display:grid;grid-template-columns:1fr 420px;gap:64px;align-items:center}
+.hb-hero__eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(232,200,58,.12);border:1px solid rgba(232,200,58,.3);border-radius:40px;padding:6px 18px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#e8c83a !important;margin-bottom:26px}
+.hb-hero__dot{width:7px;height:7px;border-radius:50%;background:#e8c83a;animation:hb-pulse 2s infinite}
+@keyframes hb-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.5)}}
+.hb-hero h1{font-size:54px;font-weight:700;line-height:1.1;color:#ffffff !important;margin-bottom:22px;display:block}
+.hb-hero h1 em{font-style:normal;color:#3da83d}
+.hb-hero__sub{font-size:17px;font-weight:300;color:rgba(255,255,255,.65) !important;max-width:520px;margin-bottom:36px;line-height:1.75;display:block}
+.hb-hero__ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+.hb-hero__trust{display:flex;gap:10px;flex-wrap:wrap}
+.hb-trust-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:40px;padding:7px 14px;font-size:12px;font-weight:400;color:rgba(255,255,255,.76) !important}
+.hb-hero__card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:36px 32px}
+.hb-hero__card-title{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#e8c83a !important;margin-bottom:22px;display:flex;align-items:center;gap:8px}
+.hb-info-row{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;margin-bottom:10px;transition:border-color .2s}
+.hb-info-row:hover{border-color:rgba(42,122,42,.45)}
+.hb-info-icon{font-size:1.1rem;flex-shrink:0;margin-top:2px}
+.hb-info-name{font-size:14px;font-weight:600;color:rgba(255,255,255,.88) !important;display:block;margin-bottom:2px}
+.hb-info-desc{font-size:11px;font-weight:300;color:rgba(255,255,255,.42) !important;display:block}
+.hb-info-row:last-of-type{margin-bottom:22px}
+.hb-hero__card-cta{display:block;text-align:center;background:#2a7a2a;color:#ffffff !important;padding:16px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 4px 20px rgba(42,122,42,.4);margin-bottom:12px;transition:background .2s,transform .2s}
+.hb-hero__card-cta:hover{background:#3da83d;transform:translateY(-2px)}
+.hb-hero__card-note{text-align:center;font-size:11px;color:rgba(255,255,255,.35) !important;display:block}
+
+/* STATS */
+.hb-stats{width:100%;background:#2a7a2a;padding:32px 6%;display:grid;grid-template-columns:repeat(5,1fr)}
+.hb-stat{text-align:center;padding:10px 16px;border-right:1px solid rgba(255,255,255,.2)}
+.hb-stat:last-child{border-right:none}
+.hb-stat__num{font-size:36px;font-weight:700;color:#ffffff !important;line-height:1;margin-bottom:5px;display:block}
+.hb-stat__label{font-size:10px;font-weight:400;color:rgba(255,255,255,.75) !important;text-transform:uppercase;letter-spacing:1.5px;display:block}
+
+/* LOCAL */
+.hb-local{width:100%;background:#ffffff;padding:100px 6%;display:block}
+.hb-local-head{margin-bottom:60px}
+.hb-local-wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.hb-local-img{width:100%;height:480px;object-fit:cover;object-position:center;border-radius:20px;box-shadow:0 20px 60px rgba(12,26,12,.14);display:block}
+.hb-local-points{display:flex;flex-direction:column;gap:18px;margin-top:28px;margin-bottom:32px}
+.hb-local-point{display:flex;align-items:flex-start;gap:16px;background:#f5f8f5;border:1.5px solid #e8ede8;border-radius:14px;padding:22px;transition:border-color .25s,transform .2s}
+.hb-local-point:hover{border-color:rgba(42,122,42,.3);transform:translateX(4px)}
+.hb-local-point-icon{width:46px;height:46px;border-radius:12px;background:#edf5ed;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;transition:background .25s}
+.hb-local-point:hover .hb-local-point-icon{background:#2a7a2a}
+.hb-local-point h3{font-size:15px;font-weight:700;color:#0c1a0c !important;margin-bottom:5px;display:block}
+.hb-local-point p{font-size:13px;font-weight:300;color:#4a5e4a !important;line-height:1.65;margin-bottom:0}
+
+/* PESTS */
+.hb-pests{width:100%;background:#0c1a0c;padding:100px 6%;display:block}
+.hb-pests .hb-label{color:#e8c83a !important}
+.hb-pests .hb-h2{color:#ffffff !important}
+.hb-pests .hb-sub{color:rgba(255,255,255,.52) !important;max-width:560px;margin-bottom:56px}
+.hb-pest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.hb-pest-card{background:#132613;border:1px solid #1e4a1e;border-radius:18px;padding:34px 28px;transition:border-color .25s,transform .25s}
+.hb-pest-card:hover{border-color:#2a7a2a;transform:translateY(-4px)}
+.hb-pest-icon{font-size:2rem;margin-bottom:16px;display:block}
+.hb-pest-card h3{font-size:16px;font-weight:700;color:#ffffff !important;margin-bottom:10px;display:block}
+.hb-pest-card p{font-size:13px;font-weight:300;color:rgba(255,255,255,.58) !important;line-height:1.7;margin-bottom:0}
+.hb-pests-cta{margin-top:52px;text-align:center}
+
+/* SERVICES */
+.hb-services{width:100%;background:#f5f8f5;padding:100px 6%;display:block}
+.hb-services-head{margin-bottom:60px}
+.hb-svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.hb-svc-card{background:#ffffff;border:1.5px solid #e8ede8;border-radius:20px;padding:36px 30px;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
+.hb-svc-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#2a7a2a,#3da83d);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.hb-svc-card:hover{transform:translateY(-5px);box-shadow:0 14px 48px rgba(12,26,12,.11);border-color:rgba(42,122,42,.2)}
+.hb-svc-card:hover::after{transform:scaleX(1)}
+.hb-svc-icon{font-size:2.4rem;margin-bottom:16px;display:block}
+.hb-svc-card h3{font-size:18px;font-weight:700;color:#0c1a0c !important;margin-bottom:10px;display:block}
+.hb-svc-card p{font-size:14px;font-weight:300;color:#4a5e4a !important;line-height:1.7;margin-bottom:18px}
+.hb-svc-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#2a7a2a !important;transition:gap .2s}
+.hb-svc-card:hover .hb-svc-link{gap:10px}
+
+/* PHOTOS */
+.hb-photos{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+.hb-photo{width:100%;height:320px;object-fit:cover;object-position:center;display:block}
+
+/* WHY */
+.hb-why{width:100%;background:#ffffff;padding:100px 6%;display:block}
+.hb-why-head{margin-bottom:60px}
+.hb-why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:52px}
+.hb-why-card{background:#f5f8f5;border:1.5px solid #e8ede8;border-radius:20px;padding:40px 34px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.hb-why-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(12,26,12,.09);border-color:rgba(42,122,42,.2)}
+.hb-why-icon{width:54px;height:54px;border-radius:14px;background:#edf5ed;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:20px;transition:background .25s}
+.hb-why-card:hover .hb-why-icon{background:#2a7a2a}
+.hb-why-card h3{font-size:17px;font-weight:700;color:#0c1a0c !important;margin-bottom:12px;display:block}
+.hb-why-card p{font-size:14px;font-weight:300;color:#4a5e4a !important;line-height:1.72;margin-bottom:0}
+.hb-testimonials{background:#0c1a0c;border-radius:20px;padding:44px 48px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.hb-test{display:flex;flex-direction:column;gap:14px}
+.hb-test-stars{font-size:16px;letter-spacing:2px;display:block}
+.hb-test-text{font-size:14px;font-weight:300;color:rgba(255,255,255,.7) !important;line-height:1.72;font-style:italic;display:block}
+.hb-test-name{font-size:13px;font-weight:600;color:#ffffff !important;display:block}
+.hb-test-city{font-size:11px;font-weight:300;color:rgba(255,255,255,.38) !important;display:block}
+
+/* NEARBY */
+.hb-nearby{width:100%;background:#f5f8f5;padding:100px 6%;display:block}
+.hb-nearby-head{margin-bottom:56px}
+.hb-nearby-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:44px}
+.hb-nearby-card{background:#ffffff;border:1.5px solid #e8ede8;border-radius:14px;padding:24px 22px;display:flex;align-items:center;gap:14px;text-decoration:none;transition:border-color .25s,transform .2s}
+.hb-nearby-card:hover{border-color:#2a7a2a;transform:translateY(-3px)}
+.hb-nearby-icon{font-size:1.5rem;flex-shrink:0}
+.hb-nearby-name{font-size:14px;font-weight:600;color:#0c1a0c !important;display:block;margin-bottom:2px}
+.hb-nearby-county{font-size:11px;font-weight:300;color:#8fa88f !important;display:block}
+
+/* ECO */
+.hb-eco{width:100%;background:#edf5ed;border-top:3px solid rgba(42,122,42,.15);border-bottom:3px solid rgba(42,122,42,.15);padding:52px 6%;display:flex;align-items:center;gap:40px;flex-wrap:wrap}
+.hb-eco-icon{font-size:3.5rem;flex-shrink:0}
+.hb-eco-body{flex:1;min-width:260px}
+.hb-eco-body h3{font-size:20px;font-weight:700;color:#0c1a0c !important;margin-bottom:10px;display:block}
+.hb-eco-body p{font-size:15px;font-weight:300;color:#4a5e4a !important;line-height:1.7;margin-bottom:0}
+.hb-eco-body a{color:#2a7a2a !important;font-weight:500}
+.hb-eco-pills{display:flex;gap:10px;flex-wrap:wrap;flex-shrink:0}
+.hb-eco-pill{background:rgba(42,122,42,.1);border:1px solid rgba(42,122,42,.22);border-radius:40px;padding:8px 18px;font-size:13px;font-weight:500;color:#2a7a2a !important}
+
+/* FAQ */
+.hb-faq{width:100%;background:#ffffff;padding:100px 6%;display:block}
+.hb-faq-head{margin-bottom:56px}
+.hb-faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.hb-faq-card{background:#f5f8f5;border:1.5px solid #e8ede8;border-radius:16px;padding:34px 30px;transition:border-color .25s,transform .25s}
+.hb-faq-card:hover{border-color:rgba(42,122,42,.25);transform:translateY(-3px)}
+.hb-faq-q{font-size:15px;font-weight:700;color:#0c1a0c !important;display:block;margin-bottom:12px}
+.hb-faq-a{font-size:14px;font-weight:300;color:#4a5e4a !important;line-height:1.72;display:block;margin-bottom:0}
+.hb-faq-a a{color:#2a7a2a !important;font-weight:500}
+
+/* CTA */
+.hb-cta{width:100%;background:#f5f8f5;padding:100px 6%;display:block}
+.hb-cta-inner{display:grid;grid-template-columns:1fr 1.05fr;gap:72px;align-items:flex-start}
+.hb-cta-left .hb-h2{margin-bottom:20px}
+.hb-cta-left .hb-sub{margin-bottom:36px}
+.hb-cta-info{display:flex;flex-direction:column;gap:16px;margin-bottom:36px}
+.hb-cta-detail{display:flex;align-items:center;gap:16px;background:#ffffff;border:1.5px solid #e8ede8;border-radius:14px;padding:18px 22px;transition:border-color .25s,transform .2s}
+.hb-cta-detail:hover{border-color:#2a7a2a;transform:translateX(4px)}
+.hb-cta-detail-icon{font-size:1.4rem;flex-shrink:0}
+.hb-cta-detail-label{font-size:10px;font-weight:600;color:#8fa88f !important;letter-spacing:1.5px;text-transform:uppercase;display:block;margin-bottom:3px}
+.hb-cta-detail-val{font-size:16px;font-weight:700;color:#2a7a2a !important;text-decoration:none;display:block}
+.hb-cta-detail-val:hover{color:#0c1a0c !important}
+.hb-review-link{display:flex;align-items:center;gap:14px;background:#0c1a0c;border-radius:14px;padding:20px 24px;text-decoration:none;transition:background .2s}
+.hb-review-link:hover{background:#132613}
+.hb-review-stars{font-size:20px;letter-spacing:2px;flex-shrink:0}
+.hb-review-text{font-size:14px;font-weight:400;color:rgba(255,255,255,.75) !important;line-height:1.4}
+.hb-review-text strong{color:#e8c83a !important;font-weight:700;display:block;font-size:16px;margin-bottom:2px}
+.hb-form-card{background:#ffffff;border:1.5px solid #e8ede8;border-radius:22px;padding:44px 40px;box-shadow:0 8px 48px rgba(12,26,12,.07);position:sticky;top:24px}
+.hb-form-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;padding-bottom:22px;border-bottom:1px solid #e8ede8}
+.hb-form-title{font-size:18px;font-weight:700;color:#0c1a0c !important;display:block}
+.hb-form-sub{font-size:12px;font-weight:300;color:#8fa88f !important;display:block;margin-top:3px}
+.hb-form-badge{background:#edf5ed;border:1px solid rgba(42,122,42,.2);border-radius:30px;padding:6px 14px;font-size:11px;font-weight:600;color:#2a7a2a !important;white-space:nowrap}
+.hb-field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hb-field-group{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+.hb-field-label{font-size:12px;font-weight:600;color:#0c1a0c !important;letter-spacing:.3px;display:block}
+.hb-field-opt{font-size:11px;font-weight:300;color:#8fa88f !important}
+.hb-field-input{font-family:'Poppins',sans-serif;font-size:14px;font-weight:400;color:#0c1a0c;background:#f8fbf8;border:1.5px solid #dde8dd;border-radius:10px;padding:14px 16px;width:100%;outline:none;transition:border-color .2s,box-shadow .2s,background .2s;-webkit-appearance:none;appearance:none;box-sizing:border-box}
+.hb-field-input:focus{border-color:#2a7a2a;background:#fff;box-shadow:0 0 0 3px rgba(42,122,42,.1)}
+.hb-field-input::placeholder{color:#b8cbb8;font-weight:300}
+.hb-field-select{cursor:pointer;background-color:#f8fbf8;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath fill='none' stroke='%232a7a2a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
+.hb-field-textarea{min-height:110px;resize:vertical;line-height:1.65}
+.hb-form-submit{width:100%;padding:18px 24px;background:#2a7a2a;color:#ffffff;border:none;border-radius:12px;font-family:'Poppins',sans-serif;font-size:16px;font-weight:700;cursor:pointer;margin-top:8px;box-shadow:0 6px 24px rgba(42,122,42,.35);transition:background .25s,transform .25s,box-shadow .25s}
+.hb-form-submit:hover{background:#3da83d;transform:translateY(-2px);box-shadow:0 10px 32px rgba(42,122,42,.45)}
+.hb-form-privacy{font-size:12px;font-weight:300;color:#8fa88f !important;text-align:center;margin-top:14px;margin-bottom:0;display:block}
+.hb-thankyou{text-align:center;padding:20px 0}
+.hb-thankyou__icon{font-size:3.5rem;display:block;margin-bottom:20px}
+.hb-thankyou__title{font-size:26px;font-weight:700;color:#0c1a0c !important;display:block;margin-bottom:12px}
+.hb-thankyou__msg{font-size:15px;font-weight:300;color:#4a5e4a !important;line-height:1.75;max-width:360px;margin:0 auto 28px}
+.hb-thankyou__msg strong{color:#2a7a2a;font-weight:600}
+
+@media(max-width:1100px){.hb-svc-grid{grid-template-columns:1fr 1fr}.hb-why-grid{grid-template-columns:1fr 1fr}.hb-nearby-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:960px){.hb-hero{grid-template-columns:1fr;gap:44px;padding:90px 6% 80px}.hb-hero__card{display:none}.hb-local-wrap{grid-template-columns:1fr;gap:44px}.hb-local-img{height:320px}.hb-cta-inner{grid-template-columns:1fr;gap:52px}.hb-form-card{position:static}.hb-testimonials{grid-template-columns:1fr;gap:28px}.hb-photos{grid-template-columns:1fr}.hb-photo{height:260px}}
+@media(max-width:768px){.hb-hero h1{font-size:36px}.hb-stats{grid-template-columns:repeat(3,1fr)}.hb-svc-grid,.hb-pest-grid,.hb-why-grid{grid-template-columns:1fr}.hb-nearby-grid{grid-template-columns:1fr 1fr}.hb-faq-grid{grid-template-columns:1fr}.hb-field-row{grid-template-columns:1fr}.hb-h2{font-size:32px}}
+@media(max-width:480px){.hb-hero h1{font-size:28px}.hb-stats{grid-template-columns:repeat(2,1fr)}.hb-stat:nth-child(5){grid-column:1/-1;border-right:none}.hb-nearby-grid{grid-template-columns:1fr}.hb-eco{flex-direction:column;text-align:center}.hb-eco-pills{justify-content:center}.hb-form-card{padding:32px 24px}.hb-h2{font-size:26px}}
+</style>
+
+<div class="hb-page">
+
+  <!-- ① HERO -->
+  <section class="hb-hero">
+    <div>
+      <div class="hb-hero__eyebrow">
+        <span class="hb-hero__dot"></span>
+        Healdsburg, CA · Sonoma County · Russian River &amp; Dry Creek Valleys
+      </div>
+      <h1>Pest Control in Healdsburg —<br>Where Three <em>Wine Country</em><br>AVAs Meet.</h1>
+      <p class="hb-hero__sub">Healdsburg sits at the convergence of the Russian River Valley, Dry Creek Valley, and Alexander Valley — three of California's most celebrated wine growing regions. That convergence means surrounding vineyards on every side, Russian River corridor mosquito pressure, and the highest-profile hospitality environment in Sonoma County. Parker Pest Pro's Windsor team provides discreet, effective pest control for Healdsburg homes, hotels, restaurants, and vineyard estates. Same-day response. Guaranteed.</p>
+      <div class="hb-hero__ctas">
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost hb-btn-green">Get a Free Healdsburg Inspection →</a>
+        <a href="parker-pest-pro-services.html" target="_blank" rel="noopener" class="hb-btn-outline-dark">All Services</a>
+      </div>
+      <div class="hb-hero__trust">
+        <span class="hb-trust-pill">🍷 Wine Country Specialists</span>
+        <span class="hb-trust-pill">🏨 Hotel &amp; Hospitality Discreet</span>
+        <span class="hb-trust-pill">🌸 Pollinator-Safe</span>
+        <span class="hb-trust-pill">🔁 Satisfaction Guaranteed</span>
+      </div>
+    </div>
+
+    <div class="hb-hero__card">
+      <div class="hb-hero__card-title">📞 Reach Our Healdsburg Team</div>
+      <div class="hb-info-row">
+        <span class="hb-info-icon">📍</span>
+        <div><span class="hb-info-name">Serving All of Healdsburg</span><span class="hb-info-desc">Downtown plaza · Dry Creek · Russian River · Fitch Mountain</span></div>
+      </div>
+      <div class="hb-info-row">
+        <span class="hb-info-icon">📞</span>
+        <div><span class="hb-info-name">(707) 837-6317</span><span class="hb-info-desc">Windsor office — serves all of Sonoma wine country</span></div>
+      </div>
+      <div class="hb-info-row">
+        <span class="hb-info-icon">🏨</span>
+        <div><span class="hb-info-name">Hospitality Specialists</span><span class="hb-info-desc">Hotels, inns, vacation rentals — discreet after-hours service</span></div>
+      </div>
+      <div class="hb-info-row">
+        <span class="hb-info-icon">🌸</span>
+        <div><span class="hb-info-name">Pollinator-Safe Always</span><span class="hb-info-desc">Three AVAs — wine country pollinators protected</span></div>
+      </div>
+      <div class="hb-info-row">
+        <span class="hb-info-icon">⭐</span>
+        <div><span class="hb-info-name">4.9★ Google Rating</span><span class="hb-info-desc">Sonoma County's most trusted pest control</span></div>
+      </div>
+      <a href="tel:7078376317" class="hb-hero__card-cta">Call Now: (707) 837-6317</a>
+      <span class="hb-hero__card-note">Same-day response · 23+ years in Sonoma County</span>
+    </div>
+  </section>
+
+  <!-- ② STATS -->
+  <div class="hb-stats">
+    <div class="hb-stat"><span class="hb-stat__num">23+</span><span class="hb-stat__label">Years in Sonoma County</span></div>
+    <div class="hb-stat"><span class="hb-stat__num">4.9 ★</span><span class="hb-stat__label">Google Rating</span></div>
+    <div class="hb-stat"><span class="hb-stat__num">3 AVAs</span><span class="hb-stat__label">Wine Regions Served</span></div>
+    <div class="hb-stat"><span class="hb-stat__num">Same-Day</span><span class="hb-stat__label">Response Available</span></div>
+    <div class="hb-stat"><span class="hb-stat__num">100%</span><span class="hb-stat__label">Satisfaction Guaranteed</span></div>
+  </div>
+
+  <!-- ③ LOCAL CONTEXT -->
+  <section class="hb-local">
+    <div class="hb-local-head">
+      <span class="hb-label">The Healdsburg Pest Environment</span>
+      <h2 class="hb-h2">Three wine country valleys converge here —<br>and so does their <em>pest pressure.</em></h2>
+      <p class="hb-sub" style="max-width:620px;">Healdsburg's charm comes from its position where three celebrated wine valleys meet. That same geography creates a distinct pest environment — Russian River corridor mosquitoes, multi-valley vineyard rodent pressure, and the hospitality demands of one of California's most visited wine country destinations.</p>
+    </div>
+    <div class="hb-local-wrap">
+      <img
+        src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&auto=format&fit=crop&q=80"
+        alt="Healdsburg CA Sonoma County wine country — Parker Pest Pro pest control service"
+        class="hb-local-img" loading="lazy"
+      >
+      <div>
+        <p class="hb-sub" style="margin-bottom:28px;">Healdsburg's historic downtown plaza is ringed by premier wine tasting rooms, restaurants, and luxury hotels that draw visitors from around the world. Managing pest control in this environment requires a level of discretion and professionalism that Healdsburg's hospitality industry demands — along with the wine country expertise to protect the pollinators and watersheds that make this region exceptional.</p>
+        <div class="hb-local-points">
+          <div class="hb-local-point">
+            <div class="hb-local-point-icon">🌊</div>
+            <div>
+              <h3>Russian River Corridor — Significant Mosquito Pressure</h3>
+              <p>The Russian River flows directly through Healdsburg's western edge, and its flood plain creates the most productive mosquito breeding habitat of any Sonoma County wine country town. Healdsburg properties west of the downtown plaza and along Fitch Mountain Road face elevated summer mosquito pressure that affects outdoor dining, tasting room patios, and residential outdoor spaces. The Russian River's seasonal flooding extends the early breeding window in Healdsburg each spring.</p>
+            </div>
+          </div>
+          <div class="hb-local-point">
+            <div class="hb-local-point-icon">🍇</div>
+            <div>
+              <h3>Three Vineyard Valleys — Fall Rodent Migration from Multiple Directions</h3>
+              <p>Healdsburg's unique position at the junction of three wine growing valleys means fall harvest rodent displacement arrives from multiple directions simultaneously — from Dry Creek Valley vineyards to the northwest, Alexander Valley vineyards to the north, and Russian River Valley vineyards to the south and west. Healdsburg residential properties face the most multi-directional fall rodent pressure of any Sonoma County community.</p>
+            </div>
+          </div>
+          <div class="hb-local-point">
+            <div class="hb-local-point-icon">🏨</div>
+            <div>
+              <h3>California's Hospitality Standard — Pest Control Must Match</h3>
+              <p>Healdsburg hosts some of California's most celebrated hotels, inns, and short-term rentals — properties where a single guest pest complaint has immediate online review consequences. The city's profile as a luxury wine country destination means commercial pest control here must meet a level of discretion, documentation, and emergency response capability that matches the hospitality standard Healdsburg's visitors expect.</p>
+            </div>
+          </div>
+        </div>
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost hb-btn-green">Get a Free Healdsburg Assessment →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ PEST PRESSURE -->
+  <section class="hb-pests">
+    <span class="hb-label">Healdsburg's Most Common Pests</span>
+    <h2 class="hb-h2">Where three wine valleys meet,<br>their pest pressures converge too.</h2>
+    <p class="hb-sub">Healdsburg's position at the junction of Russian River Valley, Dry Creek Valley, and Alexander Valley creates a pest profile influenced by all three environments. These are the six pests generating the most service calls from Healdsburg and surrounding wine country properties.</p>
+
+    <div class="hb-pest-grid">
+      <div class="hb-pest-card">
+        <span class="hb-pest-icon">🦟</span>
+        <h3>Mosquitoes — Russian River Season</h3>
+        <p>The Russian River runs along Healdsburg's western edge and creates some of the most significant summer mosquito pressure in the Sonoma wine country corridor. Properties west of the plaza, along River Road, and near the Russian River Recreation Area face elevated seasonal exposure from April through October. Outdoor dining establishments, tasting room patios, and event venues along this corridor benefit significantly from professional mosquito management during peak season.</p>
+      </div>
+      <div class="hb-pest-card">
+        <span class="hb-pest-icon">🐀</span>
+        <h3>Norway Rats — Multi-Valley Harvest Migration</h3>
+        <p>Healdsburg's three-valley harvest convergence means fall rodent displacement arrives from Dry Creek, Alexander Valley, and Russian River Valley vineyards simultaneously — making Healdsburg's fall rodent event the most multi-directional in Sonoma County. Properties on Healdsburg's residential edges bordering any of these three vineyard corridors see significant fall pressure. Pre-harvest exclusion completed in August is the essential strategy.</p>
+      </div>
+      <div class="hb-pest-card">
+        <span class="hb-pest-icon">🐜</span>
+        <h3>Argentine Ants — Spring &amp; Summer</h3>
+        <p>Argentine ant supercolonies invade Healdsburg kitchens and food service areas from March through October — the season that coincides with peak tourist and event traffic. For Healdsburg's restaurants, tasting rooms, and accommodation properties, an ant sighting during service is a reputation event. Colony-targeting gel bait applied before the season prevents this rather than responding to it after damage is done.</p>
+      </div>
+      <div class="hb-pest-card">
+        <span class="hb-pest-icon">🐛</span>
+        <h3>Bed Bugs — High Turnover Hospitality</h3>
+        <p>Healdsburg's position as one of California's most visited wine country destinations means its hotels, inns, and short-term rentals experience among the highest guest turnover rates in Northern California — creating elevated bed bug introduction risk with every check-in. Regular inspection programmes, immediate response protocols, and discreet treatment during off-peak hours are essential for maintaining the guest experience Healdsburg's hospitality properties require.</p>
+      </div>
+      <div class="hb-pest-card">
+        <span class="hb-pest-icon">🐝</span>
+        <h3>Wasps — Outdoor Dining &amp; Tasting Season</h3>
+        <p>Yellowjacket colonies reach peak size in August and September — precisely when Healdsburg's outdoor dining season, harvest events, and winery tastings are at maximum activity. Conflicts between large late-season yellowjacket colonies and outdoor food service create same-day response situations regularly across Healdsburg's hospitality corridor. We provide priority emergency wasp response for Healdsburg commercial clients during this period.</p>
+      </div>
+      <div class="hb-pest-card">
+        <span class="hb-pest-icon">🪳</span>
+        <h3>Cockroaches — Restaurant Row</h3>
+        <p>Healdsburg's downtown restaurant corridor — among the most celebrated dining destinations in Sonoma County — faces ongoing German cockroach pressure from deliveries, supplier packaging, and the high-volume food service environment. German cockroaches in a high-profile Healdsburg restaurant carry reputational stakes that dwarf any other commercial pest scenario in the area. Monthly commercial programmes with after-hours service and documentation are what Healdsburg food service requires.</p>
+      </div>
+    </div>
+
+    <div class="hb-pests-cta">
+      <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost hb-btn-green">Get a Free Healdsburg Assessment →</a>
+    </div>
+  </section>
+
+  <!-- ⑤ SERVICES -->
+  <section class="hb-services">
+    <div class="hb-services-head">
+      <span class="hb-label">Our Healdsburg Services</span>
+      <h2 class="hb-h2">Pest control that matches<br>Healdsburg's <em>hospitality standard.</em></h2>
+      <p class="hb-sub" style="max-width:580px;">From residential homes on Fitch Mountain to luxury hotels on the plaza to winery estates in Dry Creek Valley — our Windsor team provides discreet, documented, and effective pest control across all of Healdsburg's diverse property types.</p>
+    </div>
+    <div class="hb-svc-grid">
+
+      <div class="hb-svc-card">
+        <span class="hb-svc-icon">🦟</span>
+        <h3>Mosquito Control</h3>
+        <p>Russian River watershed-aware mosquito management for Healdsburg outdoor dining, tasting room patios, and event spaces. Bti biological larvicide for property-level breeding sources. Pollinator-safe barrier spray. Critical for maintaining outdoor venue usability through Healdsburg's peak summer and harvest season.</p>
+        <a href="/mosquito-control" target="_blank" rel="noopener" class="hb-svc-link">Mosquito Control →</a>
+      </div>
+
+      <div class="hb-svc-card">
+        <span class="hb-svc-icon">🐀</span>
+        <h3>Rodent Control</h3>
+        <p>Pre-harvest exclusion for Healdsburg's multi-valley vineyard border properties — completed in August before Dry Creek, Alexander Valley, and Russian River Valley harvests begin. Tamper-resistant stations. Commercial rodent management for Healdsburg restaurants and hotels with health department documentation.</p>
+        <a href="general-pest-control.php" target="_blank" rel="noopener" class="hb-svc-link">Rodent Control →</a>
+      </div>
+
+      <div class="hb-svc-card">
+        <span class="hb-svc-icon">🐛</span>
+        <h3>Bed Bug Inspection &amp; Treatment</h3>
+        <p>Scheduled room inspection cycles for Healdsburg hotels and inns. Immediate response for guest complaints. Discreet treatment during off-peak hours — before check-in and after check-out. The Healdsburg hospitality standard requires a bed bug programme built around your booking calendar, not a generic service schedule.</p>
+        <a href="bed-bug-removal.php" target="_blank" rel="noopener" class="hb-svc-link">Bed Bug Removal →</a>
+      </div>
+
+      <div class="hb-svc-card">
+        <span class="hb-svc-icon">🐜</span>
+        <h3>Ant Control</h3>
+        <p>Colony-targeting non-repellent bait for Argentine ant invasions in Healdsburg kitchens, tasting rooms, and hospitality properties. Spring treatment before peak season — preventing ant sightings during service rather than treating them after they appear. Critical for Healdsburg's food service and hospitality businesses.</p>
+        <a href="ant-control.php" target="_blank" rel="noopener" class="hb-svc-link">Ant Control →</a>
+      </div>
+
+      <div class="hb-svc-card">
+        <span class="hb-svc-icon">🐝</span>
+        <h3>Wasp &amp; Bee Removal</h3>
+        <p>Same-day emergency response for yellowjacket nests threatening Healdsburg outdoor dining and tasting room areas during peak season. Complete nest removal. Honey bees relocated to Sonoma County beekeepers. Priority commercial response during August-September harvest season when risk is highest.</p>
+        <a href="/wasp-and-bee-removal" target="_blank" rel="noopener" class="hb-svc-link">Wasp &amp; Bee Removal →</a>
+      </div>
+
+      <div class="hb-svc-card">
+        <span class="hb-svc-icon">🪳</span>
+        <h3>Commercial Cockroach Control</h3>
+        <p>Monthly commercial programmes for Healdsburg's restaurant row — targeted gel bait in harborage zones, health department documentation after every visit, after-hours service. For Healdsburg's celebrated dining establishments, pest control must be invisible to guests and verifiable to inspectors.</p>
+        <a href="cockroach-control.php" target="_blank" rel="noopener" class="hb-svc-link">Cockroach Control →</a>
+      </div>
+
+      <div class="hb-svc-card">
+        <span class="hb-svc-icon">🕷️</span>
+        <h3>Spider Control</h3>
+        <p>Black widow inspection and egg sac removal for Healdsburg residential properties and vineyard estate outbuildings. Exterior perimeter barrier. Winery and estate properties in Dry Creek Valley receive annual inspection recommendations given the extensive harborage in vineyard infrastructure.</p>
+        <a href="/spider-control" target="_blank" rel="noopener" class="hb-svc-link">Spider Control →</a>
+      </div>
+
+      <div class="hb-svc-card">
+        <span class="hb-svc-icon">🦟</span>
+        <h3>Flea &amp; Tick Control</h3>
+        <p>Wildlife corridors around Healdsburg's Fitch Mountain and Dry Creek Valley open land create flea and tick exposure for pets and children. IGR-based treatment breaks the breeding cycle. Vineyard estate properties with larger outdoor areas benefit from perimeter treatment targeting wildlife entry corridors.</p>
+        <a href="flea-tick-control.php" target="_blank" rel="noopener" class="hb-svc-link">Flea &amp; Tick Control →</a>
+      </div>
+
+      <div class="hb-svc-card">
+        <span class="hb-svc-icon">📅</span>
+        <h3>Year-Round Protection Plan</h3>
+        <p>Healdsburg's year-round tourism and event calendar means pest pressure visibility is constant — not seasonal. Quarterly management with unlimited between-visit callbacks maintains year-round protection for both residential and commercial Healdsburg properties throughout every season of the visitor calendar.</p>
+        <a href="all-seasons-pest-control.php" target="_blank" rel="noopener" class="hb-svc-link">Seasonal Plan →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑥ PHOTOS -->
+  <div class="hb-photos">
+    <img src="https://images.unsplash.com/photo-1416169607655-0c2b3ce2e1cc?w=800&auto=format&fit=crop&q=80"
+         alt="Healdsburg Sonoma County wine country Russian River — Parker Pest Pro service area"
+         class="hb-photo" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=800&auto=format&fit=crop&q=80"
+         alt="Parker Pest Pro technician Healdsburg CA commercial pest inspection"
+         class="hb-photo" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&auto=format&fit=crop&q=80"
+         alt="Professional pest control Healdsburg wine country Sonoma County"
+         class="hb-photo" loading="lazy">
+  </div>
+
+  <!-- ⑦ WHY PARKER -->
+  <section class="hb-why">
+    <div class="hb-why-head">
+      <span class="hb-label">Why Healdsburg Chooses Parker Pest Pro</span>
+      <h2 class="hb-h2">Wine country pest control that<br><em>matches Healdsburg's standard.</em></h2>
+    </div>
+
+    <div class="hb-why-grid">
+      <div class="hb-why-card">
+        <div class="hb-why-icon">🏨</div>
+        <h3>Hospitality-Grade Discretion</h3>
+        <p>Pest control in Healdsburg's hotels, inns, and tasting rooms must be invisible to guests. Unmarked vehicles, non-branded technician attire where requested, after-hours service timed around check-in and check-out, and discreet communication with property managers — not front desk staff. We understand what the Healdsburg hospitality standard requires and deliver our service at that level consistently.</p>
+      </div>
+      <div class="hb-why-card">
+        <div class="hb-why-icon">🌸</div>
+        <h3>Pollinator-Safe in Three AVAs</h3>
+        <p>Healdsburg sits at the centre of three wine growing valleys whose agricultural health depends on robust pollinator populations. We never apply barrier treatments to flowering plants, cover crops, or pollinator-active areas. Bti only for mosquito larvicide near any waterway or irrigation source. Russian River watershed compatible product selection on every service call. This commitment applies at every Healdsburg property without exception or opt-in required.</p>
+      </div>
+      <div class="hb-why-card">
+        <div class="hb-why-icon">📄</div>
+        <h3>Documentation for Sonoma County Health</h3>
+        <p>Healdsburg's celebrated restaurant corridor faces regular Sonoma County Environmental Health inspections. We provide service records, product documentation with EPA registration numbers, pest activity reports, and corrective action records in the format county inspectors require — after every commercial service visit, automatically, without requesting. Healdsburg's dining establishments have the documentation they need before the inspector asks.</p>
+      </div>
+      <div class="hb-why-card">
+        <div class="hb-why-icon">⚡</div>
+        <h3>Emergency Response During Event Season</h3>
+        <p>A yellowjacket nest discovered before a winery harvest dinner, an ant sighting reported before a tasting room opens, or a pest issue identified before a high-profile event — these are not problems that wait. Commercial Healdsburg clients receive priority emergency response during August and September, the most critical period in the wine country pest and event calendar. Same-day response available when you call (707) 837-6317.</p>
+      </div>
+      <div class="hb-why-card">
+        <div class="hb-why-icon">🍇</div>
+        <h3>Three-Valley Wine Country Expertise</h3>
+        <p>We've been working in Healdsburg and the surrounding wine valleys for over 23 years — understanding how Dry Creek Valley, Russian River Valley, and Alexander Valley each contribute different seasonal pest pressures to Healdsburg's environment. Local expertise means our seasonal programme for Healdsburg is built around what actually happens here — not a generic Sonoma County template.</p>
+      </div>
+      <div class="hb-why-card">
+        <div class="hb-why-icon">🔁</div>
+        <h3>Guaranteed Results</h3>
+        <p>If pests return between visits, we return and treat at no additional charge. For Healdsburg hospitality clients, this guarantee is operationally essential — any pest appearance between scheduled visits is addressed before it reaches a guest review. 23 years of Healdsburg clients returning year after year is what our results guarantee actually looks like in practice.</p>
+      </div>
+    </div>
+
+    <div class="hb-testimonials">
+      <div class="hb-test">
+        <span class="hb-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="hb-test-text">"We were really concerned about the impact on pollinators — we have fruit trees and bees on our estate property in Dry Creek. The Parker technician was incredibly knowledgeable about placement and timing. The mosquito and ant problems were resolved and our bees are completely unaffected. Exactly the approach we needed for the wine country environment."</span>
+        <span class="hb-test-name">Rebecca &amp; James W.</span>
+        <span class="hb-test-city">Healdsburg — Dry Creek Valley · Google Review</span>
+      </div>
+      <div class="hb-test">
+        <span class="hb-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="hb-test-text">"Running a boutique hotel in Healdsburg wine country means pest control is existential for our reviews. Parker's programme includes regular inspection cycles, immediate response for any guest complaint, and completely discreet scheduling around check-in and check-out. In two years we have had zero online reviews mentioning pest issues. That is the real value of a well-run programme."</span>
+        <span class="hb-test-name">James &amp; Meredith F.</span>
+        <span class="hb-test-city">Healdsburg, CA · Google Review</span>
+      </div>
+      <div class="hb-test">
+        <span class="hb-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="hb-test-text">"The seasonal plan has been a complete game changer for our outdoor entertaining. We back onto a vineyard off Dry Creek Road and the fall rodent situation every year was becoming untenable. Parker's August pre-harvest exclusion work sealed the gaps, and the mosquito programme means our patio is actually usable all summer. Worth every penny."</span>
+        <span class="hb-test-name">Lisa T.</span>
+        <span class="hb-test-city">Healdsburg, CA · Google Review</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑧ NEARBY -->
+  <section class="hb-nearby">
+    <div class="hb-nearby-head">
+      <span class="hb-label">Also Serving Nearby Communities</span>
+      <h2 class="hb-h2">We serve Healdsburg and all of<br>Sonoma County wine country.</h2>
+      <p class="hb-sub" style="max-width:560px;">Our Windsor team covers the full northern Sonoma County corridor — from Cloverdale and Geyserville north of Healdsburg, to Windsor and Santa Rosa to the south — plus cross-county connections to Lake and Mendocino Counties.</p>
+    </div>
+    <div class="hb-nearby-grid">
+      <a href="cloverdale-ca.php" target="_blank" rel="noopener" class="hb-nearby-card">
+        <span class="hb-nearby-icon">📍</span>
+        <div><span class="hb-nearby-name">Cloverdale</span><span class="hb-nearby-county">Sonoma County</span></div>
+      </a>
+      <a href="windsor-ca.php" target="_blank" rel="noopener" class="hb-nearby-card">
+        <span class="hb-nearby-icon">📍</span>
+        <div><span class="hb-nearby-name">Windsor</span><span class="hb-nearby-county">Sonoma County</span></div>
+      </a>
+      <a href="santa-rosa-ca.php" target="_blank" rel="noopener" class="hb-nearby-card">
+        <span class="hb-nearby-icon">📍</span>
+        <div><span class="hb-nearby-name">Santa Rosa</span><span class="hb-nearby-county">Sonoma County</span></div>
+      </a>
+      <a href="calistoga-ca.php" target="_blank" rel="noopener" class="hb-nearby-card">
+        <span class="hb-nearby-icon">📍</span>
+        <div><span class="hb-nearby-name">Calistoga</span><span class="hb-nearby-county">Napa County</span></div>
+      </a>
+      <a href="ukiah-ca.php" target="_blank" rel="noopener" class="hb-nearby-card">
+        <span class="hb-nearby-icon">📍</span>
+        <div><span class="hb-nearby-name">Ukiah</span><span class="hb-nearby-county">Mendocino County</span></div>
+      </a>
+      <a href="lakeport-ca.php" target="_blank" rel="noopener" class="hb-nearby-card">
+        <span class="hb-nearby-icon">📍</span>
+        <div><span class="hb-nearby-name">Lakeport</span><span class="hb-nearby-county">Lake County</span></div>
+      </a>
+      <a href="boonville-ca.php" target="_blank" rel="noopener" class="hb-nearby-card">
+        <span class="hb-nearby-icon">📍</span>
+        <div><span class="hb-nearby-name">Boonville</span><span class="hb-nearby-county">Mendocino County</span></div>
+      </a>
+      <a href="hillsborough-ca.php" target="_blank" rel="noopener" class="hb-nearby-card">
+        <span class="hb-nearby-icon">📍</span>
+        <div><span class="hb-nearby-name">Hillsborough</span><span class="hb-nearby-county">Sonoma County</span></div>
+      </a>
+    </div>
+    <div style="text-align:center;">
+      <a href="/service-areas" target="_blank" rel="noopener" class="btn btn-ghost hb-btn-green">View All 18 Service Areas →</a>
+    </div>
+  </section>
+
+  <!-- ⑨ ECO -->
+  <div class="hb-eco">
+    <span class="hb-eco-icon">🍇</span>
+    <div class="hb-eco-body">
+      <h3>Three AVA Compatible — Every Treatment in Healdsburg</h3>
+      <p>Healdsburg sits at the confluence of Russian River Valley, Dry Creek Valley, and Alexander Valley — three of California's most ecologically and agriculturally significant wine growing regions. Every product we use in Healdsburg is reviewed for Russian River watershed compatibility, applied with strict pollinator-safe protocols, and selected for agricultural-proximity suitability. The wine country ecosystem that makes Healdsburg exceptional matters to us too. Learn more about our <a href="eco-friendly-pest-control.php" target="_blank" rel="noopener">full eco-friendly approach</a>.</p>
+    </div>
+    <div class="hb-eco-pills">
+      <span class="hb-eco-pill">🐝 Pollinator-Safe</span>
+      <span class="hb-eco-pill">💧 Russian River Safe</span>
+      <span class="hb-eco-pill">🍇 Three AVA Compatible</span>
+      <span class="hb-eco-pill">🎯 Targeted IPM</span>
+    </div>
+  </div>
+
+  <!-- ⑩ FAQ -->
+  <section class="hb-faq">
+    <div class="hb-faq-head">
+      <span class="hb-label">Healdsburg Pest Control FAQ</span>
+      <h2 class="hb-h2">Questions from Healdsburg homeowners,<br>hotel operators, and restaurateurs.</h2>
+    </div>
+    <div class="hb-faq-grid">
+
+      <div class="hb-faq-card">
+        <span class="hb-faq-q">How do you manage pest control discreetly in a luxury hotel environment?</span>
+        <p class="hb-faq-a">We schedule commercial visits around your check-in and check-out times — typically early morning before guests are active or late evening after common areas clear. We use unmarked vehicles and non-branded work attire where requested. We communicate with property managers and maintenance staff, not front desk or concierge teams. Service records are digital and available on request without requiring physical paperwork visible to guests. The entire programme is invisible to visitors — which is exactly how luxury hospitality requires it.</p>
+      </div>
+
+      <div class="hb-faq-card">
+        <span class="hb-faq-q">Why does Healdsburg have worse mosquitoes than nearby Windsor?</span>
+        <p class="hb-faq-a">Because the Russian River flows directly through Healdsburg's western edge — creating shoreline and flood plain mosquito breeding habitat that Windsor, sitting further from the river, doesn't experience at the same proximity. Healdsburg properties along River Road, near Fitch Mountain, and west of the plaza are closest to the most productive breeding zones. Windsor faces Russian River watershed mosquito pressure too, but Healdsburg's closer river proximity makes the problem more acute — particularly for properties within half a mile of the river channel.</p>
+      </div>
+
+      <div class="hb-faq-card">
+        <span class="hb-faq-q">What documentation do you provide for Healdsburg restaurant inspections?</span>
+        <p class="hb-faq-a">After every commercial service we provide: dated, signed service logs with technician licence number; complete product records with EPA registration numbers; pest activity observations and treatment actions; and corrective action notes. For Healdsburg's restaurant and food service clients, we maintain these records in digital format and provide them after every visit — formatted for Sonoma County Environmental Health Department requirements. You should never be caught without current documentation when an inspector arrives.</p>
+      </div>
+
+      <div class="hb-faq-card">
+        <span class="hb-faq-q">Are your treatments safe for my gardens and vineyard cover crops?</span>
+        <p class="hb-faq-a">Yes — with appropriate placement and timing. We never apply barrier treatments to flowering plants, blooming cover crops, or areas where bees are actively foraging. Barrier spray goes on undersides of leaves and shaded vegetation — not on flowers or bloom. We time outdoor applications for early morning or evening when pollinator activity is minimal. Bti is our only mosquito larvicide near any irrigation or water feature — completely safe for all organisms except mosquito larvae. We advise on specific buffer distances for your property layout during the initial assessment.</p>
+      </div>
+
+      <div class="hb-faq-card">
+        <span class="hb-faq-q">How quickly can you respond to an emergency pest situation at a Healdsburg event venue?</span>
+        <p class="hb-faq-a">Commercial clients receive priority emergency response — same-day for most Healdsburg addresses when you call before noon at (707) 837-6317. During August and September, our busiest emergency response period in wine country, we maintain priority scheduling for commercial hospitality clients. A yellowjacket nest discovered before a winery event, or an ant problem reported before a tasting room opens, receives our fastest response routing. Call directly — don't use the web form for emergencies.</p>
+      </div>
+
+      <div class="hb-faq-card">
+        <span class="hb-faq-q">Do you serve Dry Creek Valley and Alexander Valley vineyard estate properties?</span>
+        <p class="hb-faq-a">Yes — we serve residential and commercial properties throughout Dry Creek Valley, Alexander Valley, and Russian River Valley in the greater Healdsburg area. Vineyard estate homes, winery facilities, event venues, and tasting rooms in all three AVAs are served by our Windsor team. Call (707) 837-6317 to confirm availability for specific rural estate addresses — some more remote valley locations require advance scheduling rather than same-day response.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑪ CTA + FORM -->
+  <section class="hb-cta">
+    <div class="hb-cta-inner">
+      <div class="hb-cta-left">
+        <span class="hb-label">Your Healdsburg Pest Control Team</span>
+        <h2 class="hb-h2">Get a free inspection for<br>your <em>Healdsburg property</em> today.</h2>
+        <p class="hb-sub" style="margin-bottom:36px;">Same-day response available across Healdsburg and the surrounding wine valleys. Call our Windsor office or complete the form and our Sonoma County team will be in touch within 1 hour during business hours.</p>
+
+        <div class="hb-cta-info">
+          <div class="hb-cta-detail">
+            <span class="hb-cta-detail-icon">📞</span>
+            <div>
+              <span class="hb-cta-detail-label">Windsor Office — Serves Healdsburg</span>
+              <a href="tel:7078376317" class="hb-cta-detail-val">(707) 837-6317</a>
+            </div>
+          </div>
+          <div class="hb-cta-detail">
+            <span class="hb-cta-detail-icon">📍</span>
+            <div>
+              <span class="hb-cta-detail-label">Serving Healdsburg &amp; Wine Valleys</span>
+              <span class="hb-cta-detail-val" style="font-size:14px;color:#0c1a0c !important;font-weight:500;">Healdsburg · Dry Creek Valley · Alexander Valley · Russian River Valley</span>
+            </div>
+          </div>
+          <div class="hb-cta-detail">
+            <span class="hb-cta-detail-icon">🕐</span>
+            <div>
+              <span class="hb-cta-detail-label">Response Time</span>
+              <span class="hb-cta-detail-val" style="font-size:14px;color:#0c1a0c !important;font-weight:500;">Same-day across Healdsburg — priority for commercial</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://maps.app.goo.gl/KAt5o1xdVr59zo5i6" target="_blank" rel="noopener" class="hb-review-link">
+          <span class="hb-review-stars">⭐⭐⭐⭐⭐</span>
+          <span class="hb-review-text">
+            <strong>4.9★ on Google</strong>
+            Leave us a review — Windsor / Sonoma County
+          </span>
+        </a>
+      </div>
+
+      <div>
+        <div class="hb-form-card" id="hbFormCard">
+          <div class="hb-form-head">
+            <div>
+              <span class="hb-form-title">Free Healdsburg Inspection</span>
+              <span class="hb-form-sub">Sonoma County · Same-day available · 1-hour response</span>
+            </div>
+            <span class="hb-form-badge">📍 Healdsburg</span>
+          </div>
+
+          <form id="hbContactForm" action="https://formspree.io/f/xgorbaba" method="POST">
+            <div class="hb-field-row">
+              <div class="hb-field-group">
+                <label class="hb-field-label" for="hb_fname">First Name</label>
+                <input class="hb-field-input" type="text" id="hb_fname" name="first_name" placeholder="John" required>
+              </div>
+              <div class="hb-field-group">
+                <label class="hb-field-label" for="hb_lname">Last Name</label>
+                <input class="hb-field-input" type="text" id="hb_lname" name="last_name" placeholder="Smith" required>
+              </div>
+            </div>
+            <div class="hb-field-row">
+              <div class="hb-field-group">
+                <label class="hb-field-label" for="hb_email">Email</label>
+                <input class="hb-field-input" type="email" id="hb_email" name="email" placeholder="john@email.com" required>
+              </div>
+              <div class="hb-field-group">
+                <label class="hb-field-label" for="hb_phone">Phone</label>
+                <input class="hb-field-input" type="tel" id="hb_phone" name="phone" placeholder="(707) 000-0000" required>
+              </div>
+            </div>
+            <div class="hb-field-group">
+              <label class="hb-field-label" for="hb_address">Property Address <span class="hb-field-opt">(optional)</span></label>
+              <input class="hb-field-input" type="text" id="hb_address" name="address" placeholder="123 Healdsburg Ave, Healdsburg, CA">
+            </div>
+            <div class="hb-field-group">
+              <label class="hb-field-label" for="hb_service">Service Needed</label>
+              <select class="hb-field-input hb-field-select" id="hb_service" name="service" required>
+                <option value="" disabled selected>What can we help with?</option>
+                <option>Mosquitoes — outdoor dining / residential</option>
+                <option>Rodents — vineyard border property</option>
+                <option>Bed Bugs — hotel / inn / vacation rental</option>
+                <option>Ants — kitchen / tasting room</option>
+                <option>Wasps — outdoor event space</option>
+                <option>Cockroaches — restaurant / food service</option>
+                <option>Spiders / Black Widows</option>
+                <option>Fleas or Ticks</option>
+                <option>Commercial Pest Programme</option>
+                <option>Seasonal Protection Plan</option>
+                <option>General inspection — not sure</option>
+              </select>
+            </div>
+            <div class="hb-field-group">
+              <label class="hb-field-label" for="hb_msg">Tell Us More <span class="hb-field-opt">(optional)</span></label>
+              <textarea class="hb-field-input hb-field-textarea" id="hb_msg" name="message" placeholder="Residential home, hotel, restaurant, winery, or vacation rental? Do you border a vineyard or the Russian River? Do you have fruit trees, vegetable garden, or bees? Any specific events or inspections coming up? The more we know, the better prepared we'll be..."></textarea>
+            </div>
+            <input type="hidden" name="location" value="Healdsburg, CA">
+            <input type="hidden" name="office" value="Windsor — (707) 837-6317">
+            <button type="submit" class="hb-form-submit" id="hbSubmitBtn">
+              <span id="hbBtnText">Request Free Healdsburg Inspection →</span>
+              <span id="hbBtnLoad" style="display:none;">Sending your request...</span>
+            </button>
+            <p class="hb-form-privacy">🔒 Private &amp; never shared · No spam · No obligation</p>
+          </form>
+
+          <div class="hb-thankyou" id="hbThankYou" style="display:none;">
+            <span class="hb-thankyou__icon">✅</span>
+            <span class="hb-thankyou__title">Request Received!</span>
+            <p class="hb-thankyou__msg">Our Sonoma County team will be in touch within <strong>1 hour</strong> during business hours. Same-day inspection available across Healdsburg.</p>
+            <div style="background:#edf5ed;border-radius:14px;padding:22px 24px;text-align:center;">
+              <p style="font-size:11px;font-weight:600;color:#8fa88f;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;">Or call us direct</p>
+              <a href="tel:7078376317" style="font-size:22px;font-weight:800;color:#2a7a2a;display:block;">(707) 837-6317</a>
+              <p style="font-size:12px;color:#4a5e4a;margin-top:4px;margin-bottom:0;">Windsor office · Serving Healdsburg &amp; Sonoma wine country</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  var form=document.getElementById('hbContactForm'),thanks=document.getElementById('hbThankYou'),btnText=document.getElementById('hbBtnText'),btnLoad=document.getElementById('hbBtnLoad'),btn=document.getElementById('hbSubmitBtn');
+  if(!form)return;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();btnText.style.display='none';btnLoad.style.display='inline';btn.disabled=true;btn.style.opacity='.72';
+    fetch('https://formspree.io/f/xgorbaba',{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
+    .then(function(r){
+      if(r.ok){form.style.transition='opacity .3s ease';form.style.opacity='0';setTimeout(function(){form.style.display='none';thanks.style.display='block';thanks.style.opacity='0';thanks.style.transition='opacity .35s ease';setTimeout(function(){thanks.style.opacity='1'},20);thanks.scrollIntoView({behavior:'smooth',block:'center'})},300)}
+      else{btnText.textContent='Something went wrong — please try again';btnText.style.display='inline';btnLoad.style.display='none';btn.disabled=false;btn.style.opacity='1';btn.style.background='#c0392b'}
+    }).catch(function(){btnText.textContent='Connection error — please try again';btnText.style.display='inline';btnLoad.style.display='none';btn.disabled=false;btn.style.opacity='1';btn.style.background='#c0392b'});
+  });
+})();
+</script>

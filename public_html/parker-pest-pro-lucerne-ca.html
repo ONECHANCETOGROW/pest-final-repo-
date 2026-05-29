@@ -1,0 +1,725 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+.lu-page*,.lu-page *::before,.lu-page *::after{box-sizing:border-box}
+.lu-page{font-family:'Poppins',sans-serif;color:#0c1a0c;line-height:1.6;width:100%;display:block}
+.lu-page a{text-decoration:none}.lu-page img{display:block;max-width:100%}
+.lu-page h1,.lu-page h2,.lu-page h3,.lu-page h4{margin:0;padding:0}
+.lu-page ul{list-style:none;margin:0;padding:0}
+.lu-page p{margin:0 0 16px 0;padding:0}.lu-page p:last-child{margin-bottom:0}
+
+.lu-label{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#2a7a2a !important;margin-bottom:14px;display:block}
+.lu-h2{font-size:42px;font-weight:700;color:#0c1a0c !important;line-height:1.15;margin-bottom:16px;display:block}
+.lu-h2 em{font-style:normal;color:#2a7a2a}
+.lu-sub{font-size:16px;font-weight:300;color:#4a5e4a !important;line-height:1.75;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:'Poppins',sans-serif;text-decoration:none;transition:background .25s,transform .25s,box-shadow .25s,border-color .25s}
+.btn-ghost{border-radius:10px}
+.lu-btn-green{display:inline-flex;align-items:center;gap:10px;background:#2a7a2a;color:#ffffff !important;padding:14px 30px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 6px 24px rgba(42,122,42,.32);transition:background .25s,transform .25s,box-shadow .25s}
+.lu-btn-green:hover{background:#3da83d;transform:translateY(-2px);box-shadow:0 10px 32px rgba(42,122,42,.45)}
+.lu-btn-outline-dark{display:inline-flex;align-items:center;gap:10px;border:1.5px solid rgba(255,255,255,.32);color:#ffffff !important;padding:14px 26px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:500;text-decoration:none;transition:border-color .25s,background .25s}
+.lu-btn-outline-dark:hover{border-color:rgba(255,255,255,.65);background:rgba(255,255,255,.07)}
+
+/* HERO */
+.lu-hero{width:100%;padding:130px 6% 110px;background-color:#071a12;background-image:linear-gradient(135deg,rgba(7,26,18,.97) 0%,rgba(14,44,26,.90) 55%,rgba(42,122,42,.22) 100%),url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1800&auto=format&fit=crop&q=80');background-size:cover;background-position:center 40%;display:grid;grid-template-columns:1fr 420px;gap:64px;align-items:center}
+.lu-hero__eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(232,200,58,.12);border:1px solid rgba(232,200,58,.3);border-radius:40px;padding:6px 18px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#e8c83a !important;margin-bottom:26px}
+.lu-hero__dot{width:7px;height:7px;border-radius:50%;background:#e8c83a;animation:lu-pulse 2s infinite}
+@keyframes lu-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.5)}}
+.lu-hero h1{font-size:54px;font-weight:700;line-height:1.1;color:#ffffff !important;margin-bottom:22px;display:block}
+.lu-hero h1 em{font-style:normal;color:#3da83d}
+.lu-hero__sub{font-size:17px;font-weight:300;color:rgba(255,255,255,.65) !important;max-width:520px;margin-bottom:36px;line-height:1.75;display:block}
+.lu-hero__ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+.lu-hero__trust{display:flex;gap:10px;flex-wrap:wrap}
+.lu-trust-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:40px;padding:7px 14px;font-size:12px;font-weight:400;color:rgba(255,255,255,.76) !important}
+.lu-hero__card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:36px 32px}
+.lu-hero__card-title{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#e8c83a !important;margin-bottom:22px;display:flex;align-items:center;gap:8px}
+.lu-info-row{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;margin-bottom:10px;transition:border-color .2s}
+.lu-info-row:hover{border-color:rgba(42,122,42,.45)}
+.lu-info-icon{font-size:1.1rem;flex-shrink:0;margin-top:2px}
+.lu-info-name{font-size:14px;font-weight:600;color:rgba(255,255,255,.88) !important;display:block;margin-bottom:2px}
+.lu-info-desc{font-size:11px;font-weight:300;color:rgba(255,255,255,.42) !important;display:block}
+.lu-info-row:last-of-type{margin-bottom:22px}
+.lu-hero__card-cta{display:block;text-align:center;background:#2a7a2a;color:#ffffff !important;padding:16px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 4px 20px rgba(42,122,42,.4);margin-bottom:12px;transition:background .2s,transform .2s}
+.lu-hero__card-cta:hover{background:#3da83d;transform:translateY(-2px)}
+.lu-hero__card-note{text-align:center;font-size:11px;color:rgba(255,255,255,.35) !important;display:block}
+
+/* STATS */
+.lu-stats{width:100%;background:#2a7a2a;padding:32px 6%;display:grid;grid-template-columns:repeat(5,1fr)}
+.lu-stat{text-align:center;padding:10px 16px;border-right:1px solid rgba(255,255,255,.2)}
+.lu-stat:last-child{border-right:none}
+.lu-stat__num{font-size:36px;font-weight:700;color:#ffffff !important;line-height:1;margin-bottom:5px;display:block}
+.lu-stat__label{font-size:10px;font-weight:400;color:rgba(255,255,255,.75) !important;text-transform:uppercase;letter-spacing:1.5px;display:block}
+
+/* LOCAL */
+.lu-local{width:100%;background:#ffffff;padding:100px 6%;display:block}
+.lu-local-head{margin-bottom:60px}
+.lu-local-wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.lu-local-img{width:100%;height:480px;object-fit:cover;object-position:center;border-radius:20px;box-shadow:0 20px 60px rgba(12,26,12,.14);display:block}
+.lu-local-points{display:flex;flex-direction:column;gap:18px;margin-top:28px;margin-bottom:32px}
+.lu-local-point{display:flex;align-items:flex-start;gap:16px;background:#f5f8f5;border:1.5px solid #e8ede8;border-radius:14px;padding:22px;transition:border-color .25s,transform .2s}
+.lu-local-point:hover{border-color:rgba(42,122,42,.3);transform:translateX(4px)}
+.lu-local-point-icon{width:46px;height:46px;border-radius:12px;background:#edf5ed;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;transition:background .25s}
+.lu-local-point:hover .lu-local-point-icon{background:#2a7a2a}
+.lu-local-point h3{font-size:15px;font-weight:700;color:#0c1a0c !important;margin-bottom:5px;display:block}
+.lu-local-point p{font-size:13px;font-weight:300;color:#4a5e4a !important;line-height:1.65;margin-bottom:0}
+
+/* PESTS */
+.lu-pests{width:100%;background:#0c1a0c;padding:100px 6%;display:block}
+.lu-pests .lu-label{color:#e8c83a !important}
+.lu-pests .lu-h2{color:#ffffff !important}
+.lu-pests .lu-sub{color:rgba(255,255,255,.52) !important;max-width:560px;margin-bottom:56px}
+.lu-pest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.lu-pest-card{background:#132613;border:1px solid #1e4a1e;border-radius:18px;padding:34px 28px;transition:border-color .25s,transform .25s}
+.lu-pest-card:hover{border-color:#2a7a2a;transform:translateY(-4px)}
+.lu-pest-icon{font-size:2rem;margin-bottom:16px;display:block}
+.lu-pest-card h3{font-size:16px;font-weight:700;color:#ffffff !important;margin-bottom:10px;display:block}
+.lu-pest-card p{font-size:13px;font-weight:300;color:rgba(255,255,255,.58) !important;line-height:1.7;margin-bottom:0}
+.lu-pests-cta{margin-top:52px;text-align:center}
+
+/* SERVICES */
+.lu-services{width:100%;background:#f5f8f5;padding:100px 6%;display:block}
+.lu-services-head{margin-bottom:60px}
+.lu-svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.lu-svc-card{background:#ffffff;border:1.5px solid #e8ede8;border-radius:20px;padding:36px 30px;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
+.lu-svc-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#2a7a2a,#3da83d);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.lu-svc-card:hover{transform:translateY(-5px);box-shadow:0 14px 48px rgba(12,26,12,.11);border-color:rgba(42,122,42,.2)}
+.lu-svc-card:hover::after{transform:scaleX(1)}
+.lu-svc-icon{font-size:2.4rem;margin-bottom:16px;display:block}
+.lu-svc-card h3{font-size:18px;font-weight:700;color:#0c1a0c !important;margin-bottom:10px;display:block}
+.lu-svc-card p{font-size:14px;font-weight:300;color:#4a5e4a !important;line-height:1.7;margin-bottom:18px}
+.lu-svc-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#2a7a2a !important;transition:gap .2s}
+.lu-svc-card:hover .lu-svc-link{gap:10px}
+
+/* PHOTOS */
+.lu-photos{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+.lu-photo{width:100%;height:320px;object-fit:cover;object-position:center;display:block}
+
+/* WHY */
+.lu-why{width:100%;background:#ffffff;padding:100px 6%;display:block}
+.lu-why-head{margin-bottom:60px}
+.lu-why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:52px}
+.lu-why-card{background:#f5f8f5;border:1.5px solid #e8ede8;border-radius:20px;padding:40px 34px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.lu-why-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(12,26,12,.09);border-color:rgba(42,122,42,.2)}
+.lu-why-icon{width:54px;height:54px;border-radius:14px;background:#edf5ed;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:20px;transition:background .25s}
+.lu-why-card:hover .lu-why-icon{background:#2a7a2a}
+.lu-why-card h3{font-size:17px;font-weight:700;color:#0c1a0c !important;margin-bottom:12px;display:block}
+.lu-why-card p{font-size:14px;font-weight:300;color:#4a5e4a !important;line-height:1.72;margin-bottom:0}
+.lu-testimonials{background:#0c1a0c;border-radius:20px;padding:44px 48px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.lu-test{display:flex;flex-direction:column;gap:14px}
+.lu-test-stars{font-size:16px;letter-spacing:2px;display:block}
+.lu-test-text{font-size:14px;font-weight:300;color:rgba(255,255,255,.7) !important;line-height:1.72;font-style:italic;display:block}
+.lu-test-name{font-size:13px;font-weight:600;color:#ffffff !important;display:block}
+.lu-test-city{font-size:11px;font-weight:300;color:rgba(255,255,255,.38) !important;display:block}
+
+/* NEARBY */
+.lu-nearby{width:100%;background:#f5f8f5;padding:100px 6%;display:block}
+.lu-nearby-head{margin-bottom:56px}
+.lu-nearby-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:44px}
+.lu-nearby-card{background:#ffffff;border:1.5px solid #e8ede8;border-radius:14px;padding:24px 22px;display:flex;align-items:center;gap:14px;text-decoration:none;transition:border-color .25s,transform .2s}
+.lu-nearby-card:hover{border-color:#2a7a2a;transform:translateY(-3px)}
+.lu-nearby-icon{font-size:1.5rem;flex-shrink:0}
+.lu-nearby-name{font-size:14px;font-weight:600;color:#0c1a0c !important;display:block;margin-bottom:2px}
+.lu-nearby-county{font-size:11px;font-weight:300;color:#8fa88f !important;display:block}
+
+/* ECO */
+.lu-eco{width:100%;background:#edf5ed;border-top:3px solid rgba(42,122,42,.15);border-bottom:3px solid rgba(42,122,42,.15);padding:52px 6%;display:flex;align-items:center;gap:40px;flex-wrap:wrap}
+.lu-eco-icon{font-size:3.5rem;flex-shrink:0}
+.lu-eco-body{flex:1;min-width:260px}
+.lu-eco-body h3{font-size:20px;font-weight:700;color:#0c1a0c !important;margin-bottom:10px;display:block}
+.lu-eco-body p{font-size:15px;font-weight:300;color:#4a5e4a !important;line-height:1.7;margin-bottom:0}
+.lu-eco-body a{color:#2a7a2a !important;font-weight:500}
+.lu-eco-pills{display:flex;gap:10px;flex-wrap:wrap;flex-shrink:0}
+.lu-eco-pill{background:rgba(42,122,42,.1);border:1px solid rgba(42,122,42,.22);border-radius:40px;padding:8px 18px;font-size:13px;font-weight:500;color:#2a7a2a !important}
+
+/* FAQ */
+.lu-faq{width:100%;background:#ffffff;padding:100px 6%;display:block}
+.lu-faq-head{margin-bottom:56px}
+.lu-faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.lu-faq-card{background:#f5f8f5;border:1.5px solid #e8ede8;border-radius:16px;padding:34px 30px;transition:border-color .25s,transform .25s}
+.lu-faq-card:hover{border-color:rgba(42,122,42,.25);transform:translateY(-3px)}
+.lu-faq-q{font-size:15px;font-weight:700;color:#0c1a0c !important;display:block;margin-bottom:12px}
+.lu-faq-a{font-size:14px;font-weight:300;color:#4a5e4a !important;line-height:1.72;display:block;margin-bottom:0}
+.lu-faq-a a{color:#2a7a2a !important;font-weight:500}
+
+/* CTA */
+.lu-cta{width:100%;background:#f5f8f5;padding:100px 6%;display:block}
+.lu-cta-inner{display:grid;grid-template-columns:1fr 1.05fr;gap:72px;align-items:flex-start}
+.lu-cta-left .lu-h2{margin-bottom:20px}
+.lu-cta-left .lu-sub{margin-bottom:36px}
+.lu-cta-info{display:flex;flex-direction:column;gap:16px;margin-bottom:36px}
+.lu-cta-detail{display:flex;align-items:center;gap:16px;background:#ffffff;border:1.5px solid #e8ede8;border-radius:14px;padding:18px 22px;transition:border-color .25s,transform .2s}
+.lu-cta-detail:hover{border-color:#2a7a2a;transform:translateX(4px)}
+.lu-cta-detail-icon{font-size:1.4rem;flex-shrink:0}
+.lu-cta-detail-label{font-size:10px;font-weight:600;color:#8fa88f !important;letter-spacing:1.5px;text-transform:uppercase;display:block;margin-bottom:3px}
+.lu-cta-detail-val{font-size:16px;font-weight:700;color:#2a7a2a !important;text-decoration:none;display:block}
+.lu-cta-detail-val:hover{color:#0c1a0c !important}
+.lu-review-link{display:flex;align-items:center;gap:14px;background:#0c1a0c;border-radius:14px;padding:20px 24px;text-decoration:none;transition:background .2s}
+.lu-review-link:hover{background:#132613}
+.lu-review-stars{font-size:20px;letter-spacing:2px;flex-shrink:0}
+.lu-review-text{font-size:14px;font-weight:400;color:rgba(255,255,255,.75) !important;line-height:1.4}
+.lu-review-text strong{color:#e8c83a !important;font-weight:700;display:block;font-size:16px;margin-bottom:2px}
+.lu-form-card{background:#ffffff;border:1.5px solid #e8ede8;border-radius:22px;padding:44px 40px;box-shadow:0 8px 48px rgba(12,26,12,.07);position:sticky;top:24px}
+.lu-form-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;padding-bottom:22px;border-bottom:1px solid #e8ede8}
+.lu-form-title{font-size:18px;font-weight:700;color:#0c1a0c !important;display:block}
+.lu-form-sub{font-size:12px;font-weight:300;color:#8fa88f !important;display:block;margin-top:3px}
+.lu-form-badge{background:#edf5ed;border:1px solid rgba(42,122,42,.2);border-radius:30px;padding:6px 14px;font-size:11px;font-weight:600;color:#2a7a2a !important;white-space:nowrap}
+.lu-field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lu-field-group{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+.lu-field-label{font-size:12px;font-weight:600;color:#0c1a0c !important;letter-spacing:.3px;display:block}
+.lu-field-opt{font-size:11px;font-weight:300;color:#8fa88f !important}
+.lu-field-input{font-family:'Poppins',sans-serif;font-size:14px;font-weight:400;color:#0c1a0c;background:#f8fbf8;border:1.5px solid #dde8dd;border-radius:10px;padding:14px 16px;width:100%;outline:none;transition:border-color .2s,box-shadow .2s,background .2s;-webkit-appearance:none;appearance:none;box-sizing:border-box}
+.lu-field-input:focus{border-color:#2a7a2a;background:#fff;box-shadow:0 0 0 3px rgba(42,122,42,.1)}
+.lu-field-input::placeholder{color:#b8cbb8;font-weight:300}
+.lu-field-select{cursor:pointer;background-color:#f8fbf8;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath fill='none' stroke='%232a7a2a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
+.lu-field-textarea{min-height:110px;resize:vertical;line-height:1.65}
+.lu-form-submit{width:100%;padding:18px 24px;background:#2a7a2a;color:#ffffff;border:none;border-radius:12px;font-family:'Poppins',sans-serif;font-size:16px;font-weight:700;cursor:pointer;margin-top:8px;box-shadow:0 6px 24px rgba(42,122,42,.35);transition:background .25s,transform .25s,box-shadow .25s}
+.lu-form-submit:hover{background:#3da83d;transform:translateY(-2px);box-shadow:0 10px 32px rgba(42,122,42,.45)}
+.lu-form-privacy{font-size:12px;font-weight:300;color:#8fa88f !important;text-align:center;margin-top:14px;margin-bottom:0;display:block}
+.lu-thankyou{text-align:center;padding:20px 0}
+.lu-thankyou__icon{font-size:3.5rem;display:block;margin-bottom:20px}
+.lu-thankyou__title{font-size:26px;font-weight:700;color:#0c1a0c !important;display:block;margin-bottom:12px}
+.lu-thankyou__msg{font-size:15px;font-weight:300;color:#4a5e4a !important;line-height:1.75;max-width:360px;margin:0 auto 28px}
+.lu-thankyou__msg strong{color:#2a7a2a;font-weight:600}
+
+@media(max-width:1100px){.lu-svc-grid{grid-template-columns:1fr 1fr}.lu-why-grid{grid-template-columns:1fr 1fr}.lu-nearby-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:960px){.lu-hero{grid-template-columns:1fr;gap:44px;padding:90px 6% 80px}.lu-hero__card{display:none}.lu-local-wrap{grid-template-columns:1fr;gap:44px}.lu-local-img{height:320px}.lu-cta-inner{grid-template-columns:1fr;gap:52px}.lu-form-card{position:static}.lu-testimonials{grid-template-columns:1fr;gap:28px}.lu-photos{grid-template-columns:1fr}.lu-photo{height:260px}}
+@media(max-width:768px){.lu-hero h1{font-size:36px}.lu-stats{grid-template-columns:repeat(3,1fr)}.lu-svc-grid,.lu-pest-grid,.lu-why-grid{grid-template-columns:1fr}.lu-nearby-grid{grid-template-columns:1fr 1fr}.lu-faq-grid{grid-template-columns:1fr}.lu-field-row{grid-template-columns:1fr}.lu-h2{font-size:32px}}
+@media(max-width:480px){.lu-hero h1{font-size:28px}.lu-stats{grid-template-columns:repeat(2,1fr)}.lu-stat:nth-child(5){grid-column:1/-1;border-right:none}.lu-nearby-grid{grid-template-columns:1fr}.lu-eco{flex-direction:column;text-align:center}.lu-eco-pills{justify-content:center}.lu-form-card{padding:32px 24px}.lu-h2{font-size:26px}}
+</style>
+
+<div class="lu-page">
+
+  <!-- ① HERO -->
+  <section class="lu-hero">
+    <div>
+      <div class="lu-hero__eyebrow">
+        <span class="lu-hero__dot"></span>
+        Lucerne, CA · Lake County · Clear Lake North Shore
+      </div>
+      <h1>Pest Control in Lucerne —<br>Lake County's <em>Lakeside</em><br>Community Deserves Better.</h1>
+      <p class="lu-hero__sub">Lucerne is a quiet lakeside community on Clear Lake's north shore — a mix of long-time residents, vacation homes, and retirees who chose the lake for its calm and beauty. But Clear Lake's north shore mosquito pressure, Lake County's black widow density, and the older housing stock throughout Lucerne create pest challenges that don't take a season off. Parker Pest Pro's Lakeport team serves all of Lucerne with same-day response, Clear Lake-safe products, and 23 years of Lake County expertise.</p>
+      <div class="lu-hero__ctas">
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost lu-btn-green">Get a Free Lucerne Inspection →</a>
+        <a href="parker-pest-pro-services.html" target="_blank" rel="noopener" class="lu-btn-outline-dark">All Services</a>
+      </div>
+      <div class="lu-hero__trust">
+        <span class="lu-trust-pill">🏡 North Shore Specialists</span>
+        <span class="lu-trust-pill">🦟 Clear Lake Mosquito Control</span>
+        <span class="lu-trust-pill">⚡ Same-Day Response</span>
+        <span class="lu-trust-pill">🔁 Satisfaction Guaranteed</span>
+      </div>
+    </div>
+
+    <div class="lu-hero__card">
+      <div class="lu-hero__card-title">📞 Reach Our Lucerne Team</div>
+      <div class="lu-info-row">
+        <span class="lu-info-icon">📍</span>
+        <div><span class="lu-info-name">Serving All of Lucerne, CA</span><span class="lu-info-desc">Lakefront · Hwy 20 corridor · surrounding north shore</span></div>
+      </div>
+      <div class="lu-info-row">
+        <span class="lu-info-icon">📞</span>
+        <div><span class="lu-info-name">(707) 264-9372</span><span class="lu-info-desc">Lakeport office — Lake County's pest control team</span></div>
+      </div>
+      <div class="lu-info-row">
+        <span class="lu-info-icon">🦟</span>
+        <div><span class="lu-info-name">Mosquito Specialists</span><span class="lu-info-desc">North shore Clear Lake — property-level treatment</span></div>
+      </div>
+      <div class="lu-info-row">
+        <span class="lu-info-icon">⚫</span>
+        <div><span class="lu-info-name">Black Widow Experts</span><span class="lu-info-desc">Full egg sac removal — Lake County specialists</span></div>
+      </div>
+      <div class="lu-info-row">
+        <span class="lu-info-icon">⭐</span>
+        <div><span class="lu-info-name">4.9★ Google Rating</span><span class="lu-info-desc">Lake County's most trusted pest control</span></div>
+      </div>
+      <a href="tel:7072649372" class="lu-hero__card-cta">Call Now: (707) 264-9372</a>
+      <span class="lu-hero__card-note">Same-day response · 23+ years in Lake County</span>
+    </div>
+  </section>
+
+  <!-- ② STATS -->
+  <div class="lu-stats">
+    <div class="lu-stat"><span class="lu-stat__num">23+</span><span class="lu-stat__label">Years in Lake County</span></div>
+    <div class="lu-stat"><span class="lu-stat__num">4.9 ★</span><span class="lu-stat__label">Google Rating</span></div>
+    <div class="lu-stat"><span class="lu-stat__num">5,000+</span><span class="lu-stat__label">Homes Protected</span></div>
+    <div class="lu-stat"><span class="lu-stat__num">Same-Day</span><span class="lu-stat__label">Response Available</span></div>
+    <div class="lu-stat"><span class="lu-stat__num">100%</span><span class="lu-stat__label">Satisfaction Guaranteed</span></div>
+  </div>
+
+  <!-- ③ LOCAL CONTEXT -->
+  <section class="lu-local">
+    <div class="lu-local-head">
+      <span class="lu-label">The Lucerne Pest Environment</span>
+      <h2 class="lu-h2">Quiet lakeside living with<br><em>year-round pest pressure</em> to match.</h2>
+      <p class="lu-sub" style="max-width:620px;">Lucerne is one of Clear Lake's most characterful north shore communities — a laid-back stretch of lakefront homes, converted cabins, and established residential properties along the Highway 20 corridor. That lakeside character is inseparable from the pest pressures that come with living directly on California's largest natural lake.</p>
+    </div>
+    <div class="lu-local-wrap">
+      <img
+        src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&auto=format&fit=crop&q=80"
+        alt="Clear Lake north shore Lucerne CA — Parker Pest Pro Lake County pest control"
+        class="lu-local-img" loading="lazy"
+      >
+      <div>
+        <p class="lu-sub" style="margin-bottom:28px;">Lucerne sits between Nice to the west and Clearlake Oaks to the east along the north shore — occupying a stretch of lake frontage where Highway 20 runs close to the water and residential properties sit directly adjacent to Clear Lake's shallow north shore margins. For residents who've chosen Lucerne for the lake, the mosquito pressure, black widows, and rodent access points that come with lakeside living are the trade-off — and professional management is what keeps that trade-off worth it.</p>
+        <div class="lu-local-points">
+          <div class="lu-local-point">
+            <div class="lu-local-point-icon">🦟</div>
+            <div>
+              <h3>North Shore Clear Lake — Extended Mosquito Season</h3>
+              <p>Lucerne's north shore position keeps properties within close proximity to Clear Lake's productive mosquito breeding zones — shallow, warm, vegetated shoreline margins that sustain active breeding from April through October. For Lucerne's lakefront and near-lake properties, property-level mosquito management fills the critical gap that the Lake County Mosquito Abatement District's lake treatment doesn't address on private lots.</p>
+            </div>
+          </div>
+          <div class="lu-local-point">
+            <div class="lu-local-point-icon">🏡</div>
+            <div>
+              <h3>Vacation Homes &amp; Seasonal Properties — Unique Challenges</h3>
+              <p>Lucerne has a significant number of vacation properties and part-time residences — homes that sit empty for portions of the year. Unoccupied periods allow pest populations to establish undisturbed: black widows build generations of egg sacs in garages, rodents locate and exploit entry points without deterrence, and Argentine ant colonies expand through unoccupied kitchens. Seasonal or pre-arrival inspections are particularly valuable for Lucerne's vacation property owners.</p>
+            </div>
+          </div>
+          <div class="lu-local-point">
+            <div class="lu-local-point-icon">🌡️</div>
+            <div>
+              <h3>Lake County's Warm Climate — Year-Round Pest Activity</h3>
+              <p>Lucerne's inland lake position means warm summers and mild winters that prevent pest populations from fully collapsing between seasons. Argentine ants remain active in heated structures through the winter. Black widows overwinter in garages and crawl spaces. Rodents establish during fall and remain through winter. A year-round protection programme — not a seasonal reactive approach — is what the Lake County climate demands.</p>
+            </div>
+          </div>
+        </div>
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost lu-btn-green">Get a Free Lucerne Assessment →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ PEST PRESSURE -->
+  <section class="lu-pests">
+    <span class="lu-label">Lucerne's Most Common Pests</span>
+    <h2 class="lu-h2">North shore lakeside living —<br>the pests that come with it.</h2>
+    <p class="lu-sub">Lucerne's Clear Lake north shore position, mix of permanent and vacation homes, and Lake County's warm year-round climate create persistent pest pressure across every season. These are the six pests generating the most service calls from Lucerne and the surrounding north shore corridor.</p>
+
+    <div class="lu-pest-grid">
+      <div class="lu-pest-card">
+        <span class="lu-pest-icon">🦟</span>
+        <h3>Mosquitoes — April to October</h3>
+        <p>Clear Lake's north shore — where Lucerne sits — sustains high mosquito populations from April through October. Lakefront and near-lake properties in Lucerne face the most direct exposure, particularly those with standing water in gutters, containers, or low-lying areas on the lot. Property-level Bti larvicide targets these on-lot sources, and barrier spray protects outdoor living areas through the peak season. West Nile virus is confirmed annually in Lake County mosquito populations.</p>
+      </div>
+      <div class="lu-pest-card">
+        <span class="lu-pest-icon">⚫</span>
+        <h3>Black Widow Spiders — Year-Round</h3>
+        <p>Black widows are consistently present in Lucerne garages, sheds, and wood storage areas year-round — with Lake County's well-documented high density making annual professional inspection a genuine safety measure rather than an optional extra. For Lucerne's vacation properties left unoccupied for months at a time, black widow populations can establish and expand in garages and outbuildings without being noticed until a family arrives for a visit. Full egg sac removal prevents the next generation from establishing.</p>
+      </div>
+      <div class="lu-pest-card">
+        <span class="lu-pest-icon">🐜</span>
+        <h3>Argentine Ants — Spring &amp; Summer</h3>
+        <p>Argentine ant supercolonies invade Lucerne kitchens and bathrooms from March through October. Lucerne's proximity to Clear Lake keeps soil moisture elevated through summer — sustaining large ant colonies that press indoors when surface temperatures peak. Vacation properties returning to occupancy mid-season often find established ant invasions that built up during unoccupied periods. Colony-targeting bait rather than surface spray provides lasting colony elimination.</p>
+      </div>
+      <div class="lu-pest-card">
+        <span class="lu-pest-icon">🐀</span>
+        <h3>Rodents — Fall Entry &amp; Winter Establishment</h3>
+        <p>Lucerne's older housing stock accumulates rodent entry points over time — foundation gaps, failing crawl space vents, and deteriorated sill plates that give Norway rats and mice ready access. Fall is the peak entry season as outdoor temperatures cool, but Lucerne's older properties with established entry points can have rodent activity year-round. Vacation homes returning to use after winter often discover rodent evidence in crawl spaces that went undetected through the empty season.</p>
+      </div>
+      <div class="lu-pest-card">
+        <span class="lu-pest-icon">🐝</span>
+        <h3>Wasps — Summer Peak</h3>
+        <p>Paper wasps nest under Lucerne eaves and yellowjackets establish ground colonies in Lucerne gardens throughout summer. Vacation properties with unoccupied eaves and outbuildings sometimes host large, undisturbed wasp nests that are only discovered when owners arrive for summer stays. Same-day nest removal available for Lucerne properties where nest location creates immediate safety concerns for arriving guests or residents.</p>
+      </div>
+      <div class="lu-pest-card">
+        <span class="lu-pest-icon">🪲</span>
+        <h3>Earwigs &amp; Crawling Insects</h3>
+        <p>Lucerne's moist lake-adjacent soil conditions sustain earwig populations throughout the year — with the largest indoor invasions occurring in spring when populations peak and in fall when cooling outdoor temperatures drive them indoors. Lucerne properties with dense shoreline vegetation and garden beds adjacent to the foundation face the most persistent earwig pressure. Exterior perimeter treatment combined with entry point sealing controls earwig entry effectively year-round.</p>
+      </div>
+    </div>
+
+    <div class="lu-pests-cta">
+      <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost lu-btn-green">Get a Free Lucerne Pest Assessment →</a>
+    </div>
+  </section>
+
+  <!-- ⑤ SERVICES -->
+  <section class="lu-services">
+    <div class="lu-services-head">
+      <span class="lu-label">Our Lucerne Services</span>
+      <h2 class="lu-h2">Every pest problem in Lucerne.<br><em>Clear Lake expertise. Same-day response.</em></h2>
+      <p class="lu-sub" style="max-width:580px;">Our Lakeport team serves all of Lucerne and the Clear Lake north shore corridor — for both full-time residents and vacation property owners — with same-day response and Lake County pest expertise built over 23 years.</p>
+    </div>
+    <div class="lu-svc-grid">
+
+      <div class="lu-svc-card">
+        <span class="lu-svc-icon">🦟</span>
+        <h3>Mosquito Control</h3>
+        <p>Property-level north shore mosquito management — Bti biological larvicide for on-lot standing water sources, pollinator-safe barrier spray for Lucerne outdoor living areas. Clear Lake ecosystem-compatible products throughout. Essential for making Lucerne lakeside living comfortable through the full summer season.</p>
+        <a href="/mosquito-control" target="_blank" rel="noopener" class="lu-svc-link">Mosquito Control →</a>
+      </div>
+
+      <div class="lu-svc-card">
+        <span class="lu-svc-icon">🕷️</span>
+        <h3>Spider &amp; Black Widow Control</h3>
+        <p>Complete web and egg sac removal from Lucerne garages, sheds, and outbuildings. Particularly important for vacation properties — we provide pre-arrival inspection services for Lucerne owners who want their property verified clear before family visits. Full harborage area treatment included.</p>
+        <a href="/spider-control" target="_blank" rel="noopener" class="lu-svc-link">Spider Control →</a>
+      </div>
+
+      <div class="lu-svc-card">
+        <span class="lu-svc-icon">🐜</span>
+        <h3>Ant Control</h3>
+        <p>Colony-targeting non-repellent gel bait for Argentine ant supercolonies throughout Lucerne. Exterior barrier refreshed before spring peak. Pre-arrival ant treatment available for vacation property owners returning after an extended absence — so you're not greeted by an established ant invasion when you arrive.</p>
+        <a href="ant-control.php" target="_blank" rel="noopener" class="lu-svc-link">Ant Control →</a>
+      </div>
+
+      <div class="lu-svc-card">
+        <span class="lu-svc-icon">🐀</span>
+        <h3>Rodent Control</h3>
+        <p>Exclusion-first rodent control for Lucerne's older lakeshore properties — sealing the foundation gaps and crawl space vents that have accumulated over decades. Post-winter inspection and exclusion for vacation properties that sat unoccupied through the rodent entry season. Written report documenting all identified access points.</p>
+        <a href="general-pest-control.php" target="_blank" rel="noopener" class="lu-svc-link">Rodent Control →</a>
+      </div>
+
+      <div class="lu-svc-card">
+        <span class="lu-svc-icon">🐝</span>
+        <h3>Wasp &amp; Bee Removal</h3>
+        <p>Same-day response for wasp nests on Lucerne decks and in residential gardens. Pre-arrival nest inspection and removal for vacation properties before summer occupancy. Honey bees relocated to Lake County beekeepers wherever possible. Complete nest removal — not just spraying.</p>
+        <a href="/wasp-and-bee-removal" target="_blank" rel="noopener" class="lu-svc-link">Wasp &amp; Bee Removal →</a>
+      </div>
+
+      <div class="lu-svc-card">
+        <span class="lu-svc-icon">🐾</span>
+        <h3>Crawl Space Treatment</h3>
+        <p>Lucerne crawl spaces face rodent entry from surrounding oak woodland and lakeshore, black widow establishment, and moisture-related pest activity. Post-winter crawl space inspection and treatment for vacation properties — catching rodent evidence and pest establishment before it becomes a larger problem during the occupied season.</p>
+        <a href="/crawl-space-treatment" target="_blank" rel="noopener" class="lu-svc-link">Crawl Space →</a>
+      </div>
+
+      <div class="lu-svc-card">
+        <span class="lu-svc-icon">🪲</span>
+        <h3>General Pest Control</h3>
+        <p>Perimeter treatment for earwigs, silverfish, and lake-adjacent crawling insects. Year-round programme for Lucerne's permanent residents facing ongoing moisture-driven pest pressure from Clear Lake's proximity. Seasonal treatment timed to north shore pest activity peaks for vacation property owners.</p>
+        <a href="general-pest-control.php" target="_blank" rel="noopener" class="lu-svc-link">General Pest Control →</a>
+      </div>
+
+      <div class="lu-svc-card">
+        <span class="lu-svc-icon">🦟</span>
+        <h3>Flea &amp; Tick Control</h3>
+        <p>Wildlife — deer, raccoons, and foxes — moving through Lucerne's lakeshore vegetation creates flea and tick exposure for pets. IGR-based treatment breaks the breeding cycle and provides durable protection for pets accessing the lakeside garden areas where wildlife activity is highest.</p>
+        <a href="flea-tick-control.php" target="_blank" rel="noopener" class="lu-svc-link">Flea &amp; Tick Control →</a>
+      </div>
+
+      <div class="lu-svc-card">
+        <span class="lu-svc-icon">📅</span>
+        <h3>Year-Round Protection Plan</h3>
+        <p>For Lucerne's permanent residents — quarterly management timed to Lake County's pest calendar, unlimited between-visit callbacks, and plan member pricing. For vacation property owners — seasonal visit scheduling aligned with your occupancy calendar. We work around how you use your Lucerne property.</p>
+        <a href="all-seasons-pest-control.php" target="_blank" rel="noopener" class="lu-svc-link">Seasonal Plan →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑥ PHOTOS -->
+  <div class="lu-photos">
+    <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=800&auto=format&fit=crop&q=80"
+         alt="Parker Pest Pro technician inspection Lucerne CA Lake County north shore"
+         class="lu-photo" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1416169607655-0c2b3ce2e1cc?w=800&auto=format&fit=crop&q=80"
+         alt="Clear Lake north shore Lucerne California pest control service"
+         class="lu-photo" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&auto=format&fit=crop&q=80"
+         alt="Professional pest treatment Lucerne CA Clear Lake Lake County"
+         class="lu-photo" loading="lazy">
+  </div>
+
+  <!-- ⑦ WHY PARKER -->
+  <section class="lu-why">
+    <div class="lu-why-head">
+      <span class="lu-label">Why Lucerne Chooses Parker Pest Pro</span>
+      <h2 class="lu-h2">Lake County expertise for<br>both residents <em>and vacation owners.</em></h2>
+    </div>
+
+    <div class="lu-why-grid">
+      <div class="lu-why-card">
+        <div class="lu-why-icon">🏡</div>
+        <h3>Vacation Property Expertise</h3>
+        <p>Lucerne has a significant proportion of vacation and seasonal-use properties — and managing pest control for a home you're not in year-round requires a different approach. We offer pre-arrival inspections to verify properties are clear before family visits, post-winter assessments to catch rodent and pest establishment during the empty season, and flexible scheduling built around your occupancy calendar rather than a standard quarterly template.</p>
+      </div>
+      <div class="lu-why-card">
+        <div class="lu-why-icon">🦟</div>
+        <h3>Clear Lake North Shore Expertise</h3>
+        <p>Our Lakeport team has served Lucerne and the north shore communities for over two decades. We understand the specific north shore mosquito breeding dynamics, why on-lot sources remain even with Abatement District lake treatment, and what the most effective property-level treatment approach looks like for Lucerne's varied mix of lakefront, near-lake, and hillside properties. Local knowledge built over 23 years of north shore service.</p>
+      </div>
+      <div class="lu-why-card">
+        <div class="lu-why-icon">💧</div>
+        <h3>Clear Lake Ecosystem Responsible</h3>
+        <p>Clear Lake is home to the Clear Lake hitch — an endemic native fish found nowhere else on earth. Every product we use in Lucerne is reviewed for Clear Lake compatibility. We follow buffer zones around shoreline areas, use Bti mosquito larvicide safe for all aquatic organisms, and select low-aquatic-toxicity formulations throughout the north shore service area. Protecting the lake is part of protecting the community.</p>
+      </div>
+      <div class="lu-why-card">
+        <div class="lu-why-icon">⚫</div>
+        <h3>Black Widow Specialists</h3>
+        <p>Lake County's black widow density is genuinely high — and Lucerne's older structures, garages, and wood storage create extensive harborage. We remove every web and egg sac in identified harborage areas during every treatment — not just kill visible adults. For vacation properties that sit empty for months, we specifically check areas that have been undisturbed the longest, where egg sac populations accumulate unnoticed between visits.</p>
+      </div>
+      <div class="lu-why-card">
+        <div class="lu-why-icon">⚡</div>
+        <h3>Same-Day Response</h3>
+        <p>Our Lakeport office at 923 Parallel Drive means our Lake County team covers the north shore corridor regularly. Same-day response is available across Lucerne when you call (707) 264-9372 before noon. For vacation property owners who've just arrived and found a pest situation, we understand the urgency — a problem discovered on Friday afternoon of a weekend visit gets our fastest possible response.</p>
+      </div>
+      <div class="lu-why-card">
+        <div class="lu-why-icon">🔁</div>
+        <h3>Guaranteed Results</h3>
+        <p>If pests return between scheduled visits, we return and treat at no additional charge. For Lucerne vacation property owners, this guarantee means any pest situation that develops between visits is addressed — not left to manage on your next trip up. Living on Clear Lake is something people plan for and invest in. Our guarantee protects that investment.</p>
+      </div>
+    </div>
+
+    <div class="lu-testimonials">
+      <div class="lu-test">
+        <span class="lu-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="lu-test-text">"We use our Lucerne property mainly in summers. Parker does a pre-arrival inspection every June — black widows in the garage, ant situation in the kitchen, any rodent evidence in the crawl space. The first year they found significant black widow activity and ant establishment that had built up since the previous season. Two years of arriving to a clean, problem-free property since. Worth every cent."</span>
+        <span class="lu-test-name">Patricia &amp; Ken H.</span>
+        <span class="lu-test-city">Lucerne, CA — Vacation Property · Google Review</span>
+      </div>
+      <div class="lu-test">
+        <span class="lu-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="lu-test-text">"We live in Lucerne year-round and the mosquito situation near the lake was genuinely miserable every summer — couldn't have guests over in the evening at all. Parker found three breeding sources on our lot that we'd completely overlooked, treated them with the Bti they use, and added the barrier spray. The change was remarkable within two weeks. Our deck is usable again."</span>
+        <span class="lu-test-name">Bill &amp; Carol M.</span>
+        <span class="lu-test-city">Lucerne, CA · Google Review</span>
+      </div>
+      <div class="lu-test">
+        <span class="lu-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="lu-test-text">"Had rats in the crawl space — discovered after a winter we spent away. Parker came out quickly, did a full crawl space inspection, identified five entry points around the foundation perimeter, sealed them all, and set monitoring stations. Post-winter inspection is now on our calendar every year before we return for the season. The written report they provided documented everything clearly."</span>
+        <span class="lu-test-name">Jim T.</span>
+        <span class="lu-test-city">Lucerne, CA · Google Review</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑧ NEARBY -->
+  <section class="lu-nearby">
+    <div class="lu-nearby-head">
+      <span class="lu-label">Also Serving Nearby Communities</span>
+      <h2 class="lu-h2">We serve the full Clear Lake basin<br>and north shore corridor.</h2>
+      <p class="lu-sub" style="max-width:560px;">Our Lakeport team covers the entire Clear Lake north shore — from Nice and Upper Lake in the west through Lucerne, Clearlake Oaks, and south to Lakeport, Clearlake, and Kelseyville.</p>
+    </div>
+    <div class="lu-nearby-grid">
+      <a href="nice-ca.php" target="_blank" rel="noopener" class="lu-nearby-card">
+        <span class="lu-nearby-icon">📍</span>
+        <div><span class="lu-nearby-name">Nice</span><span class="lu-nearby-county">Lake County</span></div>
+      </a>
+      <a href="lakeport-ca.php" target="_blank" rel="noopener" class="lu-nearby-card">
+        <span class="lu-nearby-icon">📍</span>
+        <div><span class="lu-nearby-name">Lakeport</span><span class="lu-nearby-county">Lake County</span></div>
+      </a>
+      <a href="clearlake-ca.php" target="_blank" rel="noopener" class="lu-nearby-card">
+        <span class="lu-nearby-icon">📍</span>
+        <div><span class="lu-nearby-name">Clearlake</span><span class="lu-nearby-county">Lake County</span></div>
+      </a>
+      <a href="kelseyville-ca.php" target="_blank" rel="noopener" class="lu-nearby-card">
+        <span class="lu-nearby-icon">📍</span>
+        <div><span class="lu-nearby-name">Kelseyville</span><span class="lu-nearby-county">Lake County</span></div>
+      </a>
+      <a href="ukiah-ca.php" target="_blank" rel="noopener" class="lu-nearby-card">
+        <span class="lu-nearby-icon">📍</span>
+        <div><span class="lu-nearby-name">Ukiah</span><span class="lu-nearby-county">Mendocino County</span></div>
+      </a>
+      <a href="willits-ca.php" target="_blank" rel="noopener" class="lu-nearby-card">
+        <span class="lu-nearby-icon">📍</span>
+        <div><span class="lu-nearby-name">Willits</span><span class="lu-nearby-county">Mendocino County</span></div>
+      </a>
+      <a href="fort-bragg-ca.php" target="_blank" rel="noopener" class="lu-nearby-card">
+        <span class="lu-nearby-icon">📍</span>
+        <div><span class="lu-nearby-name">Fort Bragg</span><span class="lu-nearby-county">Mendocino Coast</span></div>
+      </a>
+      <a href="cloverdale-ca.php" target="_blank" rel="noopener" class="lu-nearby-card">
+        <span class="lu-nearby-icon">📍</span>
+        <div><span class="lu-nearby-name">Cloverdale</span><span class="lu-nearby-county">Sonoma County</span></div>
+      </a>
+    </div>
+    <div style="text-align:center;">
+      <a href="/service-areas" target="_blank" rel="noopener" class="btn btn-ghost lu-btn-green">View All 18 Service Areas →</a>
+    </div>
+  </section>
+
+  <!-- ⑨ ECO -->
+  <div class="lu-eco">
+    <span class="lu-eco-icon">🏔️</span>
+    <div class="lu-eco-body">
+      <h3>Clear Lake Compatible — Every Treatment We Use in Lucerne</h3>
+      <p>Lucerne sits on the north shore of Clear Lake — California's largest natural lake and home to the Clear Lake hitch, a native fish found nowhere else on earth. Clear Lake compatibility is non-negotiable in every product we select for Lucerne. Buffer zones around shoreline, low-aquatic-toxicity formulations, and Bti biological larvicide safe for all aquatic life. The lake that defines Lucerne is protected in every service call we make here. Learn more about our <a href="eco-friendly-pest-control.php" target="_blank" rel="noopener">full eco-friendly approach</a>.</p>
+    </div>
+    <div class="lu-eco-pills">
+      <span class="lu-eco-pill">🐟 Clear Lake Safe</span>
+      <span class="lu-eco-pill">🐾 Pet &amp; Child Safe</span>
+      <span class="lu-eco-pill">🌸 Pollinator Aware</span>
+      <span class="lu-eco-pill">🎯 Targeted IPM</span>
+    </div>
+  </div>
+
+  <!-- ⑩ FAQ -->
+  <section class="lu-faq">
+    <div class="lu-faq-head">
+      <span class="lu-label">Lucerne Pest Control FAQ</span>
+      <h2 class="lu-h2">Questions from Lucerne residents<br>and vacation property owners.</h2>
+    </div>
+    <div class="lu-faq-grid">
+
+      <div class="lu-faq-card">
+        <span class="lu-faq-q">Can you do a pre-arrival inspection for our vacation property in Lucerne?</span>
+        <p class="lu-faq-a">Yes — pre-arrival inspection is one of our most requested services for Lucerne's vacation property owners. We inspect for black widow establishment in garages and outbuildings, check for ant invasions in the kitchen and bathroom areas, assess crawl space conditions for rodent evidence, and treat any active issues found — all before you arrive. We can schedule these 1–2 weeks before your planned visit and provide a written report of findings. Call (707) 264-9372 to schedule your Lucerne pre-arrival inspection.</p>
+      </div>
+
+      <div class="lu-faq-card">
+        <span class="lu-faq-q">Why does the Abatement District's lake treatment not solve my mosquito problem in Lucerne?</span>
+        <p class="lu-faq-a">The Lake County Mosquito Abatement District treats Clear Lake and public water bodies — not private residential lots in Lucerne. The mosquitoes you're dealing with on your patio and deck are breeding from property-level sources: clogged gutters, containers, low-lying areas after irrigation, ornamental ponds, or standing water near your foundation. These sources are your responsibility — and your opportunity. Bti larvicide applied to these on-lot sources, plus a perimeter barrier spray for your outdoor living areas, addresses the mosquito pressure the Abatement District's programme leaves unaddressed on private Lucerne properties.</p>
+      </div>
+
+      <div class="lu-faq-card">
+        <span class="lu-faq-q">How quickly can you respond to a Lucerne pest emergency?</span>
+        <p class="lu-faq-a">Same-day response is available across Lucerne when you call (707) 264-9372 before noon. Our Lakeport office covers the north shore corridor regularly. For vacation property owners who've just arrived and found an immediate pest situation, call us directly — we understand the urgency of a problem discovered on a weekend visit and prioritise response accordingly. Next-day response is always available when same-day slots are filled.</p>
+      </div>
+
+      <div class="lu-faq-card">
+        <span class="lu-faq-q">Are your products safe near Clear Lake and our lakefront property?</span>
+        <p class="lu-faq-a">Yes — Clear Lake compatibility is a mandatory requirement for every Lucerne service. We avoid high aquatic toxicity products near lakeshore properties, maintain strict buffer zones around the shoreline and any drainage channels, and use Bti as our only mosquito larvicide near any water feature — completely safe for fish, frogs, aquatic insects, and birds. Clear Lake's native fish, including the Clear Lake hitch, are protected by every product choice we make in Lucerne.</p>
+      </div>
+
+      <div class="lu-faq-card">
+        <span class="lu-faq-q">My vacation property sat empty all winter — what should I be worried about?</span>
+        <p class="lu-faq-a">The main concerns for Lucerne properties that sit empty through winter are: rodent entry through foundation and crawl space gaps (Norway rats and mice establish during fall and winter in the absence of human activity); black widow egg sac accumulation in garages and outbuildings (populations can grow significantly over several undisturbed months); and Argentine ant invasion in the kitchen if food residues remain. A post-winter inspection — crawl space access, black widow harborage check, and interior assessment — is the right starting point before putting the property into summer use. We provide written reports documenting everything found.</p>
+      </div>
+
+      <div class="lu-faq-card">
+        <span class="lu-faq-q">Do you serve Clearlake Oaks and other communities near Lucerne?</span>
+        <p class="lu-faq-a">Yes — our Lakeport team serves the full Clear Lake north shore corridor including Nice, Lucerne, Clearlake Oaks, Upper Lake, and surrounding unincorporated Lake County communities. We also serve Lakeport, Clearlake, and Kelseyville for complete basin coverage. Call (707) 264-9372 to confirm availability for your specific address — we cover this entire corridor routinely.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑪ CTA + FORM -->
+  <section class="lu-cta">
+    <div class="lu-cta-inner">
+      <div class="lu-cta-left">
+        <span class="lu-label">Your Lucerne Pest Control Team</span>
+        <h2 class="lu-h2">Get a free inspection for<br>your <em>Lucerne property</em> today.</h2>
+        <p class="lu-sub" style="margin-bottom:36px;">Same-day response available across Lucerne and the north shore. Pre-arrival inspection available for vacation properties. Call our Lake County line or complete the form — we'll be in touch within 1 hour during business hours.</p>
+
+        <div class="lu-cta-info">
+          <div class="lu-cta-detail">
+            <span class="lu-cta-detail-icon">📞</span>
+            <div>
+              <span class="lu-cta-detail-label">Lake County Line</span>
+              <a href="tel:7072649372" class="lu-cta-detail-val">(707) 264-9372</a>
+            </div>
+          </div>
+          <div class="lu-cta-detail">
+            <span class="lu-cta-detail-icon">📍</span>
+            <div>
+              <span class="lu-cta-detail-label">Serving Lucerne &amp; North Shore</span>
+              <span class="lu-cta-detail-val" style="font-size:14px;color:#0c1a0c !important;font-weight:500;">Lucerne · Nice · Clearlake Oaks · Upper Lake &amp; beyond</span>
+            </div>
+          </div>
+          <div class="lu-cta-detail">
+            <span class="lu-cta-detail-icon">🕐</span>
+            <div>
+              <span class="lu-cta-detail-label">Response Time</span>
+              <span class="lu-cta-detail-val" style="font-size:14px;color:#0c1a0c !important;font-weight:500;">Same-day available · Pre-arrival inspection by appointment</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://g.page/r/CZKt4xKKv3ceEBM/review" target="_blank" rel="noopener" class="lu-review-link">
+          <span class="lu-review-stars">⭐⭐⭐⭐⭐</span>
+          <span class="lu-review-text">
+            <strong>4.9★ on Google</strong>
+            Leave us a review — Lakeport / Lake County
+          </span>
+        </a>
+      </div>
+
+      <div>
+        <div class="lu-form-card" id="luFormCard">
+          <div class="lu-form-head">
+            <div>
+              <span class="lu-form-title">Free Lucerne Inspection</span>
+              <span class="lu-form-sub">Lake County · Same-day &amp; pre-arrival available · 1-hour response</span>
+            </div>
+            <span class="lu-form-badge">📍 Lucerne, CA</span>
+          </div>
+
+          <form id="luContactForm" action="https://formspree.io/f/xgorbaba" method="POST">
+            <div class="lu-field-row">
+              <div class="lu-field-group">
+                <label class="lu-field-label" for="lu_fname">First Name</label>
+                <input class="lu-field-input" type="text" id="lu_fname" name="first_name" placeholder="John" required>
+              </div>
+              <div class="lu-field-group">
+                <label class="lu-field-label" for="lu_lname">Last Name</label>
+                <input class="lu-field-input" type="text" id="lu_lname" name="last_name" placeholder="Smith" required>
+              </div>
+            </div>
+            <div class="lu-field-row">
+              <div class="lu-field-group">
+                <label class="lu-field-label" for="lu_email">Email</label>
+                <input class="lu-field-input" type="email" id="lu_email" name="email" placeholder="john@email.com" required>
+              </div>
+              <div class="lu-field-group">
+                <label class="lu-field-label" for="lu_phone">Phone</label>
+                <input class="lu-field-input" type="tel" id="lu_phone" name="phone" placeholder="(707) 000-0000" required>
+              </div>
+            </div>
+            <div class="lu-field-group">
+              <label class="lu-field-label" for="lu_address">Property Address <span class="lu-field-opt">(optional)</span></label>
+              <input class="lu-field-input" type="text" id="lu_address" name="address" placeholder="123 Lakeview Dr, Lucerne, CA">
+            </div>
+            <div class="lu-field-group">
+              <label class="lu-field-label" for="lu_service">Service Needed</label>
+              <select class="lu-field-input lu-field-select" id="lu_service" name="service" required>
+                <option value="" disabled selected>What can we help with?</option>
+                <option>Pre-Arrival Inspection — vacation property</option>
+                <option>Post-Winter Assessment — returning for season</option>
+                <option>Mosquitoes — lakefront / yard</option>
+                <option>Black Widows / Spiders</option>
+                <option>Ants — seasonal or ongoing</option>
+                <option>Rodents — rats or mice</option>
+                <option>Wasps or Bees</option>
+                <option>Earwigs / Crawling Insects</option>
+                <option>Crawl Space Inspection</option>
+                <option>Seasonal Protection Plan</option>
+                <option>General inspection — not sure</option>
+              </select>
+            </div>
+            <div class="lu-field-group">
+              <label class="lu-field-label" for="lu_msg">Tell Us More <span class="lu-field-opt">(optional)</span></label>
+              <textarea class="lu-field-input lu-field-textarea" id="lu_msg" name="message" placeholder="Year-round resident or vacation property? When do you plan to arrive? Lakefront or set back from the shore? How old is the home? What pests are you dealing with? The more detail, the better prepared we'll be..."></textarea>
+            </div>
+            <input type="hidden" name="location" value="Lucerne, CA">
+            <input type="hidden" name="office" value="Lake County — (707) 264-9372">
+            <button type="submit" class="lu-form-submit" id="luSubmitBtn">
+              <span id="luBtnText">Request Free Lucerne Inspection →</span>
+              <span id="luBtnLoad" style="display:none;">Sending your request...</span>
+            </button>
+            <p class="lu-form-privacy">🔒 Private &amp; never shared · No spam · No obligation</p>
+          </form>
+
+          <div class="lu-thankyou" id="luThankYou" style="display:none;">
+            <span class="lu-thankyou__icon">✅</span>
+            <span class="lu-thankyou__title">Request Received!</span>
+            <p class="lu-thankyou__msg">Our Lake County team will be in touch within <strong>1 hour</strong> during business hours. Same-day and pre-arrival inspection available across Lucerne.</p>
+            <div style="background:#edf5ed;border-radius:14px;padding:22px 24px;text-align:center;">
+              <p style="font-size:11px;font-weight:600;color:#8fa88f;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;">Or call us direct</p>
+              <a href="tel:7072649372" style="font-size:22px;font-weight:800;color:#2a7a2a;display:block;">(707) 264-9372</a>
+              <p style="font-size:12px;color:#4a5e4a;margin-top:4px;margin-bottom:0;">Lake County · Lakeport office · Serving Lucerne &amp; north shore</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  var form=document.getElementById('luContactForm'),thanks=document.getElementById('luThankYou'),btnText=document.getElementById('luBtnText'),btnLoad=document.getElementById('luBtnLoad'),btn=document.getElementById('luSubmitBtn');
+  if(!form)return;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();btnText.style.display='none';btnLoad.style.display='inline';btn.disabled=true;btn.style.opacity='.72';
+    fetch('https://formspree.io/f/xgorbaba',{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
+    .then(function(r){
+      if(r.ok){form.style.transition='opacity .3s ease';form.style.opacity='0';setTimeout(function(){form.style.display='none';thanks.style.display='block';thanks.style.opacity='0';thanks.style.transition='opacity .35s ease';setTimeout(function(){thanks.style.opacity='1'},20);thanks.scrollIntoView({behavior:'smooth',block:'center'})},300)}
+      else{btnText.textContent='Something went wrong — please try again';btnText.style.display='inline';btnLoad.style.display='none';btn.disabled=false;btn.style.opacity='1';btn.style.background='#c0392b'}
+    }).catch(function(){btnText.textContent='Connection error — please try again';btnText.style.display='inline';btnLoad.style.display='none';btn.disabled=false;btn.style.opacity='1';btn.style.background='#c0392b'});
+  });
+})();
+</script>

@@ -1,0 +1,725 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+.mc-page*,.mc-page *::before,.mc-page *::after{box-sizing:border-box}
+.mc-page{font-family:'Poppins',sans-serif;color:#0c1a0c;line-height:1.6;width:100%;display:block}
+.mc-page a{text-decoration:none}.mc-page img{display:block;max-width:100%}
+.mc-page h1,.mc-page h2,.mc-page h3,.mc-page h4{margin:0;padding:0}
+.mc-page ul{list-style:none;margin:0;padding:0}
+.mc-page p{margin:0 0 16px 0;padding:0}.mc-page p:last-child{margin-bottom:0}
+
+.mc-label{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#2a7a2a !important;margin-bottom:14px;display:block}
+.mc-h2{font-size:42px;font-weight:700;color:#0c1a0c !important;line-height:1.15;margin-bottom:16px;display:block}
+.mc-h2 em{font-style:normal;color:#2a7a2a}
+.mc-sub{font-size:16px;font-weight:300;color:#4a5e4a !important;line-height:1.75;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:'Poppins',sans-serif;text-decoration:none;transition:background .25s,transform .25s,box-shadow .25s,border-color .25s}
+.btn-ghost{border-radius:10px}
+.mc-btn-green{display:inline-flex;align-items:center;gap:10px;background:#2a7a2a;color:#ffffff !important;padding:14px 30px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 6px 24px rgba(42,122,42,.32);transition:background .25s,transform .25s,box-shadow .25s}
+.mc-btn-green:hover{background:#3da83d;transform:translateY(-2px);box-shadow:0 10px 32px rgba(42,122,42,.45)}
+.mc-btn-outline-dark{display:inline-flex;align-items:center;gap:10px;border:1.5px solid rgba(255,255,255,.32);color:#ffffff !important;padding:14px 26px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:500;text-decoration:none;transition:border-color .25s,background .25s}
+.mc-btn-outline-dark:hover{border-color:rgba(255,255,255,.65);background:rgba(255,255,255,.07)}
+
+/* HERO */
+.mc-hero{width:100%;padding:130px 6% 110px;background-color:#081820;background-image:linear-gradient(135deg,rgba(8,24,32,.97) 0%,rgba(12,36,44,.90) 55%,rgba(42,122,42,.18) 100%),url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1800&auto=format&fit=crop&q=80');background-size:cover;background-position:center 40%;display:grid;grid-template-columns:1fr 420px;gap:64px;align-items:center}
+.mc-hero__eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(232,200,58,.12);border:1px solid rgba(232,200,58,.3);border-radius:40px;padding:6px 18px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#e8c83a !important;margin-bottom:26px}
+.mc-hero__dot{width:7px;height:7px;border-radius:50%;background:#e8c83a;animation:mc-pulse 2s infinite}
+@keyframes mc-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.5)}}
+.mc-hero h1{font-size:54px;font-weight:700;line-height:1.1;color:#ffffff !important;margin-bottom:22px;display:block}
+.mc-hero h1 em{font-style:normal;color:#3da83d}
+.mc-hero__sub{font-size:17px;font-weight:300;color:rgba(255,255,255,.65) !important;max-width:520px;margin-bottom:36px;line-height:1.75;display:block}
+.mc-hero__ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+.mc-hero__trust{display:flex;gap:10px;flex-wrap:wrap}
+.mc-trust-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:40px;padding:7px 14px;font-size:12px;font-weight:400;color:rgba(255,255,255,.76) !important}
+.mc-hero__card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:36px 32px}
+.mc-hero__card-title{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#e8c83a !important;margin-bottom:22px;display:flex;align-items:center;gap:8px}
+.mc-info-row{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;margin-bottom:10px;transition:border-color .2s}
+.mc-info-row:hover{border-color:rgba(42,122,42,.45)}
+.mc-info-icon{font-size:1.1rem;flex-shrink:0;margin-top:2px}
+.mc-info-name{font-size:14px;font-weight:600;color:rgba(255,255,255,.88) !important;display:block;margin-bottom:2px}
+.mc-info-desc{font-size:11px;font-weight:300;color:rgba(255,255,255,.42) !important;display:block}
+.mc-info-row:last-of-type{margin-bottom:22px}
+.mc-hero__card-cta{display:block;text-align:center;background:#2a7a2a;color:#ffffff !important;padding:16px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 4px 20px rgba(42,122,42,.4);margin-bottom:12px;transition:background .2s,transform .2s}
+.mc-hero__card-cta:hover{background:#3da83d;transform:translateY(-2px)}
+.mc-hero__card-note{text-align:center;font-size:11px;color:rgba(255,255,255,.35) !important;display:block}
+
+/* STATS */
+.mc-stats{width:100%;background:#2a7a2a;padding:32px 6%;display:grid;grid-template-columns:repeat(5,1fr)}
+.mc-stat{text-align:center;padding:10px 16px;border-right:1px solid rgba(255,255,255,.2)}
+.mc-stat:last-child{border-right:none}
+.mc-stat__num{font-size:36px;font-weight:700;color:#ffffff !important;line-height:1;margin-bottom:5px;display:block}
+.mc-stat__label{font-size:10px;font-weight:400;color:rgba(255,255,255,.75) !important;text-transform:uppercase;letter-spacing:1.5px;display:block}
+
+/* LOCAL */
+.mc-local{width:100%;background:#ffffff;padding:100px 6%;display:block}
+.mc-local-head{margin-bottom:60px}
+.mc-local-wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.mc-local-img{width:100%;height:480px;object-fit:cover;object-position:center;border-radius:20px;box-shadow:0 20px 60px rgba(12,26,12,.14);display:block}
+.mc-local-points{display:flex;flex-direction:column;gap:18px;margin-top:28px;margin-bottom:32px}
+.mc-local-point{display:flex;align-items:flex-start;gap:16px;background:#f5f8f5;border:1.5px solid #e8ede8;border-radius:14px;padding:22px;transition:border-color .25s,transform .2s}
+.mc-local-point:hover{border-color:rgba(42,122,42,.3);transform:translateX(4px)}
+.mc-local-point-icon{width:46px;height:46px;border-radius:12px;background:#edf5ed;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;transition:background .25s}
+.mc-local-point:hover .mc-local-point-icon{background:#2a7a2a}
+.mc-local-point h3{font-size:15px;font-weight:700;color:#0c1a0c !important;margin-bottom:5px;display:block}
+.mc-local-point p{font-size:13px;font-weight:300;color:#4a5e4a !important;line-height:1.65;margin-bottom:0}
+
+/* PESTS */
+.mc-pests{width:100%;background:#0c1a0c;padding:100px 6%;display:block}
+.mc-pests .mc-label{color:#e8c83a !important}
+.mc-pests .mc-h2{color:#ffffff !important}
+.mc-pests .mc-sub{color:rgba(255,255,255,.52) !important;max-width:560px;margin-bottom:56px}
+.mc-pest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.mc-pest-card{background:#132613;border:1px solid #1e4a1e;border-radius:18px;padding:34px 28px;transition:border-color .25s,transform .25s}
+.mc-pest-card:hover{border-color:#2a7a2a;transform:translateY(-4px)}
+.mc-pest-icon{font-size:2rem;margin-bottom:16px;display:block}
+.mc-pest-card h3{font-size:16px;font-weight:700;color:#ffffff !important;margin-bottom:10px;display:block}
+.mc-pest-card p{font-size:13px;font-weight:300;color:rgba(255,255,255,.58) !important;line-height:1.7;margin-bottom:0}
+.mc-pests-cta{margin-top:52px;text-align:center}
+
+/* SERVICES */
+.mc-services{width:100%;background:#f5f8f5;padding:100px 6%;display:block}
+.mc-services-head{margin-bottom:60px}
+.mc-svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.mc-svc-card{background:#ffffff;border:1.5px solid #e8ede8;border-radius:20px;padding:36px 30px;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
+.mc-svc-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#2a7a2a,#3da83d);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.mc-svc-card:hover{transform:translateY(-5px);box-shadow:0 14px 48px rgba(12,26,12,.11);border-color:rgba(42,122,42,.2)}
+.mc-svc-card:hover::after{transform:scaleX(1)}
+.mc-svc-icon{font-size:2.4rem;margin-bottom:16px;display:block}
+.mc-svc-card h3{font-size:18px;font-weight:700;color:#0c1a0c !important;margin-bottom:10px;display:block}
+.mc-svc-card p{font-size:14px;font-weight:300;color:#4a5e4a !important;line-height:1.7;margin-bottom:18px}
+.mc-svc-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#2a7a2a !important;transition:gap .2s}
+.mc-svc-card:hover .mc-svc-link{gap:10px}
+
+/* PHOTOS */
+.mc-photos{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+.mc-photo{width:100%;height:320px;object-fit:cover;object-position:center;display:block}
+
+/* WHY */
+.mc-why{width:100%;background:#ffffff;padding:100px 6%;display:block}
+.mc-why-head{margin-bottom:60px}
+.mc-why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:52px}
+.mc-why-card{background:#f5f8f5;border:1.5px solid #e8ede8;border-radius:20px;padding:40px 34px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.mc-why-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(12,26,12,.09);border-color:rgba(42,122,42,.2)}
+.mc-why-icon{width:54px;height:54px;border-radius:14px;background:#edf5ed;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:20px;transition:background .25s}
+.mc-why-card:hover .mc-why-icon{background:#2a7a2a}
+.mc-why-card h3{font-size:17px;font-weight:700;color:#0c1a0c !important;margin-bottom:12px;display:block}
+.mc-why-card p{font-size:14px;font-weight:300;color:#4a5e4a !important;line-height:1.72;margin-bottom:0}
+.mc-testimonials{background:#0c1a0c;border-radius:20px;padding:44px 48px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.mc-test{display:flex;flex-direction:column;gap:14px}
+.mc-test-stars{font-size:16px;letter-spacing:2px;display:block}
+.mc-test-text{font-size:14px;font-weight:300;color:rgba(255,255,255,.7) !important;line-height:1.72;font-style:italic;display:block}
+.mc-test-name{font-size:13px;font-weight:600;color:#ffffff !important;display:block}
+.mc-test-city{font-size:11px;font-weight:300;color:rgba(255,255,255,.38) !important;display:block}
+
+/* NEARBY */
+.mc-nearby{width:100%;background:#f5f8f5;padding:100px 6%;display:block}
+.mc-nearby-head{margin-bottom:56px}
+.mc-nearby-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:44px}
+.mc-nearby-card{background:#ffffff;border:1.5px solid #e8ede8;border-radius:14px;padding:24px 22px;display:flex;align-items:center;gap:14px;text-decoration:none;transition:border-color .25s,transform .2s}
+.mc-nearby-card:hover{border-color:#2a7a2a;transform:translateY(-3px)}
+.mc-nearby-icon{font-size:1.5rem;flex-shrink:0}
+.mc-nearby-name{font-size:14px;font-weight:600;color:#0c1a0c !important;display:block;margin-bottom:2px}
+.mc-nearby-county{font-size:11px;font-weight:300;color:#8fa88f !important;display:block}
+
+/* ECO */
+.mc-eco{width:100%;background:#edf5ed;border-top:3px solid rgba(42,122,42,.15);border-bottom:3px solid rgba(42,122,42,.15);padding:52px 6%;display:flex;align-items:center;gap:40px;flex-wrap:wrap}
+.mc-eco-icon{font-size:3.5rem;flex-shrink:0}
+.mc-eco-body{flex:1;min-width:260px}
+.mc-eco-body h3{font-size:20px;font-weight:700;color:#0c1a0c !important;margin-bottom:10px;display:block}
+.mc-eco-body p{font-size:15px;font-weight:300;color:#4a5e4a !important;line-height:1.7;margin-bottom:0}
+.mc-eco-body a{color:#2a7a2a !important;font-weight:500}
+.mc-eco-pills{display:flex;gap:10px;flex-wrap:wrap;flex-shrink:0}
+.mc-eco-pill{background:rgba(42,122,42,.1);border:1px solid rgba(42,122,42,.22);border-radius:40px;padding:8px 18px;font-size:13px;font-weight:500;color:#2a7a2a !important}
+
+/* FAQ */
+.mc-faq{width:100%;background:#ffffff;padding:100px 6%;display:block}
+.mc-faq-head{margin-bottom:56px}
+.mc-faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.mc-faq-card{background:#f5f8f5;border:1.5px solid #e8ede8;border-radius:16px;padding:34px 30px;transition:border-color .25s,transform .25s}
+.mc-faq-card:hover{border-color:rgba(42,122,42,.25);transform:translateY(-3px)}
+.mc-faq-q{font-size:15px;font-weight:700;color:#0c1a0c !important;display:block;margin-bottom:12px}
+.mc-faq-a{font-size:14px;font-weight:300;color:#4a5e4a !important;line-height:1.72;display:block;margin-bottom:0}
+.mc-faq-a a{color:#2a7a2a !important;font-weight:500}
+
+/* CTA */
+.mc-cta{width:100%;background:#f5f8f5;padding:100px 6%;display:block}
+.mc-cta-inner{display:grid;grid-template-columns:1fr 1.05fr;gap:72px;align-items:flex-start}
+.mc-cta-left .mc-h2{margin-bottom:20px}
+.mc-cta-left .mc-sub{margin-bottom:36px}
+.mc-cta-info{display:flex;flex-direction:column;gap:16px;margin-bottom:36px}
+.mc-cta-detail{display:flex;align-items:center;gap:16px;background:#ffffff;border:1.5px solid #e8ede8;border-radius:14px;padding:18px 22px;transition:border-color .25s,transform .2s}
+.mc-cta-detail:hover{border-color:#2a7a2a;transform:translateX(4px)}
+.mc-cta-detail-icon{font-size:1.4rem;flex-shrink:0}
+.mc-cta-detail-label{font-size:10px;font-weight:600;color:#8fa88f !important;letter-spacing:1.5px;text-transform:uppercase;display:block;margin-bottom:3px}
+.mc-cta-detail-val{font-size:16px;font-weight:700;color:#2a7a2a !important;text-decoration:none;display:block}
+.mc-cta-detail-val:hover{color:#0c1a0c !important}
+.mc-review-link{display:flex;align-items:center;gap:14px;background:#0c1a0c;border-radius:14px;padding:20px 24px;text-decoration:none;transition:background .2s}
+.mc-review-link:hover{background:#132613}
+.mc-review-stars{font-size:20px;letter-spacing:2px;flex-shrink:0}
+.mc-review-text{font-size:14px;font-weight:400;color:rgba(255,255,255,.75) !important;line-height:1.4}
+.mc-review-text strong{color:#e8c83a !important;font-weight:700;display:block;font-size:16px;margin-bottom:2px}
+.mc-form-card{background:#ffffff;border:1.5px solid #e8ede8;border-radius:22px;padding:44px 40px;box-shadow:0 8px 48px rgba(12,26,12,.07);position:sticky;top:24px}
+.mc-form-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;padding-bottom:22px;border-bottom:1px solid #e8ede8}
+.mc-form-title{font-size:18px;font-weight:700;color:#0c1a0c !important;display:block}
+.mc-form-sub{font-size:12px;font-weight:300;color:#8fa88f !important;display:block;margin-top:3px}
+.mc-form-badge{background:#edf5ed;border:1px solid rgba(42,122,42,.2);border-radius:30px;padding:6px 14px;font-size:11px;font-weight:600;color:#2a7a2a !important;white-space:nowrap}
+.mc-field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mc-field-group{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+.mc-field-label{font-size:12px;font-weight:600;color:#0c1a0c !important;letter-spacing:.3px;display:block}
+.mc-field-opt{font-size:11px;font-weight:300;color:#8fa88f !important}
+.mc-field-input{font-family:'Poppins',sans-serif;font-size:14px;font-weight:400;color:#0c1a0c;background:#f8fbf8;border:1.5px solid #dde8dd;border-radius:10px;padding:14px 16px;width:100%;outline:none;transition:border-color .2s,box-shadow .2s,background .2s;-webkit-appearance:none;appearance:none;box-sizing:border-box}
+.mc-field-input:focus{border-color:#2a7a2a;background:#fff;box-shadow:0 0 0 3px rgba(42,122,42,.1)}
+.mc-field-input::placeholder{color:#b8cbb8;font-weight:300}
+.mc-field-select{cursor:pointer;background-color:#f8fbf8;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath fill='none' stroke='%232a7a2a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
+.mc-field-textarea{min-height:110px;resize:vertical;line-height:1.65}
+.mc-form-submit{width:100%;padding:18px 24px;background:#2a7a2a;color:#ffffff;border:none;border-radius:12px;font-family:'Poppins',sans-serif;font-size:16px;font-weight:700;cursor:pointer;margin-top:8px;box-shadow:0 6px 24px rgba(42,122,42,.35);transition:background .25s,transform .25s,box-shadow .25s}
+.mc-form-submit:hover{background:#3da83d;transform:translateY(-2px);box-shadow:0 10px 32px rgba(42,122,42,.45)}
+.mc-form-privacy{font-size:12px;font-weight:300;color:#8fa88f !important;text-align:center;margin-top:14px;margin-bottom:0;display:block}
+.mc-thankyou{text-align:center;padding:20px 0}
+.mc-thankyou__icon{font-size:3.5rem;display:block;margin-bottom:20px}
+.mc-thankyou__title{font-size:26px;font-weight:700;color:#0c1a0c !important;display:block;margin-bottom:12px}
+.mc-thankyou__msg{font-size:15px;font-weight:300;color:#4a5e4a !important;line-height:1.75;max-width:360px;margin:0 auto 28px}
+.mc-thankyou__msg strong{color:#2a7a2a;font-weight:600}
+
+@media(max-width:1100px){.mc-svc-grid{grid-template-columns:1fr 1fr}.mc-why-grid{grid-template-columns:1fr 1fr}.mc-nearby-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:960px){.mc-hero{grid-template-columns:1fr;gap:44px;padding:90px 6% 80px}.mc-hero__card{display:none}.mc-local-wrap{grid-template-columns:1fr;gap:44px}.mc-local-img{height:320px}.mc-cta-inner{grid-template-columns:1fr;gap:52px}.mc-form-card{position:static}.mc-testimonials{grid-template-columns:1fr;gap:28px}.mc-photos{grid-template-columns:1fr}.mc-photo{height:260px}}
+@media(max-width:768px){.mc-hero h1{font-size:36px}.mc-stats{grid-template-columns:repeat(3,1fr)}.mc-svc-grid,.mc-pest-grid,.mc-why-grid{grid-template-columns:1fr}.mc-nearby-grid{grid-template-columns:1fr 1fr}.mc-faq-grid{grid-template-columns:1fr}.mc-field-row{grid-template-columns:1fr}.mc-h2{font-size:32px}}
+@media(max-width:480px){.mc-hero h1{font-size:28px}.mc-stats{grid-template-columns:repeat(2,1fr)}.mc-stat:nth-child(5){grid-column:1/-1;border-right:none}.mc-nearby-grid{grid-template-columns:1fr}.mc-eco{flex-direction:column;text-align:center}.mc-eco-pills{justify-content:center}.mc-form-card{padding:32px 24px}.mc-h2{font-size:26px}}
+</style>
+
+<div class="mc-page">
+
+  <!-- ① HERO -->
+  <section class="mc-hero">
+    <div>
+      <div class="mc-hero__eyebrow">
+        <span class="mc-hero__dot"></span>
+        Mendocino, CA · Mendocino Coast · Big River Headlands
+      </div>
+      <h1>Pest Control in Mendocino —<br>California's Most <em>Beautiful</em><br>Coastal Village.</h1>
+      <p class="mc-hero__sub">Mendocino's historic headland village — Victorian homes perched above the Pacific on wind-carved bluffs, surrounded by Big River and the Mendocino Headlands State Park — is one of California's most distinctive communities. That coastal beauty comes with coastal pest pressures: year-round marine fog driving carpenter ants into historic wood structures, earwigs in every garden, and rodents in old Victorian crawl spaces. Parker Pest Pro's Fort Bragg team serves Mendocino with coastal expertise and deep respect for the village's historic character.</p>
+      <div class="mc-hero__ctas">
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost mc-btn-green">Get a Free Mendocino Inspection →</a>
+        <a href="parker-pest-pro-services.html" target="_blank" rel="noopener" class="mc-btn-outline-dark">All Services</a>
+      </div>
+      <div class="mc-hero__trust">
+        <span class="mc-trust-pill">🌊 Coastal Village Specialists</span>
+        <span class="mc-trust-pill">🏚️ Historic Home Expertise</span>
+        <span class="mc-trust-pill">🏨 Inn &amp; B&amp;B Discreet Service</span>
+        <span class="mc-trust-pill">🔁 Satisfaction Guaranteed</span>
+      </div>
+    </div>
+
+    <div class="mc-hero__card">
+      <div class="mc-hero__card-title">📞 Reach Our Mendocino Team</div>
+      <div class="mc-info-row">
+        <span class="mc-info-icon">📍</span>
+        <div><span class="mc-info-name">Serving All of Mendocino Village</span><span class="mc-info-desc">Historic headland · Little Lake Rd · Big River · Caspar</span></div>
+      </div>
+      <div class="mc-info-row">
+        <span class="mc-info-icon">📞</span>
+        <div><span class="mc-info-name">(707) 962-7015</span><span class="mc-info-desc">Fort Bragg office — Mendocino Coast pest control</span></div>
+      </div>
+      <div class="mc-info-row">
+        <span class="mc-info-icon">🐜</span>
+        <div><span class="mc-info-name">Carpenter Ant Specialists</span><span class="mc-info-desc">Victorian &amp; historic wood — fog-moisture driven</span></div>
+      </div>
+      <div class="mc-info-row">
+        <span class="mc-info-icon">🏨</span>
+        <div><span class="mc-info-name">Inn &amp; B&amp;B Service</span><span class="mc-info-desc">Discreet · after-hours · guest-facing properties</span></div>
+      </div>
+      <div class="mc-info-row">
+        <span class="mc-info-icon">⭐</span>
+        <div><span class="mc-info-name">4.9★ Google Rating</span><span class="mc-info-desc">Mendocino Coast's most trusted pest control</span></div>
+      </div>
+      <a href="tel:7079627015" class="mc-hero__card-cta">Call Now: (707) 962-7015</a>
+      <span class="mc-hero__card-note">Same-day response · 23+ years on the Mendocino Coast</span>
+    </div>
+  </section>
+
+  <!-- ② STATS -->
+  <div class="mc-stats">
+    <div class="mc-stat"><span class="mc-stat__num">23+</span><span class="mc-stat__label">Years on the Mendocino Coast</span></div>
+    <div class="mc-stat"><span class="mc-stat__num">4.9 ★</span><span class="mc-stat__label">Google Rating</span></div>
+    <div class="mc-stat"><span class="mc-stat__num">5,000+</span><span class="mc-stat__label">Homes Protected</span></div>
+    <div class="mc-stat"><span class="mc-stat__num">Same-Day</span><span class="mc-stat__label">Response Available</span></div>
+    <div class="mc-stat"><span class="mc-stat__num">100%</span><span class="mc-stat__label">Satisfaction Guaranteed</span></div>
+  </div>
+
+  <!-- ③ LOCAL CONTEXT -->
+  <section class="mc-local">
+    <div class="mc-local-head">
+      <span class="mc-label">The Mendocino Pest Environment</span>
+      <h2 class="mc-h2">Victorian homes on a fog-wrapped headland —<br>a pest environment <em>unlike any other.</em></h2>
+      <p class="mc-sub" style="max-width:620px;">Mendocino village sits on a dramatic coastal headland where the Pacific fog rolls in year-round — keeping the air damp, the wood saturated, and pest populations active in ways that no inland community experiences. The village's historic Victorian and Craftsman housing stock makes this one of the most challenging pest environments on the California coast.</p>
+    </div>
+    <div class="mc-local-wrap">
+      <img
+        src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&auto=format&fit=crop&q=80"
+        alt="Mendocino coastal headland CA — Parker Pest Pro Fort Bragg coastal pest control"
+        class="mc-local-img" loading="lazy"
+      >
+      <div>
+        <p class="mc-sub" style="margin-bottom:28px;">The village of Mendocino was established in the 1850s as a lumber mill town — its Victorian and Craftsman architecture reflects that founding era. Those 150-year-old structures, combined with the Pacific fog that keeps the headland perpetually damp, create carpenter ant and moisture-pest pressures that are among the most significant on the California coast. Mendocino's historic wood buildings, cramped Victorian crawl spaces, and the fog that never entirely lifts make professional pest management here a genuinely specialised service.</p>
+        <div class="mc-local-points">
+          <div class="mc-local-point">
+            <div class="mc-local-point-icon">🌫️</div>
+            <div>
+              <h3>Year-Round Pacific Fog — Persistent Moisture Pests</h3>
+              <p>Mendocino's headland position means the Pacific marine layer arrives daily — keeping the village's wood structures perpetually damp in ways that accelerate carpenter ant colonisation, sustain silverfish populations in wall voids, and maintain earwig habitat in every garden bed year-round. The fog doesn't stop in summer as it does further inland. This creates a twelve-month pest season for moisture-driven species that simply doesn't exist in non-coastal communities.</p>
+            </div>
+          </div>
+          <div class="mc-local-point">
+            <div class="mc-local-point-icon">🏚️</div>
+            <div>
+              <h3>Historic Victorian Housing — 150 Years of Entry Points</h3>
+              <p>Mendocino's architectural heritage — the water towers, Victorian homes, Craftsman cottages, and commercial buildings that define the village's character — represents some of the oldest occupied residential structures on the Mendocino Coast. A century and a half of settling, weathering, and fog exposure has created foundation conditions, crawl space configurations, and wall void characteristics that require pest management expertise specifically calibrated to historic coastal construction.</p>
+            </div>
+          </div>
+          <div class="mc-local-point">
+            <div class="mc-local-point-icon">🏨</div>
+            <div>
+              <h3>California's Premier B&amp;B Village — Hospitality Pest Standards</h3>
+              <p>Mendocino is California's bed-and-breakfast capital — its Victorian inns and boutique hotels draw visitors from around the world. For Mendocino's hospitality properties, pest control is existential: a single guest review mentioning any pest sighting can undo months of reputation building. The combination of historic wood structures (high pest risk) and premium hospitality expectations (zero tolerance for visible pest activity) makes Mendocino's commercial pest control requirement uniquely demanding.</p>
+            </div>
+          </div>
+        </div>
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost mc-btn-green">Get a Free Mendocino Assessment →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ PEST PRESSURE -->
+  <section class="mc-pests">
+    <span class="mc-label">Mendocino's Most Common Pests</span>
+    <h2 class="mc-h2">Coastal fog, Victorian wood, and<br>the Pacific headland environment.</h2>
+    <p class="mc-sub">Mendocino's pest profile is dominated by moisture-driven species in ways that even Fort Bragg — just ten miles north — doesn't quite match. The headland's direct Pacific exposure and the concentration of historic wooden structures creates California's most challenging coastal residential pest environment. These are the six pests that generate the most service calls from Mendocino and surrounding coastal communities.</p>
+
+    <div class="mc-pest-grid">
+      <div class="mc-pest-card">
+        <span class="mc-pest-icon">🐜</span>
+        <h3>Carpenter Ants — The Structural Threat</h3>
+        <p>Carpenter ants are Mendocino's most consequential pest — and the Pacific fog is the reason. The marine layer keeps Mendocino's Victorian wood perpetually damp: sill plates, window frames, deck joists, and the structural timbers of 150-year-old buildings softened by generations of fog exposure provide ideal carpenter ant gallery conditions. A carpenter ant infestation in a Mendocino Victorian isn't just a nuisance — it's a structural and historic preservation concern. Treatment must reach satellite colonies inside the wood, not just foragers on the surface.</p>
+      </div>
+      <div class="mc-pest-card">
+        <span class="mc-pest-icon">🐀</span>
+        <h3>Rodents — Old Buildings &amp; Village Environment</h3>
+        <p>Mendocino's historic buildings — many with original foundations dating to the 1860s and 1870s — have accumulated rodent entry points over generations. The village's compact layout, restaurant and food service density, and the connectivity of adjacent older structures creates a rodent environment where populations travel easily between buildings and exploit the entry points that 150 years of settlement have created. Crawl spaces in Mendocino's older structures are among the most complex we access on the Mendocino Coast.</p>
+      </div>
+      <div class="mc-pest-card">
+        <span class="mc-pest-icon">🪲</span>
+        <h3>Earwigs — Coastal Gardens Year-Round</h3>
+        <p>Mendocino's coastal gardens — the lush, fog-watered plantings that surround the village's Victorian homes and B&amp;Bs — sustain earwig populations year-round. The perpetual maritime moisture means earwig habitat never dries out between seasons. Earwigs enter Mendocino homes through ground-level gaps in spring and fall, sometimes in very large numbers from properties with dense foundation plantings. The fog that makes Mendocino's gardens beautiful also makes them perpetual earwig habitat.</p>
+      </div>
+      <div class="mc-pest-card">
+        <span class="mc-pest-icon">🐛</span>
+        <h3>Silverfish — Damp Walls &amp; Historic Interiors</h3>
+        <p>Silverfish are an understated but genuinely present pest in Mendocino's older homes — establishing in the wall voids, attic spaces, and original plaster walls that the coastal fog keeps persistently damp. They feed on paper, original wallpaper, historic book collections, and the natural fabric furnishings that characterise Mendocino's Victorian interior aesthetic. In an historic village where interior preservation matters, a silverfish population in a 150-year-old wall cavity is not a trivial concern.</p>
+      </div>
+      <div class="mc-pest-card">
+        <span class="mc-pest-icon">🕷️</span>
+        <h3>Cellar Spiders &amp; Crawl Space Pests</h3>
+        <p>Mendocino's damp, fog-saturated crawl spaces are some of the most challenging on the California coast — narrow Victorian-era configurations with persistent humidity that maintains active pest populations year-round. Cellar spiders, silverfish, and general moisture-loving insects establish in these spaces continuously. The combination of difficult access, historic construction, and perpetual coastal damp makes Mendocino crawl spaces a specialised service that requires coastal-specific experience.</p>
+      </div>
+      <div class="mc-pest-card">
+        <span class="mc-pest-icon">🐛</span>
+        <h3>Bed Bugs — B&amp;B &amp; Inn Turnover</h3>
+        <p>Mendocino's exceptional tourism profile — California's most visited bed-and-breakfast destination — means its inns, vacation rentals, and boutique hotels experience among the highest guest turnover on the North Coast. Every new guest represents a potential bed bug introduction, and the village's historic rooms with original wood furnishings, antique mattress frames, and period woodwork provide extensive harborage that modern hotel rooms don't offer. Regular inspection cycles are essential for Mendocino's hospitality properties.</p>
+      </div>
+    </div>
+
+    <div class="mc-pests-cta">
+      <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost mc-btn-green">Get a Free Mendocino Assessment →</a>
+    </div>
+  </section>
+
+  <!-- ⑤ SERVICES -->
+  <section class="mc-services">
+    <div class="mc-services-head">
+      <span class="mc-label">Our Mendocino Services</span>
+      <h2 class="mc-h2">Coastal pest control for<br><em>California's most historic village.</em></h2>
+      <p class="mc-sub" style="max-width:580px;">From our Fort Bragg office on S. Main Street we serve Mendocino village and the surrounding coastal corridor — with the coastal-specific expertise, historic-structure knowledge, and hospitality discretion that this exceptional community requires.</p>
+    </div>
+    <div class="mc-svc-grid">
+
+      <div class="mc-svc-card">
+        <span class="mc-svc-icon">🐜</span>
+        <h3>Carpenter Ant Control</h3>
+        <p>The most critical service for Mendocino's historic Victorian and Craftsman properties. Non-repellent professional products that workers carry to satellite colonies inside fog-damp wood. Moisture source assessment as part of every treatment — addressing the underlying driver, not just the pest. Historic structure-aware treatment placement preserving original materials wherever possible.</p>
+        <a href="ant-control.php" target="_blank" rel="noopener" class="mc-svc-link">Ant Control →</a>
+      </div>
+
+      <div class="mc-svc-card">
+        <span class="mc-svc-icon">🐀</span>
+        <h3>Rodent Control</h3>
+        <p>Exclusion-first rodent management for Mendocino's historic buildings — identifying and sealing the entry points that generations of settlement have created in original foundations, sill plates, and wall structures. Tamper-resistant monitoring. Commercial rodent management for Mendocino's restaurants and food service with health department documentation.</p>
+        <a href="general-pest-control.php" target="_blank" rel="noopener" class="mc-svc-link">Rodent Control →</a>
+      </div>
+
+      <div class="mc-svc-card">
+        <span class="mc-svc-icon">🐛</span>
+        <h3>Bed Bug Inspection &amp; Treatment</h3>
+        <p>Scheduled room inspection cycles for Mendocino's inns and B&amp;Bs — timed around your booking calendar. Immediate response for guest complaints with discreet treatment between check-in and check-out. For Mendocino's historic rooms with antique furnishings and period woodwork, bed bug inspection requires specific expertise in identifying harborage within Victorian interior contexts.</p>
+        <a href="bed-bug-removal.php" target="_blank" rel="noopener" class="mc-svc-link">Bed Bug Removal →</a>
+      </div>
+
+      <div class="mc-svc-card">
+        <span class="mc-svc-icon">🪲</span>
+        <h3>Earwig &amp; General Pest Control</h3>
+        <p>Perimeter moisture zone treatment, ground-level gap sealing, and exterior granular application for Mendocino's fog-sustained coastal garden earwig populations. Year-round management recommended — the marine climate never creates a true dormant season for moisture-loving species in Mendocino village.</p>
+        <a href="general-pest-control.php" target="_blank" rel="noopener" class="mc-svc-link">General Pest Control →</a>
+      </div>
+
+      <div class="mc-svc-card">
+        <span class="mc-svc-icon">🕷️</span>
+        <h3>Spider &amp; Crawl Space Control</h3>
+        <p>Cellar spider web removal and residual treatment in Mendocino's characteristically narrow, damp Victorian-era crawl spaces. Black widow inspection in garages and outbuildings. Moisture assessment as part of every crawl space visit — addressing the coastal root cause of Mendocino's crawl space pest pressure.</p>
+        <a href="/spider-control" target="_blank" rel="noopener" class="mc-svc-link">Spider Control →</a>
+      </div>
+
+      <div class="mc-svc-card">
+        <span class="mc-svc-icon">🐾</span>
+        <h3>Crawl Space Treatment</h3>
+        <p>Mendocino's Victorian-era crawl spaces — some of the most challenging access environments on the Mendocino Coast — require coastal-specific expertise. Full access inspection, pest treatment, moisture assessment, exclusion work, and written report. Documentation valuable for historic property owners and vacation rental managers maintaining compliance records.</p>
+        <a href="/crawl-space-treatment" target="_blank" rel="noopener" class="mc-svc-link">Crawl Space →</a>
+      </div>
+
+      <div class="mc-svc-card">
+        <span class="mc-svc-icon">🐝</span>
+        <h3>Wasp &amp; Bee Removal</h3>
+        <p>Complete nest removal for paper wasps and yellowjackets on Mendocino residential and commercial properties. Honey bees relocated to Mendocino Coast beekeepers wherever possible. Same-day response for nests affecting Mendocino's outdoor seating areas, inn gardens, and B&amp;B terraces during the tourist season.</p>
+        <a href="/wasp-and-bee-removal" target="_blank" rel="noopener" class="mc-svc-link">Wasp &amp; Bee Removal →</a>
+      </div>
+
+      <div class="mc-svc-card">
+        <span class="mc-svc-icon">🪳</span>
+        <h3>Cockroach Control</h3>
+        <p>Targeted gel bait for German cockroach elimination in Mendocino's restaurants, café kitchens, and vacation rental properties. Health department documentation for Mendocino County Environmental Health inspections. No broadcast spray — precision placement in harborage zones appropriate for Mendocino's food service and accommodation environments.</p>
+        <a href="cockroach-control.php" target="_blank" rel="noopener" class="mc-svc-link">Cockroach Control →</a>
+      </div>
+
+      <div class="mc-svc-card">
+        <span class="mc-svc-icon">📅</span>
+        <h3>Year-Round Protection Plan</h3>
+        <p>Mendocino's coastal pest pressure has no off-season — carpenter ants, earwigs, and silverfish are active twelve months of the year in the perpetual fog. Quarterly management with unlimited between-visit callbacks maintains year-round protection for Mendocino's permanent residents and ongoing seasonal maintenance for vacation property owners.</p>
+        <a href="all-seasons-pest-control.php" target="_blank" rel="noopener" class="mc-svc-link">Seasonal Plan →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑥ PHOTOS -->
+  <div class="mc-photos">
+    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&auto=format&fit=crop&q=80"
+         alt="Mendocino coastal headland California — Parker Pest Pro coast pest control"
+         class="mc-photo" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=800&auto=format&fit=crop&q=80"
+         alt="Parker Pest Pro technician inspection Mendocino CA historic village"
+         class="mc-photo" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800&auto=format&fit=crop&q=80"
+         alt="Professional pest control coastal Mendocino California historic homes"
+         class="mc-photo" loading="lazy">
+  </div>
+
+  <!-- ⑦ WHY PARKER -->
+  <section class="mc-why">
+    <div class="mc-why-head">
+      <span class="mc-label">Why Mendocino Chooses Parker Pest Pro</span>
+      <h2 class="mc-h2">Coastal pest control built for<br><em>Mendocino's historic character.</em></h2>
+    </div>
+
+    <div class="mc-why-grid">
+      <div class="mc-why-card">
+        <div class="mc-why-icon">🏚️</div>
+        <h3>Historic Structure Expertise</h3>
+        <p>Mendocino's Victorian and Craftsman buildings require pest management that understands 150-year-old construction — original plaster walls, post-and-pier foundations, hand-hewn timber framing, and crawl space configurations that predate modern building standards. We've been working in Mendocino's historic structures from our Fort Bragg office for over 23 years. That experience is not replicable from a service manual — it comes from decades of coastal work in buildings that have weathered 150 Pacific winters.</p>
+      </div>
+      <div class="mc-why-card">
+        <div class="mc-why-icon">🌊</div>
+        <h3>Coastal Pest Expertise — Not Inland Thinking</h3>
+        <p>The fog-driven pest profile of Mendocino village — carpenter ants, silverfish, earwigs, cellar spiders — is categorically different from what inland Mendocino County communities face. Treatments calibrated for Ukiah's dry inland heat are inappropriate for Mendocino's persistent marine moisture. Our Fort Bragg team is calibrated for the coast — products selected for coastal humidity, placement designed for fog-damp wood environments, and timing adjusted for a climate with no true dry season.</p>
+      </div>
+      <div class="mc-why-card">
+        <div class="mc-why-icon">🏨</div>
+        <h3>Hospitality Discretion for Mendocino's Inns</h3>
+        <p>Mendocino's inns and B&amp;Bs require pest control that is invisible to guests — unmarked vehicles, after-hours service timed around check-in and check-out, communication with property managers rather than front desk staff, and documentation maintained in formats guests never encounter. The Mendocino hospitality standard is high — we match it. Our B&amp;B and inn clients in Mendocino trust us specifically because our service is never visible to their guests.</p>
+      </div>
+      <div class="mc-why-card">
+        <div class="mc-why-icon">🐟</div>
+        <h3>Big River &amp; Coastal Watershed Responsible</h3>
+        <p>Mendocino sits at the mouth of Big River — a pristine coastal watershed that flows through a protected state park and supports steelhead and salmon. Every product we use in Mendocino is reviewed for Big River and coastal watershed compatibility. Buffer zones around the river mouth, coastal bluff vegetation, and drainage channels from the headland. The Big River watershed that frames Mendocino's southern approach is protected in every service call we make in the village.</p>
+      </div>
+      <div class="mc-why-card">
+        <div class="mc-why-icon">⚡</div>
+        <h3>Response from Fort Bragg</h3>
+        <p>Our Fort Bragg office at 684 S. Main Street is just ten miles north of Mendocino — making same-day response available across the village when you call (707) 962-7015 before noon. For commercial clients including Mendocino's inns, restaurants, and vacation rentals, same-day emergency response is available for urgent situations. We travel Highway 1 to Mendocino regularly as part of our coastal service route.</p>
+      </div>
+      <div class="mc-why-card">
+        <div class="mc-why-icon">🔁</div>
+        <h3>Guaranteed Results</h3>
+        <p>If pests return between visits, we return and treat at no additional charge. For Mendocino's year-round fog-driven pest pressure, our between-visit guarantee means any carpenter ant resurgence, earwig entry, or pest issue between quarterly visits is addressed promptly. Historic Mendocino homes deserve pest control that stands behind its work — and that is precisely what our guarantee provides.</p>
+      </div>
+    </div>
+
+    <div class="mc-testimonials">
+      <div class="mc-test">
+        <span class="mc-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="mc-test-text">"Carpenter ants had gotten into the sill plates and window frames of our 1880s Victorian — the coastal fog just keeps everything damp. Parker found satellite colonies inside the framing that we never would have located ourselves, treated properly, and gave us a real moisture assessment of the contributing conditions. Two years without a carpenter ant recurrence. They genuinely understand historic coastal wood construction."</span>
+        <span class="mc-test-name">Eleanor &amp; James R.</span>
+        <span class="mc-test-city">Mendocino, CA · Google Review</span>
+      </div>
+      <div class="mc-test">
+        <span class="mc-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="mc-test-text">"We run an inn on the Mendocino headland and pest control is absolutely critical for our reviews. Parker handles our programme with complete discretion — arrives before guests wake, leaves before they appear, and their documentation is always current when we need it. In three years we have had zero guest reviews mentioning any pest issue. That track record is our whole reason for staying with them."</span>
+        <span class="mc-test-name">Margaret C.</span>
+        <span class="mc-test-city">Mendocino, CA · Inn Operator · Google Review</span>
+      </div>
+      <div class="mc-test">
+        <span class="mc-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="mc-test-text">"Our Victorian cottage had earwigs every spring — coming through the foundation in numbers. Parker treated the exterior perimeter, sealed the main entry gaps under the siding, and the indoor earwig problem essentially disappeared. They understood immediately that the coastal garden beds right against our foundation were the primary source. No company we'd tried before even made that connection."</span>
+        <span class="mc-test-name">Susan K.</span>
+        <span class="mc-test-city">Mendocino, CA · Google Review</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑧ NEARBY -->
+  <section class="mc-nearby">
+    <div class="mc-nearby-head">
+      <span class="mc-label">Also Serving Nearby Communities</span>
+      <h2 class="mc-h2">We serve Mendocino and the full<br>Mendocino Coast corridor.</h2>
+      <p class="mc-sub" style="max-width:560px;">Our Fort Bragg team covers the Mendocino Coast from Westport to Elk — serving Caspar, Little River, Albion, and all coastal communities along the Highway 1 corridor, plus inland Mendocino County through our Ukiah office.</p>
+    </div>
+    <div class="mc-nearby-grid">
+      <a href="fort-bragg-ca.php" target="_blank" rel="noopener" class="mc-nearby-card">
+        <span class="mc-nearby-icon">📍</span>
+        <div><span class="mc-nearby-name">Fort Bragg</span><span class="mc-nearby-county">Mendocino Coast</span></div>
+      </a>
+      <a href="gualala-ca.php" target="_blank" rel="noopener" class="mc-nearby-card">
+        <span class="mc-nearby-icon">📍</span>
+        <div><span class="mc-nearby-name">Gualala</span><span class="mc-nearby-county">Mendocino County</span></div>
+      </a>
+      <a href="ukiah-ca.php" target="_blank" rel="noopener" class="mc-nearby-card">
+        <span class="mc-nearby-icon">📍</span>
+        <div><span class="mc-nearby-name">Ukiah</span><span class="mc-nearby-county">Mendocino County</span></div>
+      </a>
+      <a href="willits-ca.php" target="_blank" rel="noopener" class="mc-nearby-card">
+        <span class="mc-nearby-icon">📍</span>
+        <div><span class="mc-nearby-name">Willits</span><span class="mc-nearby-county">Mendocino County</span></div>
+      </a>
+      <a href="boonville-ca.php" target="_blank" rel="noopener" class="mc-nearby-card">
+        <span class="mc-nearby-icon">📍</span>
+        <div><span class="mc-nearby-name">Boonville</span><span class="mc-nearby-county">Anderson Valley</span></div>
+      </a>
+      <a href="redwood-valley-ca.php" target="_blank" rel="noopener" class="mc-nearby-card">
+        <span class="mc-nearby-icon">📍</span>
+        <div><span class="mc-nearby-name">Redwood Valley</span><span class="mc-nearby-county">Mendocino County</span></div>
+      </a>
+      <a href="lakeport-ca.php" target="_blank" rel="noopener" class="mc-nearby-card">
+        <span class="mc-nearby-icon">📍</span>
+        <div><span class="mc-nearby-name">Lakeport</span><span class="mc-nearby-county">Lake County</span></div>
+      </a>
+      <a href="cloverdale-ca.php" target="_blank" rel="noopener" class="mc-nearby-card">
+        <span class="mc-nearby-icon">📍</span>
+        <div><span class="mc-nearby-name">Cloverdale</span><span class="mc-nearby-county">Sonoma County</span></div>
+      </a>
+    </div>
+    <div style="text-align:center;">
+      <a href="/service-areas" target="_blank" rel="noopener" class="btn btn-ghost mc-btn-green">View All 18 Service Areas →</a>
+    </div>
+  </section>
+
+  <!-- ⑨ ECO -->
+  <div class="mc-eco">
+    <span class="mc-eco-icon">🌊</span>
+    <div class="mc-eco-body">
+      <h3>Big River &amp; Mendocino Coast Compatible — Every Treatment in Mendocino Village</h3>
+      <p>Mendocino sits at the mouth of Big River — a pristine coastal watershed flowing through Mendocino Headlands State Park. Every product we use in Mendocino is reviewed for Big River and coastal ecosystem compatibility. Buffer zones around the river mouth, headland bluff vegetation, and coastal drainage. Low-aquatic-toxicity formulations throughout. The coastal wilderness that frames Mendocino village matters as much as the village itself — and our pest control approach protects both. Learn more about our <a href="eco-friendly-pest-control.php" target="_blank" rel="noopener">full eco-friendly approach</a>.</p>
+    </div>
+    <div class="mc-eco-pills">
+      <span class="mc-eco-pill">🐟 Big River Safe</span>
+      <span class="mc-eco-pill">🌿 Coastal Ecosystem</span>
+      <span class="mc-eco-pill">🐾 Pet &amp; Child Safe</span>
+      <span class="mc-eco-pill">🎯 Targeted IPM</span>
+    </div>
+  </div>
+
+  <!-- ⑩ FAQ -->
+  <section class="mc-faq">
+    <div class="mc-faq-head">
+      <span class="mc-label">Mendocino Pest Control FAQ</span>
+      <h2 class="mc-h2">Questions from Mendocino homeowners,<br>inn operators, and vacation rental owners.</h2>
+    </div>
+    <div class="mc-faq-grid">
+
+      <div class="mc-faq-card">
+        <span class="mc-faq-q">Why are carpenter ants so much worse in Mendocino than in inland communities?</span>
+        <p class="mc-faq-a">Because the Pacific fog keeps Mendocino's wood perpetually damp — and carpenter ants excavate galleries specifically in moisture-softened wood. Mendocino's Victorian structures, many over 150 years old, have generations of fog exposure embedded in their sill plates, window frames, and structural timbers. The fog doesn't stop in summer as it does inland — creating a twelve-month carpenter ant environment rather than a seasonal one. The effective treatment for Mendocino carpenter ants must reach satellite colonies inside the wood, address moisture sources driving infestation, and be calibrated for the higher ambient humidity of the coastal environment. Inland spray treatments are not appropriate here.</p>
+      </div>
+
+      <div class="mc-faq-card">
+        <span class="mc-faq-q">How do you manage pest control discreetly for Mendocino's inns and B&amp;Bs?</span>
+        <p class="mc-faq-a">We schedule inn and B&amp;B service before guests are active in the morning — typically 6:30–8am before breakfast service. We arrive in unmarked vehicles and wear non-branded work attire where requested. We communicate exclusively with property managers and owners, not guest-facing staff. Service records are maintained digitally for property manager access. For room inspections, we work with housekeeping scheduling to access rooms between check-out and check-in without any guest encounter. The entire service is designed to be invisible to Mendocino's visitors — which is exactly what the Mendocino hospitality standard requires.</p>
+      </div>
+
+      <div class="mc-faq-card">
+        <span class="mc-faq-q">Are your products safe near Big River and the Mendocino coast?</span>
+        <p class="mc-faq-a">Yes — Big River watershed compatibility is mandatory for every Mendocino service. We avoid products with high aquatic toxicity near the river mouth, coastal bluff drainages, and headland vegetation. All products are selected for compatibility with Mendocino Headlands State Park's adjacent coastal ecosystem. We follow strict buffer zone guidelines and use Bti as our only mosquito larvicide near any water feature — completely safe for all aquatic organisms, birds, and the coastal wildlife that makes Mendocino's surrounding environment exceptional.</p>
+      </div>
+
+      <div class="mc-faq-card">
+        <span class="mc-faq-q">Do you handle pest control for Mendocino vacation rental properties?</span>
+        <p class="mc-faq-a">Yes — vacation rental properties are a significant part of our Mendocino service area. We offer pre-arrival inspections before seasonal occupancy, regular maintenance programmes timed to booking calendars, and immediate response for any guest-reported pest situation. For vacation property owners who live elsewhere and manage their Mendocino property remotely, we can coordinate directly with your property manager or cleaning service for access and scheduling. Written inspection reports are provided after every visit for your records.</p>
+      </div>
+
+      <div class="mc-faq-card">
+        <span class="mc-faq-q">How quickly can you respond to a Mendocino pest emergency?</span>
+        <p class="mc-faq-a">Our Fort Bragg office at 684 S. Main Street is approximately ten miles north of Mendocino — making same-day response available across Mendocino village when you call (707) 962-7015 before noon. We travel Highway 1 to Mendocino regularly as part of our coastal service route. For inn and B&amp;B commercial clients with a guest-reported pest situation or an upcoming inspection, we prioritise emergency response. Call directly — do not use the web form for urgent situations.</p>
+      </div>
+
+      <div class="mc-faq-card">
+        <span class="mc-faq-q">Do you serve Little River, Caspar, Albion, and communities around Mendocino?</span>
+        <p class="mc-faq-a">Yes — our Fort Bragg team serves the full Highway 1 coastal corridor from Westport in the north through Fort Bragg, Caspar, Mendocino, Little River, Albion, and Elk. All of these communities share Mendocino's coastal fog pest environment and benefit from our coastal-specific approach. Call (707) 962-7015 to confirm same-day availability for your specific address — we travel the coastal highway corridor regularly throughout the week.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑪ CTA + FORM -->
+  <section class="mc-cta">
+    <div class="mc-cta-inner">
+      <div class="mc-cta-left">
+        <span class="mc-label">Your Mendocino Coast Pest Control Team</span>
+        <h2 class="mc-h2">Get a free inspection for<br>your <em>Mendocino property</em> today.</h2>
+        <p class="mc-sub" style="margin-bottom:36px;">Same-day response available across Mendocino village and the surrounding coastal corridor. Call our Fort Bragg office or complete the form — our coastal team will be in touch within 1 hour during business hours.</p>
+
+        <div class="mc-cta-info">
+          <div class="mc-cta-detail">
+            <span class="mc-cta-detail-icon">📞</span>
+            <div>
+              <span class="mc-cta-detail-label">Fort Bragg Office — Serves Mendocino</span>
+              <a href="tel:7079627015" class="mc-cta-detail-val">(707) 962-7015</a>
+            </div>
+          </div>
+          <div class="mc-cta-detail">
+            <span class="mc-cta-detail-icon">📍</span>
+            <div>
+              <span class="mc-cta-detail-label">Serving Mendocino &amp; Coastal Corridor</span>
+              <span class="mc-cta-detail-val" style="font-size:14px;color:#0c1a0c !important;font-weight:500;">Mendocino · Caspar · Little River · Albion · Elk</span>
+            </div>
+          </div>
+          <div class="mc-cta-detail">
+            <span class="mc-cta-detail-icon">🕐</span>
+            <div>
+              <span class="mc-cta-detail-label">Response Time</span>
+              <span class="mc-cta-detail-val" style="font-size:14px;color:#0c1a0c !important;font-weight:500;">Same-day available — 10 miles from Fort Bragg</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://maps.app.goo.gl/QkH29EH1HegFXGNM8" target="_blank" rel="noopener" class="mc-review-link">
+          <span class="mc-review-stars">⭐⭐⭐⭐⭐</span>
+          <span class="mc-review-text">
+            <strong>4.9★ on Google</strong>
+            Leave us a review — Fort Bragg / Mendocino Coast
+          </span>
+        </a>
+      </div>
+
+      <div>
+        <div class="mc-form-card" id="mcFormCard">
+          <div class="mc-form-head">
+            <div>
+              <span class="mc-form-title">Free Mendocino Inspection</span>
+              <span class="mc-form-sub">Mendocino Coast · Same-day available · 1-hour response</span>
+            </div>
+            <span class="mc-form-badge">📍 Mendocino</span>
+          </div>
+
+          <form id="mcContactForm" action="https://formspree.io/f/xgorbaba" method="POST">
+            <div class="mc-field-row">
+              <div class="mc-field-group">
+                <label class="mc-field-label" for="mc_fname">First Name</label>
+                <input class="mc-field-input" type="text" id="mc_fname" name="first_name" placeholder="John" required>
+              </div>
+              <div class="mc-field-group">
+                <label class="mc-field-label" for="mc_lname">Last Name</label>
+                <input class="mc-field-input" type="text" id="mc_lname" name="last_name" placeholder="Smith" required>
+              </div>
+            </div>
+            <div class="mc-field-row">
+              <div class="mc-field-group">
+                <label class="mc-field-label" for="mc_email">Email</label>
+                <input class="mc-field-input" type="email" id="mc_email" name="email" placeholder="john@email.com" required>
+              </div>
+              <div class="mc-field-group">
+                <label class="mc-field-label" for="mc_phone">Phone</label>
+                <input class="mc-field-input" type="tel" id="mc_phone" name="phone" placeholder="(707) 000-0000" required>
+              </div>
+            </div>
+            <div class="mc-field-group">
+              <label class="mc-field-label" for="mc_address">Property Address <span class="mc-field-opt">(optional)</span></label>
+              <input class="mc-field-input" type="text" id="mc_address" name="address" placeholder="123 Main St, Mendocino, CA">
+            </div>
+            <div class="mc-field-group">
+              <label class="mc-field-label" for="mc_service">Service Needed</label>
+              <select class="mc-field-input mc-field-select" id="mc_service" name="service" required>
+                <option value="" disabled selected>What can we help with?</option>
+                <option>Carpenter Ants — Victorian / historic wood</option>
+                <option>Rodents — old building</option>
+                <option>Bed Bugs — inn / B&amp;B / vacation rental</option>
+                <option>Earwigs — coastal garden</option>
+                <option>Silverfish — damp walls</option>
+                <option>Spiders / Crawl Space</option>
+                <option>Cockroaches — restaurant / food service</option>
+                <option>Wasps or Bees</option>
+                <option>Seasonal Protection Plan</option>
+                <option>Inn / B&amp;B Commercial Programme</option>
+                <option>General inspection — not sure</option>
+              </select>
+            </div>
+            <div class="mc-field-group">
+              <label class="mc-field-label" for="mc_msg">Tell Us More <span class="mc-field-opt">(optional)</span></label>
+              <textarea class="mc-field-input mc-field-textarea" id="mc_msg" name="message" placeholder="Historic Victorian or Craftsman home? Inn, B&amp;B, or vacation rental? Year-round resident or seasonal? How old is the building? Foundation style? What pests are you dealing with and where? The more you share about your Mendocino property, the better prepared we'll be..."></textarea>
+            </div>
+            <input type="hidden" name="location" value="Mendocino, CA">
+            <input type="hidden" name="office" value="Fort Bragg — (707) 962-7015">
+            <button type="submit" class="mc-form-submit" id="mcSubmitBtn">
+              <span id="mcBtnText">Request Free Mendocino Inspection →</span>
+              <span id="mcBtnLoad" style="display:none;">Sending your request...</span>
+            </button>
+            <p class="mc-form-privacy">🔒 Private &amp; never shared · No spam · No obligation</p>
+          </form>
+
+          <div class="mc-thankyou" id="mcThankYou" style="display:none;">
+            <span class="mc-thankyou__icon">✅</span>
+            <span class="mc-thankyou__title">Request Received!</span>
+            <p class="mc-thankyou__msg">Our Fort Bragg coastal team will be in touch within <strong>1 hour</strong> during business hours. Same-day inspection available across Mendocino village.</p>
+            <div style="background:#edf5ed;border-radius:14px;padding:22px 24px;text-align:center;">
+              <p style="font-size:11px;font-weight:600;color:#8fa88f;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;">Or call us direct</p>
+              <a href="tel:7079627015" style="font-size:22px;font-weight:800;color:#2a7a2a;display:block;">(707) 962-7015</a>
+              <p style="font-size:12px;color:#4a5e4a;margin-top:4px;margin-bottom:0;">Fort Bragg office · 10 miles north · Serving Mendocino Coast</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  var form=document.getElementById('mcContactForm'),thanks=document.getElementById('mcThankYou'),btnText=document.getElementById('mcBtnText'),btnLoad=document.getElementById('mcBtnLoad'),btn=document.getElementById('mcSubmitBtn');
+  if(!form)return;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();btnText.style.display='none';btnLoad.style.display='inline';btn.disabled=true;btn.style.opacity='.72';
+    fetch('https://formspree.io/f/xgorbaba',{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
+    .then(function(r){
+      if(r.ok){form.style.transition='opacity .3s ease';form.style.opacity='0';setTimeout(function(){form.style.display='none';thanks.style.display='block';thanks.style.opacity='0';thanks.style.transition='opacity .35s ease';setTimeout(function(){thanks.style.opacity='1'},20);thanks.scrollIntoView({behavior:'smooth',block:'center'})},300)}
+      else{btnText.textContent='Something went wrong — please try again';btnText.style.display='inline';btnLoad.style.display='none';btn.disabled=false;btn.style.opacity='1';btn.style.background='#c0392b'}
+    }).catch(function(){btnText.textContent='Connection error — please try again';btnText.style.display='inline';btnLoad.style.display='none';btn.disabled=false;btn.style.opacity='1';btn.style.background='#c0392b'});
+  });
+})();
+</script>

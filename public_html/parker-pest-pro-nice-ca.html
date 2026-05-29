@@ -1,0 +1,724 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+.nc-page*,.nc-page *::before,.nc-page *::after{box-sizing:border-box}
+.nc-page{font-family:'Poppins',sans-serif;color:#0c1a0c;line-height:1.6;width:100%;display:block}
+.nc-page a{text-decoration:none}.nc-page img{display:block;max-width:100%}
+.nc-page h1,.nc-page h2,.nc-page h3,.nc-page h4{margin:0;padding:0}
+.nc-page ul{list-style:none;margin:0;padding:0}
+.nc-page p{margin:0 0 16px 0;padding:0}.nc-page p:last-child{margin-bottom:0}
+
+.nc-label{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#2a7a2a !important;margin-bottom:14px;display:block}
+.nc-h2{font-size:42px;font-weight:700;color:#0c1a0c !important;line-height:1.15;margin-bottom:16px;display:block}
+.nc-h2 em{font-style:normal;color:#2a7a2a}
+.nc-sub{font-size:16px;font-weight:300;color:#4a5e4a !important;line-height:1.75;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:'Poppins',sans-serif;text-decoration:none;transition:background .25s,transform .25s,box-shadow .25s,border-color .25s}
+.btn-ghost{border-radius:10px}
+.nc-btn-green{display:inline-flex;align-items:center;gap:10px;background:#2a7a2a;color:#ffffff !important;padding:14px 30px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 6px 24px rgba(42,122,42,.32);transition:background .25s,transform .25s,box-shadow .25s}
+.nc-btn-green:hover{background:#3da83d;transform:translateY(-2px);box-shadow:0 10px 32px rgba(42,122,42,.45)}
+.nc-btn-outline-dark{display:inline-flex;align-items:center;gap:10px;border:1.5px solid rgba(255,255,255,.32);color:#ffffff !important;padding:14px 26px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:500;text-decoration:none;transition:border-color .25s,background .25s}
+.nc-btn-outline-dark:hover{border-color:rgba(255,255,255,.65);background:rgba(255,255,255,.07)}
+
+/* HERO */
+.nc-hero{width:100%;padding:130px 6% 110px;background-color:#061a10;background-image:linear-gradient(135deg,rgba(6,26,16,.97) 0%,rgba(12,44,24,.90) 55%,rgba(42,122,42,.22) 100%),url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1800&auto=format&fit=crop&q=80');background-size:cover;background-position:center 30%;display:grid;grid-template-columns:1fr 420px;gap:64px;align-items:center}
+.nc-hero__eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(232,200,58,.12);border:1px solid rgba(232,200,58,.3);border-radius:40px;padding:6px 18px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#e8c83a !important;margin-bottom:26px}
+.nc-hero__dot{width:7px;height:7px;border-radius:50%;background:#e8c83a;animation:nc-pulse 2s infinite}
+@keyframes nc-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.5)}}
+.nc-hero h1{font-size:54px;font-weight:700;line-height:1.1;color:#ffffff !important;margin-bottom:22px;display:block}
+.nc-hero h1 em{font-style:normal;color:#3da83d}
+.nc-hero__sub{font-size:17px;font-weight:300;color:rgba(255,255,255,.65) !important;max-width:520px;margin-bottom:36px;line-height:1.75;display:block}
+.nc-hero__ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+.nc-hero__trust{display:flex;gap:10px;flex-wrap:wrap}
+.nc-trust-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:40px;padding:7px 14px;font-size:12px;font-weight:400;color:rgba(255,255,255,.76) !important}
+.nc-hero__card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:36px 32px}
+.nc-hero__card-title{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#e8c83a !important;margin-bottom:22px;display:flex;align-items:center;gap:8px}
+.nc-info-row{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;margin-bottom:10px;transition:border-color .2s}
+.nc-info-row:hover{border-color:rgba(42,122,42,.45)}
+.nc-info-icon{font-size:1.1rem;flex-shrink:0;margin-top:2px}
+.nc-info-name{font-size:14px;font-weight:600;color:rgba(255,255,255,.88) !important;display:block;margin-bottom:2px}
+.nc-info-desc{font-size:11px;font-weight:300;color:rgba(255,255,255,.42) !important;display:block}
+.nc-info-row:last-of-type{margin-bottom:22px}
+.nc-hero__card-cta{display:block;text-align:center;background:#2a7a2a;color:#ffffff !important;padding:16px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 4px 20px rgba(42,122,42,.4);margin-bottom:12px;transition:background .2s,transform .2s}
+.nc-hero__card-cta:hover{background:#3da83d;transform:translateY(-2px)}
+.nc-hero__card-note{text-align:center;font-size:11px;color:rgba(255,255,255,.35) !important;display:block}
+
+/* STATS */
+.nc-stats{width:100%;background:#2a7a2a;padding:32px 6%;display:grid;grid-template-columns:repeat(5,1fr)}
+.nc-stat{text-align:center;padding:10px 16px;border-right:1px solid rgba(255,255,255,.2)}
+.nc-stat:last-child{border-right:none}
+.nc-stat__num{font-size:36px;font-weight:700;color:#ffffff !important;line-height:1;margin-bottom:5px;display:block}
+.nc-stat__label{font-size:10px;font-weight:400;color:rgba(255,255,255,.75) !important;text-transform:uppercase;letter-spacing:1.5px;display:block}
+
+/* LOCAL */
+.nc-local{width:100%;background:#ffffff;padding:100px 6%;display:block}
+.nc-local-head{margin-bottom:60px}
+.nc-local-wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.nc-local-img{width:100%;height:480px;object-fit:cover;object-position:center;border-radius:20px;box-shadow:0 20px 60px rgba(12,26,12,.14);display:block}
+.nc-local-points{display:flex;flex-direction:column;gap:18px;margin-top:28px;margin-bottom:32px}
+.nc-local-point{display:flex;align-items:flex-start;gap:16px;background:#f5f8f5;border:1.5px solid #e8ede8;border-radius:14px;padding:22px;transition:border-color .25s,transform .2s}
+.nc-local-point:hover{border-color:rgba(42,122,42,.3);transform:translateX(4px)}
+.nc-local-point-icon{width:46px;height:46px;border-radius:12px;background:#edf5ed;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;transition:background .25s}
+.nc-local-point:hover .nc-local-point-icon{background:#2a7a2a}
+.nc-local-point h3{font-size:15px;font-weight:700;color:#0c1a0c !important;margin-bottom:5px;display:block}
+.nc-local-point p{font-size:13px;font-weight:300;color:#4a5e4a !important;line-height:1.65;margin-bottom:0}
+
+/* PESTS */
+.nc-pests{width:100%;background:#0c1a0c;padding:100px 6%;display:block}
+.nc-pests .nc-label{color:#e8c83a !important}
+.nc-pests .nc-h2{color:#ffffff !important}
+.nc-pests .nc-sub{color:rgba(255,255,255,.52) !important;max-width:560px;margin-bottom:56px}
+.nc-pest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.nc-pest-card{background:#132613;border:1px solid #1e4a1e;border-radius:18px;padding:34px 28px;transition:border-color .25s,transform .25s}
+.nc-pest-card:hover{border-color:#2a7a2a;transform:translateY(-4px)}
+.nc-pest-icon{font-size:2rem;margin-bottom:16px;display:block}
+.nc-pest-card h3{font-size:16px;font-weight:700;color:#ffffff !important;margin-bottom:10px;display:block}
+.nc-pest-card p{font-size:13px;font-weight:300;color:rgba(255,255,255,.58) !important;line-height:1.7;margin-bottom:0}
+.nc-pests-cta{margin-top:52px;text-align:center}
+
+/* SERVICES */
+.nc-services{width:100%;background:#f5f8f5;padding:100px 6%;display:block}
+.nc-services-head{margin-bottom:60px}
+.nc-svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.nc-svc-card{background:#ffffff;border:1.5px solid #e8ede8;border-radius:20px;padding:36px 30px;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
+.nc-svc-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#2a7a2a,#3da83d);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nc-svc-card:hover{transform:translateY(-5px);box-shadow:0 14px 48px rgba(12,26,12,.11);border-color:rgba(42,122,42,.2)}
+.nc-svc-card:hover::after{transform:scaleX(1)}
+.nc-svc-icon{font-size:2.4rem;margin-bottom:16px;display:block}
+.nc-svc-card h3{font-size:18px;font-weight:700;color:#0c1a0c !important;margin-bottom:10px;display:block}
+.nc-svc-card p{font-size:14px;font-weight:300;color:#4a5e4a !important;line-height:1.7;margin-bottom:18px}
+.nc-svc-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#2a7a2a !important;transition:gap .2s}
+.nc-svc-card:hover .nc-svc-link{gap:10px}
+
+/* PHOTOS */
+.nc-photos{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+.nc-photo{width:100%;height:320px;object-fit:cover;object-position:center;display:block}
+
+/* WHY */
+.nc-why{width:100%;background:#ffffff;padding:100px 6%;display:block}
+.nc-why-head{margin-bottom:60px}
+.nc-why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:52px}
+.nc-why-card{background:#f5f8f5;border:1.5px solid #e8ede8;border-radius:20px;padding:40px 34px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.nc-why-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(12,26,12,.09);border-color:rgba(42,122,42,.2)}
+.nc-why-icon{width:54px;height:54px;border-radius:14px;background:#edf5ed;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:20px;transition:background .25s}
+.nc-why-card:hover .nc-why-icon{background:#2a7a2a}
+.nc-why-card h3{font-size:17px;font-weight:700;color:#0c1a0c !important;margin-bottom:12px;display:block}
+.nc-why-card p{font-size:14px;font-weight:300;color:#4a5e4a !important;line-height:1.72;margin-bottom:0}
+.nc-testimonials{background:#0c1a0c;border-radius:20px;padding:44px 48px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.nc-test{display:flex;flex-direction:column;gap:14px}
+.nc-test-stars{font-size:16px;letter-spacing:2px;display:block}
+.nc-test-text{font-size:14px;font-weight:300;color:rgba(255,255,255,.7) !important;line-height:1.72;font-style:italic;display:block}
+.nc-test-name{font-size:13px;font-weight:600;color:#ffffff !important;display:block}
+.nc-test-city{font-size:11px;font-weight:300;color:rgba(255,255,255,.38) !important;display:block}
+
+/* NEARBY */
+.nc-nearby{width:100%;background:#f5f8f5;padding:100px 6%;display:block}
+.nc-nearby-head{margin-bottom:56px}
+.nc-nearby-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:44px}
+.nc-nearby-card{background:#ffffff;border:1.5px solid #e8ede8;border-radius:14px;padding:24px 22px;display:flex;align-items:center;gap:14px;text-decoration:none;transition:border-color .25s,transform .2s}
+.nc-nearby-card:hover{border-color:#2a7a2a;transform:translateY(-3px)}
+.nc-nearby-icon{font-size:1.5rem;flex-shrink:0}
+.nc-nearby-name{font-size:14px;font-weight:600;color:#0c1a0c !important;display:block;margin-bottom:2px}
+.nc-nearby-county{font-size:11px;font-weight:300;color:#8fa88f !important;display:block}
+
+/* ECO */
+.nc-eco{width:100%;background:#edf5ed;border-top:3px solid rgba(42,122,42,.15);border-bottom:3px solid rgba(42,122,42,.15);padding:52px 6%;display:flex;align-items:center;gap:40px;flex-wrap:wrap}
+.nc-eco-icon{font-size:3.5rem;flex-shrink:0}
+.nc-eco-body{flex:1;min-width:260px}
+.nc-eco-body h3{font-size:20px;font-weight:700;color:#0c1a0c !important;margin-bottom:10px;display:block}
+.nc-eco-body p{font-size:15px;font-weight:300;color:#4a5e4a !important;line-height:1.7;margin-bottom:0}
+.nc-eco-body a{color:#2a7a2a !important;font-weight:500}
+.nc-eco-pills{display:flex;gap:10px;flex-wrap:wrap;flex-shrink:0}
+.nc-eco-pill{background:rgba(42,122,42,.1);border:1px solid rgba(42,122,42,.22);border-radius:40px;padding:8px 18px;font-size:13px;font-weight:500;color:#2a7a2a !important}
+
+/* FAQ */
+.nc-faq{width:100%;background:#ffffff;padding:100px 6%;display:block}
+.nc-faq-head{margin-bottom:56px}
+.nc-faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.nc-faq-card{background:#f5f8f5;border:1.5px solid #e8ede8;border-radius:16px;padding:34px 30px;transition:border-color .25s,transform .25s}
+.nc-faq-card:hover{border-color:rgba(42,122,42,.25);transform:translateY(-3px)}
+.nc-faq-q{font-size:15px;font-weight:700;color:#0c1a0c !important;display:block;margin-bottom:12px}
+.nc-faq-a{font-size:14px;font-weight:300;color:#4a5e4a !important;line-height:1.72;display:block;margin-bottom:0}
+.nc-faq-a a{color:#2a7a2a !important;font-weight:500}
+
+/* CTA */
+.nc-cta{width:100%;background:#f5f8f5;padding:100px 6%;display:block}
+.nc-cta-inner{display:grid;grid-template-columns:1fr 1.05fr;gap:72px;align-items:flex-start}
+.nc-cta-left .nc-h2{margin-bottom:20px}
+.nc-cta-left .nc-sub{margin-bottom:36px}
+.nc-cta-info{display:flex;flex-direction:column;gap:16px;margin-bottom:36px}
+.nc-cta-detail{display:flex;align-items:center;gap:16px;background:#ffffff;border:1.5px solid #e8ede8;border-radius:14px;padding:18px 22px;transition:border-color .25s,transform .2s}
+.nc-cta-detail:hover{border-color:#2a7a2a;transform:translateX(4px)}
+.nc-cta-detail-icon{font-size:1.4rem;flex-shrink:0}
+.nc-cta-detail-label{font-size:10px;font-weight:600;color:#8fa88f !important;letter-spacing:1.5px;text-transform:uppercase;display:block;margin-bottom:3px}
+.nc-cta-detail-val{font-size:16px;font-weight:700;color:#2a7a2a !important;text-decoration:none;display:block}
+.nc-cta-detail-val:hover{color:#0c1a0c !important}
+.nc-review-link{display:flex;align-items:center;gap:14px;background:#0c1a0c;border-radius:14px;padding:20px 24px;text-decoration:none;transition:background .2s}
+.nc-review-link:hover{background:#132613}
+.nc-review-stars{font-size:20px;letter-spacing:2px;flex-shrink:0}
+.nc-review-text{font-size:14px;font-weight:400;color:rgba(255,255,255,.75) !important;line-height:1.4}
+.nc-review-text strong{color:#e8c83a !important;font-weight:700;display:block;font-size:16px;margin-bottom:2px}
+.nc-form-card{background:#ffffff;border:1.5px solid #e8ede8;border-radius:22px;padding:44px 40px;box-shadow:0 8px 48px rgba(12,26,12,.07);position:sticky;top:24px}
+.nc-form-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;padding-bottom:22px;border-bottom:1px solid #e8ede8}
+.nc-form-title{font-size:18px;font-weight:700;color:#0c1a0c !important;display:block}
+.nc-form-sub{font-size:12px;font-weight:300;color:#8fa88f !important;display:block;margin-top:3px}
+.nc-form-badge{background:#edf5ed;border:1px solid rgba(42,122,42,.2);border-radius:30px;padding:6px 14px;font-size:11px;font-weight:600;color:#2a7a2a !important;white-space:nowrap}
+.nc-field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.nc-field-group{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+.nc-field-label{font-size:12px;font-weight:600;color:#0c1a0c !important;letter-spacing:.3px;display:block}
+.nc-field-opt{font-size:11px;font-weight:300;color:#8fa88f !important}
+.nc-field-input{font-family:'Poppins',sans-serif;font-size:14px;font-weight:400;color:#0c1a0c;background:#f8fbf8;border:1.5px solid #dde8dd;border-radius:10px;padding:14px 16px;width:100%;outline:none;transition:border-color .2s,box-shadow .2s,background .2s;-webkit-appearance:none;appearance:none;box-sizing:border-box}
+.nc-field-input:focus{border-color:#2a7a2a;background:#fff;box-shadow:0 0 0 3px rgba(42,122,42,.1)}
+.nc-field-input::placeholder{color:#b8cbb8;font-weight:300}
+.nc-field-select{cursor:pointer;background-color:#f8fbf8;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath fill='none' stroke='%232a7a2a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
+.nc-field-textarea{min-height:110px;resize:vertical;line-height:1.65}
+.nc-form-submit{width:100%;padding:18px 24px;background:#2a7a2a;color:#ffffff;border:none;border-radius:12px;font-family:'Poppins',sans-serif;font-size:16px;font-weight:700;cursor:pointer;margin-top:8px;box-shadow:0 6px 24px rgba(42,122,42,.35);transition:background .25s,transform .25s,box-shadow .25s}
+.nc-form-submit:hover{background:#3da83d;transform:translateY(-2px);box-shadow:0 10px 32px rgba(42,122,42,.45)}
+.nc-form-privacy{font-size:12px;font-weight:300;color:#8fa88f !important;text-align:center;margin-top:14px;margin-bottom:0;display:block}
+.nc-thankyou{text-align:center;padding:20px 0}
+.nc-thankyou__icon{font-size:3.5rem;display:block;margin-bottom:20px}
+.nc-thankyou__title{font-size:26px;font-weight:700;color:#0c1a0c !important;display:block;margin-bottom:12px}
+.nc-thankyou__msg{font-size:15px;font-weight:300;color:#4a5e4a !important;line-height:1.75;max-width:360px;margin:0 auto 28px}
+.nc-thankyou__msg strong{color:#2a7a2a;font-weight:600}
+
+@media(max-width:1100px){.nc-svc-grid{grid-template-columns:1fr 1fr}.nc-why-grid{grid-template-columns:1fr 1fr}.nc-nearby-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:960px){.nc-hero{grid-template-columns:1fr;gap:44px;padding:90px 6% 80px}.nc-hero__card{display:none}.nc-local-wrap{grid-template-columns:1fr;gap:44px}.nc-local-img{height:320px}.nc-cta-inner{grid-template-columns:1fr;gap:52px}.nc-form-card{position:static}.nc-testimonials{grid-template-columns:1fr;gap:28px}.nc-photos{grid-template-columns:1fr}.nc-photo{height:260px}}
+@media(max-width:768px){.nc-hero h1{font-size:36px}.nc-stats{grid-template-columns:repeat(3,1fr)}.nc-svc-grid,.nc-pest-grid,.nc-why-grid{grid-template-columns:1fr}.nc-nearby-grid{grid-template-columns:1fr 1fr}.nc-faq-grid{grid-template-columns:1fr}.nc-field-row{grid-template-columns:1fr}.nc-h2{font-size:32px}}
+@media(max-width:480px){.nc-hero h1{font-size:28px}.nc-stats{grid-template-columns:repeat(2,1fr)}.nc-stat:nth-child(5){grid-column:1/-1;border-right:none}.nc-nearby-grid{grid-template-columns:1fr}.nc-eco{flex-direction:column;text-align:center}.nc-eco-pills{justify-content:center}.nc-form-card{padding:32px 24px}.nc-h2{font-size:26px}}
+</style>
+
+<div class="nc-page">
+
+  <!-- ① HERO -->
+  <section class="nc-hero">
+    <div>
+      <div class="nc-hero__eyebrow">
+        <span class="nc-hero__dot"></span>
+        Nice, CA · Lake County · Clear Lake North Shore
+      </div>
+      <h1>Pest Control in Nice —<br><em>Right on Clear Lake's</em><br>North Shore.</h1>
+      <p class="nc-hero__sub">Nice sits directly on the north shore of Clear Lake — California's largest natural lake and one of the state's highest mosquito-pressure environments. Lakefront properties, older housing stock along Highway 20, and Clear Lake's warm north shore waters create pest pressures that are among the most intense in Lake County. Parker Pest Pro's Lakeport team serves all of Nice with same-day response and Clear Lake expertise built over 23 years.</p>
+      <div class="nc-hero__ctas">
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost nc-btn-green">Get a Free Nice Inspection →</a>
+        <a href="parker-pest-pro-services.html" target="_blank" rel="noopener" class="nc-btn-outline-dark">All Services</a>
+      </div>
+      <div class="nc-hero__trust">
+        <span class="nc-trust-pill">🏡 North Shore Specialists</span>
+        <span class="nc-trust-pill">🦟 Clear Lake Mosquito Control</span>
+        <span class="nc-trust-pill">⚡ Same-Day Response</span>
+        <span class="nc-trust-pill">🔁 Satisfaction Guaranteed</span>
+      </div>
+    </div>
+
+    <div class="nc-hero__card">
+      <div class="nc-hero__card-title">📞 Reach Our Nice Team</div>
+      <div class="nc-info-row">
+        <span class="nc-info-icon">📍</span>
+        <div><span class="nc-info-name">Serving All of Nice, CA</span><span class="nc-info-desc">North shore · Hwy 20 corridor · lakefront properties</span></div>
+      </div>
+      <div class="nc-info-row">
+        <span class="nc-info-icon">📞</span>
+        <div><span class="nc-info-name">(707) 264-9372</span><span class="nc-info-desc">Lakeport office — Lake County's pest control team</span></div>
+      </div>
+      <div class="nc-info-row">
+        <span class="nc-info-icon">🦟</span>
+        <div><span class="nc-info-name">Mosquito Specialists</span><span class="nc-info-desc">North shore Clear Lake — property-level treatment</span></div>
+      </div>
+      <div class="nc-info-row">
+        <span class="nc-info-icon">⚫</span>
+        <div><span class="nc-info-name">Black Widow Experts</span><span class="nc-info-desc">Lake County's highest density — full egg sac removal</span></div>
+      </div>
+      <div class="nc-info-row">
+        <span class="nc-info-icon">⭐</span>
+        <div><span class="nc-info-name">4.9★ Google Rating</span><span class="nc-info-desc">Lake County's most trusted pest control</span></div>
+      </div>
+      <a href="tel:7072649372" class="nc-hero__card-cta">Call Now: (707) 264-9372</a>
+      <span class="nc-hero__card-note">Same-day response · 23+ years in Lake County</span>
+    </div>
+  </section>
+
+  <!-- ② STATS -->
+  <div class="nc-stats">
+    <div class="nc-stat"><span class="nc-stat__num">23+</span><span class="nc-stat__label">Years in Lake County</span></div>
+    <div class="nc-stat"><span class="nc-stat__num">4.9 ★</span><span class="nc-stat__label">Google Rating</span></div>
+    <div class="nc-stat"><span class="nc-stat__num">5,000+</span><span class="nc-stat__label">Homes Protected</span></div>
+    <div class="nc-stat"><span class="nc-stat__num">Same-Day</span><span class="nc-stat__label">Response Available</span></div>
+    <div class="nc-stat"><span class="nc-stat__num">100%</span><span class="nc-stat__label">Satisfaction Guaranteed</span></div>
+  </div>
+
+  <!-- ③ LOCAL CONTEXT -->
+  <section class="nc-local">
+    <div class="nc-local-head">
+      <span class="nc-label">The Nice Pest Environment</span>
+      <h2 class="nc-h2">North shore of Clear Lake —<br><em>directly on California's largest lake.</em></h2>
+      <p class="nc-sub" style="max-width:620px;">Nice occupies one of Clear Lake's most directly lakeside positions — a linear community strung along the north shore where Highway 20 runs just feet from the water's edge. That intimacy with Clear Lake is what makes Nice a unique place to live, and it's also what drives the pest pressures that North Shore residents deal with every season.</p>
+    </div>
+    <div class="nc-local-wrap">
+      <img
+        src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&auto=format&fit=crop&q=80"
+        alt="Clear Lake north shore Nice CA — Parker Pest Pro Lake County pest control"
+        class="nc-local-img" loading="lazy"
+      >
+      <div>
+        <p class="nc-sub" style="margin-bottom:28px;">Nice is a small, close-knit community of lakeside homes, vacation properties, and long-term residents who chose the north shore for its direct lake access, calm pace, and natural surroundings. The north shore of Clear Lake — where Nice sits — features shallow, warm, heavily vegetated shoreline margins that are among the most productive mosquito breeding habitats in California. Combined with Lake County's well-documented black widow density and year-round warm temperatures, Nice faces pest pressures that require year-round professional management.</p>
+        <div class="nc-local-points">
+          <div class="nc-local-point">
+            <div class="nc-local-point-icon">🦟</div>
+            <div>
+              <h3>Direct Lakefront Exposure — Maximum Mosquito Pressure</h3>
+              <p>Nice's north shore position puts residential properties directly adjacent to Clear Lake's shoreline vegetation and shallow warm water margins — the most productive mosquito breeding habitat in Lake County. For lakefront and near-lake properties in Nice, mosquito pressure from April through October is among the most intense in the state. Property-level treatment fills the gap the Lake County Mosquito Abatement District's lake-level programme does not cover.</p>
+            </div>
+          </div>
+          <div class="nc-local-point">
+            <div class="nc-local-point-icon">🏚️</div>
+            <div>
+              <h3>Older Housing Stock Along Highway 20</h3>
+              <p>Many of Nice's lakeside homes are older properties — cabins, fishing cottages, and mid-century residences built along the Highway 20 corridor in Lake County's earlier decades. These properties have accumulated foundation gaps, failing crawl space barriers, and deteriorated weatherstripping that create persistent pest entry points. Exclusion work is particularly high-value in Nice's older residential properties, where accumulated entry points sustain pest populations despite surface treatments.</p>
+            </div>
+          </div>
+          <div class="nc-local-point">
+            <div class="nc-local-point-icon">⚫</div>
+            <div>
+              <h3>Black Widow Density — Lake County North Shore</h3>
+              <p>Lake County's black widow density is well established among California pest professionals — and the north shore communities including Nice are no exception. Older garages, lakeside sheds, wood piles, and boat storage structures throughout Nice provide extensive black widow harborage. Properties that have gone without professional inspection for multiple seasons typically have established black widow populations in every outbuilding and under every structure with sufficient cover.</p>
+            </div>
+          </div>
+        </div>
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost nc-btn-green">Get a Free Nice Assessment →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ PEST PRESSURE -->
+  <section class="nc-pests">
+    <span class="nc-label">Nice's Most Common Pests</span>
+    <h2 class="nc-h2">North shore, lakefront living —<br>and the pests that come with it.</h2>
+    <p class="nc-sub">Nice's direct Clear Lake shoreline position, older residential character, and warm Lake County climate create a pest environment shared by all north shore communities. These are the six pests generating the most service calls from Nice and surrounding Clear Lake north shore properties.</p>
+
+    <div class="nc-pest-grid">
+      <div class="nc-pest-card">
+        <span class="nc-pest-icon">🦟</span>
+        <h3>Mosquitoes — April to October</h3>
+        <p>Nice's north shore position makes it one of Lake County's highest mosquito-pressure residential communities. Clear Lake's shallow, warm, heavily vegetated north shore margins sustain active breeding from April through October. West Nile virus is confirmed annually in Lake County mosquito populations. Property-level Bti larvicide and barrier spray fills the critical gap between the Abatement District's lake treatment and Nice's residential outdoor spaces.</p>
+      </div>
+      <div class="nc-pest-card">
+        <span class="nc-pest-icon">⚫</span>
+        <h3>Black Widow Spiders — Year-Round</h3>
+        <p>Black widows are consistently present in Nice garages, boat sheds, wood storage, and under docks throughout the year. Nice's older lakeshore structures and the abundance of debris, rope, and covered storage typical of lakeside properties create extensive black widow harborage. Professional treatment including full egg sac removal is the only effective approach — leaving egg sacs in place allows the next generation to establish within weeks regardless of adult treatment.</p>
+      </div>
+      <div class="nc-pest-card">
+        <span class="nc-pest-icon">🐜</span>
+        <h3>Argentine Ants — Spring &amp; Summer</h3>
+        <p>Argentine ant supercolonies invade Nice kitchens and bathrooms from March through October — taking advantage of the moisture available near Clear Lake to sustain large colonies through even the hottest summer months. Nice's lakeside humidity keeps ant colonies more active through summer than inland communities would experience at similar temperatures. Colony-targeting bait rather than surface spray provides lasting relief.</p>
+      </div>
+      <div class="nc-pest-card">
+        <span class="nc-pest-icon">🐀</span>
+        <h3>Rodents — Fall &amp; Year-Round</h3>
+        <p>Nice's older housing stock provides abundant rodent entry opportunities — gaps in older foundations, deteriorated crawl space vents, and failing sill plate seals accumulated over decades of lake-adjacent weathering. Norway rats and house mice enter Nice homes primarily through crawl space access points and foundation gaps, with fall being the peak entry season as temperatures cool. Exclusion combined with monitoring provides the most durable protection for Nice's older properties.</p>
+      </div>
+      <div class="nc-pest-card">
+        <span class="nc-pest-icon">🐝</span>
+        <h3>Wasps — Summer Peak</h3>
+        <p>Paper wasps nest under Nice eaves and yellowjackets establish underground colonies in Nice lawns and gardens throughout summer. Dock structures, boat storage areas, and lakeside decking provide additional nest sites that bring wasps into proximity with outdoor living and water recreation areas. Same-day removal available for nests creating immediate safety concerns near Nice's outdoor and lakeside activity spaces.</p>
+      </div>
+      <div class="nc-pest-card">
+        <span class="nc-pest-icon">🪲</span>
+        <h3>Earwigs &amp; Lakeside Crawling Insects</h3>
+        <p>Nice's lake-adjacent soil conditions — perpetually moist from shoreline proximity and seasonal flooding — sustain high earwig populations throughout the year. Earwigs enter Nice homes through ground-level gaps in spring and fall, sometimes in significant numbers. The lakeside vegetation and soil conditions also support pillbugs, ground beetles, and general moisture-loving insects that enter through the same foundation and door gaps that earwigs exploit.</p>
+      </div>
+    </div>
+
+    <div class="nc-pests-cta">
+      <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost nc-btn-green">Get a Free Nice Pest Assessment →</a>
+    </div>
+  </section>
+
+  <!-- ⑤ SERVICES -->
+  <section class="nc-services">
+    <div class="nc-services-head">
+      <span class="nc-label">Our Nice, CA Services</span>
+      <h2 class="nc-h2">Every pest problem on the<br>north shore. <em>One Lake County team.</em></h2>
+      <p class="nc-sub" style="max-width:580px;">Our Lakeport team serves all of Nice and the Clear Lake north shore corridor — from Upper Lake to Lucerne — with the same Clear Lake ecosystem expertise and same-day response that Lake County residents have relied on for over 23 years.</p>
+    </div>
+    <div class="nc-svc-grid">
+
+      <div class="nc-svc-card">
+        <span class="nc-svc-icon">🦟</span>
+        <h3>Mosquito Control</h3>
+        <p>Property-level Clear Lake mosquito management for Nice's north shore properties. Bti biological larvicide for standing water sources on your lot — containers, low areas, ornamental water features. Pollinator-safe barrier spray for outdoor living areas. Addressing the sources the Abatement District doesn't reach.</p>
+        <a href="/mosquito-control" target="_blank" rel="noopener" class="nc-svc-link">Mosquito Control →</a>
+      </div>
+
+      <div class="nc-svc-card">
+        <span class="nc-svc-icon">🕷️</span>
+        <h3>Spider &amp; Black Widow Control</h3>
+        <p>Complete web and egg sac removal from Nice garages, sheds, boat storage, and dock structures. Targeted treatment in all harborage areas — not just visible adults. Exterior perimeter barrier. Annual inspection strongly recommended for Nice properties with lakeside outbuildings or wood storage.</p>
+        <a href="/spider-control" target="_blank" rel="noopener" class="nc-svc-link">Spider Control →</a>
+      </div>
+
+      <div class="nc-svc-card">
+        <span class="nc-svc-icon">🐜</span>
+        <h3>Ant Control</h3>
+        <p>Colony-targeting non-repellent gel bait for Argentine ant supercolonies — the dominant indoor pest species along Nice's north shore. Exterior perimeter barrier refreshed before peak season. Spring treatment before populations peak is the most effective approach for Nice's lakeside climate.</p>
+        <a href="ant-control.php" target="_blank" rel="noopener" class="nc-svc-link">Ant Control →</a>
+      </div>
+
+      <div class="nc-svc-card">
+        <span class="nc-svc-icon">🐀</span>
+        <h3>Rodent Control</h3>
+        <p>Exclusion-first rodent control for Nice's older lakeshore housing — sealing foundation gaps and crawl space vents that have deteriorated over decades of lake-adjacent weathering. Tamper-resistant monitoring stations. Full inspection report documenting all identified entry points.</p>
+        <a href="general-pest-control.php" target="_blank" rel="noopener" class="nc-svc-link">Rodent Control →</a>
+      </div>
+
+      <div class="nc-svc-card">
+        <span class="nc-svc-icon">🐝</span>
+        <h3>Wasp &amp; Bee Removal</h3>
+        <p>Same-day response for wasp nests on Nice decks, docks, and lakeside structures. Complete nest removal — not just spraying. Honey bees relocated to Lake County beekeepers wherever possible. Underground yellowjacket nests treated safely with full protective equipment.</p>
+        <a href="/wasp-and-bee-removal" target="_blank" rel="noopener" class="nc-svc-link">Wasp &amp; Bee Removal →</a>
+      </div>
+
+      <div class="nc-svc-card">
+        <span class="nc-svc-icon">🪲</span>
+        <h3>General Pest Control</h3>
+        <p>Perimeter treatment for earwigs, pillbugs, and lake-adjacent crawling insects. Interior treatment for silverfish and moisture-loving species in Nice's older wall voids. Year-round management for north shore properties facing persistent moisture-driven pest pressure from Clear Lake's proximity.</p>
+        <a href="general-pest-control.php" target="_blank" rel="noopener" class="nc-svc-link">General Pest Control →</a>
+      </div>
+
+      <div class="nc-svc-card">
+        <span class="nc-svc-icon">🐾</span>
+        <h3>Crawl Space Treatment</h3>
+        <p>Nice's older crawl spaces face rodent entry through deteriorated vents, black widow establishment, and moisture-related pest activity from lake-adjacent soil. Full access inspection, pest treatment, exclusion work, and written report — in one visit. Critical for Nice's older lakeshore properties.</p>
+        <a href="/crawl-space-treatment" target="_blank" rel="noopener" class="nc-svc-link">Crawl Space →</a>
+      </div>
+
+      <div class="nc-svc-card">
+        <span class="nc-svc-icon">🦟</span>
+        <h3>Flea &amp; Tick Control</h3>
+        <p>Wildlife moving through Nice's lake-edge vegetation — deer, raccoons, foxes — brings flea and tick exposure for outdoor pets. IGR-based treatment breaks the breeding cycle rather than just treating adults, providing durable protection for pets that access lakeside areas and vegetation.</p>
+        <a href="flea-tick-control.php" target="_blank" rel="noopener" class="nc-svc-link">Flea &amp; Tick Control →</a>
+      </div>
+
+      <div class="nc-svc-card">
+        <span class="nc-svc-icon">📅</span>
+        <h3>Year-Round Protection Plan</h3>
+        <p>Nice's lakeside location means pest pressure continues all year — mosquitoes from April to October, black widows and rodents year-round. Quarterly management with unlimited between-visit callbacks is the right approach for Clear Lake north shore properties where the lake never stops influencing pest activity.</p>
+        <a href="all-seasons-pest-control.php" target="_blank" rel="noopener" class="nc-svc-link">Seasonal Plan →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑥ PHOTOS -->
+  <div class="nc-photos">
+    <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=800&auto=format&fit=crop&q=80"
+         alt="Parker Pest Pro technician inspection Nice CA Lake County north shore"
+         class="nc-photo" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1416169607655-0c2b3ce2e1cc?w=800&auto=format&fit=crop&q=80"
+         alt="Clear Lake north shore Nice California pest control service area"
+         class="nc-photo" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&auto=format&fit=crop&q=80"
+         alt="Professional pest treatment Nice CA Lake County California"
+         class="nc-photo" loading="lazy">
+  </div>
+
+  <!-- ⑦ WHY PARKER -->
+  <section class="nc-why">
+    <div class="nc-why-head">
+      <span class="nc-label">Why Nice Chooses Parker Pest Pro</span>
+      <h2 class="nc-h2">23 years protecting Lake County<br>homes — <em>north shore expertise.</em></h2>
+    </div>
+
+    <div class="nc-why-grid">
+      <div class="nc-why-card">
+        <div class="nc-why-icon">🦟</div>
+        <h3>Clear Lake North Shore Expertise</h3>
+        <p>We have served Nice and the north shore communities for over 23 years — understanding how the north shore's shallow lake margins create distinct seasonal mosquito pressure, why the Abatement District's lake treatment still leaves property-level exposure unaddressed, and what the most effective property-level treatment approach looks like for directly lakefront properties versus those a street or two back. Local knowledge shaped by two decades of north shore service calls.</p>
+      </div>
+      <div class="nc-why-card">
+        <div class="nc-why-icon">⚫</div>
+        <h3>Black Widow Specialists</h3>
+        <p>Lake County's black widow density is high — and Nice's older lakeshore structures, boat storage, and dock infrastructure provide some of the most extensive black widow harborage in the county. We remove every web and egg sac in identified harborage areas during every treatment visit. One missed egg sac containing 200–300 eggs can re-establish an entire population within weeks. That attention to detail is what separates lasting results from temporary relief.</p>
+      </div>
+      <div class="nc-why-card">
+        <div class="nc-why-icon">💧</div>
+        <h3>Clear Lake Ecosystem Responsible</h3>
+        <p>Clear Lake is California's largest natural lake and home to the Clear Lake hitch — a native fish found nowhere else on earth. Every product we use in Nice is reviewed for Clear Lake compatibility. We follow strict buffer zones around shoreline areas, avoid products with high aquatic toxicity near lakeshore properties, and use Bti biological larvicide for mosquito management — safe for all aquatic organisms and the ecosystem Nice residents love.</p>
+      </div>
+      <div class="nc-why-card">
+        <div class="nc-why-icon">🏚️</div>
+        <h3>Older Property Experience</h3>
+        <p>Nice's older lakeshore housing requires pest control knowledge that goes beyond modern construction — understanding how older foundations crack and settle differently, where older crawl space constructions create unique pest harborage, and how decades of lake-adjacent weathering accelerates the entry points that sustain pest populations. We've been working in Nice's older residential properties for over two decades and know every type of structure the north shore has to offer.</p>
+      </div>
+      <div class="nc-why-card">
+        <div class="nc-why-icon">⚡</div>
+        <h3>Same-Day Response</h3>
+        <p>Our Lakeport office at 923 Parallel Drive means our Lake County team is already in the field across Nice and the north shore corridor every day. Same-day response is available across Nice when you call (707) 264-9372 before noon. Nice is a regular stop on our Lake County service route — we're nearby.</p>
+      </div>
+      <div class="nc-why-card">
+        <div class="nc-why-icon">🔁</div>
+        <h3>Results Guaranteed</h3>
+        <p>If pests return between scheduled visits, we return and treat at no charge. Our guarantee applies to all Nice services — one-time treatments with 30-day callback protection, and plan clients with unlimited between-visit response. Living on Clear Lake is supposed to be enjoyable — pest control should ensure it is, not leave you managing pest problems between annual visits.</p>
+      </div>
+    </div>
+
+    <div class="nc-testimonials">
+      <div class="nc-test">
+        <span class="nc-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="nc-test-text">"Our lakefront property in Nice had mosquitoes so bad we couldn't sit outside in summer at all. Parker identified several breeding sources right on our lot — gutters clogged with debris and a low corner by the dock we hadn't thought about. After the barrier spray and source treatment, two summers of actually using our deck. The difference is night and day."</span>
+        <span class="nc-test-name">Gary &amp; Susan P.</span>
+        <span class="nc-test-city">Nice, CA · Google Review</span>
+      </div>
+      <div class="nc-test">
+        <span class="nc-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="nc-test-text">"We had black widows in the boat shed and under the dock every year — our grandchildren visit in summer and we were genuinely worried. Parker removed webs and egg sacs I never would have found on my own, treated the whole structure, and checked areas I didn't know to look. Clean for 18 months now. They know lakeside black widow situations completely."</span>
+        <span class="nc-test-name">Frank M.</span>
+        <span class="nc-test-city">Nice, CA · Google Review</span>
+      </div>
+      <div class="nc-test">
+        <span class="nc-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="nc-test-text">"The quarterly plan is genuinely the right approach for living on the lake. The spring visit gets ahead of the ants and mosquito season, the summer visit keeps the barrier fresh through the worst of it, and the fall visit catches any rodent entry points before winter. It's the first time in years we've not had an emergency pest situation during the season."</span>
+        <span class="nc-test-name">Diane &amp; Ron L.</span>
+        <span class="nc-test-city">Nice, CA · Google Review</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑧ NEARBY -->
+  <section class="nc-nearby">
+    <div class="nc-nearby-head">
+      <span class="nc-label">Also Serving Nearby Communities</span>
+      <h2 class="nc-h2">We serve the full Clear Lake basin<br>and north shore corridor.</h2>
+      <p class="nc-sub" style="max-width:560px;">Our Lakeport team covers the entire Clear Lake basin — from Upper Lake in the northwest through Nice and Lucerne on the north shore, south to Lakeport, Clearlake, and Kelseyville.</p>
+    </div>
+    <div class="nc-nearby-grid">
+      <a href="lucerne-ca.php" target="_blank" rel="noopener" class="nc-nearby-card">
+        <span class="nc-nearby-icon">📍</span>
+        <div><span class="nc-nearby-name">Lucerne</span><span class="nc-nearby-county">Lake County</span></div>
+      </a>
+      <a href="lakeport-ca.php" target="_blank" rel="noopener" class="nc-nearby-card">
+        <span class="nc-nearby-icon">📍</span>
+        <div><span class="nc-nearby-name">Lakeport</span><span class="nc-nearby-county">Lake County</span></div>
+      </a>
+      <a href="clearlake-ca.php" target="_blank" rel="noopener" class="nc-nearby-card">
+        <span class="nc-nearby-icon">📍</span>
+        <div><span class="nc-nearby-name">Clearlake</span><span class="nc-nearby-county">Lake County</span></div>
+      </a>
+      <a href="kelseyville-ca.php" target="_blank" rel="noopener" class="nc-nearby-card">
+        <span class="nc-nearby-icon">📍</span>
+        <div><span class="nc-nearby-name">Kelseyville</span><span class="nc-nearby-county">Lake County</span></div>
+      </a>
+      <a href="ukiah-ca.php" target="_blank" rel="noopener" class="nc-nearby-card">
+        <span class="nc-nearby-icon">📍</span>
+        <div><span class="nc-nearby-name">Ukiah</span><span class="nc-nearby-county">Mendocino County</span></div>
+      </a>
+      <a href="willits-ca.php" target="_blank" rel="noopener" class="nc-nearby-card">
+        <span class="nc-nearby-icon">📍</span>
+        <div><span class="nc-nearby-name">Willits</span><span class="nc-nearby-county">Mendocino County</span></div>
+      </a>
+      <a href="fort-bragg-ca.php" target="_blank" rel="noopener" class="nc-nearby-card">
+        <span class="nc-nearby-icon">📍</span>
+        <div><span class="nc-nearby-name">Fort Bragg</span><span class="nc-nearby-county">Mendocino Coast</span></div>
+      </a>
+      <a href="cloverdale-ca.php" target="_blank" rel="noopener" class="nc-nearby-card">
+        <span class="nc-nearby-icon">📍</span>
+        <div><span class="nc-nearby-name">Cloverdale</span><span class="nc-nearby-county">Sonoma County</span></div>
+      </a>
+    </div>
+    <div style="text-align:center;">
+      <a href="/service-areas" target="_blank" rel="noopener" class="btn btn-ghost nc-btn-green">View All 18 Service Areas →</a>
+    </div>
+  </section>
+
+  <!-- ⑨ ECO -->
+  <div class="nc-eco">
+    <span class="nc-eco-icon">🏔️</span>
+    <div class="nc-eco-body">
+      <h3>Clear Lake Compatible — Every Treatment We Use in Nice</h3>
+      <p>Nice sits directly on Clear Lake — California's largest natural lake and home to the Clear Lake hitch, a native fish found nowhere else on earth. Clear Lake compatibility is a non-negotiable requirement for every product we use in Nice. Buffer zones around shoreline areas, low-aquatic-toxicity formulations, and Bti mosquito larvicide — safe for fish, frogs, and all aquatic life. The lake that makes Nice special is protected in every service call we make here. Learn more about our <a href="eco-friendly-pest-control.php" target="_blank" rel="noopener">full eco-friendly approach</a>.</p>
+    </div>
+    <div class="nc-eco-pills">
+      <span class="nc-eco-pill">🐟 Clear Lake Safe</span>
+      <span class="nc-eco-pill">🐾 Pet &amp; Child Safe</span>
+      <span class="nc-eco-pill">🌸 Pollinator Aware</span>
+      <span class="nc-eco-pill">🎯 Targeted IPM</span>
+    </div>
+  </div>
+
+  <!-- ⑩ FAQ -->
+  <section class="nc-faq">
+    <div class="nc-faq-head">
+      <span class="nc-label">Nice, CA Pest Control FAQ</span>
+      <h2 class="nc-h2">Questions from Nice homeowners<br>and north shore residents.</h2>
+    </div>
+    <div class="nc-faq-grid">
+
+      <div class="nc-faq-card">
+        <span class="nc-faq-q">The Abatement District treats Clear Lake — why do I still have mosquitoes in Nice?</span>
+        <p class="nc-faq-a">The Lake County Mosquito Abatement District treats the lake itself and public waterways — not your private property. Breeding sources on your lot in Nice — clogged gutters, containers holding water, ornamental ponds, low-lying areas near the shore — are not covered by the Abatement District and continuously produce mosquitoes regardless of what they do on the lake. For Nice's lakefront and near-lake properties, property-level Bti larvicide targeting these on-lot sources, combined with a perimeter barrier spray, is what addresses the mosquito pressure you experience in your own outdoor space.</p>
+      </div>
+
+      <div class="nc-faq-card">
+        <span class="nc-faq-q">Are your treatments safe for Clear Lake and our lakefront property?</span>
+        <p class="nc-faq-a">Yes — Clear Lake compatibility is mandatory for every product we use in Nice. We avoid all products with high aquatic toxicity near lakefront and near-lake properties, maintain strict buffer zones around shoreline areas and dock structures, and use Bti mosquito larvicide which is completely safe for fish, frogs, birds, and all aquatic organisms. Clear Lake's Clear Lake hitch and broader ecosystem shape our product choices on every Nice service call.</p>
+      </div>
+
+      <div class="nc-faq-card">
+        <span class="nc-faq-q">How quickly can you respond to a Nice pest emergency?</span>
+        <p class="nc-faq-a">Our Lakeport office at 923 Parallel Drive means our Lake County team is already in the field across Nice and the north shore corridor regularly. Same-day response is available across Nice when you call (707) 264-9372 before noon. Nice is a regular part of our Lake County service route — we typically have technicians in the area daily during the active season.</p>
+      </div>
+
+      <div class="nc-faq-card">
+        <span class="nc-faq-q">Do you treat dock structures and boat storage areas for black widows?</span>
+        <p class="nc-faq-a">Yes — dock structures, boat sheds, covered boat storage, and lakeside outbuildings are included in our standard black widow inspection and treatment for Nice properties. These structures are actually among the highest-risk black widow harborage locations in Nice's lakeshore environment — the covered storage, rope, and debris typical of boat storage provides ideal conditions. We access and treat every area we can safely reach, including inside dock boxes and under dock decking where accessible.</p>
+      </div>
+
+      <div class="nc-faq-card">
+        <span class="nc-faq-q">Do you serve Upper Lake, Lucerne, and other north shore communities near Nice?</span>
+        <p class="nc-faq-a">Yes — our Lakeport team serves the entire Clear Lake north shore corridor including Nice, Lucerne, Upper Lake, and surrounding unincorporated Lake County communities. We also serve Lakeport, Clearlake, and Kelseyville for full basin coverage. Call (707) 264-9372 to confirm same-day availability for your specific north shore address.</p>
+      </div>
+
+      <div class="nc-faq-card">
+        <span class="nc-faq-q">My older Nice home has had constant ant and pest problems for years. What actually works?</span>
+        <p class="nc-faq-a">The combination that works for Nice's older lakeside homes is professional exclusion work plus ongoing quarterly pest management. Exclusion addresses the foundation gaps, failing crawl space vents, and deteriorated weatherstripping that your older home has accumulated — these entry points sustain pest populations regardless of how many surface treatments are applied. Quarterly management treats active populations and refreshes the exterior barrier before each pest season peaks. One without the other provides only temporary relief. Our inspection report identifies and documents every entry point found so you have a complete picture for remediation planning.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑪ CTA + FORM -->
+  <section class="nc-cta">
+    <div class="nc-cta-inner">
+      <div class="nc-cta-left">
+        <span class="nc-label">Your Nice, CA Pest Control Team</span>
+        <h2 class="nc-h2">Get a free inspection for<br>your <em>Nice property</em> today.</h2>
+        <p class="nc-sub" style="margin-bottom:36px;">Same-day response available across Nice and the Clear Lake north shore. Call our Lake County line or complete the form and our team will be in touch within 1 hour during business hours.</p>
+
+        <div class="nc-cta-info">
+          <div class="nc-cta-detail">
+            <span class="nc-cta-detail-icon">📞</span>
+            <div>
+              <span class="nc-cta-detail-label">Lake County Line</span>
+              <a href="tel:7072649372" class="nc-cta-detail-val">(707) 264-9372</a>
+            </div>
+          </div>
+          <div class="nc-cta-detail">
+            <span class="nc-cta-detail-icon">📍</span>
+            <div>
+              <span class="nc-cta-detail-label">Serving Nice &amp; North Shore</span>
+              <span class="nc-cta-detail-val" style="font-size:14px;color:#0c1a0c !important;font-weight:500;">Nice · Lucerne · Upper Lake · North Shore communities</span>
+            </div>
+          </div>
+          <div class="nc-cta-detail">
+            <span class="nc-cta-detail-icon">🕐</span>
+            <div>
+              <span class="nc-cta-detail-label">Response Time</span>
+              <span class="nc-cta-detail-val" style="font-size:14px;color:#0c1a0c !important;font-weight:500;">Same-day available across Lake County</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://g.page/r/CZKt4xKKv3ceEBM/review" target="_blank" rel="noopener" class="nc-review-link">
+          <span class="nc-review-stars">⭐⭐⭐⭐⭐</span>
+          <span class="nc-review-text">
+            <strong>4.9★ on Google</strong>
+            Leave us a review — Lakeport / Lake County
+          </span>
+        </a>
+      </div>
+
+      <div>
+        <div class="nc-form-card" id="ncFormCard">
+          <div class="nc-form-head">
+            <div>
+              <span class="nc-form-title">Free Nice Inspection</span>
+              <span class="nc-form-sub">Lake County · Same-day available · 1-hour response</span>
+            </div>
+            <span class="nc-form-badge">📍 Nice, CA</span>
+          </div>
+
+          <form id="ncContactForm" action="https://formspree.io/f/xgorbaba" method="POST">
+            <div class="nc-field-row">
+              <div class="nc-field-group">
+                <label class="nc-field-label" for="nc_fname">First Name</label>
+                <input class="nc-field-input" type="text" id="nc_fname" name="first_name" placeholder="John" required>
+              </div>
+              <div class="nc-field-group">
+                <label class="nc-field-label" for="nc_lname">Last Name</label>
+                <input class="nc-field-input" type="text" id="nc_lname" name="last_name" placeholder="Smith" required>
+              </div>
+            </div>
+            <div class="nc-field-row">
+              <div class="nc-field-group">
+                <label class="nc-field-label" for="nc_email">Email</label>
+                <input class="nc-field-input" type="email" id="nc_email" name="email" placeholder="john@email.com" required>
+              </div>
+              <div class="nc-field-group">
+                <label class="nc-field-label" for="nc_phone">Phone</label>
+                <input class="nc-field-input" type="tel" id="nc_phone" name="phone" placeholder="(707) 000-0000" required>
+              </div>
+            </div>
+            <div class="nc-field-group">
+              <label class="nc-field-label" for="nc_address">Property Address <span class="nc-field-opt">(optional)</span></label>
+              <input class="nc-field-input" type="text" id="nc_address" name="address" placeholder="123 Lakeshore Blvd, Nice, CA">
+            </div>
+            <div class="nc-field-group">
+              <label class="nc-field-label" for="nc_service">Service Needed</label>
+              <select class="nc-field-input nc-field-select" id="nc_service" name="service" required>
+                <option value="" disabled selected>What can we help with?</option>
+                <option>Mosquitoes — lakefront / yard</option>
+                <option>Black Widows / Spiders</option>
+                <option>Ants — seasonal or ongoing</option>
+                <option>Rodents — rats or mice</option>
+                <option>Wasps or Bees</option>
+                <option>Earwigs / Crawling Insects</option>
+                <option>Crawl Space Inspection</option>
+                <option>Fleas or Ticks</option>
+                <option>Seasonal Protection Plan</option>
+                <option>General inspection — not sure</option>
+              </select>
+            </div>
+            <div class="nc-field-group">
+              <label class="nc-field-label" for="nc_msg">Tell Us More <span class="nc-field-opt">(optional)</span></label>
+              <textarea class="nc-field-input nc-field-textarea" id="nc_msg" name="message" placeholder="Lakefront property? Do you have a dock, boat shed, or wood storage? How old is the home? What pests are you dealing with and where? The more detail, the better prepared we'll be for your north shore inspection..."></textarea>
+            </div>
+            <input type="hidden" name="location" value="Nice, CA">
+            <input type="hidden" name="office" value="Lake County — (707) 264-9372">
+            <button type="submit" class="nc-form-submit" id="ncSubmitBtn">
+              <span id="ncBtnText">Request Free Nice Inspection →</span>
+              <span id="ncBtnLoad" style="display:none;">Sending your request...</span>
+            </button>
+            <p class="nc-form-privacy">🔒 Private &amp; never shared · No spam · No obligation</p>
+          </form>
+
+          <div class="nc-thankyou" id="ncThankYou" style="display:none;">
+            <span class="nc-thankyou__icon">✅</span>
+            <span class="nc-thankyou__title">Request Received!</span>
+            <p class="nc-thankyou__msg">Our Lake County team will be in touch within <strong>1 hour</strong> during business hours. Same-day inspection available across Nice and the north shore.</p>
+            <div style="background:#edf5ed;border-radius:14px;padding:22px 24px;text-align:center;">
+              <p style="font-size:11px;font-weight:600;color:#8fa88f;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;">Or call us direct</p>
+              <a href="tel:7072649372" style="font-size:22px;font-weight:800;color:#2a7a2a;display:block;">(707) 264-9372</a>
+              <p style="font-size:12px;color:#4a5e4a;margin-top:4px;margin-bottom:0;">Lake County · Lakeport office · Serving Nice &amp; north shore</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  var form=document.getElementById('ncContactForm'),thanks=document.getElementById('ncThankYou'),btnText=document.getElementById('ncBtnText'),btnLoad=document.getElementById('ncBtnLoad'),btn=document.getElementById('ncSubmitBtn');
+  if(!form)return;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();btnText.style.display='none';btnLoad.style.display='inline';btn.disabled=true;btn.style.opacity='.72';
+    fetch('https://formspree.io/f/xgorbaba',{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
+    .then(function(r){
+      if(r.ok){form.style.transition='opacity .3s ease';form.style.opacity='0';setTimeout(function(){form.style.display='none';thanks.style.display='block';thanks.style.opacity='0';thanks.style.transition='opacity .35s ease';setTimeout(function(){thanks.style.opacity='1'},20);thanks.scrollIntoView({behavior:'smooth',block:'center'})},300)}
+      else{btnText.textContent='Something went wrong — please try again';btnText.style.display='inline';btnLoad.style.display='none';btn.disabled=false;btn.style.opacity='1';btn.style.background='#c0392b'}
+    }).catch(function(){btnText.textContent='Connection error — please try again';btnText.style.display='inline';btnLoad.style.display='none';btn.disabled=false;btn.style.opacity='1';btn.style.background='#c0392b'});
+  });
+})();
+</script>

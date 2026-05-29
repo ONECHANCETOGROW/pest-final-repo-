@@ -1,0 +1,807 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ─── RESET ─────────────────────────────── */
+.wd-page *, .wd-page *::before, .wd-page *::after { box-sizing: border-box; }
+.wd-page {
+  font-family: 'Poppins', sans-serif;
+  color: #0c1a0c; line-height: 1.6; width: 100%; display: block;
+}
+.wd-page a   { text-decoration: none; }
+.wd-page img { display: block; max-width: 100%; }
+.wd-page h1, .wd-page h2, .wd-page h3, .wd-page h4 { margin: 0; padding: 0; }
+.wd-page ul  { list-style: none; margin: 0; padding: 0; }
+.wd-page p   { margin: 0 0 16px 0; padding: 0; }
+.wd-page p:last-child { margin-bottom: 0; }
+
+/* ─── SHARED ─────────────────────────────── */
+.wd-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 2.5px;
+  text-transform: uppercase; color: #2a7a2a !important; margin-bottom: 14px; display: block;
+}
+.wd-h2 {
+  font-size: 42px; font-weight: 700; color: #0c1a0c !important;
+  line-height: 1.15; margin-bottom: 16px; display: block;
+}
+.wd-h2 em { font-style: normal; color: #2a7a2a; }
+.wd-sub { font-size: 16px; font-weight: 300; color: #4a5e4a !important; line-height: 1.75; display: block; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-family: 'Poppins', sans-serif; text-decoration: none; transition: background .25s, transform .25s, box-shadow .25s, border-color .25s; }
+.btn-ghost { border-radius: 10px; }
+.wd-btn-green {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: #2a7a2a; color: #ffffff !important; padding: 14px 30px; border-radius: 10px;
+  font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 600;
+  text-decoration: none; box-shadow: 0 6px 24px rgba(42,122,42,.32);
+  transition: background .25s, transform .25s, box-shadow .25s;
+}
+.wd-btn-green:hover { background: #3da83d; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(42,122,42,.45); }
+.wd-btn-outline-dark {
+  display: inline-flex; align-items: center; gap: 10px;
+  border: 1.5px solid rgba(255,255,255,.32); color: #ffffff !important; padding: 14px 26px; border-radius: 10px;
+  font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 500;
+  text-decoration: none; transition: border-color .25s, background .25s;
+}
+.wd-btn-outline-dark:hover { border-color: rgba(255,255,255,.65); background: rgba(255,255,255,.07); }
+
+/* ══════════════════════════════════════════ ① HERO ══════════════════════════════════════════ */
+.wd-hero {
+  width: 100%; padding: 130px 6% 110px; background-color: #0c1a0c;
+  background-image:
+    linear-gradient(135deg, rgba(12,26,12,.96) 0%, rgba(22,44,22,.90) 55%, rgba(42,122,42,.22) 100%),
+    url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1800&auto=format&fit=crop&q=80');
+  background-size: cover; background-position: center;
+  display: grid; grid-template-columns: 1fr 420px; gap: 64px; align-items: center;
+}
+.wd-hero__eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(232,200,58,.12); border: 1px solid rgba(232,200,58,.3);
+  border-radius: 40px; padding: 6px 18px; font-size: 11px; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase; color: #e8c83a !important; margin-bottom: 26px;
+}
+.wd-hero__dot { width: 7px; height: 7px; border-radius: 50%; background: #e8c83a; animation: wd-pulse 2s infinite; }
+@keyframes wd-pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.5)} }
+.wd-hero h1 { font-size: 54px; font-weight: 700; line-height: 1.1; color: #ffffff !important; margin-bottom: 22px; display: block; }
+.wd-hero h1 em { font-style: normal; color: #3da83d; }
+.wd-hero__sub { font-size: 17px; font-weight: 300; color: rgba(255,255,255,.65) !important; max-width: 520px; margin-bottom: 36px; line-height: 1.75; display: block; }
+.wd-hero__ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 44px; }
+.wd-hero__trust { display: flex; gap: 10px; flex-wrap: wrap; }
+.wd-trust-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+  border-radius: 40px; padding: 7px 14px; font-size: 12px; font-weight: 400; color: rgba(255,255,255,.76) !important;
+}
+.wd-hero__card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 20px; padding: 36px 32px; }
+.wd-hero__card-title { font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: #e8c83a !important; margin-bottom: 22px; display: flex; align-items: center; gap: 8px; }
+.wd-office-detail { display: flex; align-items: flex-start; gap: 12px; padding: 13px 16px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: 10px; margin-bottom: 10px; }
+.wd-office-detail-icon  { font-size: 1.1rem; flex-shrink: 0; margin-top: 3px; }
+.wd-office-detail-label { font-size: 10px; font-weight: 600; color: rgba(255,255,255,.38) !important; letter-spacing: 1.5px; text-transform: uppercase; display: block; margin-bottom: 3px; }
+.wd-office-detail-val   { font-size: 14px; font-weight: 500; color: rgba(255,255,255,.88) !important; display: block; }
+.wd-office-detail:last-of-type { margin-bottom: 22px; }
+.wd-hero__card-cta { display: block; text-align: center; background: #2a7a2a; color: #ffffff !important; padding: 16px; border-radius: 10px; font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 700; text-decoration: none; box-shadow: 0 4px 20px rgba(42,122,42,.4); margin-bottom: 12px; transition: background .2s, transform .2s; }
+.wd-hero__card-cta:hover { background: #3da83d; transform: translateY(-2px); }
+.wd-hero__card-note { text-align: center; font-size: 11px; color: rgba(255,255,255,.35) !important; display: block; }
+
+/* ══════════════════════════════════════════ ② STATS ══════════════════════════════════════════ */
+.wd-stats { width: 100%; background: #2a7a2a; padding: 32px 6%; display: grid; grid-template-columns: repeat(5, 1fr); }
+.wd-stat { text-align: center; padding: 10px 16px; border-right: 1px solid rgba(255,255,255,.2); }
+.wd-stat:last-child { border-right: none; }
+.wd-stat__num   { font-size: 36px; font-weight: 700; color: #ffffff !important; line-height: 1; margin-bottom: 5px; display: block; }
+.wd-stat__label { font-size: 10px; font-weight: 400; color: rgba(255,255,255,.75) !important; text-transform: uppercase; letter-spacing: 1.5px; display: block; }
+
+/* ══════════════════════════════════════════ ③ LOCAL CONTEXT ══════════════════════════════════════════ */
+.wd-local { width: 100%; background: #ffffff; padding: 100px 6%; display: block; }
+.wd-local-head { margin-bottom: 60px; }
+.wd-local-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.wd-local-img { width: 100%; height: 480px; object-fit: cover; object-position: center; border-radius: 20px; box-shadow: 0 20px 60px rgba(12,26,12,.14); display: block; }
+.wd-local-points { display: flex; flex-direction: column; gap: 18px; margin-top: 28px; margin-bottom: 32px; }
+.wd-local-point { display: flex; align-items: flex-start; gap: 16px; background: #f5f8f5; border: 1.5px solid #e8ede8; border-radius: 14px; padding: 22px 22px; transition: border-color .25s, transform .2s; }
+.wd-local-point:hover { border-color: rgba(42,122,42,.3); transform: translateX(4px); }
+.wd-local-point-icon { width: 46px; height: 46px; border-radius: 12px; background: #edf5ed; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; transition: background .25s; }
+.wd-local-point:hover .wd-local-point-icon { background: #2a7a2a; }
+.wd-local-point h3 { font-size: 15px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 5px; display: block; }
+.wd-local-point p  { font-size: 13px; font-weight: 300; color: #4a5e4a !important; line-height: 1.65; margin-bottom: 0; }
+
+/* ══════════════════════════════════════════ ④ PEST PRESSURE ══════════════════════════════════════════ */
+.wd-pests { width: 100%; background: #0c1a0c; padding: 100px 6%; display: block; }
+.wd-pests .wd-label { color: #e8c83a !important; }
+.wd-pests .wd-h2   { color: #ffffff !important; }
+.wd-pests .wd-sub  { color: rgba(255,255,255,.52) !important; max-width: 560px; margin-bottom: 56px; }
+.wd-pest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.wd-pest-card { background: #132613; border: 1px solid #1e4a1e; border-radius: 18px; padding: 34px 28px; transition: border-color .25s, transform .25s; }
+.wd-pest-card:hover { border-color: #2a7a2a; transform: translateY(-4px); }
+.wd-pest-icon { font-size: 2rem; margin-bottom: 16px; display: block; }
+.wd-pest-card h3 { font-size: 16px; font-weight: 700; color: #ffffff !important; margin-bottom: 10px; display: block; }
+.wd-pest-card p  { font-size: 13px; font-weight: 300; color: rgba(255,255,255,.58) !important; line-height: 1.7; margin-bottom: 0; }
+.wd-pests-cta { margin-top: 52px; text-align: center; }
+
+/* ══════════════════════════════════════════ ⑤ SERVICES ══════════════════════════════════════════ */
+.wd-services { width: 100%; background: #f5f8f5; padding: 100px 6%; display: block; }
+.wd-services-head { margin-bottom: 60px; }
+.wd-svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.wd-svc-card { background: #ffffff; border: 1.5px solid #e8ede8; border-radius: 20px; padding: 36px 30px; transition: transform .25s, box-shadow .25s, border-color .25s; position: relative; overflow: hidden; }
+.wd-svc-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #2a7a2a, #3da83d); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+.wd-svc-card:hover { transform: translateY(-5px); box-shadow: 0 14px 48px rgba(12,26,12,.11); border-color: rgba(42,122,42,.2); }
+.wd-svc-card:hover::after { transform: scaleX(1); }
+.wd-svc-icon { font-size: 2.4rem; margin-bottom: 16px; display: block; }
+.wd-svc-card h3 { font-size: 18px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 10px; display: block; }
+.wd-svc-card p  { font-size: 14px; font-weight: 300; color: #4a5e4a !important; line-height: 1.7; margin-bottom: 18px; }
+.wd-svc-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #2a7a2a !important; transition: gap .2s; }
+.wd-svc-card:hover .wd-svc-link { gap: 10px; }
+
+/* ══════════════════════════════════════════ ⑥ PHOTO STRIP ══════════════════════════════════════════ */
+.wd-photos { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
+.wd-photo  { width: 100%; height: 320px; object-fit: cover; object-position: center; display: block; }
+
+/* ══════════════════════════════════════════ ⑦ WHY PARKER ══════════════════════════════════════════ */
+.wd-why { width: 100%; background: #ffffff; padding: 100px 6%; display: block; }
+.wd-why-head { margin-bottom: 60px; }
+.wd-why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 52px; }
+.wd-why-card { background: #f5f8f5; border: 1.5px solid #e8ede8; border-radius: 20px; padding: 40px 34px; transition: transform .25s, box-shadow .25s, border-color .25s; }
+.wd-why-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(12,26,12,.09); border-color: rgba(42,122,42,.2); }
+.wd-why-icon { width: 54px; height: 54px; border-radius: 14px; background: #edf5ed; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 20px; transition: background .25s; }
+.wd-why-card:hover .wd-why-icon { background: #2a7a2a; }
+.wd-why-card h3 { font-size: 17px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 12px; display: block; }
+.wd-why-card p  { font-size: 14px; font-weight: 300; color: #4a5e4a !important; line-height: 1.72; margin-bottom: 0; }
+.wd-testimonials { background: #0c1a0c; border-radius: 20px; padding: 44px 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.wd-test { display: flex; flex-direction: column; gap: 14px; }
+.wd-test-stars { font-size: 16px; letter-spacing: 2px; display: block; }
+.wd-test-text  { font-size: 14px; font-weight: 300; color: rgba(255,255,255,.7) !important; line-height: 1.72; font-style: italic; display: block; }
+.wd-test-name  { font-size: 13px; font-weight: 600; color: #ffffff !important; display: block; }
+.wd-test-city  { font-size: 11px; font-weight: 300; color: rgba(255,255,255,.38) !important; display: block; }
+
+/* ══════════════════════════════════════════ ⑧ NEARBY ══════════════════════════════════════════ */
+.wd-nearby { width: 100%; background: #f5f8f5; padding: 100px 6%; display: block; }
+.wd-nearby-head { margin-bottom: 56px; }
+.wd-nearby-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 44px; }
+.wd-nearby-card { background: #ffffff; border: 1.5px solid #e8ede8; border-radius: 14px; padding: 24px 22px; display: flex; align-items: center; gap: 14px; text-decoration: none; transition: border-color .25s, transform .2s; }
+.wd-nearby-card:hover { border-color: #2a7a2a; transform: translateY(-3px); }
+.wd-nearby-icon   { font-size: 1.5rem; flex-shrink: 0; }
+.wd-nearby-name   { font-size: 14px; font-weight: 600; color: #0c1a0c !important; display: block; margin-bottom: 2px; }
+.wd-nearby-county { font-size: 11px; font-weight: 300; color: #8fa88f !important; display: block; }
+
+/* ══════════════════════════════════════════ ⑨ ECO ══════════════════════════════════════════ */
+.wd-eco { width: 100%; background: #edf5ed; border-top: 3px solid rgba(42,122,42,.15); border-bottom: 3px solid rgba(42,122,42,.15); padding: 52px 6%; display: flex; align-items: center; gap: 40px; flex-wrap: wrap; }
+.wd-eco-icon { font-size: 3.5rem; flex-shrink: 0; }
+.wd-eco-body { flex: 1; min-width: 260px; }
+.wd-eco-body h3 { font-size: 20px; font-weight: 700; color: #0c1a0c !important; margin-bottom: 10px; display: block; }
+.wd-eco-body p  { font-size: 15px; font-weight: 300; color: #4a5e4a !important; line-height: 1.7; margin-bottom: 0; }
+.wd-eco-body a  { color: #2a7a2a !important; font-weight: 500; }
+.wd-eco-pills   { display: flex; gap: 10px; flex-wrap: wrap; flex-shrink: 0; }
+.wd-eco-pill    { background: rgba(42,122,42,.1); border: 1px solid rgba(42,122,42,.22); border-radius: 40px; padding: 8px 18px; font-size: 13px; font-weight: 500; color: #2a7a2a !important; }
+
+/* ══════════════════════════════════════════ ⑩ FAQ ══════════════════════════════════════════ */
+.wd-faq { width: 100%; background: #ffffff; padding: 100px 6%; display: block; }
+.wd-faq-head { margin-bottom: 56px; }
+.wd-faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.wd-faq-card { background: #f5f8f5; border: 1.5px solid #e8ede8; border-radius: 16px; padding: 34px 30px; transition: border-color .25s, transform .25s; }
+.wd-faq-card:hover { border-color: rgba(42,122,42,.25); transform: translateY(-3px); }
+.wd-faq-q { font-size: 15px; font-weight: 700; color: #0c1a0c !important; display: block; margin-bottom: 12px; }
+.wd-faq-a { font-size: 14px; font-weight: 300; color: #4a5e4a !important; line-height: 1.72; display: block; margin-bottom: 0; }
+.wd-faq-a a { color: #2a7a2a !important; font-weight: 500; }
+
+/* ══════════════════════════════════════════ ⑪ CTA + FORM ══════════════════════════════════════════ */
+.wd-cta { width: 100%; background: #f5f8f5; padding: 100px 6%; display: block; }
+.wd-cta-inner { display: grid; grid-template-columns: 1fr 1.05fr; gap: 72px; align-items: flex-start; }
+.wd-cta-left .wd-h2  { margin-bottom: 20px; }
+.wd-cta-left .wd-sub { margin-bottom: 36px; }
+.wd-cta-info { display: flex; flex-direction: column; gap: 16px; margin-bottom: 36px; }
+.wd-cta-detail { display: flex; align-items: center; gap: 16px; background: #ffffff; border: 1.5px solid #e8ede8; border-radius: 14px; padding: 18px 22px; transition: border-color .25s, transform .2s; }
+.wd-cta-detail:hover { border-color: #2a7a2a; transform: translateX(4px); }
+.wd-cta-detail-icon  { font-size: 1.4rem; flex-shrink: 0; }
+.wd-cta-detail-label { font-size: 10px; font-weight: 600; color: #8fa88f !important; letter-spacing: 1.5px; text-transform: uppercase; display: block; margin-bottom: 3px; }
+.wd-cta-detail-val   { font-size: 16px; font-weight: 700; color: #2a7a2a !important; text-decoration: none; display: block; }
+.wd-cta-detail-val:hover { color: #0c1a0c !important; }
+.wd-review-link { display: flex; align-items: center; gap: 14px; background: #0c1a0c; border-radius: 14px; padding: 20px 24px; text-decoration: none; transition: background .2s; }
+.wd-review-link:hover { background: #132613; }
+.wd-review-stars { font-size: 20px; letter-spacing: 2px; flex-shrink: 0; }
+.wd-review-text  { font-size: 14px; font-weight: 400; color: rgba(255,255,255,.75) !important; line-height: 1.4; }
+.wd-review-text strong { color: #e8c83a !important; font-weight: 700; display: block; font-size: 16px; margin-bottom: 2px; }
+.wd-form-card { background: #ffffff; border: 1.5px solid #e8ede8; border-radius: 22px; padding: 44px 40px; box-shadow: 0 8px 48px rgba(12,26,12,.07); position: sticky; top: 24px; }
+.wd-form-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; padding-bottom: 22px; border-bottom: 1px solid #e8ede8; }
+.wd-form-title  { font-size: 18px; font-weight: 700; color: #0c1a0c !important; display: block; }
+.wd-form-sub    { font-size: 12px; font-weight: 300; color: #8fa88f !important; display: block; margin-top: 3px; }
+.wd-form-badge  { background: #edf5ed; border: 1px solid rgba(42,122,42,.2); border-radius: 30px; padding: 6px 14px; font-size: 11px; font-weight: 600; color: #2a7a2a !important; white-space: nowrap; }
+.wd-field-row   { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.wd-field-group { display: flex; flex-direction: column; gap: 7px; margin-bottom: 18px; }
+.wd-field-label { font-size: 12px; font-weight: 600; color: #0c1a0c !important; letter-spacing: .3px; display: block; }
+.wd-field-opt   { font-size: 11px; font-weight: 300; color: #8fa88f !important; }
+.wd-field-input { font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 400; color: #0c1a0c; background: #f8fbf8; border: 1.5px solid #dde8dd; border-radius: 10px; padding: 14px 16px; width: 100%; outline: none; transition: border-color .2s, box-shadow .2s, background .2s; -webkit-appearance: none; appearance: none; box-sizing: border-box; }
+.wd-field-input:focus { border-color: #2a7a2a; background: #fff; box-shadow: 0 0 0 3px rgba(42,122,42,.1); }
+.wd-field-input::placeholder { color: #b8cbb8; font-weight: 300; }
+.wd-field-select { cursor: pointer; background-color: #f8fbf8; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath fill='none' stroke='%232a7a2a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 42px; }
+.wd-field-textarea { min-height: 110px; resize: vertical; line-height: 1.65; }
+.wd-form-submit { width: 100%; padding: 18px 24px; background: #2a7a2a; color: #ffffff; border: none; border-radius: 12px; font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 8px; box-shadow: 0 6px 24px rgba(42,122,42,.35); transition: background .25s, transform .25s, box-shadow .25s; }
+.wd-form-submit:hover { background: #3da83d; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(42,122,42,.45); }
+.wd-form-privacy { font-size: 12px; font-weight: 300; color: #8fa88f !important; text-align: center; margin-top: 14px; margin-bottom: 0; display: block; }
+.wd-thankyou { text-align: center; padding: 20px 0; }
+.wd-thankyou__icon  { font-size: 3.5rem; display: block; margin-bottom: 20px; }
+.wd-thankyou__title { font-size: 26px; font-weight: 700; color: #0c1a0c !important; display: block; margin-bottom: 12px; }
+.wd-thankyou__msg   { font-size: 15px; font-weight: 300; color: #4a5e4a !important; line-height: 1.75; max-width: 360px; margin: 0 auto 28px; }
+.wd-thankyou__msg strong { color: #2a7a2a; font-weight: 600; }
+
+/* ─── RESPONSIVE ─────────────────────────── */
+@media (max-width: 1100px) { .wd-svc-grid { grid-template-columns: 1fr 1fr; } .wd-why-grid { grid-template-columns: 1fr 1fr; } .wd-nearby-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 960px)  { .wd-hero { grid-template-columns: 1fr; gap: 44px; padding: 90px 6% 80px; } .wd-hero__card { display: none; } .wd-local-wrap { grid-template-columns: 1fr; gap: 44px; } .wd-local-img { height: 320px; } .wd-cta-inner { grid-template-columns: 1fr; gap: 52px; } .wd-form-card { position: static; } .wd-testimonials { grid-template-columns: 1fr; gap: 28px; } .wd-photos { grid-template-columns: 1fr; } .wd-photo { height: 260px; } }
+@media (max-width: 768px)  { .wd-hero h1 { font-size: 36px; } .wd-stats { grid-template-columns: repeat(3, 1fr); } .wd-svc-grid { grid-template-columns: 1fr; } .wd-pest-grid { grid-template-columns: 1fr; } .wd-why-grid { grid-template-columns: 1fr; } .wd-nearby-grid { grid-template-columns: 1fr 1fr; } .wd-faq-grid { grid-template-columns: 1fr; } .wd-field-row { grid-template-columns: 1fr; } .wd-h2 { font-size: 32px; } }
+@media (max-width: 480px)  { .wd-hero h1 { font-size: 28px; } .wd-stats { grid-template-columns: repeat(2, 1fr); } .wd-stat:nth-child(5) { grid-column: 1/-1; border-right: none; } .wd-nearby-grid { grid-template-columns: 1fr; } .wd-eco { flex-direction: column; text-align: center; } .wd-eco-pills { justify-content: center; } .wd-form-card { padding: 32px 24px; } .wd-h2 { font-size: 26px; } }
+</style>
+
+<div class="wd-page">
+
+  <!-- ① HERO -->
+  <section class="wd-hero">
+    <div>
+      <div class="wd-hero__eyebrow">
+        <span class="wd-hero__dot"></span>
+        Windsor, CA · Sonoma County · Wine Country
+      </div>
+      <h1>Pest Control in Windsor<br>Built for <em>Wine Country</em><br>Living.</h1>
+      <p class="wd-hero__sub">Windsor sits in the heart of Sonoma County wine country — where warm summers, Russian River irrigation, and surrounding vineyards create persistent year-round pest pressure. Parker Pest Pro's Windsor office on Shiloh Road has been protecting Windsor homes, businesses, and vineyards for over 23 years. Same-day response. Eco-responsible. Guaranteed.</p>
+      <div class="wd-hero__ctas">
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost wd-btn-green">Get a Free Windsor Inspection →</a>
+        <a href="parker-pest-pro-services.html" target="_blank" rel="noopener" class="wd-btn-outline-dark">All Services</a>
+      </div>
+      <div class="wd-hero__trust">
+        <span class="wd-trust-pill">📍 Windsor Office — Shiloh Road</span>
+        <span class="wd-trust-pill">🍇 Wine Country Specialists</span>
+        <span class="wd-trust-pill">🌿 Pollinator-Safe IPM</span>
+        <span class="wd-trust-pill">🔁 Satisfaction Guaranteed</span>
+      </div>
+    </div>
+
+    <div class="wd-hero__card">
+      <div class="wd-hero__card-title">📍 Our Windsor Office</div>
+      <div class="wd-office-detail">
+        <span class="wd-office-detail-icon">🏢</span>
+        <div>
+          <span class="wd-office-detail-label">Address</span>
+          <span class="wd-office-detail-val">930 Shiloh Road, Suite 5<br>Windsor, CA 95492</span>
+        </div>
+      </div>
+      <div class="wd-office-detail">
+        <span class="wd-office-detail-icon">📞</span>
+        <div>
+          <span class="wd-office-detail-label">Phone</span>
+          <span class="wd-office-detail-val">(707) 837-6317</span>
+        </div>
+      </div>
+      <div class="wd-office-detail">
+        <span class="wd-office-detail-icon">🕐</span>
+        <div>
+          <span class="wd-office-detail-label">Response Time</span>
+          <span class="wd-office-detail-val">Same-day in most areas</span>
+        </div>
+      </div>
+      <div class="wd-office-detail">
+        <span class="wd-office-detail-icon">⭐</span>
+        <div>
+          <span class="wd-office-detail-label">Google Rating</span>
+          <span class="wd-office-detail-val">4.9★ — Windsor Reviews</span>
+        </div>
+      </div>
+      <a href="tel:7078376317" class="wd-hero__card-cta">Call Windsor: (707) 837-6317</a>
+      <span class="wd-hero__card-note">Sonoma County's trusted pest control team</span>
+    </div>
+  </section>
+
+  <!-- ② STATS -->
+  <div class="wd-stats">
+    <div class="wd-stat"><span class="wd-stat__num">23+</span><span class="wd-stat__label">Years in Sonoma County</span></div>
+    <div class="wd-stat"><span class="wd-stat__num">4.9 ★</span><span class="wd-stat__label">Google Rating</span></div>
+    <div class="wd-stat"><span class="wd-stat__num">5,000+</span><span class="wd-stat__label">Homes Protected</span></div>
+    <div class="wd-stat"><span class="wd-stat__num">Same-Day</span><span class="wd-stat__label">Response Available</span></div>
+    <div class="wd-stat"><span class="wd-stat__num">100%</span><span class="wd-stat__label">Satisfaction Guaranteed</span></div>
+  </div>
+
+  <!-- ③ LOCAL CONTEXT -->
+  <section class="wd-local">
+    <div class="wd-local-head">
+      <span class="wd-label">The Windsor Pest Environment</span>
+      <h2 class="wd-h2">Wine country living comes with<br>wine country <em>pest pressure.</em></h2>
+      <p class="wd-sub" style="max-width:620px;">Windsor's position in the northern Sonoma County wine corridor — surrounded by vineyards, connected to the Russian River, and experiencing warm summers — creates specific pest pressures that suburban residents and commercial properties across Windsor deal with every year.</p>
+    </div>
+    <div class="wd-local-wrap">
+      <img
+        src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=900&auto=format&fit=crop&q=80"
+        alt="Windsor CA Sonoma County — Parker Pest Pro wine country pest control service"
+        class="wd-local-img" loading="lazy"
+      >
+      <div>
+        <p class="wd-sub" style="margin-bottom:28px;">Windsor has grown rapidly over the past two decades from a small town into one of Sonoma County's most active suburban communities — with new housing developments, expanding commercial corridors along Old Redwood Highway, and proximity to both agricultural land and the Russian River corridor. That growth means more properties on the edges of Windsor face significant pest pressure from surrounding vineyards and open agricultural space.</p>
+        <div class="wd-local-points">
+          <div class="wd-local-point">
+            <div class="wd-local-point-icon">🍇</div>
+            <div>
+              <h3>Vineyard Surroundings Drive Rodent &amp; Pest Pressure</h3>
+              <p>Windsor's residential edges border Sonoma County's dense vineyard landscape. Vineyard irrigation creates year-round pest habitat, and harvest activity every September and October displaces large rodent populations into surrounding residential areas. Properties on Windsor's northern and eastern edges — backing onto vineyard land — face the most acute fall rodent pressure in Sonoma County.</p>
+            </div>
+          </div>
+          <div class="wd-local-point">
+            <div class="wd-local-point-icon">🌊</div>
+            <div>
+              <h3>Russian River Corridor Fuels Mosquito Season</h3>
+              <p>The Russian River runs through the greater Windsor area, and its flood plain creates expansive mosquito breeding habitat following winter flooding and spring rains. Windsor properties near drainage channels, low-lying areas, and irrigation infrastructure face elevated mosquito pressure throughout the April–October season. Mosquito management in Windsor requires understanding the local watershed and its breeding cycle timing.</p>
+            </div>
+          </div>
+          <div class="wd-local-point">
+            <div class="wd-local-point-icon">🏘️</div>
+            <div>
+              <h3>New Development + Agricultural Edges = Year-Round Pressure</h3>
+              <p>Windsor's rapid residential growth means many newer homes sit directly adjacent to agricultural land or vineyard buffer zones. These edge properties face a unique combination — urban pest pressure from dense housing (Argentine ants, cockroaches) combined with agricultural pest pressure from surrounding land (rodents, earwigs, ground-nesting wasps). Our Windsor team has 23 years' experience managing both.</p>
+            </div>
+          </div>
+        </div>
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost wd-btn-green">Get a Free Windsor Assessment →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ PEST PRESSURE CARDS -->
+  <section class="wd-pests">
+    <span class="wd-label">Windsor's Most Common Pests</span>
+    <h2 class="wd-h2">What Windsor homeowners<br>deal with most — by season.</h2>
+    <p class="wd-sub">Windsor's combination of suburban density, wine country surroundings, and Russian River proximity creates a distinct pest calendar. These are the six pests that generate the most service calls from Windsor and surrounding Sonoma County communities.</p>
+
+    <div class="wd-pest-grid">
+      <div class="wd-pest-card">
+        <span class="wd-pest-icon">🐜</span>
+        <h3>Argentine Ants — Spring &amp; Summer</h3>
+        <p>Argentine ants are Windsor's most common indoor pest — flooding kitchens, bathrooms, and crawl spaces from March through October. Windsor's warm summers and the moisture available from surrounding vineyard irrigation keep supercolonies active and aggressive throughout the season. Colony-targeting gel bait treats the source — not just the workers you can see.</p>
+      </div>
+      <div class="wd-pest-card">
+        <span class="wd-pest-icon">🐀</span>
+        <h3>Norway Rats — Fall Vineyard Migration</h3>
+        <p>Windsor faces one of Sonoma County's most predictable fall rodent events — harvest displacement. When September and October vineyard harvest begins, large rat populations sheltering in the vineyard margins move toward the warmth and food resources of adjacent residential Windsor. Properties on Shiloh Road, Windsor Road, and northern Windsor's vineyard-facing edges are first to see fall rodent entry.</p>
+      </div>
+      <div class="wd-pest-card">
+        <span class="wd-pest-icon">🦟</span>
+        <h3>Mosquitoes — Russian River Season</h3>
+        <p>Windsor's proximity to the Russian River watershed creates elevated summer mosquito pressure — particularly in lower-lying areas of Windsor and properties near drainage channels. The Russian River's winter flooding leaves standing water that persists into late spring, extending the early-season breeding window. West Nile virus is documented annually in Sonoma County mosquito populations.</p>
+      </div>
+      <div class="wd-pest-card">
+        <span class="wd-pest-icon">🐝</span>
+        <h3>Yellowjackets &amp; Paper Wasps — Summer</h3>
+        <p>Paper wasp nests under Windsor home eaves are one of our most common summer service calls. Yellowjacket colonies in Windsor lawns and garden beds reach peak size and aggression in August and September — coinciding with outdoor entertaining season. Windsor's outdoor lifestyle means wasp nests near decks and patios have immediate safety implications that warrant same-day response.</p>
+      </div>
+      <div class="wd-pest-card">
+        <span class="wd-pest-icon">🪳</span>
+        <h3>Cockroaches — Windsor Restaurants &amp; Homes</h3>
+        <p>Windsor's growing commercial corridor along Old Redwood Highway and Shiloh Road includes restaurants and food service establishments that face ongoing German cockroach pressure from deliveries, packaging, and adjacent buildings. German cockroaches also establish in Windsor home kitchens through grocery deliveries and appliance purchases. Targeted gel bait is far more effective than spray treatments in Windsor's residential and commercial kitchens.</p>
+      </div>
+      <div class="wd-pest-card">
+        <span class="wd-pest-icon">🕷️</span>
+        <h3>Spiders — Garages &amp; New Construction</h3>
+        <p>Black widows are regularly found in Windsor garages, wood piles, and newer construction areas where undisturbed corners and debris piles provide harborage. Windsor's warm summers accelerate spider breeding cycles, and the growth of new residential areas creates extensive new harborage opportunities in construction debris and unfinished areas. Annual professional inspection is particularly valuable in Windsor's newer developments.</p>
+      </div>
+    </div>
+
+    <div class="wd-pests-cta">
+      <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost wd-btn-green">Get a Free Windsor Pest Assessment →</a>
+    </div>
+  </section>
+
+  <!-- ⑤ SERVICES -->
+  <section class="wd-services">
+    <div class="wd-services-head">
+      <span class="wd-label">Our Windsor Services</span>
+      <h2 class="wd-h2">Every pest problem in Windsor.<br><em>One local Sonoma County team.</em></h2>
+      <p class="wd-sub" style="max-width:580px;">From our Shiloh Road office we serve all of Windsor and the surrounding Sonoma County wine country communities — with same-day response, pollinator-safe treatments, and local expertise in the specific pest pressures of this region.</p>
+    </div>
+    <div class="wd-svc-grid">
+
+      <div class="wd-svc-card">
+        <span class="wd-svc-icon">🐜</span>
+        <h3>Ant Control</h3>
+        <p>Non-repellent gel bait targets Argentine ant supercolonies at the source — not just surface workers. Exterior perimeter barrier renewed before peak season. Windsor's vineyard-adjacent properties often face the most aggressive ant colonies in the county.</p>
+        <a href="ant-control.php" target="_blank" rel="noopener" class="wd-svc-link">Ant Control →</a>
+      </div>
+
+      <div class="wd-svc-card">
+        <span class="wd-svc-icon">🐀</span>
+        <h3>Rodent Control</h3>
+        <p>Exclusion-first rodent control timed to Windsor's fall vineyard harvest migration. We seal every entry point and set tamper-resistant monitoring stations before the September–October displacement begins. Pre-season exclusion is the most cost-effective rodent strategy in Windsor.</p>
+        <a href="general-pest-control.php" target="_blank" rel="noopener" class="wd-svc-link">Rodent Control →</a>
+      </div>
+
+      <div class="wd-svc-card">
+        <span class="wd-svc-icon">🦟</span>
+        <h3>Mosquito Control</h3>
+        <p>Russian River watershed-aware mosquito management — Bti biological larvicide for property-level breeding sources, pollinator-safe barrier spray for Windsor outdoor living areas. All products selected for Russian River ecosystem compatibility.</p>
+        <a href="/mosquito-control" target="_blank" rel="noopener" class="wd-svc-link">Mosquito Control →</a>
+      </div>
+
+      <div class="wd-svc-card">
+        <span class="wd-svc-icon">🕷️</span>
+        <h3>Spider &amp; Black Widow Control</h3>
+        <p>Full web and egg sac removal — including from new construction debris and garage corners — plus targeted harborage treatment and exterior perimeter barrier. Annual inspection recommended for all Windsor properties with outbuildings or wood storage.</p>
+        <a href="/spider-control" target="_blank" rel="noopener" class="wd-svc-link">Spider Control →</a>
+      </div>
+
+      <div class="wd-svc-card">
+        <span class="wd-svc-icon">🐝</span>
+        <h3>Wasp &amp; Bee Removal</h3>
+        <p>Same-day response for wasp nests on Windsor decks, patios, and eaves. Complete nest removal with entry point sealing. Honey bees relocated to local Sonoma County beekeepers — important in Windsor's wine country pollinator environment.</p>
+        <a href="/wasp-and-bee-removal" target="_blank" rel="noopener" class="wd-svc-link">Wasp &amp; Bee Removal →</a>
+      </div>
+
+      <div class="wd-svc-card">
+        <span class="wd-svc-icon">🪳</span>
+        <h3>Cockroach Control</h3>
+        <p>Targeted gel bait and IGR for German cockroach elimination in Windsor homes and commercial properties. Health department documentation for Windsor's restaurant and food service businesses on the Old Redwood Highway corridor.</p>
+        <a href="cockroach-control.php" target="_blank" rel="noopener" class="wd-svc-link">Cockroach Control →</a>
+      </div>
+
+      <div class="wd-svc-card">
+        <span class="wd-svc-icon">🦟</span>
+        <h3>Flea &amp; Tick Control</h3>
+        <p>Windsor's proximity to open agricultural space and wildlife corridors creates consistent flea and tick exposure for pets and families. IGR-based treatment breaks the breeding cycle — protecting households that border vineyard or open land areas.</p>
+        <a href="flea-tick-control.php" target="_blank" rel="noopener" class="wd-svc-link">Flea &amp; Tick Control →</a>
+      </div>
+
+      <div class="wd-svc-card">
+        <span class="wd-svc-icon">🐾</span>
+        <h3>Crawl Space Treatment</h3>
+        <p>Windsor crawl spaces face rodent entry from vineyard-adjacent land, spider establishment, and moisture from the Russian River watershed. Full access inspection, treatment, exclusion, and written report — in one visit.</p>
+        <a href="/crawl-space-treatment" target="_blank" rel="noopener" class="wd-svc-link">Crawl Space →</a>
+      </div>
+
+      <div class="wd-svc-card">
+        <span class="wd-svc-icon">📅</span>
+        <h3>Seasonal Protection Plan</h3>
+        <p>Windsor's year-round pest activity — ants from spring, rodents peaking in fall, mosquitoes all summer — means quarterly management consistently outperforms reactive treatment. Unlimited between-visit callbacks included. Plan members get priority scheduling and discounted rates.</p>
+        <a href="all-seasons-pest-control.php" target="_blank" rel="noopener" class="wd-svc-link">Seasonal Plan →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑥ PHOTO STRIP -->
+  <div class="wd-photos">
+    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&auto=format&fit=crop&q=80"
+         alt="Parker Pest Pro technician Windsor Sonoma County pest control"
+         class="wd-photo" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1416169607655-0c2b3ce2e1cc?w=800&auto=format&fit=crop&q=80"
+         alt="Windsor CA Sonoma County wine country pest management"
+         class="wd-photo" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=800&auto=format&fit=crop&q=80"
+         alt="Professional pest inspection service Windsor California"
+         class="wd-photo" loading="lazy">
+  </div>
+
+  <!-- ⑦ WHY PARKER WINDSOR -->
+  <section class="wd-why">
+    <div class="wd-why-head">
+      <span class="wd-label">Why Windsor Chooses Parker Pest Pro</span>
+      <h2 class="wd-h2">Sonoma County's most trusted<br>pest control — <em>based in Windsor.</em></h2>
+    </div>
+
+    <div class="wd-why-grid">
+      <div class="wd-why-card">
+        <div class="wd-why-icon">📍</div>
+        <h3>Local Windsor Office</h3>
+        <p>Our office at 930 Shiloh Road Suite 5 means your technician already knows Windsor's layout — which neighbourhoods back onto vineyard land, where Russian River drainage creates seasonal standing water, and where the fall rodent migration from surrounding agricultural areas hits hardest. That local knowledge translates directly into better treatment decisions on your property.</p>
+      </div>
+      <div class="wd-why-card">
+        <div class="wd-why-icon">🌸</div>
+        <h3>Pollinator-Safe — Critical in Wine Country</h3>
+        <p>Windsor is surrounded by wine grapes that depend on pollinators for cover crop blooming and the surrounding ecological health of Sonoma County. We never apply treatments to flowering plants or areas with active bee activity. Our barrier spray goes on the undersides of leaves and shaded vegetation — never on blooms. Bti only for mosquito larvicide near any water feature. This is how we work on every Windsor property, without exception.</p>
+      </div>
+      <div class="wd-why-card">
+        <div class="wd-why-icon">🏢</div>
+        <h3>Commercial Windsor Expertise</h3>
+        <p>Windsor's growing commercial base along Old Redwood Highway — restaurants, food service, retail, and offices — gets dedicated commercial pest management with health department documentation, after-hours scheduling, and 4-hour emergency response. We've served Windsor's commercial corridor for over two decades and understand the compliance requirements of Sonoma County Environmental Health.</p>
+      </div>
+      <div class="wd-why-card">
+        <div class="wd-why-icon">⚡</div>
+        <h3>Same-Day Response</h3>
+        <p>A wasp nest discovered before a backyard party, a rodent heard in the crawl space, or a black widow found in the garage — Windsor emergencies get same-day response from our Shiloh Road team. Call before noon and we have a technician at your property that afternoon across most Windsor addresses.</p>
+      </div>
+      <div class="wd-why-card">
+        <div class="wd-why-icon">💧</div>
+        <h3>Russian River Watershed Responsible</h3>
+        <p>Every product we use in Windsor is reviewed for Russian River watershed compatibility. Sonoma County's river system supports salmon and steelhead populations — and we take that seriously. Targeted application, aquatically-safe product selection, and buffer zones around drainage channels are built into our Windsor service protocol at every visit.</p>
+      </div>
+      <div class="wd-why-card">
+        <div class="wd-why-icon">🔁</div>
+        <h3>Results You Can Rely On</h3>
+        <p>If pests return between scheduled visits, we come back and treat at no additional charge. Our guarantee applies to every service — one-time treatments with 30-day callback protection, and seasonal plan clients with unlimited between-visit response. 23 years of Windsor customers returning year after year is the best evidence of what that commitment looks like in practice.</p>
+      </div>
+    </div>
+
+    <div class="wd-testimonials">
+      <div class="wd-test">
+        <span class="wd-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="wd-test-text">"We signed up for the seasonal plan after our third consecutive summer ant infestation — each year worse than the last. Parker treated in spring before they appeared and we made it through July and August without a single ant in the kitchen. That has never happened in eight years of living in Windsor. The proactive approach is completely different."</span>
+        <span class="wd-test-name">Michelle T.</span>
+        <span class="wd-test-city">Windsor, CA · Google Review</span>
+      </div>
+      <div class="wd-test">
+        <span class="wd-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="wd-test-text">"Running a hotel in Windsor wine country means pest control matters enormously for guest reviews. Parker's program includes regular inspection cycles, immediate response for any guest complaint, and completely discreet scheduling around check-in and check-out. In two years we've had zero online reviews mentioning pest issues. That is the real value."</span>
+        <span class="wd-test-name">James &amp; Meredith F.</span>
+        <span class="wd-test-city">Windsor, CA · Google Review</span>
+      </div>
+      <div class="wd-test">
+        <span class="wd-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="wd-test-text">"We back onto a vineyard on the north side of Windsor and every fall was a rodent nightmare. Parker came out in August — before harvest — found and sealed every entry point around our foundation, and set monitoring stations. This fall was the first in four years without a single rodent inside. Getting ahead of it before harvest is the key."</span>
+        <span class="wd-test-name">Nathan R.</span>
+        <span class="wd-test-city">Windsor, CA · Google Review</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑧ NEARBY CITIES -->
+  <section class="wd-nearby">
+    <div class="wd-nearby-head">
+      <span class="wd-label">Also Serving Nearby Communities</span>
+      <h2 class="wd-h2">We serve all of Sonoma County<br>wine country and beyond.</h2>
+      <p class="wd-sub" style="max-width:560px;">Our Windsor team covers the full northern Sonoma County wine country corridor — from Cloverdale and Healdsburg in the north to Santa Rosa in the south — plus connections to our Ukiah, Lakeport, and Fort Bragg offices.</p>
+    </div>
+    <div class="wd-nearby-grid">
+      <a href="healdsburg-ca.php" target="_blank" rel="noopener" class="wd-nearby-card">
+        <span class="wd-nearby-icon">📍</span>
+        <div><span class="wd-nearby-name">Healdsburg</span><span class="wd-nearby-county">Sonoma County</span></div>
+      </a>
+      <a href="cloverdale-ca.php" target="_blank" rel="noopener" class="wd-nearby-card">
+        <span class="wd-nearby-icon">📍</span>
+        <div><span class="wd-nearby-name">Cloverdale</span><span class="wd-nearby-county">Sonoma County</span></div>
+      </a>
+      <a href="santa-rosa-ca.php" target="_blank" rel="noopener" class="wd-nearby-card">
+        <span class="wd-nearby-icon">📍</span>
+        <div><span class="wd-nearby-name">Santa Rosa</span><span class="wd-nearby-county">Sonoma County</span></div>
+      </a>
+      <a href="hillsborough-ca.php" target="_blank" rel="noopener" class="wd-nearby-card">
+        <span class="wd-nearby-icon">📍</span>
+        <div><span class="wd-nearby-name">Hillsborough</span><span class="wd-nearby-county">Sonoma County</span></div>
+      </a>
+      <a href="calistoga-ca.php" target="_blank" rel="noopener" class="wd-nearby-card">
+        <span class="wd-nearby-icon">📍</span>
+        <div><span class="wd-nearby-name">Calistoga</span><span class="wd-nearby-county">Napa County</span></div>
+      </a>
+      <a href="ukiah-ca.php" target="_blank" rel="noopener" class="wd-nearby-card">
+        <span class="wd-nearby-icon">📍</span>
+        <div><span class="wd-nearby-name">Ukiah</span><span class="wd-nearby-county">Mendocino County</span></div>
+      </a>
+      <a href="lakeport-ca.php" target="_blank" rel="noopener" class="wd-nearby-card">
+        <span class="wd-nearby-icon">📍</span>
+        <div><span class="wd-nearby-name">Lakeport</span><span class="wd-nearby-county">Lake County</span></div>
+      </a>
+      <a href="boonville-ca.php" target="_blank" rel="noopener" class="wd-nearby-card">
+        <span class="wd-nearby-icon">📍</span>
+        <div><span class="wd-nearby-name">Boonville</span><span class="wd-nearby-county">Mendocino County</span></div>
+      </a>
+    </div>
+    <div style="text-align:center;">
+      <a href="/service-areas" target="_blank" rel="noopener" class="btn btn-ghost wd-btn-green">View All 18 Service Areas →</a>
+    </div>
+  </section>
+
+  <!-- ⑨ ECO STRIP -->
+  <div class="wd-eco">
+    <span class="wd-eco-icon">🍇</span>
+    <div class="wd-eco-body">
+      <h3>Wine Country Pest Control — Pollinator-Safe &amp; Russian River Responsible</h3>
+      <p>Windsor's wine country ecosystem depends on healthy pollinators and a clean Russian River watershed. Our treatments are designed around that reality — targeted products, precision placement away from flowering plants, and formulations reviewed for Russian River compatibility. The same commitment we apply to every service call in Windsor. Learn more about our <a href="eco-friendly-pest-control.php" target="_blank" rel="noopener">eco-friendly approach</a>.</p>
+    </div>
+    <div class="wd-eco-pills">
+      <span class="wd-eco-pill">🐝 Pollinator-Safe</span>
+      <span class="wd-eco-pill">💧 Russian River Safe</span>
+      <span class="wd-eco-pill">🎯 Targeted IPM</span>
+      <span class="wd-eco-pill">🐾 Pet &amp; Child Safe</span>
+    </div>
+  </div>
+
+  <!-- ⑩ FAQ -->
+  <section class="wd-faq">
+    <div class="wd-faq-head">
+      <span class="wd-label">Windsor Pest Control FAQ</span>
+      <h2 class="wd-h2">Questions from Windsor<br>homeowners and businesses.</h2>
+    </div>
+    <div class="wd-faq-grid">
+
+      <div class="wd-faq-card">
+        <span class="wd-faq-q">Why does Windsor get such bad ant problems every spring?</span>
+        <p class="wd-faq-a">Argentine ant supercolonies — the dominant species in Windsor — expand aggressively from March through June as temperatures rise and foraging increases. Windsor's suburban environment provides ideal conditions: consistent moisture from irrigation, food-rich residential areas, and the warm Sonoma County climate that keeps colonies active year-round. The key is treating with colony-targeting bait before peak season rather than waiting until kitchens are already invaded — which is exactly what our spring quarterly visit does for plan members.</p>
+      </div>
+
+      <div class="wd-faq-card">
+        <span class="wd-faq-q">My property backs onto a vineyard — what should I do about rodents?</span>
+        <p class="wd-faq-a">Schedule exclusion work in August, before harvest begins. Vineyard harvest in September and October displaces large rat populations from the vineyard margins into adjacent residential areas — and by the time you hear rodents in October, they are already established inside. Sealing every foundation entry point, checking crawl space vents, and setting monitoring stations before the migration starts is the most cost-effective rodent strategy for Windsor's vineyard-adjacent properties. Call us in summer to get ahead of it.</p>
+      </div>
+
+      <div class="wd-faq-card">
+        <span class="wd-faq-q">Are your treatments safe for my vegetable garden and fruit trees?</span>
+        <p class="wd-faq-a">Yes — with appropriate placement and timing. We never apply barrier treatments directly to edible plants or within their root zone. Exterior perimeter treatments are applied to foundation walls, eaves, and vegetation well away from your food garden. Bti mosquito larvicide is completely safe for irrigation water and food garden areas. We advise on specific buffer distances for your property layout during the assessment, and botanical oil-based alternatives are available for clients who want fully natural treatment near growing areas.</p>
+      </div>
+
+      <div class="wd-faq-card">
+        <span class="wd-faq-q">Do you offer commercial pest control for Windsor businesses?</span>
+        <p class="wd-faq-a">Yes — we serve restaurants, cafés, retail, offices, multi-unit properties, and hotels across Windsor's commercial corridor with dedicated <a href="commercial-pest-control.php" target="_blank" rel="noopener">commercial pest management</a>. Health department documentation after every visit, after-hours scheduling, and 4-hour emergency response for commercial clients. Several Windsor businesses on Old Redwood Highway have been on our commercial programme for 10+ consecutive years.</p>
+      </div>
+
+      <div class="wd-faq-card">
+        <span class="wd-faq-q">How quickly can you respond to a Windsor pest emergency?</span>
+        <p class="wd-faq-a">Our Shiloh Road office means our Windsor technicians are already in the field across Sonoma County every day. Same-day response is available across central Windsor and most of northern Sonoma County when you call before noon. Call (707) 837-6317 directly — our Windsor team answers and can have someone at your property the same afternoon in most cases.</p>
+      </div>
+
+      <div class="wd-faq-card">
+        <span class="wd-faq-q">Do you treat bed bugs in Windsor hotels and short-term rentals?</span>
+        <p class="wd-faq-a">Yes — bed bug inspection, treatment, and follow-up verification is available for Windsor's hospitality properties and short-term rentals. Windsor's wine country tourism industry means regular guest turnover with elevated bed bug introduction risk. Our hotel programmes include scheduled room inspection cycles and immediate response protocols for any guest complaint — with discreet scheduling that protects your property's reputation. See our <a href="bed-bug-removal.php" target="_blank" rel="noopener">bed bug removal</a> page for full details.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑪ CTA + FORM -->
+  <section class="wd-cta">
+    <div class="wd-cta-inner">
+      <div class="wd-cta-left">
+        <span class="wd-label">Your Local Windsor Pest Control Team</span>
+        <h2 class="wd-h2">Get a free inspection from<br>our <em>Windsor office</em> today.</h2>
+        <p class="wd-sub" style="margin-bottom:36px;">Same-day response available across Windsor and all of northern Sonoma County. Call our Shiloh Road office direct, or complete the form and we'll be in touch within 1 hour during business hours.</p>
+
+        <div class="wd-cta-info">
+          <div class="wd-cta-detail">
+            <span class="wd-cta-detail-icon">📞</span>
+            <div>
+              <span class="wd-cta-detail-label">Windsor Office</span>
+              <a href="tel:7078376317" class="wd-cta-detail-val">(707) 837-6317</a>
+            </div>
+          </div>
+          <div class="wd-cta-detail">
+            <span class="wd-cta-detail-icon">🏢</span>
+            <div>
+              <span class="wd-cta-detail-label">Address</span>
+              <span class="wd-cta-detail-val" style="font-size:14px;color:#0c1a0c !important;font-weight:500;">930 Shiloh Road, Suite 5, Windsor CA 95492</span>
+            </div>
+          </div>
+          <div class="wd-cta-detail">
+            <span class="wd-cta-detail-icon">🕐</span>
+            <div>
+              <span class="wd-cta-detail-label">Response Time</span>
+              <span class="wd-cta-detail-val" style="font-size:14px;color:#0c1a0c !important;font-weight:500;">Same-day available across Windsor &amp; Sonoma County</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://maps.app.goo.gl/KAt5o1xdVr59zo5i6" target="_blank" rel="noopener" class="wd-review-link">
+          <span class="wd-review-stars">⭐⭐⭐⭐⭐</span>
+          <span class="wd-review-text">
+            <strong>4.9★ on Google</strong>
+            Leave us a review — Windsor Office
+          </span>
+        </a>
+      </div>
+
+      <div>
+        <div class="wd-form-card" id="wdFormCard">
+          <div class="wd-form-head">
+            <div>
+              <span class="wd-form-title">Free Windsor Inspection</span>
+              <span class="wd-form-sub">Sonoma County · Same-day available · 1-hour response</span>
+            </div>
+            <span class="wd-form-badge">📍 Windsor</span>
+          </div>
+
+          <form id="wdContactForm" action="https://formspree.io/f/xgorbaba" method="POST">
+
+            <div class="wd-field-row">
+              <div class="wd-field-group">
+                <label class="wd-field-label" for="wd_fname">First Name</label>
+                <input class="wd-field-input" type="text" id="wd_fname" name="first_name" placeholder="John" required>
+              </div>
+              <div class="wd-field-group">
+                <label class="wd-field-label" for="wd_lname">Last Name</label>
+                <input class="wd-field-input" type="text" id="wd_lname" name="last_name" placeholder="Smith" required>
+              </div>
+            </div>
+
+            <div class="wd-field-row">
+              <div class="wd-field-group">
+                <label class="wd-field-label" for="wd_email">Email</label>
+                <input class="wd-field-input" type="email" id="wd_email" name="email" placeholder="john@email.com" required>
+              </div>
+              <div class="wd-field-group">
+                <label class="wd-field-label" for="wd_phone">Phone</label>
+                <input class="wd-field-input" type="tel" id="wd_phone" name="phone" placeholder="(707) 000-0000" required>
+              </div>
+            </div>
+
+            <div class="wd-field-group">
+              <label class="wd-field-label" for="wd_address">Property Address <span class="wd-field-opt">(optional)</span></label>
+              <input class="wd-field-input" type="text" id="wd_address" name="address" placeholder="123 Shiloh Road, Windsor, CA">
+            </div>
+
+            <div class="wd-field-group">
+              <label class="wd-field-label" for="wd_service">Service Needed</label>
+              <select class="wd-field-input wd-field-select" id="wd_service" name="service" required>
+                <option value="" disabled selected>What can we help with?</option>
+                <option>Ants — seasonal or ongoing</option>
+                <option>Rodents — vineyard border property</option>
+                <option>Rodents — general</option>
+                <option>Mosquitoes</option>
+                <option>Wasps or Bees</option>
+                <option>Spiders / Black Widows</option>
+                <option>Cockroaches</option>
+                <option>Fleas or Ticks</option>
+                <option>Bed Bugs — hotel / rental</option>
+                <option>Crawl Space Inspection</option>
+                <option>Seasonal Protection Plan</option>
+                <option>Commercial Pest Control</option>
+                <option>General inspection — not sure</option>
+              </select>
+            </div>
+
+            <div class="wd-field-group">
+              <label class="wd-field-label" for="wd_msg">Tell Us More <span class="wd-field-opt">(optional)</span></label>
+              <textarea class="wd-field-input wd-field-textarea" id="wd_msg" name="message" placeholder="Do you back onto a vineyard? Do you have a vegetable garden or fruit trees? What pests are you dealing with and where in the property? How long has it been a problem? Any previous treatments? The more you tell us, the better prepared we'll be..."></textarea>
+            </div>
+
+            <input type="hidden" name="location" value="Windsor, CA">
+            <input type="hidden" name="office" value="Windsor — (707) 837-6317">
+
+            <button type="submit" class="wd-form-submit" id="wdSubmitBtn">
+              <span id="wdBtnText">Request Free Windsor Inspection →</span>
+              <span id="wdBtnLoad" style="display:none;">Sending your request...</span>
+            </button>
+            <p class="wd-form-privacy">🔒 Private &amp; never shared · No spam · No obligation</p>
+          </form>
+
+          <div class="wd-thankyou" id="wdThankYou" style="display:none;">
+            <span class="wd-thankyou__icon">✅</span>
+            <span class="wd-thankyou__title">Request Received!</span>
+            <p class="wd-thankyou__msg">Our Windsor team will be in touch within <strong>1 hour</strong> during business hours. Same-day inspection available across Windsor and Sonoma County.</p>
+            <div style="background:#edf5ed;border-radius:14px;padding:22px 24px;text-align:center;">
+              <p style="font-size:11px;font-weight:600;color:#8fa88f;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;">Or call us direct</p>
+              <a href="tel:7078376317" style="font-size:22px;font-weight:800;color:#2a7a2a;display:block;">(707) 837-6317</a>
+              <p style="font-size:12px;color:#4a5e4a;margin-top:4px;margin-bottom:0;">Windsor · 930 Shiloh Road Suite 5</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function() {
+  var form    = document.getElementById('wdContactForm');
+  var thanks  = document.getElementById('wdThankYou');
+  var btnText = document.getElementById('wdBtnText');
+  var btnLoad = document.getElementById('wdBtnLoad');
+  var btn     = document.getElementById('wdSubmitBtn');
+  if (!form) return;
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    btnText.style.display = 'none'; btnLoad.style.display = 'inline';
+    btn.disabled = true; btn.style.opacity = '.72';
+    fetch('https://formspree.io/f/xgorbaba', {
+      method:'POST', body: new FormData(form), headers:{'Accept':'application/json'}
+    })
+    .then(function(r) {
+      if (r.ok) {
+        form.style.transition = 'opacity .3s ease'; form.style.opacity = '0';
+        setTimeout(function() {
+          form.style.display = 'none';
+          thanks.style.display = 'block'; thanks.style.opacity = '0';
+          thanks.style.transition = 'opacity .35s ease';
+          setTimeout(function() { thanks.style.opacity = '1'; }, 20);
+          thanks.scrollIntoView({ behavior:'smooth', block:'center' });
+        }, 300);
+      } else {
+        btnText.textContent = 'Something went wrong — please try again';
+        btnText.style.display = 'inline'; btnLoad.style.display = 'none';
+        btn.disabled = false; btn.style.opacity = '1'; btn.style.background = '#c0392b';
+      }
+    })
+    .catch(function() {
+      btnText.textContent = 'Connection error — please try again';
+      btnText.style.display = 'inline'; btnLoad.style.display = 'none';
+      btn.disabled = false; btn.style.opacity = '1'; btn.style.background = '#c0392b';
+    });
+  });
+})();
+</script>

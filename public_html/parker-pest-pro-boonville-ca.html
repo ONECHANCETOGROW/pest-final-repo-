@@ -1,0 +1,727 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+.bn-page*,.bn-page *::before,.bn-page *::after{box-sizing:border-box}
+.bn-page{font-family:'Poppins',sans-serif;color:#0c1a0c;line-height:1.6;width:100%;display:block}
+.bn-page a{text-decoration:none}.bn-page img{display:block;max-width:100%}
+.bn-page h1,.bn-page h2,.bn-page h3,.bn-page h4{margin:0;padding:0}
+.bn-page ul{list-style:none;margin:0;padding:0}
+.bn-page p{margin:0 0 16px 0;padding:0}.bn-page p:last-child{margin-bottom:0}
+
+.bn-label{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#2a7a2a !important;margin-bottom:14px;display:block}
+.bn-h2{font-size:42px;font-weight:700;color:#0c1a0c !important;line-height:1.15;margin-bottom:16px;display:block}
+.bn-h2 em{font-style:normal;color:#2a7a2a}
+.bn-sub{font-size:16px;font-weight:300;color:#4a5e4a !important;line-height:1.75;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:'Poppins',sans-serif;text-decoration:none;transition:background .25s,transform .25s,box-shadow .25s,border-color .25s}
+.btn-ghost{border-radius:10px}
+.bn-btn-green{display:inline-flex;align-items:center;gap:10px;background:#2a7a2a;color:#ffffff !important;padding:14px 30px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 6px 24px rgba(42,122,42,.32);transition:background .25s,transform .25s,box-shadow .25s}
+.bn-btn-green:hover{background:#3da83d;transform:translateY(-2px);box-shadow:0 10px 32px rgba(42,122,42,.45)}
+.bn-btn-outline-dark{display:inline-flex;align-items:center;gap:10px;border:1.5px solid rgba(255,255,255,.32);color:#ffffff !important;padding:14px 26px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:500;text-decoration:none;transition:border-color .25s,background .25s}
+.bn-btn-outline-dark:hover{border-color:rgba(255,255,255,.65);background:rgba(255,255,255,.07)}
+
+/* HERO */
+.bn-hero{width:100%;padding:130px 6% 110px;background-color:#0a1a0c;background-image:linear-gradient(135deg,rgba(10,26,12,.97) 0%,rgba(16,44,18,.90) 55%,rgba(42,122,42,.22) 100%),url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=1800&auto=format&fit=crop&q=80');background-size:cover;background-position:center 60%;display:grid;grid-template-columns:1fr 420px;gap:64px;align-items:center}
+.bn-hero__eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(232,200,58,.12);border:1px solid rgba(232,200,58,.3);border-radius:40px;padding:6px 18px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#e8c83a !important;margin-bottom:26px}
+.bn-hero__dot{width:7px;height:7px;border-radius:50%;background:#e8c83a;animation:bn-pulse 2s infinite}
+@keyframes bn-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.5)}}
+.bn-hero h1{font-size:54px;font-weight:700;line-height:1.1;color:#ffffff !important;margin-bottom:22px;display:block}
+.bn-hero h1 em{font-style:normal;color:#3da83d}
+.bn-hero__sub{font-size:17px;font-weight:300;color:rgba(255,255,255,.65) !important;max-width:520px;margin-bottom:36px;line-height:1.75;display:block}
+.bn-hero__ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+.bn-hero__trust{display:flex;gap:10px;flex-wrap:wrap}
+.bn-trust-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:40px;padding:7px 14px;font-size:12px;font-weight:400;color:rgba(255,255,255,.76) !important}
+.bn-hero__card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:36px 32px}
+.bn-hero__card-title{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#e8c83a !important;margin-bottom:22px;display:flex;align-items:center;gap:8px}
+.bn-info-row{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;margin-bottom:10px;transition:border-color .2s}
+.bn-info-row:hover{border-color:rgba(42,122,42,.45)}
+.bn-info-icon{font-size:1.1rem;flex-shrink:0;margin-top:2px}
+.bn-info-name{font-size:14px;font-weight:600;color:rgba(255,255,255,.88) !important;display:block;margin-bottom:2px}
+.bn-info-desc{font-size:11px;font-weight:300;color:rgba(255,255,255,.42) !important;display:block}
+.bn-info-row:last-of-type{margin-bottom:22px}
+.bn-hero__card-cta{display:block;text-align:center;background:#2a7a2a;color:#ffffff !important;padding:16px;border-radius:10px;font-family:'Poppins',sans-serif;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 4px 20px rgba(42,122,42,.4);margin-bottom:12px;transition:background .2s,transform .2s}
+.bn-hero__card-cta:hover{background:#3da83d;transform:translateY(-2px)}
+.bn-hero__card-note{text-align:center;font-size:11px;color:rgba(255,255,255,.35) !important;display:block}
+
+/* STATS */
+.bn-stats{width:100%;background:#2a7a2a;padding:32px 6%;display:grid;grid-template-columns:repeat(5,1fr)}
+.bn-stat{text-align:center;padding:10px 16px;border-right:1px solid rgba(255,255,255,.2)}
+.bn-stat:last-child{border-right:none}
+.bn-stat__num{font-size:36px;font-weight:700;color:#ffffff !important;line-height:1;margin-bottom:5px;display:block}
+.bn-stat__label{font-size:10px;font-weight:400;color:rgba(255,255,255,.75) !important;text-transform:uppercase;letter-spacing:1.5px;display:block}
+
+/* LOCAL */
+.bn-local{width:100%;background:#ffffff;padding:100px 6%;display:block}
+.bn-local-head{margin-bottom:60px}
+.bn-local-wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.bn-local-img{width:100%;height:480px;object-fit:cover;object-position:center;border-radius:20px;box-shadow:0 20px 60px rgba(12,26,12,.14);display:block}
+.bn-local-points{display:flex;flex-direction:column;gap:18px;margin-top:28px;margin-bottom:32px}
+.bn-local-point{display:flex;align-items:flex-start;gap:16px;background:#f5f8f5;border:1.5px solid #e8ede8;border-radius:14px;padding:22px;transition:border-color .25s,transform .2s}
+.bn-local-point:hover{border-color:rgba(42,122,42,.3);transform:translateX(4px)}
+.bn-local-point-icon{width:46px;height:46px;border-radius:12px;background:#edf5ed;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;transition:background .25s}
+.bn-local-point:hover .bn-local-point-icon{background:#2a7a2a}
+.bn-local-point h3{font-size:15px;font-weight:700;color:#0c1a0c !important;margin-bottom:5px;display:block}
+.bn-local-point p{font-size:13px;font-weight:300;color:#4a5e4a !important;line-height:1.65;margin-bottom:0}
+
+/* PESTS */
+.bn-pests{width:100%;background:#0c1a0c;padding:100px 6%;display:block}
+.bn-pests .bn-label{color:#e8c83a !important}
+.bn-pests .bn-h2{color:#ffffff !important}
+.bn-pests .bn-sub{color:rgba(255,255,255,.52) !important;max-width:560px;margin-bottom:56px}
+.bn-pest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.bn-pest-card{background:#132613;border:1px solid #1e4a1e;border-radius:18px;padding:34px 28px;transition:border-color .25s,transform .25s}
+.bn-pest-card:hover{border-color:#2a7a2a;transform:translateY(-4px)}
+.bn-pest-icon{font-size:2rem;margin-bottom:16px;display:block}
+.bn-pest-card h3{font-size:16px;font-weight:700;color:#ffffff !important;margin-bottom:10px;display:block}
+.bn-pest-card p{font-size:13px;font-weight:300;color:rgba(255,255,255,.58) !important;line-height:1.7;margin-bottom:0}
+.bn-pests-cta{margin-top:52px;text-align:center}
+
+/* SERVICES */
+.bn-services{width:100%;background:#f5f8f5;padding:100px 6%;display:block}
+.bn-services-head{margin-bottom:60px}
+.bn-svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.bn-svc-card{background:#ffffff;border:1.5px solid #e8ede8;border-radius:20px;padding:36px 30px;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
+.bn-svc-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#2a7a2a,#3da83d);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.bn-svc-card:hover{transform:translateY(-5px);box-shadow:0 14px 48px rgba(12,26,12,.11);border-color:rgba(42,122,42,.2)}
+.bn-svc-card:hover::after{transform:scaleX(1)}
+.bn-svc-icon{font-size:2.4rem;margin-bottom:16px;display:block}
+.bn-svc-card h3{font-size:18px;font-weight:700;color:#0c1a0c !important;margin-bottom:10px;display:block}
+.bn-svc-card p{font-size:14px;font-weight:300;color:#4a5e4a !important;line-height:1.7;margin-bottom:18px}
+.bn-svc-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#2a7a2a !important;transition:gap .2s}
+.bn-svc-card:hover .bn-svc-link{gap:10px}
+
+/* PHOTOS */
+.bn-photos{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+.bn-photo{width:100%;height:320px;object-fit:cover;object-position:center;display:block}
+
+/* WHY */
+.bn-why{width:100%;background:#ffffff;padding:100px 6%;display:block}
+.bn-why-head{margin-bottom:60px}
+.bn-why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:52px}
+.bn-why-card{background:#f5f8f5;border:1.5px solid #e8ede8;border-radius:20px;padding:40px 34px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.bn-why-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(12,26,12,.09);border-color:rgba(42,122,42,.2)}
+.bn-why-icon{width:54px;height:54px;border-radius:14px;background:#edf5ed;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:20px;transition:background .25s}
+.bn-why-card:hover .bn-why-icon{background:#2a7a2a}
+.bn-why-card h3{font-size:17px;font-weight:700;color:#0c1a0c !important;margin-bottom:12px;display:block}
+.bn-why-card p{font-size:14px;font-weight:300;color:#4a5e4a !important;line-height:1.72;margin-bottom:0}
+.bn-testimonials{background:#0c1a0c;border-radius:20px;padding:44px 48px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.bn-test{display:flex;flex-direction:column;gap:14px}
+.bn-test-stars{font-size:16px;letter-spacing:2px;display:block}
+.bn-test-text{font-size:14px;font-weight:300;color:rgba(255,255,255,.7) !important;line-height:1.72;font-style:italic;display:block}
+.bn-test-name{font-size:13px;font-weight:600;color:#ffffff !important;display:block}
+.bn-test-city{font-size:11px;font-weight:300;color:rgba(255,255,255,.38) !important;display:block}
+
+/* NEARBY */
+.bn-nearby{width:100%;background:#f5f8f5;padding:100px 6%;display:block}
+.bn-nearby-head{margin-bottom:56px}
+.bn-nearby-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:44px}
+.bn-nearby-card{background:#ffffff;border:1.5px solid #e8ede8;border-radius:14px;padding:24px 22px;display:flex;align-items:center;gap:14px;text-decoration:none;transition:border-color .25s,transform .2s}
+.bn-nearby-card:hover{border-color:#2a7a2a;transform:translateY(-3px)}
+.bn-nearby-icon{font-size:1.5rem;flex-shrink:0}
+.bn-nearby-name{font-size:14px;font-weight:600;color:#0c1a0c !important;display:block;margin-bottom:2px}
+.bn-nearby-county{font-size:11px;font-weight:300;color:#8fa88f !important;display:block}
+
+/* ECO */
+.bn-eco{width:100%;background:#edf5ed;border-top:3px solid rgba(42,122,42,.15);border-bottom:3px solid rgba(42,122,42,.15);padding:52px 6%;display:flex;align-items:center;gap:40px;flex-wrap:wrap}
+.bn-eco-icon{font-size:3.5rem;flex-shrink:0}
+.bn-eco-body{flex:1;min-width:260px}
+.bn-eco-body h3{font-size:20px;font-weight:700;color:#0c1a0c !important;margin-bottom:10px;display:block}
+.bn-eco-body p{font-size:15px;font-weight:300;color:#4a5e4a !important;line-height:1.7;margin-bottom:0}
+.bn-eco-body a{color:#2a7a2a !important;font-weight:500}
+.bn-eco-pills{display:flex;gap:10px;flex-wrap:wrap;flex-shrink:0}
+.bn-eco-pill{background:rgba(42,122,42,.1);border:1px solid rgba(42,122,42,.22);border-radius:40px;padding:8px 18px;font-size:13px;font-weight:500;color:#2a7a2a !important}
+
+/* FAQ */
+.bn-faq{width:100%;background:#ffffff;padding:100px 6%;display:block}
+.bn-faq-head{margin-bottom:56px}
+.bn-faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.bn-faq-card{background:#f5f8f5;border:1.5px solid #e8ede8;border-radius:16px;padding:34px 30px;transition:border-color .25s,transform .25s}
+.bn-faq-card:hover{border-color:rgba(42,122,42,.25);transform:translateY(-3px)}
+.bn-faq-q{font-size:15px;font-weight:700;color:#0c1a0c !important;display:block;margin-bottom:12px}
+.bn-faq-a{font-size:14px;font-weight:300;color:#4a5e4a !important;line-height:1.72;display:block;margin-bottom:0}
+.bn-faq-a a{color:#2a7a2a !important;font-weight:500}
+
+/* CTA */
+.bn-cta{width:100%;background:#f5f8f5;padding:100px 6%;display:block}
+.bn-cta-inner{display:grid;grid-template-columns:1fr 1.05fr;gap:72px;align-items:flex-start}
+.bn-cta-left .bn-h2{margin-bottom:20px}
+.bn-cta-left .bn-sub{margin-bottom:36px}
+.bn-cta-info{display:flex;flex-direction:column;gap:16px;margin-bottom:36px}
+.bn-cta-detail{display:flex;align-items:center;gap:16px;background:#ffffff;border:1.5px solid #e8ede8;border-radius:14px;padding:18px 22px;transition:border-color .25s,transform .2s}
+.bn-cta-detail:hover{border-color:#2a7a2a;transform:translateX(4px)}
+.bn-cta-detail-icon{font-size:1.4rem;flex-shrink:0}
+.bn-cta-detail-label{font-size:10px;font-weight:600;color:#8fa88f !important;letter-spacing:1.5px;text-transform:uppercase;display:block;margin-bottom:3px}
+.bn-cta-detail-val{font-size:16px;font-weight:700;color:#2a7a2a !important;text-decoration:none;display:block}
+.bn-cta-detail-val:hover{color:#0c1a0c !important}
+.bn-review-link{display:flex;align-items:center;gap:14px;background:#0c1a0c;border-radius:14px;padding:20px 24px;text-decoration:none;transition:background .2s}
+.bn-review-link:hover{background:#132613}
+.bn-review-stars{font-size:20px;letter-spacing:2px;flex-shrink:0}
+.bn-review-text{font-size:14px;font-weight:400;color:rgba(255,255,255,.75) !important;line-height:1.4}
+.bn-review-text strong{color:#e8c83a !important;font-weight:700;display:block;font-size:16px;margin-bottom:2px}
+.bn-form-card{background:#ffffff;border:1.5px solid #e8ede8;border-radius:22px;padding:44px 40px;box-shadow:0 8px 48px rgba(12,26,12,.07);position:sticky;top:24px}
+.bn-form-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;padding-bottom:22px;border-bottom:1px solid #e8ede8}
+.bn-form-title{font-size:18px;font-weight:700;color:#0c1a0c !important;display:block}
+.bn-form-sub{font-size:12px;font-weight:300;color:#8fa88f !important;display:block;margin-top:3px}
+.bn-form-badge{background:#edf5ed;border:1px solid rgba(42,122,42,.2);border-radius:30px;padding:6px 14px;font-size:11px;font-weight:600;color:#2a7a2a !important;white-space:nowrap}
+.bn-field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bn-field-group{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+.bn-field-label{font-size:12px;font-weight:600;color:#0c1a0c !important;letter-spacing:.3px;display:block}
+.bn-field-opt{font-size:11px;font-weight:300;color:#8fa88f !important}
+.bn-field-input{font-family:'Poppins',sans-serif;font-size:14px;font-weight:400;color:#0c1a0c;background:#f8fbf8;border:1.5px solid #dde8dd;border-radius:10px;padding:14px 16px;width:100%;outline:none;transition:border-color .2s,box-shadow .2s,background .2s;-webkit-appearance:none;appearance:none;box-sizing:border-box}
+.bn-field-input:focus{border-color:#2a7a2a;background:#fff;box-shadow:0 0 0 3px rgba(42,122,42,.1)}
+.bn-field-input::placeholder{color:#b8cbb8;font-weight:300}
+.bn-field-select{cursor:pointer;background-color:#f8fbf8;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath fill='none' stroke='%232a7a2a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
+.bn-field-textarea{min-height:110px;resize:vertical;line-height:1.65}
+.bn-form-submit{width:100%;padding:18px 24px;background:#2a7a2a;color:#ffffff;border:none;border-radius:12px;font-family:'Poppins',sans-serif;font-size:16px;font-weight:700;cursor:pointer;margin-top:8px;box-shadow:0 6px 24px rgba(42,122,42,.35);transition:background .25s,transform .25s,box-shadow .25s}
+.bn-form-submit:hover{background:#3da83d;transform:translateY(-2px);box-shadow:0 10px 32px rgba(42,122,42,.45)}
+.bn-form-privacy{font-size:12px;font-weight:300;color:#8fa88f !important;text-align:center;margin-top:14px;margin-bottom:0;display:block}
+.bn-thankyou{text-align:center;padding:20px 0}
+.bn-thankyou__icon{font-size:3.5rem;display:block;margin-bottom:20px}
+.bn-thankyou__title{font-size:26px;font-weight:700;color:#0c1a0c !important;display:block;margin-bottom:12px}
+.bn-thankyou__msg{font-size:15px;font-weight:300;color:#4a5e4a !important;line-height:1.75;max-width:360px;margin:0 auto 28px}
+.bn-thankyou__msg strong{color:#2a7a2a;font-weight:600}
+
+@media(max-width:1100px){.bn-svc-grid{grid-template-columns:1fr 1fr}.bn-why-grid{grid-template-columns:1fr 1fr}.bn-nearby-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:960px){.bn-hero{grid-template-columns:1fr;gap:44px;padding:90px 6% 80px}.bn-hero__card{display:none}.bn-local-wrap{grid-template-columns:1fr;gap:44px}.bn-local-img{height:320px}.bn-cta-inner{grid-template-columns:1fr;gap:52px}.bn-form-card{position:static}.bn-testimonials{grid-template-columns:1fr;gap:28px}.bn-photos{grid-template-columns:1fr}.bn-photo{height:260px}}
+@media(max-width:768px){.bn-hero h1{font-size:36px}.bn-stats{grid-template-columns:repeat(3,1fr)}.bn-svc-grid,.bn-pest-grid,.bn-why-grid{grid-template-columns:1fr}.bn-nearby-grid{grid-template-columns:1fr 1fr}.bn-faq-grid{grid-template-columns:1fr}.bn-field-row{grid-template-columns:1fr}.bn-h2{font-size:32px}}
+@media(max-width:480px){.bn-hero h1{font-size:28px}.bn-stats{grid-template-columns:repeat(2,1fr)}.bn-stat:nth-child(5){grid-column:1/-1;border-right:none}.bn-nearby-grid{grid-template-columns:1fr}.bn-eco{flex-direction:column;text-align:center}.bn-eco-pills{justify-content:center}.bn-form-card{padding:32px 24px}.bn-h2{font-size:26px}}
+</style>
+
+<div class="bn-page">
+
+  <!-- ① HERO -->
+  <section class="bn-hero">
+    <div>
+      <div class="bn-hero__eyebrow">
+        <span class="bn-hero__dot"></span>
+        Boonville, CA · Mendocino County · Anderson Valley AVA
+      </div>
+      <h1>Pest Control in Boonville —<br><em>Anderson Valley's</em><br>Rural Heart.</h1>
+      <p class="bn-hero__sub">Boonville sits at the heart of Anderson Valley — one of California's most celebrated cool-climate wine growing regions, where the Navarro River carves through forested ridges between the coast and the inland valleys. This remote, rural character means Boonville properties face a distinct combination of vineyard-border pest pressure, forested-ridge wildlife, and the Navarro River watershed environment. Parker Pest Pro's Ukiah team serves all of Boonville and Anderson Valley with expertise built for this specific rural setting.</p>
+      <div class="bn-hero__ctas">
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost bn-btn-green">Get a Free Boonville Inspection →</a>
+        <a href="parker-pest-pro-services.html" target="_blank" rel="noopener" class="bn-btn-outline-dark">All Services</a>
+      </div>
+      <div class="bn-hero__trust">
+        <span class="bn-trust-pill">🍇 Anderson Valley Specialists</span>
+        <span class="bn-trust-pill">🌲 Rural &amp; Forest-Edge Expertise</span>
+        <span class="bn-trust-pill">⚡ Same-Day Response</span>
+        <span class="bn-trust-pill">🔁 Satisfaction Guaranteed</span>
+      </div>
+    </div>
+
+    <div class="bn-hero__card">
+      <div class="bn-hero__card-title">📞 Reach Our Boonville Team</div>
+      <div class="bn-info-row">
+        <span class="bn-info-icon">📍</span>
+        <div><span class="bn-info-name">Serving All of Boonville &amp; Anderson Valley</span><span class="bn-info-desc">Hwy 128 corridor · Philo · Navarro · surrounding rural properties</span></div>
+      </div>
+      <div class="bn-info-row">
+        <span class="bn-info-icon">📞</span>
+        <div><span class="bn-info-name">(707) 513-6283</span><span class="bn-info-desc">Ukiah office — Mendocino County's pest control team</span></div>
+      </div>
+      <div class="bn-info-row">
+        <span class="bn-info-icon">🐀</span>
+        <div><span class="bn-info-name">Vineyard &amp; Forest Rodent Specialists</span><span class="bn-info-desc">Harvest migration + woodland pressure — dual control</span></div>
+      </div>
+      <div class="bn-info-row">
+        <span class="bn-info-icon">🌸</span>
+        <div><span class="bn-info-name">Pollinator-Safe Always</span><span class="bn-info-desc">Anderson Valley agriculture &amp; Navarro watershed protected</span></div>
+      </div>
+      <div class="bn-info-row">
+        <span class="bn-info-icon">⭐</span>
+        <div><span class="bn-info-name">4.9★ Google Rating</span><span class="bn-info-desc">Mendocino County's most trusted pest control</span></div>
+      </div>
+      <a href="tel:7075136283" class="bn-hero__card-cta">Call Now: (707) 513-6283</a>
+      <span class="bn-hero__card-note">Serving Boonville since day one · 23+ years</span>
+    </div>
+  </section>
+
+  <!-- ② STATS -->
+  <div class="bn-stats">
+    <div class="bn-stat"><span class="bn-stat__num">23+</span><span class="bn-stat__label">Years in Mendocino County</span></div>
+    <div class="bn-stat"><span class="bn-stat__num">4.9 ★</span><span class="bn-stat__label">Google Rating</span></div>
+    <div class="bn-stat"><span class="bn-stat__num">5,000+</span><span class="bn-stat__label">Homes Protected</span></div>
+    <div class="bn-stat"><span class="bn-stat__num">Same-Day</span><span class="bn-stat__label">Response Available</span></div>
+    <div class="bn-stat"><span class="bn-stat__num">100%</span><span class="bn-stat__label">Satisfaction Guaranteed</span></div>
+  </div>
+
+  <!-- ③ LOCAL CONTEXT -->
+  <section class="bn-local">
+    <div class="bn-local-head">
+      <span class="bn-label">The Boonville Pest Environment</span>
+      <h2 class="bn-h2">Anderson Valley's cool climate,<br>forested ridges, and Navarro River —<br><em>a layered pest picture.</em></h2>
+      <p class="bn-sub" style="max-width:620px;">Boonville's position at the centre of Anderson Valley gives it a pest environment shaped by three distinct forces: the surrounding vineyards of one of California's most distinctive wine growing regions, the forested ridgelines of the Coast Range that frame the valley on both sides, and the Navarro River that carries cool Pacific air eastward through the valley corridor.</p>
+    </div>
+    <div class="bn-local-wrap">
+      <img
+        src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=900&auto=format&fit=crop&q=80"
+        alt="Anderson Valley forested ridges Boonville CA — Mendocino County pest control"
+        class="bn-local-img" loading="lazy"
+      >
+      <div>
+        <p class="bn-sub" style="margin-bottom:28px;">Anderson Valley is cooler and more maritime-influenced than either Ukiah or Redwood Valley — the Pacific marine layer pushes through the Navarro River corridor from Fort Bragg, moderating summer temperatures and maintaining humidity that sustains pest populations differently than the hotter inland valleys to the east. Boonville's blend of cool-climate viticulture, forested hillsides, and rural homestead character creates pest pressures that span both the vineyard agriculture and the woodland environment simultaneously.</p>
+        <div class="bn-local-points">
+          <div class="bn-local-point">
+            <div class="bn-local-point-icon">🍇</div>
+            <div>
+              <h3>Anderson Valley Vineyard Agriculture — Harvest Pest Pressure</h3>
+              <p>Anderson Valley's cool-climate Pinot Noir and Chardonnay vineyards line the Highway 128 corridor through Boonville, Philo, and Navarro — and like all wine country environments, harvest in September and October displaces established rodent populations from vineyard margins into adjacent residential structures. Boonville homesteads near the valley floor and vineyard edges face this annual migration alongside the year-round pest pressure from surrounding forested land.</p>
+            </div>
+          </div>
+          <div class="bn-local-point">
+            <div class="bn-local-point-icon">🌲</div>
+            <div>
+              <h3>Coast Range Forest Ridges — Woodland Pest Pressure</h3>
+              <p>Unlike Redwood Valley's open agricultural valley, Boonville is flanked by heavily forested ridgelines on both sides — home to deer, wild pigs, foxes, raccoons, and the tick and flea populations these wildlife species carry. Properties on the valley edges and hillside terraces adjacent to forested land face a dual pest environment: vineyard agricultural pressure from the valley floor, and woodland wildlife pressure from the surrounding ridges. Tick exposure in Boonville is higher than in purely agricultural Anderson Valley properties.</p>
+            </div>
+          </div>
+          <div class="bn-local-point">
+            <div class="bn-local-point-icon">🌊</div>
+            <div>
+              <h3>Navarro River &amp; Marine Humidity — Moisture Pests</h3>
+              <p>The Navarro River flows west through Anderson Valley to the Pacific Ocean — and the cool, moist air it channels eastward from the coast keeps Boonville significantly more humid than Ukiah or Redwood Valley. That persistent marine moisture sustains carpenter ant populations in damp wood, earwig habitat in garden beds, and makes Boonville's pest management more similar in some respects to Fort Bragg's coastal environment than to the hot inland valleys to the east.</p>
+            </div>
+          </div>
+        </div>
+        <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost bn-btn-green">Get a Free Boonville Assessment →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ PEST PRESSURE -->
+  <section class="bn-pests">
+    <span class="bn-label">Boonville's Most Common Pests</span>
+    <h2 class="bn-h2">Vineyard valley meets forest ridge —<br>Boonville's pest calendar reflects both.</h2>
+    <p class="bn-sub">Boonville's position at the intersection of Anderson Valley viticulture and Coast Range forest creates a pest profile that combines elements of wine country agricultural pressure with the woodland and moisture-driven species more typical of coastal Mendocino. These are the six pests driving the most service calls from Boonville and surrounding Anderson Valley properties.</p>
+
+    <div class="bn-pest-grid">
+      <div class="bn-pest-card">
+        <span class="bn-pest-icon">🐀</span>
+        <h3>Norway Rats — Harvest Migration &amp; Woodland Year-Round</h3>
+        <p>Boonville properties face rodent pressure from two directions: the predictable fall harvest displacement from Anderson Valley vineyards in September and October, and the continuous year-round pressure from the surrounding forested hillsides that sustain woodland rodent populations regardless of season. Pre-harvest exclusion completed in August addresses the harvest event — and ongoing monitoring manages the year-round woodland pressure that Boonville faces unlike purely agricultural communities.</p>
+      </div>
+      <div class="bn-pest-card">
+        <span class="bn-pest-icon">🐜</span>
+        <h3>Carpenter Ants — Marine Humidity &amp; Damp Wood</h3>
+        <p>Boonville's marine-influenced humidity — significantly higher than Ukiah due to the Navarro River corridor's Pacific connection — creates conditions that sustain carpenter ant colonies in damp wood year-round. Unlike Ukiah where carpenter ants are less dominant, Boonville properties with older wood structures, deck framing near soil, and forested-edge moisture face genuine structural carpenter ant risk more similar to Fort Bragg than to other inland Mendocino communities.</p>
+      </div>
+      <div class="bn-pest-card">
+        <span class="bn-pest-icon">🦟</span>
+        <h3>Ticks — Forest Edge &amp; Wildlife Corridors</h3>
+        <p>Boonville's forested ridge surroundings sustain dense deer, fox, and wild pig populations — all primary tick hosts — that move through residential properties along the valley edges and hillside terraces. Western black-legged ticks (deer ticks) carrying Lyme disease are present in Mendocino County's wooded environments, and Boonville's combination of forested ridges and rural residential character creates higher residential tick exposure than the more open agricultural valleys of Redwood Valley or Cloverdale.</p>
+      </div>
+      <div class="bn-pest-card">
+        <span class="bn-pest-icon">🐜</span>
+        <h3>Argentine Ants — Valley Floor Spring &amp; Summer</h3>
+        <p>Argentine ant supercolonies are active throughout Boonville's valley floor residential areas from March through October — sustained by the valley's vineyard irrigation and marine-moderated humidity. Boonville's cooler summer temperatures (compared to Ukiah) mean the extreme summer heat-driving-ants-indoors dynamic is less intense, but the irrigation-sustained moisture still supports large colony populations that press indoors when temperatures peak in August.</p>
+      </div>
+      <div class="bn-pest-card">
+        <span class="bn-pest-icon">🪲</span>
+        <h3>Earwigs &amp; Moisture-Loving Insects</h3>
+        <p>Boonville's marine-influenced humidity and the moist riparian vegetation along the Navarro River corridor sustain earwig populations throughout the growing season. Properties along the valley floor with dense garden beds and high soil moisture — common in Anderson Valley's cooler, wetter environment — face persistent earwig entry in spring and fall. The moisture dynamic here is closer to Fort Bragg than to the drier inland valleys, making year-round perimeter management appropriate.</p>
+      </div>
+      <div class="bn-pest-card">
+        <span class="bn-pest-icon">🕷️</span>
+        <h3>Black Widows &amp; Spiders</h3>
+        <p>Black widows establish in Boonville garages, outbuildings, and wood storage areas year-round — with the forested edges of properties providing additional prey insects that sustain higher spider populations than open agricultural settings. Rural Boonville properties with barns, wine caves, equipment storage, and multiple outbuildings typical of winery and estate operations provide extensive black widow harborage. Annual inspection is strongly recommended for properties with significant outbuilding inventory.</p>
+      </div>
+    </div>
+
+    <div class="bn-pests-cta">
+      <a href="contact.php" target="_blank" rel="noopener" class="btn btn-ghost bn-btn-green">Get a Free Boonville Pest Assessment →</a>
+    </div>
+  </section>
+
+  <!-- ⑤ SERVICES -->
+  <section class="bn-services">
+    <div class="bn-services-head">
+      <span class="bn-label">Our Boonville Services</span>
+      <h2 class="bn-h2">Every pest problem in Anderson Valley.<br><em>Navarro watershed responsible.</em></h2>
+      <p class="bn-sub" style="max-width:580px;">Our Ukiah team serves all of Boonville and the Anderson Valley corridor — from Boonville through Philo to Navarro — with same-day response, agriculture-and-forest expertise, and Navarro River watershed-compatible products.</p>
+    </div>
+    <div class="bn-svc-grid">
+
+      <div class="bn-svc-card">
+        <span class="bn-svc-icon">🐀</span>
+        <h3>Rodent Control</h3>
+        <p>Dual-pressure rodent management for Boonville — pre-harvest exclusion in August for vineyard displacement, plus year-round woodland rodent monitoring for continuous forest-edge pressure. Every foundation gap and crawl space vent sealed before September. Tamper-resistant stations maintained through winter for the ongoing woodland rodent activity that differs from purely agricultural communities.</p>
+        <a href="general-pest-control.php" target="_blank" rel="noopener" class="bn-svc-link">Rodent Control →</a>
+      </div>
+
+      <div class="bn-svc-card">
+        <span class="bn-svc-icon">🐜</span>
+        <h3>Carpenter Ant Control</h3>
+        <p>Non-repellent treatment that workers carry back to satellite colonies inside damp wood — eliminating the colony, not just foragers. Moisture assessment included. Boonville's marine-influenced humidity creates carpenter ant conditions more similar to Fort Bragg than to Ukiah — we treat accordingly with products and placement calibrated for higher ambient moisture environments.</p>
+        <a href="ant-control.php" target="_blank" rel="noopener" class="bn-svc-link">Ant Control →</a>
+      </div>
+
+      <div class="bn-svc-card">
+        <span class="bn-svc-icon">🦟</span>
+        <h3>Flea &amp; Tick Control</h3>
+        <p>Yard perimeter treatment targeting the forested ridge wildlife corridors where deer, foxes, and wild pigs introduce ticks and fleas. IGR-based products break the flea breeding cycle. The highest-priority service for Boonville and hillside Anderson Valley households with pets or children playing in yards bordering forested property.</p>
+        <a href="flea-tick-control.php" target="_blank" rel="noopener" class="bn-svc-link">Flea &amp; Tick Control →</a>
+      </div>
+
+      <div class="bn-svc-card">
+        <span class="bn-svc-icon">🕷️</span>
+        <h3>Spider &amp; Black Widow Control</h3>
+        <p>Complete web and egg sac removal from Boonville residential and agricultural outbuildings, wine caves, and equipment storage. Annual inspection recommended for properties with significant outbuilding inventory — particularly winery and estate properties where multiple structures provide extensive undisturbed harborage between seasons.</p>
+        <a href="/spider-control" target="_blank" rel="noopener" class="bn-svc-link">Spider Control →</a>
+      </div>
+
+      <div class="bn-svc-card">
+        <span class="bn-svc-icon">🦟</span>
+        <h3>Mosquito Control</h3>
+        <p>Navarro River watershed-compatible mosquito management — Bti biological larvicide for property-level breeding sources including low-lying areas fed by Anderson Valley's high soil moisture and irrigation. Pollinator-safe barrier spray for outdoor living and winery event spaces. All products reviewed for Navarro River ecological compatibility.</p>
+        <a href="/mosquito-control" target="_blank" rel="noopener" class="bn-svc-link">Mosquito Control →</a>
+      </div>
+
+      <div class="bn-svc-card">
+        <span class="bn-svc-icon">🐝</span>
+        <h3>Wasp &amp; Bee Removal</h3>
+        <p>Complete nest removal for paper wasps and yellowjackets on Boonville residential and winery properties. Honey bees relocated to local Mendocino County beekeepers — important in Anderson Valley's agricultural pollinator community. Same-day response for nests creating immediate safety concerns during harvest and outdoor activity season.</p>
+        <a href="/wasp-and-bee-removal" target="_blank" rel="noopener" class="bn-svc-link">Wasp &amp; Bee Removal →</a>
+      </div>
+
+      <div class="bn-svc-card">
+        <span class="bn-svc-icon">🐾</span>
+        <h3>Crawl Space Treatment</h3>
+        <p>Boonville crawl spaces face dual pressure — vineyard-edge rodent entry from the valley floor and woodland rodent entry from forested hillsides. Combined with carpenter ant activity in higher-moisture wood and black widow establishment in crawl space voids, Boonville crawl space inspections require forest-and-agriculture combined expertise. Full access inspection, treatment, exclusion, and written report.</p>
+        <a href="/crawl-space-treatment" target="_blank" rel="noopener" class="bn-svc-link">Crawl Space →</a>
+      </div>
+
+      <div class="bn-svc-card">
+        <span class="bn-svc-icon">🪲</span>
+        <h3>General Pest Control</h3>
+        <p>Perimeter treatment for earwigs and moisture-loving crawling insects from Boonville's marine-influenced garden conditions. Argentine ant colony management. Year-round programme calibrated for Anderson Valley's cooler, more humid environment — different from the hot-inland treatment approach appropriate for Ukiah.</p>
+        <a href="general-pest-control.php" target="_blank" rel="noopener" class="bn-svc-link">General Pest Control →</a>
+      </div>
+
+      <div class="bn-svc-card">
+        <span class="bn-svc-icon">📅</span>
+        <h3>Year-Round Protection Plan</h3>
+        <p>Boonville's dual vineyard-and-woodland pressure means pest management doesn't have a true off-season. Carpenter ants and woodland rodents year-round, harvest migration in fall, ticks from spring through fall. Quarterly management with unlimited between-visit callbacks — timed to Anderson Valley's agricultural and ecological calendar.</p>
+        <a href="all-seasons-pest-control.php" target="_blank" rel="noopener" class="bn-svc-link">Seasonal Plan →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑥ PHOTOS -->
+  <div class="bn-photos">
+    <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=800&auto=format&fit=crop&q=80"
+         alt="Anderson Valley forested ridges Boonville Mendocino County pest environment"
+         class="bn-photo" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=800&auto=format&fit=crop&q=80"
+         alt="Parker Pest Pro technician Boonville Anderson Valley pest inspection"
+         class="bn-photo" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1416169607655-0c2b3ce2e1cc?w=800&auto=format&fit=crop&q=80"
+         alt="Anderson Valley wine country Boonville CA professional pest control"
+         class="bn-photo" loading="lazy">
+  </div>
+
+  <!-- ⑦ WHY PARKER -->
+  <section class="bn-why">
+    <div class="bn-why-head">
+      <span class="bn-label">Why Boonville Chooses Parker Pest Pro</span>
+      <h2 class="bn-h2">Anderson Valley pest control built<br>for <em>both the vineyard and the forest.</em></h2>
+    </div>
+
+    <div class="bn-why-grid">
+      <div class="bn-why-card">
+        <div class="bn-why-icon">🍇</div>
+        <h3>Dual-Environment Expertise</h3>
+        <p>Boonville's pest profile spans two distinct environments — Anderson Valley vineyard agriculture and Coast Range forest — simultaneously. Most pest control companies are calibrated for one or the other, not both. Our Mendocino County team manages the pre-harvest vineyard rodent exclusion timing that wine country properties require, alongside the forest-edge tick management, carpenter ant moisture assessment, and year-round woodland wildlife pressure that Boonville's forested ridge surroundings create. Both environments, one service programme.</p>
+      </div>
+      <div class="bn-why-card">
+        <div class="bn-why-icon">🌊</div>
+        <h3>Navarro River Watershed Commitment</h3>
+        <p>The Navarro River flows through Anderson Valley to the Pacific — supporting steelhead and salmon runs that are important to both the ecological health and cultural character of the Anderson Valley community. Every product we use in Boonville is reviewed for Navarro River watershed compatibility. We follow buffer zones near the river and its tributaries, select low-aquatic-toxicity formulations, and use Bti as the only mosquito larvicide near any water feature. Protecting the Navarro is part of serving Boonville properly.</p>
+      </div>
+      <div class="bn-why-card">
+        <div class="bn-why-icon">🌸</div>
+        <h3>Pollinator-Safe in Anderson Valley</h3>
+        <p>Anderson Valley's cool-climate viticulture depends on healthy pollinator populations — and Boonville's rural, semi-wild character means bees forage extensively throughout residential gardens, flowering roadsides, and vineyard cover crops. We never apply barrier treatments to flowering vegetation or areas with active bee foraging. Bti only near any water feature. All product selection reviewed for Anderson Valley agricultural compatibility. This commitment applies to every Boonville service without exception.</p>
+      </div>
+      <div class="bn-why-card">
+        <div class="bn-why-icon">🏘️</div>
+        <h3>Rural Property Experience</h3>
+        <p>Boonville's rural character means many properties include barns, equipment storage, wine caves, outbuildings, and agricultural structures that require pest management expertise beyond standard residential service. Our Mendocino County team works on rural agricultural properties throughout the county — understanding how to safely access and treat the diverse structures that Boonville's rural winery, homestead, and estate properties present.</p>
+      </div>
+      <div class="bn-why-card">
+        <div class="bn-why-icon">⚡</div>
+        <h3>Response from Ukiah</h3>
+        <p>Our Ukiah office at 1212 Airport Park Blvd serves Boonville via Highway 253 — approximately 30 minutes from Ukiah. Same-day response is available across Boonville and central Anderson Valley when you call (707) 513-6283 before noon. More remote Philo and Navarro properties may require advance scheduling — call early for best same-day availability in the outer valley. We travel Highway 128 regularly throughout the Anderson Valley service area.</p>
+      </div>
+      <div class="bn-why-card">
+        <div class="bn-why-icon">🔁</div>
+        <h3>Guaranteed Results</h3>
+        <p>If pests return between scheduled visits, we return and treat at no additional charge. For Boonville properties where dual vineyard-and-forest pressure means no true seasonal reprieve, our between-visit guarantee ensures that any breakthrough is addressed promptly. 23 years of Anderson Valley clients returning year after year reflects what our commitment to results actually looks like in a remote rural setting.</p>
+      </div>
+    </div>
+
+    <div class="bn-testimonials">
+      <div class="bn-test">
+        <span class="bn-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="bn-test-text">"We have vineyard on the south side and forested hillside on the north — the rat pressure comes from both directions in fall. Parker understood this immediately and treated both sides differently — pre-harvest exclusion on the vineyard-facing foundation and year-round monitoring on the hillside side. First fall without a structural rodent problem in four years. Understanding the dual pressure made all the difference."</span>
+        <span class="bn-test-name">James &amp; Claire W.</span>
+        <span class="bn-test-city">Boonville, CA · Google Review</span>
+      </div>
+      <div class="bn-test">
+        <span class="bn-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="bn-test-text">"The carpenter ant situation in our older farmhouse was bad — we're near the Navarro and the wood stays damp. Parker correctly identified it as a moisture-driven carpenter ant problem rather than an Argentine ant one, treated the satellite colonies inside the framing, and assessed the moisture sources underneath. Nobody else we called even distinguished between the ant species. That expertise matters enormously."</span>
+        <span class="bn-test-name">Sarah &amp; Paul M.</span>
+        <span class="bn-test-city">Boonville, CA · Google Review</span>
+      </div>
+      <div class="bn-test">
+        <span class="bn-test-stars">⭐⭐⭐⭐⭐</span>
+        <span class="bn-test-text">"We have dogs who spend a lot of time in the yard and the tick situation from deer moving through the property was constant. Parker treated the yard perimeter and the garden edges where the deer trails come in from the ridge. Significant reduction in tick finds on the dogs within a week. They clearly understood the forested-ridge wildlife corridor tick dynamic — not just a standard spray job."</span>
+        <span class="bn-test-name">Linda &amp; Tom H.</span>
+        <span class="bn-test-city">Boonville, CA · Google Review</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑧ NEARBY -->
+  <section class="bn-nearby">
+    <div class="bn-nearby-head">
+      <span class="bn-label">Also Serving Nearby Communities</span>
+      <h2 class="bn-h2">We serve Anderson Valley and<br>all of Mendocino County.</h2>
+      <p class="bn-sub" style="max-width:560px;">Our Ukiah team covers the full Anderson Valley corridor — Boonville, Philo, Navarro — plus connections to Fort Bragg and the Mendocino Coast through Highway 128, and north Mendocino County through our Ukiah base.</p>
+    </div>
+    <div class="bn-nearby-grid">
+      <a href="ukiah-ca.php" target="_blank" rel="noopener" class="bn-nearby-card">
+        <span class="bn-nearby-icon">📍</span>
+        <div><span class="bn-nearby-name">Ukiah</span><span class="bn-nearby-county">Mendocino County</span></div>
+      </a>
+      <a href="mendocino-ca.php" target="_blank" rel="noopener" class="bn-nearby-card">
+        <span class="bn-nearby-icon">📍</span>
+        <div><span class="bn-nearby-name">Mendocino</span><span class="bn-nearby-county">Mendocino Coast</span></div>
+      </a>
+      <a href="fort-bragg-ca.php" target="_blank" rel="noopener" class="bn-nearby-card">
+        <span class="bn-nearby-icon">📍</span>
+        <div><span class="bn-nearby-name">Fort Bragg</span><span class="bn-nearby-county">Mendocino Coast</span></div>
+      </a>
+      <a href="redwood-valley-ca.php" target="_blank" rel="noopener" class="bn-nearby-card">
+        <span class="bn-nearby-icon">📍</span>
+        <div><span class="bn-nearby-name">Redwood Valley</span><span class="bn-nearby-county">Mendocino County</span></div>
+      </a>
+      <a href="willits-ca.php" target="_blank" rel="noopener" class="bn-nearby-card">
+        <span class="bn-nearby-icon">📍</span>
+        <div><span class="bn-nearby-name">Willits</span><span class="bn-nearby-county">Mendocino County</span></div>
+      </a>
+      <a href="gualala-ca.php" target="_blank" rel="noopener" class="bn-nearby-card">
+        <span class="bn-nearby-icon">📍</span>
+        <div><span class="bn-nearby-name">Gualala</span><span class="bn-nearby-county">Mendocino County</span></div>
+      </a>
+      <a href="cloverdale-ca.php" target="_blank" rel="noopener" class="bn-nearby-card">
+        <span class="bn-nearby-icon">📍</span>
+        <div><span class="bn-nearby-name">Cloverdale</span><span class="bn-nearby-county">Sonoma County</span></div>
+      </a>
+      <a href="healdsburg-ca.php" target="_blank" rel="noopener" class="bn-nearby-card">
+        <span class="bn-nearby-icon">📍</span>
+        <div><span class="bn-nearby-name">Healdsburg</span><span class="bn-nearby-county">Sonoma County</span></div>
+      </a>
+    </div>
+    <div style="text-align:center;">
+      <a href="/service-areas" target="_blank" rel="noopener" class="btn btn-ghost bn-btn-green">View All 18 Service Areas →</a>
+    </div>
+  </section>
+
+  <!-- ⑨ ECO -->
+  <div class="bn-eco">
+    <span class="bn-eco-icon">🌊</span>
+    <div class="bn-eco-body">
+      <h3>Navarro River Compatible — Every Treatment in Boonville &amp; Anderson Valley</h3>
+      <p>The Navarro River flows through Anderson Valley to the Pacific Ocean — supporting steelhead and salmon runs and the ecological integrity of one of Mendocino County's most beautiful river corridors. Every product we use in Boonville is reviewed for Navarro River watershed compatibility. Buffer zones near the river and its tributaries, low-aquatic-toxicity formulations, and Bti biological larvicide safe for all aquatic life. The Navarro is as much a part of Anderson Valley as its vineyards — and our pest control protects both. Learn more about our <a href="eco-friendly-pest-control.php" target="_blank" rel="noopener">full eco-friendly approach</a>.</p>
+    </div>
+    <div class="bn-eco-pills">
+      <span class="bn-eco-pill">🐟 Navarro River Safe</span>
+      <span class="bn-eco-pill">🐝 Pollinator-Safe</span>
+      <span class="bn-eco-pill">🌲 Forest Responsible</span>
+      <span class="bn-eco-pill">🎯 Targeted IPM</span>
+    </div>
+  </div>
+
+  <!-- ⑩ FAQ -->
+  <section class="bn-faq">
+    <div class="bn-faq-head">
+      <span class="bn-label">Boonville Pest Control FAQ</span>
+      <h2 class="bn-h2">Questions from Boonville homeowners,<br>winery operators, and Anderson Valley residents.</h2>
+    </div>
+    <div class="bn-faq-grid">
+
+      <div class="bn-faq-card">
+        <span class="bn-faq-q">Why do I get rodent pressure from multiple directions in Boonville?</span>
+        <p class="bn-faq-a">Because Boonville properties simultaneously border vineyard land on the valley floor and forested hillsides on the ridges — two distinct rodent sources with different seasonal patterns. Vineyard harvest in September and October displaces established Norway rat populations toward adjacent structures — that's the predictable annual harvest migration event. But the forested ridges also sustain year-round woodland rodent populations (Norway rats, deer mice, wood rats) that press toward residential structures continuously, not just seasonally. Pre-harvest exclusion in August addresses the harvest event, and year-round monitoring manages the ongoing woodland pressure — both are necessary for Boonville properties in the valley-and-ridge position.</p>
+      </div>
+
+      <div class="bn-faq-card">
+        <span class="bn-faq-q">Why are carpenter ants more of a concern in Boonville than in Ukiah?</span>
+        <p class="bn-faq-a">Because of the Navarro River corridor's marine influence. Boonville receives cool, moist Pacific air channelled eastward through the Navarro canyon from the coast — keeping ambient humidity significantly higher than Ukiah's hot, dry inland valley. Carpenter ants specifically target wood that has been softened by persistent moisture. In Boonville's more humid environment, older wood structures, deck framing in contact with soil, and building foundations adjacent to the Navarro riparian zone stay damp in ways that Ukiah properties typically don't. The result is a carpenter ant environment more similar to coastal Fort Bragg than to inland Ukiah — and our treatment approach reflects that distinction.</p>
+      </div>
+
+      <div class="bn-faq-card">
+        <span class="bn-faq-q">Do you serve Philo and Navarro further along Highway 128?</span>
+        <p class="bn-faq-a">Yes — we serve the full Anderson Valley corridor including Philo, Navarro, and the Highway 128 corridor from the Boonville area through to the Mendocino Coast connection. Philo and Navarro addresses are a regular part of our Anderson Valley service route. Some very remote rural addresses in the outer valley may require advance scheduling rather than same-day response — call (707) 513-6283 early in the day to confirm availability for your specific location.</p>
+      </div>
+
+      <div class="bn-faq-card">
+        <span class="bn-faq-q">Is Lyme disease a concern in Boonville's forested surroundings?</span>
+        <p class="bn-faq-a">Yes — Mendocino County has documented western black-legged tick populations carrying Lyme disease, and Boonville's forested ridge surroundings create genuine residential tick exposure through the deer, foxes, and wild pigs that move through properties from adjacent forested land. Properties on Boonville's hillside edges and valley terraces bordering forest face the highest exposure. Professional yard perimeter treatment targeting the wildlife corridors where ticks are introduced, combined with personal protection practices and regular checks on pets, provides effective risk reduction. See our <a href="flea-tick-control.php" target="_blank" rel="noopener">flea and tick control</a> page for more detail.</p>
+      </div>
+
+      <div class="bn-faq-card">
+        <span class="bn-faq-q">Are your treatments safe near the Navarro River and our vineyard?</span>
+        <p class="bn-faq-a">Yes — Navarro River watershed compatibility is mandatory for every Boonville service. We avoid high aquatic toxicity products near the river, its tributaries, and seasonal drainages; follow strict buffer zone guidelines; and select low-leaching formulations throughout Anderson Valley. For vineyard-adjacent properties, all barrier treatments are placed away from flowering cover crops and active foraging areas, Bti is the only mosquito larvicide we use near any water feature, and we advise on specific buffer distances during the initial property assessment.</p>
+      </div>
+
+      <div class="bn-faq-card">
+        <span class="bn-faq-q">Do you treat wine caves and winery outbuildings for pests?</span>
+        <p class="bn-faq-a">Yes — wine caves, barrel storage areas, winery outbuildings, and agricultural structures are part of our rural Mendocino County service capability. Wine caves in particular provide ideal black widow harborage — cool, dark, and relatively undisturbed between seasons. We safely access and treat these structures with products appropriate for the food-production proximity of winery environments. Call (707) 513-6283 to discuss your specific winery or estate property and the scope of management needed.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑪ CTA + FORM -->
+  <section class="bn-cta">
+    <div class="bn-cta-inner">
+      <div class="bn-cta-left">
+        <span class="bn-label">Your Anderson Valley Pest Control Team</span>
+        <h2 class="bn-h2">Get a free inspection for<br>your <em>Boonville property</em> today.</h2>
+        <p class="bn-sub" style="margin-bottom:36px;">Same-day response available across Boonville and central Anderson Valley. Call our Ukiah office or complete the form — our Mendocino County team will be in touch within 1 hour during business hours.</p>
+
+        <div class="bn-cta-info">
+          <div class="bn-cta-detail">
+            <span class="bn-cta-detail-icon">📞</span>
+            <div>
+              <span class="bn-cta-detail-label">Ukiah Office — Serves Boonville</span>
+              <a href="tel:7075136283" class="bn-cta-detail-val">(707) 513-6283</a>
+            </div>
+          </div>
+          <div class="bn-cta-detail">
+            <span class="bn-cta-detail-icon">📍</span>
+            <div>
+              <span class="bn-cta-detail-label">Serving Boonville &amp; Anderson Valley</span>
+              <span class="bn-cta-detail-val" style="font-size:14px;color:#0c1a0c !important;font-weight:500;">Boonville · Philo · Navarro · Anderson Valley corridor</span>
+            </div>
+          </div>
+          <div class="bn-cta-detail">
+            <span class="bn-cta-detail-icon">🕐</span>
+            <div>
+              <span class="bn-cta-detail-label">Response Time</span>
+              <span class="bn-cta-detail-val" style="font-size:14px;color:#0c1a0c !important;font-weight:500;">Same-day in Boonville — call before noon</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://g.page/r/CUEE3nSiHlKEEBM/review" target="_blank" rel="noopener" class="bn-review-link">
+          <span class="bn-review-stars">⭐⭐⭐⭐⭐</span>
+          <span class="bn-review-text">
+            <strong>4.9★ on Google</strong>
+            Leave us a review — Ukiah / Mendocino County
+          </span>
+        </a>
+      </div>
+
+      <div>
+        <div class="bn-form-card" id="bnFormCard">
+          <div class="bn-form-head">
+            <div>
+              <span class="bn-form-title">Free Boonville Inspection</span>
+              <span class="bn-form-sub">Anderson Valley · Same-day available · 1-hour response</span>
+            </div>
+            <span class="bn-form-badge">📍 Boonville</span>
+          </div>
+
+          <form id="bnContactForm" action="https://formspree.io/f/xgorbaba" method="POST">
+            <div class="bn-field-row">
+              <div class="bn-field-group">
+                <label class="bn-field-label" for="bn_fname">First Name</label>
+                <input class="bn-field-input" type="text" id="bn_fname" name="first_name" placeholder="John" required>
+              </div>
+              <div class="bn-field-group">
+                <label class="bn-field-label" for="bn_lname">Last Name</label>
+                <input class="bn-field-input" type="text" id="bn_lname" name="last_name" placeholder="Smith" required>
+              </div>
+            </div>
+            <div class="bn-field-row">
+              <div class="bn-field-group">
+                <label class="bn-field-label" for="bn_email">Email</label>
+                <input class="bn-field-input" type="email" id="bn_email" name="email" placeholder="john@email.com" required>
+              </div>
+              <div class="bn-field-group">
+                <label class="bn-field-label" for="bn_phone">Phone</label>
+                <input class="bn-field-input" type="tel" id="bn_phone" name="phone" placeholder="(707) 000-0000" required>
+              </div>
+            </div>
+            <div class="bn-field-group">
+              <label class="bn-field-label" for="bn_address">Property Address <span class="bn-field-opt">(optional)</span></label>
+              <input class="bn-field-input" type="text" id="bn_address" name="address" placeholder="123 Hwy 128, Boonville, CA">
+            </div>
+            <div class="bn-field-group">
+              <label class="bn-field-label" for="bn_service">Service Needed</label>
+              <select class="bn-field-input bn-field-select" id="bn_service" name="service" required>
+                <option value="" disabled selected>What can we help with?</option>
+                <option>Rodents — vineyard &amp; forest dual pressure</option>
+                <option>Rodents — general</option>
+                <option>Carpenter Ants — damp wood</option>
+                <option>Ticks — forest edge / wildlife</option>
+                <option>Ants — seasonal / indoor</option>
+                <option>Spiders / Black Widows — outbuildings</option>
+                <option>Wine Cave / Winery Inspection</option>
+                <option>Wasps or Bees</option>
+                <option>Mosquitoes</option>
+                <option>Earwigs / Crawling Insects</option>
+                <option>Crawl Space Inspection</option>
+                <option>Seasonal Protection Plan</option>
+                <option>General inspection — not sure</option>
+              </select>
+            </div>
+            <div class="bn-field-group">
+              <label class="bn-field-label" for="bn_msg">Tell Us More <span class="bn-field-opt">(optional)</span></label>
+              <textarea class="bn-field-input bn-field-textarea" id="bn_msg" name="message" placeholder="Do you border vineyard, forested hillside, or both? Do you have a wine cave, barn, or multiple outbuildings? Near the Navarro River? What pests are you dealing with and where? The more context about your property and surroundings, the better prepared we'll be..."></textarea>
+            </div>
+            <input type="hidden" name="location" value="Boonville, CA">
+            <input type="hidden" name="office" value="Ukiah — (707) 513-6283">
+            <button type="submit" class="bn-form-submit" id="bnSubmitBtn">
+              <span id="bnBtnText">Request Free Boonville Inspection →</span>
+              <span id="bnBtnLoad" style="display:none;">Sending your request...</span>
+            </button>
+            <p class="bn-form-privacy">🔒 Private &amp; never shared · No spam · No obligation</p>
+          </form>
+
+          <div class="bn-thankyou" id="bnThankYou" style="display:none;">
+            <span class="bn-thankyou__icon">✅</span>
+            <span class="bn-thankyou__title">Request Received!</span>
+            <p class="bn-thankyou__msg">Our Mendocino County team will be in touch within <strong>1 hour</strong> during business hours. Same-day inspection available across Boonville and Anderson Valley.</p>
+            <div style="background:#edf5ed;border-radius:14px;padding:22px 24px;text-align:center;">
+              <p style="font-size:11px;font-weight:600;color:#8fa88f;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;">Or call us direct</p>
+              <a href="tel:7075136283" style="font-size:22px;font-weight:800;color:#2a7a2a;display:block;">(707) 513-6283</a>
+              <p style="font-size:12px;color:#4a5e4a;margin-top:4px;margin-bottom:0;">Ukiah office · Serving Boonville &amp; Anderson Valley</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  var form=document.getElementById('bnContactForm'),thanks=document.getElementById('bnThankYou'),btnText=document.getElementById('bnBtnText'),btnLoad=document.getElementById('bnBtnLoad'),btn=document.getElementById('bnSubmitBtn');
+  if(!form)return;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();btnText.style.display='none';btnLoad.style.display='inline';btn.disabled=true;btn.style.opacity='.72';
+    fetch('https://formspree.io/f/xgorbaba',{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
+    .then(function(r){
+      if(r.ok){form.style.transition='opacity .3s ease';form.style.opacity='0';setTimeout(function(){form.style.display='none';thanks.style.display='block';thanks.style.opacity='0';thanks.style.transition='opacity .35s ease';setTimeout(function(){thanks.style.opacity='1'},20);thanks.scrollIntoView({behavior:'smooth',block:'center'})},300)}
+      else{btnText.textContent='Something went wrong — please try again';btnText.style.display='inline';btnLoad.style.display='none';btn.disabled=false;btn.style.opacity='1';btn.style.background='#c0392b'}
+    }).catch(function(){btnText.textContent='Connection error — please try again';btnText.style.display='inline';btnLoad.style.display='none';btn.disabled=false;btn.style.opacity='1';btn.style.background='#c0392b'});
+  });
+})();
+</script>
